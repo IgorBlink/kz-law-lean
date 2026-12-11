@@ -156,7 +156,5 @@ end SickFull
 def questions : List Question := [KeepJob.q, KeepPay.q, DutyPay.q, Return.q, TripCosts.q, TripSend.q, TripRefuse.q, ProfPay.q,
   ProfPaySize.q, Moving.q, OwnProperty.q, Travel.q, Field.q, Severance.q, Sick.q, SickCap.q, SickFull.q]
 
-def skipped : List (String × String) := [("127-1", "гарантии в зонах бедствия: отсылка к законам"), ("127-2", "гарантии миротворцам: отсылка к законам")]
-
 end KzLaw.Labour.Ch11
 end

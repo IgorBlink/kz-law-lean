@@ -4,3 +4,6 @@ import KzLaw.Acts
 import KzLaw.Refs
 import KzLaw.Faults
 import KzLaw.Labour
+import KzLaw.Fragments
+import KzLaw.Checks
+import KzLaw.Instruments

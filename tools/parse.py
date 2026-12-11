@@ -23,6 +23,12 @@ follows words announcing quoted text ("в следующей редакции:")
 import json, re, sys
 from pathlib import Path
 
+def unquote(value):
+    # Remove just the outer pair, preserving a quoted name at the end of a title.
+    if len(value)>=2 and value[0]==value[-1]=='"':
+        return value[1:-1].replace(r'\"','"')
+    return value
+
 SRC, OUT = Path(sys.argv[1]), Path(sys.argv[2])
 OUT.mkdir(parents=True, exist_ok=True)
 
@@ -59,7 +65,7 @@ def front(text):
     for line in fm.split("\n"):
         if ":" in line:
             k, v = line.split(":", 1)
-            meta[k.strip()] = v.split("  #")[0].strip().strip('"')
+            meta[k.strip()] = unquote(v.split("  #")[0].strip())
     return meta, body
 
 
@@ -175,7 +181,22 @@ with open(OUT / "lines.jsonl", "w", encoding="utf-8") as fl:
             act["repealed_by"] = gone.group(0).lstrip("> ").strip()[:300]
             acts.append(act)
             continue
-        for a in parse_articles(body):
+        parsed = parse_articles(body)
+        if not parsed:
+            # Old plain-text headings can end before the dot. Keep the operative text in lines.
+            normalized = re.sub(r"(?m)^[СC]татья (\d+(?:-\d+)*)(?: *\. *(.*)| *)$",
+                                r"## Статья \1.\n\2", body)
+            parsed = parse_articles(normalized)
+        if not parsed and act["id"] == "Z940005000_":
+            # Art. 13 explicitly calls the top-level numbered blocks "статьи 1-10, 12".
+            numbered = re.sub(r"(?m)^(\d+)\\?\. +", r"## Статья \1.\n", body)
+            parsed = parse_articles(numbered)
+            assert [x["num"] for x in parsed] == list(map(str, range(1, 16)))
+        if not parsed:
+            # Numbered points without articles. 'body' is a synthetic location, never article 1.
+            parsed = parse_articles("## Статья 0. Текст без разбивки на статьи\n" + body)
+            parsed[0]["num"] = "body"
+        for a in parsed:
             for path, words in a.pop("lines"):
                 fl.write(json.dumps([act["id"], a["num"], path, words], ensure_ascii=False) + "\n")
                 n_lines += 1

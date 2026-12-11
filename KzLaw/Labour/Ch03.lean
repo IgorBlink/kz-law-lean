@@ -66,9 +66,5 @@ end Suspend
 
 def questions : List Question := [Election.q, Elected.q, Negotiations.q, Reserve.q, Threat.q, Suspend.q]
 
-def skipped : List (String × String) := [
-  ("19", "субъекты отношений: декларация"), ("20-1", "права объединений работодателей без условий"),
-  ("21", "основания возникновения отношений и перечень предшествующих процедур")]
-
 end KzLaw.Labour.Ch03
 end

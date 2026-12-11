@@ -21,7 +21,5 @@ end Binding
 
 def questions : List Question := [Cost.q, Binding.q]
 
-def skipped : List (String × String) := [("179", "государственное регулирование: перечень")]
-
 end KzLaw.Labour.Ch17
 end

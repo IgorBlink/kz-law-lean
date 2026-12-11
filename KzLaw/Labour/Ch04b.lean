@@ -267,14 +267,12 @@ def q : Question := { about := "срок выдачи справки о рабо
 theorem sound : q.Sound := Question.sound_of_check (by decide +kernel)
 end Certificate
 
-def questions : List Question := [Extend.q, AutoExtend.q, AgreementAnswer.q, Reduction.q, Decline.q, Sick.q, Unknown.q,
+def questions : List Question := [AutoExtend.q, AgreementAnswer.q, Reduction.q, Decline.q, Sick.q, Unknown.q,
   Truancy.q, Pension.q, Proof.q, Mandatory.q, SecondJob.q, Resign.q, Withdraw.q, Circumstances.q, Service.q, Refusal.q,
   Elected.q, Violation.q, Transfer55.q, ActCopy.q, Certificate.q]
 
 /-- Столкновения, которые снимает частное правило (lex specialis) по чтению: текст сам их не упорядочивает. -/
 def specials : List Question := [Extend.q]
-
-def skipped : List (String × String) := [("49", "перечень оснований прекращения: отсылки к ст. 50-60")]
 
 end KzLaw.Labour.Ch04b
 end

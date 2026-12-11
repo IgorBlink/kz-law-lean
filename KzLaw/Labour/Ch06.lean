@@ -191,7 +191,5 @@ def questions : List Question := [Weekly.q, MinorHours.q, Daily.q, WithSecondJob
 
 def gaps : List Question := [MinorHours.q]
 
-def skipped : List (String × String) := [("67", "виды рабочего времени: определения"), ("79", "учёт рабочего времени: обязанность без условий")]
-
 end KzLaw.Labour.Ch06
 end

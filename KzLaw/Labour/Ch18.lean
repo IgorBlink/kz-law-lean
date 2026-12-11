@@ -79,7 +79,5 @@ end Staffing
 
 def questions : List Question := [Refuse.q, KeepPay.q, Report.q, Loads.q, Periods.q, Insure.q, Exams.q, Staffing.q]
 
-def skipped : List (String × String) := []
-
 end KzLaw.Labour.Ch18
 end

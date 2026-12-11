@@ -37,7 +37,5 @@ end Dual
 
 def questions : List Question := [TrainingContract.q, TrainingRelease.q, Practice.q, Dual.q]
 
-def skipped : List (String × String) := [("116", "понятия главы: определения")]
-
 end KzLaw.Labour.Ch09
 end

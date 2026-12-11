@@ -8,7 +8,7 @@ namespace KzLaw.Labour.Ch22
 open Logic KzLaw.Labour KzLaw.Acts.K1500000414
 
 /-! Служба или специалист по охране труда (ст. 202 п. 1, 3). Пункт 1 говорит «более пятидесяти», пункт 3 — «до пятидесяти».
-Кодекс везде читает «до N» как «меньше N» («ребенка до трех лет», «до полутора лет»). При таком чтении работодатель
+Гипотеза: «до N» означает «меньше N». Если включить N, пробел исчезнет. При таком чтении работодатель
 с ровно 50 работниками не получает ни одного правила: пробел, теорема `gap`. -/
 namespace Service
 abbrev production := 0
@@ -56,8 +56,6 @@ end CouncilBinding
 def questions : List Question := [Service.q, Outsource.q, Analysis.q, Council.q, CouncilBinding.q]
 
 def gaps : List Question := [Service.q]
-
-def skipped : List (String × String) := [("201", "внутренний контроль: определение"), ("203-1", "технический инспектор: права без условий")]
 
 end KzLaw.Labour.Ch22
 end

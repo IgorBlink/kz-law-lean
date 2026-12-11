@@ -145,7 +145,5 @@ end DeductionCap
 def questions : List Question := [NormsNotice.q, MinWage.q, Agency.q, Harmful.q, Hourly.q, BaseShare.q, PayWorse.q, Premium.q,
   OvertimeRest.q, ExtraWork.q, Idle.q, PayDay.q, FinalPay.q, Average.q, Deduction.q, DeductionCap.q]
 
-def skipped : List (String × String) := [("102", "государственные гарантии: перечень")]
-
 end KzLaw.Labour.Ch08
 end

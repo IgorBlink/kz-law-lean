@@ -119,7 +119,7 @@ theorem vecFun_take (x : Nat → Nat) (n i : Nat) (h : i < n) : vecFun (take x n
   | succ n ih =>
     simp only [vecFun, take, List.getElem?_append, take_length]
     by_cases hi : i < n
-    · rw [if_pos hi]; exact ih hi
+    · rw [ite_eq_left hi]; exact ih hi
     · have : i = n := by omega
       subst this
       simp

@@ -84,7 +84,5 @@ end BackPay
 
 def questions : List Question := [Commission.q, Mediator.q, Registration.q, Review.q, Quorum.q, Chair.q, Execute.q, Whistleblower.q, Deadline.q, BackPay.q]
 
-def skipped : List (String × String) := []
-
 end KzLaw.Labour.Ch15
 end

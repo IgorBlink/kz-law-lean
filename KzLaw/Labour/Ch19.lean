@@ -37,7 +37,5 @@ end Preshift
 
 def questions : List Question := [Attestation.q, Results.q, Coordinator.q, Preshift.q]
 
-def skipped : List (String × String) := []
-
 end KzLaw.Labour.Ch19
 end

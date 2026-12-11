@@ -1,6 +1,6 @@
 import KzLaw.Acts.Z1500000438.S0
 
-/-! О Международном финансовом центре \"Астана\ (constitutional-law, 2015-12-07); consolidated text as captured 2026-08-16:
+/-! О Международном финансовом центре "Астана" (constitutional-law, 2015-12-07); consolidated text as captured 2026-08-16:
 https://data.commoncrawl.org/crawl-data/CC-MAIN-2026-34/segments/1786091385953.65/warc/CC-MAIN-20260816062741-20260816092741-00393.warc.gz -/
 
 namespace KzLaw.Acts.Z1500000438

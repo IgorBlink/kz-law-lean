@@ -80,7 +80,7 @@ theorem le_rep {K : List Nat} {x k : Nat} (hk : k ∈ K) (hx : k ≤ x) : k ≤ 
   | cons j js ih =>
     simp only [rep]
     rcases List.mem_cons.1 hk with rfl | h
-    · rw [if_pos hx]; exact Nat.le_max_left _ _
+    · rw [ite_eq_left hx]; exact Nat.le_max_left _ _
     · split
       · exact Nat.le_trans (ih h) (Nat.le_max_right _ _)
       · exact ih h

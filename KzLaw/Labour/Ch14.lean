@@ -68,7 +68,5 @@ end Prolong
 
 def questions : List Question := [Answer.q, One.q, Copies.q, Disagree.q, Change.q, Secrets.q, Submit.q, Worse.q, Prolong.q]
 
-def skipped : List (String × String) := []
-
 end KzLaw.Labour.Ch14
 end

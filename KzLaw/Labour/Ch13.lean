@@ -68,8 +68,5 @@ end Worse
 
 def questions : List Question := [Answer.q, SignWithin.q, AgreementTerm.q, MostFavourable.q, Consensus.q, Register.q, Publish.q, Content.q, Worse.q]
 
-def skipped : List (String × String) := [("147", "органы и принципы партнёрства: определения"), ("148", "организация партнёрства: компетенция"),
-  ("149", "право на переговоры: без чисел и условий"), ("152", "стороны и виды соглашений: перечень"), ("155", "общественный контроль: без условий")]
-
 end KzLaw.Labour.Ch13
 end

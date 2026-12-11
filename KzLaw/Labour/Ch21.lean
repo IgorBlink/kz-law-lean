@@ -54,8 +54,5 @@ end PayOrder
 
 def questions : List Question := [Suspend.q, SuspendDays.q, Copies.q, Binding.q, Secrets.q, PayOrder.q]
 
-def skipped : List (String × String) := [("191", "инспекторы труда: перечень и компетенция"), ("192", "принципы и задачи: перечень"),
-  ("196", "взаимодействие органов: без условий"), ("200", "декларирование: порядок определяет орган")]
-
 end KzLaw.Labour.Ch21
 end

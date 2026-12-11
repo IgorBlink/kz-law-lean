@@ -49,7 +49,8 @@ for a in acts:
         lines = ["import KzLaw.Kernel.Basic", "", f"namespace {ns}", "open KzLaw", ""]
         for x in chunk:
             subs = ", ".join(f"({lit(p)}, {ST[s]})" for p, s, _ in x["units"])
-            lines.append(f"/-- Статья {x['num']}. {x['heading'][:120].replace('-/', '- /').replace('/-', '/ -')} -/")
+            label = "Раздел без номера" if x["num"] == "body" else "Статья " + x["num"]
+            lines.append(f"/-- {label}. {x['heading'][:120].replace('-/', '- /').replace('/-', '/ -')} -/")
             lines.append(f"noncomputable def {aname(x['num'])} : Art := ⟨{lit(a['id'])}, {lit(x['num'])}, {ST[x['status']]}, [{subs}]⟩")
             where[(a["id"], x["num"])] = (f"{ns}.{aname(x['num'])}", mod)
             pf, pl = {}, {}
@@ -206,25 +207,26 @@ for k in range(0, len(faults), PER_FAULTS):
 for root, ms in modules.items():
     (L / "KzLaw" / f"{root}.lean").write_text("\n".join(f"import {m}" for m in ms) + "\n", encoding="utf-8")
 (L / "KzLaw.lean").write_text("import KzLaw.Kernel.Basic\nimport KzLaw.Kernel.Fault\n" +
-                              "".join(f"import KzLaw.{r}\n" for r in modules), encoding="utf-8")
+                              "".join(f"import KzLaw.{r}\n" for r in modules) + "import KzLaw.Labour\nimport KzLaw.Fragments\nimport KzLaw.Checks\nimport KzLaw.Instruments\n", encoding="utf-8")
 
 # ---------- results ----------
 R = L / "results"
 R.mkdir(exist_ok=True)
 with open(R / "faults.csv", "w", newline="", encoding="utf-8") as f:
-    w = csv.DictWriter(f, fieldnames=list(rows[0].keys()) if rows else ["kind"])
+    w = csv.DictWriter(f, lineterminator="\n", fieldnames=list(rows[0].keys()) if rows else ["kind"])
     w.writeheader()
     w.writerows(rows)
 verdicts = Counter(r["verdict"] for r in refs)
 with open(R / "references.csv", "w", newline="", encoding="utf-8") as f:
-    w = csv.writer(f)
+    w = csv.writer(f, lineterminator="\n")
     w.writerow(["verdict", "references"])
     for k, n in verdicts.most_common():
         w.writerow([k, n])
 live = [a for a in acts if a["status"] == "in-force"]
 summary = {
     "acts_in_force": len(live), "acts_repealed": len(acts) - len(live),
-    "articles": sum(len(a["arts"]) for a in live),
+    "articles": sum(x["num"] != "body" for a in live for x in a["arts"]),
+    "bodies": sum(x["num"] == "body" for a in live for x in a["arts"]),
     "articles_excluded": sum(1 for a in live for x in a["arts"] if x["status"] != "in-force"),
     "units": sum(len(x["units"]) for a in live for x in a["arts"]),
     "units_excluded": sum(1 for a in live for x in a["arts"] for u in x["units"] if u[1] != "in-force"),

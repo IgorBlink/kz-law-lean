@@ -385,11 +385,5 @@ def questions : List Question := [Equality.q, RefusalReason.q, FormerOfficial.q,
   Form.q, ChangeNotice.q, Admission.q, Probation.q, ProbationEnd.q, Transfer.q, HealthBan.q, Relocation.q, Secondment.q,
   SecondmentBreach.q, TransferPay.q, HealthTransfer.q, Pregnant.q, PregnantPay.q, ConditionsChange.q, Suspension.q, SuspensionPay.q]
 
-
-def skipped : List (String × String) := [
-  ("24", "предмет договора: определение"), ("29", "договор о неконкуренции по соглашению сторон, без условий"),
-  ("35", "перечень документов о трудовой деятельности"),
-  ("47", "отношения продолжаются при реорганизации: декларация")]
-
 end KzLaw.Labour.Ch04a
 end

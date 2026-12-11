@@ -51,16 +51,17 @@ abbrev weeks := 2
 abbrev certificate := 3
 abbrev group1 := 4
 abbrev over8 := 5
-def q : Question := { about := "применить суммированный учёт рабочего времени", measures := ["работа вахтовым методом", "возраст, лет", "недель беременности (0 — нет)", "справка о беременности", "инвалидность первой группы", "смена дольше 8 часов"], provs := [
-  rd «a135» "5" (allOf [yes rotation, ge age 18, anyOf [lt weeks 12, no certificate], no group1]) must "При вахтовом методе работы устанавливается суммированный учет рабочего времени",
+abbrev contraindicated := 6
+def q : Question := { about := "применить суммированный учёт рабочего времени", measures := ["работа вахтовым методом", "возраст, лет", "недель беременности (0 — нет)", "справка о беременности", "инвалидность первой группы", "смена дольше 8 часов", "работа противопоказана по медицинскому заключению"], provs := [
+  rd «a135» "5" (allOf [yes rotation, ge age 18, anyOf [lt weeks 12, no certificate], no group1, no contraindicated]) must "При вахтовом методе работы устанавливается суммированный учет рабочего времени",
   rd «a75» "6" (lt age 18) mustNot "Привлечение работников, не достигших возраста восемнадцати лет, к работе с применением суммированного учета ... не допускается",
   rd «a75» "7" (allOf [ge weeks 1, yes over8]) mustNot "для беременных женщин не допускается, если продолжительность рабочего дня (рабочей смены) будет превышать восемь часов",
   rd «a75» "8" (yes group1) mustNot "Не допускается применение суммированного учета рабочего времени для работников с инвалидностью первой группы"] }
 theorem inconsistent : ¬ q.law.toLaw.Consistent := Question.inconsistent_of_check (by decide +kernel)
 /-- Вахтовик 30 лет, 8 недель беременности, смена 12 часов. -/
-example : q.answers [1, 30, 8, 0, 0, 1] = [must, mustNot] := by decide +kernel
+example : q.answers [1, 30, 8, 0, 0, 1, 0] = [must, mustNot] := by decide +kernel
 /-- Со сменой до 8 часов столкновения нет: работодатель может его избежать, но текст этого не требует. -/
-example : q.answers [1, 30, 8, 0, 0, 0] = [must] := by decide +kernel
+example : q.answers [1, 30, 8, 0, 0, 0, 0] = [must] := by decide +kernel
 end RotationPregnant
 
 
@@ -92,7 +93,13 @@ def q : Question := { about := "работник расторгает догов
   rd «a134» "5" (allOf [yes seasonal, yes week]) may "имеет право расторгнуть трудовой договор по своей инициативе, уведомив ... за семь календарных дней"] }
 theorem inconsistent : ¬ q.law.toLaw.Consistent := Question.inconsistent_of_check (by decide +kernel)
 example : q.answers [1, 0, 1, 0, 0] = [mustNot, may] := by decide +kernel
-theorem resolved : (q.except 0 (yes seasonal)).Sound := Question.sound_of_check (by decide +kernel)
+/-- The special reading displaces the general minimum only when seven days have been given.
+Consent and breach can independently remove the prohibition. Silence does not imply permission. -/
+def resolvedQ := q.except 0 (allOf [yes seasonal, yes week])
+theorem resolved : resolvedQ.Sound := Question.sound_of_check (by decide +kernel)
+example : resolvedQ.answers [1, 0, 0, 0, 0] = [mustNot] := by decide +kernel
+example : resolvedQ.answers [1, 0, 1, 0, 0] = [may] := by decide +kernel
+example : resolvedQ.answers [1, 0, 0, 1, 0] = [] := by decide +kernel
 end SeasonResign
 
 /-! Ст. 134 п. 4 подп. 2 разрешает уволить сезонного работника после месяца неявки по болезни, ст. 54 п. 1 запрещает

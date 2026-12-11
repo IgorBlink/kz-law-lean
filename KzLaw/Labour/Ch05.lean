@@ -102,7 +102,5 @@ end Validity
 
 def questions : List Question := [Kinds.q, Dismissal.q, Explanation.q, OnePerOffence.q, Blocked.q, Deadline.q, Announce.q, Validity.q]
 
-def skipped : List (String × String) := [("63", "правила трудового распорядка утверждает работодатель: содержание без условий")]
-
 end KzLaw.Labour.Ch05
 end

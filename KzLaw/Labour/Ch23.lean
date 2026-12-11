@@ -9,7 +9,5 @@ open Logic KzLaw.Labour KzLaw.Acts.K1500000414
 
 def questions : List Question := []
 
-def skipped : List (String × String) := [("204", "введение в действие и редакции на 2017 год: уже внесены в текст")]
-
 end KzLaw.Labour.Ch23
 end

@@ -1,6 +1,6 @@
 import KzLaw.Acts.Z1400000207.S0
 
-/-! Об инновационном кластере \"Астана Хаб (law, 2014-06-10); consolidated text as captured 2026-06-17:
+/-! Об инновационном кластере "Астана Хаб (law, 2014-06-10); consolidated text as captured 2026-06-17:
 https://data.commoncrawl.org/crawl-data/CC-MAIN-2026-25/segments/1780687864556.88/warc/CC-MAIN-20260617214645-20260618004645-00840.warc.gz -/
 
 namespace KzLaw.Acts.Z1400000207

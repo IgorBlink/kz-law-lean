@@ -1,6 +1,6 @@
 import KzLaw.Acts.Z1100000394.S0
 
-/-! О статусе \"Назарбаев Университет\", \"Назарбаев Интеллектуальные школы\" и \"Назарбаев Фонд\ (law, 2011-01-19); consolidated text as captured 2026-09-09:
+/-! О статусе "Назарбаев Университет", "Назарбаев Интеллектуальные школы" и "Назарбаев Фонд" (law, 2011-01-19); consolidated text as captured 2026-09-09:
 https://data.commoncrawl.org/crawl-data/CC-MAIN-2026-39/segments/1788492699897.38/warc/CC-MAIN-20260909211506-20260910001506-00907.warc.gz -/
 
 namespace KzLaw.Acts.Z1100000394

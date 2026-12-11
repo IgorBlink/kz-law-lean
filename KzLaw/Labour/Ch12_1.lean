@@ -18,7 +18,5 @@ end DigitalHR
 
 def questions : List Question := [DigitalHR.q]
 
-def skipped : List (String × String) := [("146-5", "ведение системы и доступ к ней: компетенция органов")]
-
 end KzLaw.Labour.Ch12_1
 end

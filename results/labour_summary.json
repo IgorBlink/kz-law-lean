@@ -1,15 +1,19 @@
 {
  "act": "K1500000414",
- "questions": 268,
- "rules": 554,
- "articles_cited": 166,
- "articles_skipped": 58,
+ "questions": 340,
+ "rules": 770,
+ "articles_cited": 224,
+ "articles_skipped": 0,
+ "units": 1562,
+ "directly_cited_units": 572,
+ "single_rule_questions": 184,
+ "list_memberships": 19,
  "by_status": {
-  "consistent": 253,
+  "consistent": 324,
   "ordered-by-text": 1,
+  "gap": 3,
   "special": 7,
-  "gap": 2,
   "contradiction": 2,
-  "dead": 3
+  "dominated": 3
  }
 }

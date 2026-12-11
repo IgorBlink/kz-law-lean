@@ -163,8 +163,5 @@ def questions : List Question := [Demands.q, StrikeVote.q, Steps.q, SendDemands.
   ArbitrationRequired.q, Warning.q, Strike.q, Resume.q, BackToWork.q, Minimum.q, Discipline.q, StrikePay.q, Replace.q,
   Representative.q, Lockout.q, Evade.q]
 
-def skipped : List (String × String) := [("162", "понятия главы: определения"), ("167", "посредник: порядок по соглашению сторон"),
-  ("168", "последствия соглашения: без условий для проверки")]
-
 end KzLaw.Labour.Ch16
 end

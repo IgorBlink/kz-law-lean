@@ -60,7 +60,5 @@ end HealthDuty
 
 def questions : List Question := [Worker.q, Full.q, Survives.q, LostPay.q, Health.q, HealthDuty.q]
 
-def skipped : List (String × String) := []
-
 end KzLaw.Labour.Ch10
 end

@@ -141,22 +141,29 @@ theorem sound : q.Sound := Question.sound_of_check (by decide +kernel)
 end Screening
 
 /-! Отпуск по беременности и родам (ст. 99 п. 2), дней после родов. Предложения о родах на сроке 22-29 недель читаются как
-отдельная категория рядом с нормальными и осложнёнными родами. -/
+отдельная категория рядом с нормальными и осложнёнными родами. При строгом чтении «до семи» как <7,
+а «более семи» как >7, на самой границе ответа нет. Инклюзивное прочтение «до» меняет результат.
+Точность времени и включение границы требуют проверки. Здесь взят случай с массой от 500 г. -/
 namespace Maternity
 abbrev complicated := 0
 abbrev nuclear := 1
 abbrev premature := 2
-abbrev survived := 3
-def q : Question := { about := "календарных дней отпуска после родов", measures := ["осложнённые роды или двое и более детей", "проживает на территории ядерных испытаний", "роды на сроке 22-29 недель, масса 500 г и более", "ребёнок прожил более семи суток"], provs := [
+abbrev timing := 3
+def q : Question := { about := "календарных дней отпуска после родов", measures := ["осложнённые роды или двое и более детей", "проживает на территории ядерных испытаний", "роды на сроке 22-29 недель, масса 500 г и более", "0 мертворождение или смерть до 7 суток, 1 ровно 7 суток, 2 прожил дольше"], provs := [
   rd «a99» "2" (allOf [no complicated, no nuclear, no premature]) (.value 56) "при нормальных родах – семьдесят ... до родов и пятьдесят шесть календарных дней после родов",
   rd «a99» "2" (allOf [yes complicated, no nuclear, no premature]) (.value 70) "при осложненных родах или рождении двух и более детей – ... семьдесят календарных дней после родов",
   rd «a99» "2" (allOf [no complicated, yes nuclear, no premature]) (.value 79) "проживающим на территориях ... ядерных испытаний, при нормальных родах – ... семьдесят девять",
   rd «a99» "2" (allOf [yes complicated, yes nuclear, no premature]) (.value 93) "(в случае осложненных родов или рождения двух и более детей – девяносто три календарных дня)",
-  rd «a99» "2" (allOf [yes premature, yes survived, no nuclear]) (.value 70) "при сроке от двадцати двух до двадцати девяти недель ... прожившего более семи суток, – семьдесят",
-  rd «a99» "2" (allOf [yes premature, no survived, no nuclear]) (.value 56) "мертвого плода или ребенка ..., умершего до семи суток жизни, – пятьдесят шесть",
-  rd «a99» "2" (allOf [yes premature, yes survived, yes nuclear]) (.value 93) "ядерных испытаний ... прожившего более семи суток, – девяносто три",
-  rd «a99» "2" (allOf [yes premature, no survived, yes nuclear]) (.value 79) "ядерных испытаний ... умершего до семи суток жизни, – семьдесят девять"] }
+  rd «a99» "2" (allOf [yes premature, ge timing 2, no nuclear]) (.value 70) "при сроке от двадцати двух до двадцати девяти недель ... прожившего более семи суток, – семьдесят",
+  rd «a99» "2" (allOf [yes premature, eq timing 0, no nuclear]) (.value 56) "мертвого плода или ребенка ..., умершего до семи суток жизни, – пятьдесят шесть",
+  rd «a99» "2" (allOf [yes premature, ge timing 2, yes nuclear]) (.value 93) "ядерных испытаний ... прожившего более семи суток, – девяносто три",
+  rd «a99» "2" (allOf [yes premature, eq timing 0, yes nuclear]) (.value 79) "ядерных испытаний ... умершего до семи суток жизни, – семьдесят девять"] }
 theorem sound : q.Sound := Question.sound_of_check (by decide +kernel)
+theorem gap : ¬ q.law.toLaw.Complete (fun x => (yes premature).eval x = true) :=
+  Question.incomplete_of_check (by decide +kernel)
+example : q.answers [0,0,1,0] = [.value 56] := by decide +kernel
+example : q.answers [0,0,1,1] = [] := by decide +kernel
+example : q.answers [0,0,1,2] = [.value 70] := by decide +kernel
 end Maternity
 
 namespace Prenatal
@@ -192,8 +199,6 @@ end SecondJobLeave
 def questions : List Question := [Meal.q, Feeding.q, FeedingEvery.q, DailyRest.q, DaysOff.q, Holiday.q, Annual.q, LeavePart.q,
   LeavePay.q, ScheduleChange.q, Unused.q, Recall.q, Unpaid.q, UnpaidDays.q, Screening.q, Maternity.q, Prenatal.q, Childcare.q,
   ReturnNotice.q, SecondJobLeave.q]
-
-def skipped : List (String × String) := [("80", "виды времени отдыха: перечень"), ("91", "что входит в стаж для отпуска: перечень"), ("96", "компенсация неиспользованного отпуска при увольнении: без условий и чисел"), ("98", "учебный отпуск: оплата по договору")]
 
 end KzLaw.Labour.Ch07
 end

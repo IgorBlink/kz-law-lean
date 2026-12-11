@@ -74,7 +74,5 @@ end Keep
 
 def questions : List Question := [Special.q, Member.q, Deadlines.q, Extensions.q, VictimFault.q, Parallel.q, Keep.q]
 
-def skipped : List (String × String) := [("187-1", "обязанности принимающей стороны: перечень без чисел")]
-
 end KzLaw.Labour.Ch20
 end

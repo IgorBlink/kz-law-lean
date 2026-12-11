@@ -191,11 +191,5 @@ def questions : List Question := [SeasonTerm.q, SeasonEnd.q, RotationAccess.q, R
   RotationMeal.q, RotationCare.q, HomeWork.q, Staffing.q, StaffingDiscipline.q, RemoteSet.q, RemoteReach.q,
   RemoteEquipment.q, RemotePay.q, CivilBans.q, CivilRural.q, CivilLeave.q, CivilTransfer.q, SoleFounder.q, Platform.q]
 
-def skipped : List (String × String) := [
-  ("141", "авиация: отсылка к закону"), ("142", "моряки: отсылка к закону"), ("143", "госслужащие, судьи, депутаты: отсылка к законам"),
-  ("143-1", "антикоррупционные требования: отсылка к закону"), ("143-2", "работники госорганов по договору: отсылка к закону"),
-  ("144", "военные, правоохранители: отсылка к законам"), ("145", "Нацбанк: отсылка к закону"), ("145-1", "финансовый регулятор: отсылка к закону"),
-  ("146", "профсоюзные органы: отсылка к закону"), ("146-2", "научные работники: отсылка к закону")]
-
 end KzLaw.Labour.Ch12
 end
