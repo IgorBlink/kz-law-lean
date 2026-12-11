@@ -1,0 +1,32 @@
+{
+ "acts_in_force": 313,
+ "acts_repealed": 5,
+ "articles": 21128,
+ "articles_excluded": 521,
+ "units": 148445,
+ "units_excluded": 5206,
+ "references_read": 20978,
+ "references_proved_exact": 20494,
+ "references_proved_at_article": 72,
+ "references_not_placed": {},
+ "faults": {
+  "level-slip": 31,
+  "excluded": 30,
+  "missing-unit": 10,
+  "unit-in-gap": 2,
+  "missing-article": 2
+ },
+ "verdicts": {
+  "ok": 20495,
+  "article": 84,
+  "level-slip": 31,
+  "excluded": 30,
+  "transitional": 8,
+  "other-edition": 261,
+  "missing-unit": 10,
+  "unit-in-gap": 2,
+  "range": 40,
+  "stale-snapshot": 15,
+  "missing-article": 2
+ }
+}

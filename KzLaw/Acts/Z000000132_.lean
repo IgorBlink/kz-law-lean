@@ -1,0 +1,14 @@
+import KzLaw.Acts.Z000000132_.S0
+
+/-! О судебной системе и статусе судей Республики Казахстан (constitutional-law, 2000-12-25); consolidated text as captured 2026-08-09:
+https://data.commoncrawl.org/crawl-data/CC-MAIN-2026-34/segments/1786091385258.30/warc/CC-MAIN-20260809184318-20260809214318-00459.warc.gz -/
+
+namespace KzLaw.Acts.Z000000132_
+open KzLaw
+
+noncomputable def act : Act := ⟨"Z000000132_", .inForce, [KzLaw.Acts.Z000000132_.«a1», KzLaw.Acts.Z000000132_.«a2», KzLaw.Acts.Z000000132_.«a3», KzLaw.Acts.Z000000132_.«a4», KzLaw.Acts.Z000000132_.«a5», KzLaw.Acts.Z000000132_.«a6», KzLaw.Acts.Z000000132_.«a7», KzLaw.Acts.Z000000132_.«a8», KzLaw.Acts.Z000000132_.«a9», KzLaw.Acts.Z000000132_.«a10», KzLaw.Acts.Z000000132_.«a11», KzLaw.Acts.Z000000132_.«a12», KzLaw.Acts.Z000000132_.«a13», KzLaw.Acts.Z000000132_.«a14», KzLaw.Acts.Z000000132_.«a15», KzLaw.Acts.Z000000132_.«a16», KzLaw.Acts.Z000000132_.«a16-1», KzLaw.Acts.Z000000132_.«a16-2», KzLaw.Acts.Z000000132_.«a16-3», KzLaw.Acts.Z000000132_.«a16-4», KzLaw.Acts.Z000000132_.«a16-5», KzLaw.Acts.Z000000132_.«a16-6», KzLaw.Acts.Z000000132_.«a17», KzLaw.Acts.Z000000132_.«a18», KzLaw.Acts.Z000000132_.«a19», KzLaw.Acts.Z000000132_.«a20», KzLaw.Acts.Z000000132_.«a21», KzLaw.Acts.Z000000132_.«a22», KzLaw.Acts.Z000000132_.«a22-1», KzLaw.Acts.Z000000132_.«a23», KzLaw.Acts.Z000000132_.«a23-1», KzLaw.Acts.Z000000132_.«a24», KzLaw.Acts.Z000000132_.«a25», KzLaw.Acts.Z000000132_.«a26», KzLaw.Acts.Z000000132_.«a27», KzLaw.Acts.Z000000132_.«a28», KzLaw.Acts.Z000000132_.«a29», KzLaw.Acts.Z000000132_.«a29-1», KzLaw.Acts.Z000000132_.«a30», KzLaw.Acts.Z000000132_.«a30-1», KzLaw.Acts.Z000000132_.«a31», KzLaw.Acts.Z000000132_.«a32», KzLaw.Acts.Z000000132_.«a33», KzLaw.Acts.Z000000132_.«a34», KzLaw.Acts.Z000000132_.«a34-1», KzLaw.Acts.Z000000132_.«a35», KzLaw.Acts.Z000000132_.«a35-1», KzLaw.Acts.Z000000132_.«a36», KzLaw.Acts.Z000000132_.«a37», KzLaw.Acts.Z000000132_.«a38», KzLaw.Acts.Z000000132_.«a38-1», KzLaw.Acts.Z000000132_.«a38-2», KzLaw.Acts.Z000000132_.«a38-3», KzLaw.Acts.Z000000132_.«a39», KzLaw.Acts.Z000000132_.«a40», KzLaw.Acts.Z000000132_.«a41», KzLaw.Acts.Z000000132_.«a42», KzLaw.Acts.Z000000132_.«a42-1», KzLaw.Acts.Z000000132_.«a43», KzLaw.Acts.Z000000132_.«a44», KzLaw.Acts.Z000000132_.«a44-1», KzLaw.Acts.Z000000132_.«a45», KzLaw.Acts.Z000000132_.«a46», KzLaw.Acts.Z000000132_.«a47», KzLaw.Acts.Z000000132_.«a48», KzLaw.Acts.Z000000132_.«a49», KzLaw.Acts.Z000000132_.«a50», KzLaw.Acts.Z000000132_.«a51», KzLaw.Acts.Z000000132_.«a52», KzLaw.Acts.Z000000132_.«a53», KzLaw.Acts.Z000000132_.«a54», KzLaw.Acts.Z000000132_.«a55», KzLaw.Acts.Z000000132_.«a55-1», KzLaw.Acts.Z000000132_.«a56», KzLaw.Acts.Z000000132_.«a57», KzLaw.Acts.Z000000132_.«a58», KzLaw.Acts.Z000000132_.«a59»]⟩
+
+/-- Every article of the act belongs to it. -/
+theorem own : act.own = true := by decide +kernel
+
+end KzLaw.Acts.Z000000132_

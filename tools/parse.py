@@ -1,0 +1,190 @@
+"""Parse the LawCodex Markdown texts of Kazakh law into acts, articles and their numbered units.
+
+    python3 tools/parse.py data/lawcodex-2026-10-12/ru build
+
+Writes build/acts.json (every act: id, title, kind, dates, status, articles with their units) and build/lines.jsonl
+(every line of an article's own words with the place it sits in, for the reference reader).
+
+Which acts: the Constitution, codes, constitutional laws and laws, without laws that only amend, ratify, set a budget,
+repeal or suspend other acts. An act whose own text says it lost force ("Утратил силу", "утрачивает силу") is kept
+with status `repealed` and no articles, so a reference to it can be shown to point at law no longer in force.
+
+Units: a line "N." opens point (or part) N of the article; a line "N)" opens subpoint N of the open point ("N/M"), or of
+the article itself when no point is open ("0/M"), or of the article's note ("n/M") after a line "Примечание(я)"; a
+note in mid-article ends at the next point numbered after the last one. A unit
+whose words begin "Исключен", "Утратил силу" or "Действовал" is `excluded`; Adilet often prints such a unit only as
+an editorial note ("> 2. Исключен Законом РК от ..."), which is read as the unit. Each unit carries its run: a paragraph without a
+designation ends a list of subpoints, and a point may hold several lists, each numbered from 1) (as in art. 43 p. 2 of
+the Land Code); a designation is duplicated only when it recurs within one run.
+Lines inside a quotation (text a provision quotes, such as the words of an amendment to another act) are neither units
+nor the article's own words: a quotation opens on a line that begins with '"', has an odd number of '"' marks and
+follows words announcing quoted text ("в следующей редакции:"), and closes on the next line with an odd number of marks.
+"""
+import json, re, sys
+from pathlib import Path
+
+SRC, OUT = Path(sys.argv[1]), Path(sys.argv[2])
+OUT.mkdir(parents=True, exist_ok=True)
+
+NOT_SUBSTANTIVE = re.compile(
+    r"о внесении|о введении в действие|ратификац|присоединени|денонсац|республиканском бюджете|"
+    r"гарантированном трансферте|признании утратившим|прекращении действия|приостановлени|"
+    r"об утверждении отчета|о выходе", re.I)
+ART = re.compile(r"^#+\s*[СC]татья\s+(\d+(?:-\d+)*)\s*\.?\s*(.*)$")
+# a heading the Markdown conversion missed: a plain line "Статья 312. ..." (in the KoAP its "С" is a Latin "C")
+PLAIN_ART = re.compile(r"^[СC]татья\s+(\d+(?:-\d+)*)\.(\s+.*|)$")
+# "> Сноска. Статья 16 исключена ...", "> Сноска. Статьи 14 и 15 исключены ...": an article Adilet prints only as a note
+NOTE_ART = re.compile(r"^>\s*Сноска\.\s*Стать[яи]\s+(\d+(?:-\d+)*(?:\s*(?:,|и)\s*\d+(?:-\d+)*)*)\s+"
+                      r"(?:и\w{0,4}ключен[аоы]?\b|утратил)", re.I)
+CHAPTER = re.compile(r"^#+\s*Глава\s+(\d+(?:-\d+)*)")
+POINT = re.compile(r"^(\d+(?:-\d+)*)\\?\.\s*(.*)$")
+SUBPOINT = re.compile(r"^(\d+(?:-\d+)*)\\?\)\s*(.*)$")
+GONE = re.compile(r"^\s*(?:и\w{0,4}ключен[аоы]?\b|утратил[аио]?\s+силу|действовал)", re.I)
+# editorial notes that stand for a unit: "> 2. Исключен Законом РК от ...", "> 5) действовал до ...",
+# "> Статья 18. Исключена Законом РК ..."
+FOOT_UNIT = re.compile(r"^\d+(?:-\d+)*[.)]\s*(?:и\w{0,4}ключен[аоы]?\b|утратил[аио]?\s+силу|действовал)", re.I)
+FOOT_ART = re.compile(r"^>\s*Статья\s+(\d+(?:-\d+)*)\s*\.\s*((?:И\w{0,4}ключена\b|Утратила\s+силу).*)$")
+REPEALED = re.compile(r"^(?:> )?.{0,40}(?:Утратил[аио]?\s+силу|утрачивает\s+силу|Утративший\s+силу).*$", re.M)
+NOTE = re.compile(r"^Примечани[ея]")
+ANNOUNCES = re.compile(r"(?:следующ\w+\s+(?:редакции|содержания)|словами|абзацами|подпунктами|пунктами|частями)[^:]{0,40}:\s*$", re.I)
+
+
+def unescape(s):
+    return s.replace("\\", "").replace("&quot;", "\"")
+
+
+def front(text):
+    fm, _, body = text[4:].partition("\n---\n")
+    meta = {}
+    for line in fm.split("\n"):
+        if ":" in line:
+            k, v = line.split(":", 1)
+            meta[k.strip()] = v.split("  #")[0].strip().strip('"')
+    return meta, body
+
+
+def after(d, last):
+    """Designation `d` ("5-1") comes after `last` ("5"): a note in mid-article ends where the points resume."""
+    if last is None:
+        return True
+    key = lambda x: [int(p) for p in x.split("-")]
+    return key(d) > key(last)
+
+
+def parse_articles(body):
+    """Articles of one act: [{num, heading, status, chapter, units: [[path, status, run]], lines: [[path, words]]}]."""
+    arts, chapter, noted = [], "", []
+    cur = None
+    for line in body.split("\n"):
+        m = CHAPTER.match(line)
+        if m:
+            chapter = m.group(1)
+            continue
+        m = ART.match(line) or FOOT_ART.match(line) or PLAIN_ART.match(line)
+        if m:
+            cur = {"num": m.group(1), "heading": unescape(m.group(2)).strip(), "chapter": chapter, "raw": []}
+            arts.append(cur)
+            continue
+        if line.startswith("#") or cur is None or not line.strip():
+            continue
+        if line.startswith(">"):
+            m = NOTE_ART.match(line)
+            if m:
+                for n in re.split(r"\s*(?:,|и)\s*", m.group(1)):
+                    if cur is not None and n == cur["num"]:
+                        cur["noted_gone"] = True      # a heading kept, its text replaced by "Статья 88 исключена"
+                    noted.append((n, unescape(line.lstrip("> ").strip())[:200], chapter))
+                continue
+            # an editorial note: only a note that a unit was excluded or expired stands for that unit
+            t = unescape(line.lstrip("> ").strip())
+            if FOOT_UNIT.match(t):
+                cur["raw"].append(t)
+            continue
+        cur["raw"].append(unescape(line.strip()))
+    for a in arts:
+        raw = a.pop("raw")
+        units, lines, point, run, last_top = [], [], None, 0, None
+        a["status"] = "excluded" if GONE.match(a["heading"]) or (a.pop("noted_gone", False) and not raw) else "in-force"
+        inq, prev = False, ""
+        for l in raw:
+            # a quotation opens on a line that begins with '"', leaves an odd number of marks and follows words that
+            # announce quoted text ("изложить в следующей редакции:", "дополнить ... следующего содержания:"), and
+            # closes on the next line with an odd number of marks; its lines are another act's words, not this one's
+            odd = l.count('"') % 2 == 1
+            if inq:
+                if odd:
+                    inq = False
+                continue
+            if odd and l.startswith('"') and ANNOUNCES.search(prev):
+                inq = True
+                continue
+            prev = l
+            if NOTE.match(l):
+                point, run = "n", run + 1
+                lines.append(["", l])
+                continue
+            m = POINT.match(l)
+            if m and point == "n" and not after(m.group(1), last_top):
+                # "1." inside a note numbers the note's own items, not the article's points
+                units.append(["n/" + m.group(1), "in-force", run])
+                lines.append(["", l])
+                continue
+            if m:
+                point, run, last_top = m.group(1), run + 1, m.group(1)
+                st = "excluded" if GONE.match(m.group(2)) else "in-force"
+                units.append([point, st, 0])
+                lines.append([point, l])
+                continue
+            m = SUBPOINT.match(l)
+            if m:
+                path = f"{point or '0'}/{m.group(1)}"
+                st = "excluded" if GONE.match(m.group(2)) else "in-force"
+                if point is not None and any(u[0] == point and u[1] == "excluded" for u in units):
+                    st = "excluded"
+                units.append([path, st, run])
+                lines.append([path, l])
+                continue
+            # a paragraph without a designation belongs to the open point, or to the article, and ends a list
+            run += 1
+            lines.append([point if point not in (None, "n") else "", l])
+        a["units"], a["lines"] = units, lines
+    have = {a["num"] for a in arts}
+    for n, note, ch in noted:
+        if n not in have:
+            have.add(n)
+            arts.append({"num": n, "heading": note, "chapter": ch, "status": "excluded", "units": [], "lines": []})
+    return arts
+
+
+acts, n_lines = [], 0
+with open(OUT / "lines.jsonl", "w", encoding="utf-8") as fl:
+    for f in sorted(SRC.glob("**/*.md")):
+        text = f.read_text(encoding="utf-8")
+        meta, body = front(text)
+        title = meta.get("title", "")
+        if NOT_SUBSTANTIVE.search(title):
+            continue
+        kind = {"konstitutsiya": "constitution", "kodeksy": "code", "konstitutsionnye-zakony": "constitutional-law",
+                "zakony": "law"}[f.relative_to(SRC).parts[0]]
+        act = {"id": meta["identifier"], "title": title, "kind": kind, "date": meta.get("date", ""),
+               "captured": meta.get("last_amended", ""), "source": meta.get("source", ""),
+               "archived": meta.get("archived_source", ""), "status": "in-force", "arts": []}
+        gone = REPEALED.search(body[:6000])
+        if gone:
+            act["status"] = "repealed"
+            act["repealed_by"] = gone.group(0).lstrip("> ").strip()[:300]
+            acts.append(act)
+            continue
+        for a in parse_articles(body):
+            for path, words in a.pop("lines"):
+                fl.write(json.dumps([act["id"], a["num"], path, words], ensure_ascii=False) + "\n")
+                n_lines += 1
+            act["arts"].append(a)
+        acts.append(act)
+
+(OUT / "acts.json").write_text(json.dumps(acts, ensure_ascii=False), encoding="utf-8")
+live = [a for a in acts if a["status"] == "in-force"]
+print("acts", len(acts), "in force", len(live), "repealed", len(acts) - len(live))
+print("articles", sum(len(a["arts"]) for a in live), "excluded", sum(1 for a in live for x in a["arts"] if x["status"] != "in-force"))
+print("units", sum(len(x["units"]) for a in live for x in a["arts"]), "lines", n_lines)
+print("acts with no articles", [a["id"] for a in live if not a["arts"]])

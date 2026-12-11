@@ -1,0 +1,14 @@
+import KzLaw.Acts.Z2100000086.S0
+
+/-! О промышленной политике (law, 2021-12-27); consolidated text as captured 2026-07-20:
+https://data.commoncrawl.org/crawl-data/CC-MAIN-2026-30/segments/1783663952318.74/warc/CC-MAIN-20260720030358-20260720060358-00105.warc.gz -/
+
+namespace KzLaw.Acts.Z2100000086
+open KzLaw
+
+noncomputable def act : Act := ⟨"Z2100000086", .inForce, [KzLaw.Acts.Z2100000086.«a1», KzLaw.Acts.Z2100000086.«a2», KzLaw.Acts.Z2100000086.«a3», KzLaw.Acts.Z2100000086.«a4», KzLaw.Acts.Z2100000086.«a5», KzLaw.Acts.Z2100000086.«a6», KzLaw.Acts.Z2100000086.«a7», KzLaw.Acts.Z2100000086.«a8», KzLaw.Acts.Z2100000086.«a9», KzLaw.Acts.Z2100000086.«a10», KzLaw.Acts.Z2100000086.«a11», KzLaw.Acts.Z2100000086.«a12», KzLaw.Acts.Z2100000086.«a13», KzLaw.Acts.Z2100000086.«a14», KzLaw.Acts.Z2100000086.«a15», KzLaw.Acts.Z2100000086.«a16», KzLaw.Acts.Z2100000086.«a17», KzLaw.Acts.Z2100000086.«a18», KzLaw.Acts.Z2100000086.«a19», KzLaw.Acts.Z2100000086.«a20», KzLaw.Acts.Z2100000086.«a21», KzLaw.Acts.Z2100000086.«a22», KzLaw.Acts.Z2100000086.«a23», KzLaw.Acts.Z2100000086.«a24», KzLaw.Acts.Z2100000086.«a25», KzLaw.Acts.Z2100000086.«a26», KzLaw.Acts.Z2100000086.«a27», KzLaw.Acts.Z2100000086.«a28», KzLaw.Acts.Z2100000086.«a29», KzLaw.Acts.Z2100000086.«a30», KzLaw.Acts.Z2100000086.«a31», KzLaw.Acts.Z2100000086.«a32», KzLaw.Acts.Z2100000086.«a33», KzLaw.Acts.Z2100000086.«a34», KzLaw.Acts.Z2100000086.«a35», KzLaw.Acts.Z2100000086.«a36», KzLaw.Acts.Z2100000086.«a37», KzLaw.Acts.Z2100000086.«a38», KzLaw.Acts.Z2100000086.«a39», KzLaw.Acts.Z2100000086.«a40», KzLaw.Acts.Z2100000086.«a41», KzLaw.Acts.Z2100000086.«a42», KzLaw.Acts.Z2100000086.«a42-1», KzLaw.Acts.Z2100000086.«a42-2», KzLaw.Acts.Z2100000086.«a43», KzLaw.Acts.Z2100000086.«a44», KzLaw.Acts.Z2100000086.«a45», KzLaw.Acts.Z2100000086.«a46», KzLaw.Acts.Z2100000086.«a47», KzLaw.Acts.Z2100000086.«a47-1», KzLaw.Acts.Z2100000086.«a48», KzLaw.Acts.Z2100000086.«a48-1», KzLaw.Acts.Z2100000086.«a49», KzLaw.Acts.Z2100000086.«a50», KzLaw.Acts.Z2100000086.«a51», KzLaw.Acts.Z2100000086.«a51-1», KzLaw.Acts.Z2100000086.«a51-2», KzLaw.Acts.Z2100000086.«a51-3», KzLaw.Acts.Z2100000086.«a51-4», KzLaw.Acts.Z2100000086.«a51-5», KzLaw.Acts.Z2100000086.«a51-6», KzLaw.Acts.Z2100000086.«a51-7», KzLaw.Acts.Z2100000086.«a52», KzLaw.Acts.Z2100000086.«a53», KzLaw.Acts.Z2100000086.«a54», KzLaw.Acts.Z2100000086.«a55», KzLaw.Acts.Z2100000086.«a56», KzLaw.Acts.Z2100000086.«a57», KzLaw.Acts.Z2100000086.«a58», KzLaw.Acts.Z2100000086.«a59», KzLaw.Acts.Z2100000086.«a60», KzLaw.Acts.Z2100000086.«a61», KzLaw.Acts.Z2100000086.«a61-1», KzLaw.Acts.Z2100000086.«a62», KzLaw.Acts.Z2100000086.«a63», KzLaw.Acts.Z2100000086.«a64», KzLaw.Acts.Z2100000086.«a65», KzLaw.Acts.Z2100000086.«a66», KzLaw.Acts.Z2100000086.«a67», KzLaw.Acts.Z2100000086.«a68», KzLaw.Acts.Z2100000086.«a69»]⟩
+
+/-- Every article of the act belongs to it. -/
+theorem own : act.own = true := by decide +kernel
+
+end KzLaw.Acts.Z2100000086

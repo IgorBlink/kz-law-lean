@@ -1,0 +1,5 @@
+name = "KzLaw"
+defaultTargets = ["KzLaw"]
+
+[[lean_lib]]
+name = "KzLaw"

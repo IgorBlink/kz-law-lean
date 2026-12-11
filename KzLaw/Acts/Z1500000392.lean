@@ -1,0 +1,14 @@
+import KzLaw.Acts.Z1500000392.S0
+
+/-! О государственном аудите и финансовом контроле (law, 2015-11-12); consolidated text as captured 2026-07-17:
+https://data.commoncrawl.org/crawl-data/CC-MAIN-2026-30/segments/1783663951904.31/warc/CC-MAIN-20260717103357-20260717133357-00645.warc.gz -/
+
+namespace KzLaw.Acts.Z1500000392
+open KzLaw
+
+noncomputable def act : Act := ⟨"Z1500000392", .inForce, [KzLaw.Acts.Z1500000392.«a1», KzLaw.Acts.Z1500000392.«a2», KzLaw.Acts.Z1500000392.«a3», KzLaw.Acts.Z1500000392.«a3-1», KzLaw.Acts.Z1500000392.«a4», KzLaw.Acts.Z1500000392.«a5», KzLaw.Acts.Z1500000392.«a6», KzLaw.Acts.Z1500000392.«a7», KzLaw.Acts.Z1500000392.«a8», KzLaw.Acts.Z1500000392.«a9», KzLaw.Acts.Z1500000392.«a10», KzLaw.Acts.Z1500000392.«a11», KzLaw.Acts.Z1500000392.«a12», KzLaw.Acts.Z1500000392.«a13», KzLaw.Acts.Z1500000392.«a14», KzLaw.Acts.Z1500000392.«a15», KzLaw.Acts.Z1500000392.«a16», KzLaw.Acts.Z1500000392.«a17», KzLaw.Acts.Z1500000392.«a18», KzLaw.Acts.Z1500000392.«a19», KzLaw.Acts.Z1500000392.«a20», KzLaw.Acts.Z1500000392.«a21», KzLaw.Acts.Z1500000392.«a22», KzLaw.Acts.Z1500000392.«a23», KzLaw.Acts.Z1500000392.«a24», KzLaw.Acts.Z1500000392.«a25», KzLaw.Acts.Z1500000392.«a26», KzLaw.Acts.Z1500000392.«a27», KzLaw.Acts.Z1500000392.«a28», KzLaw.Acts.Z1500000392.«a29», KzLaw.Acts.Z1500000392.«a30», KzLaw.Acts.Z1500000392.«a31», KzLaw.Acts.Z1500000392.«a32», KzLaw.Acts.Z1500000392.«a33», KzLaw.Acts.Z1500000392.«a34», KzLaw.Acts.Z1500000392.«a35», KzLaw.Acts.Z1500000392.«a36», KzLaw.Acts.Z1500000392.«a36-1», KzLaw.Acts.Z1500000392.«a37», KzLaw.Acts.Z1500000392.«a38», KzLaw.Acts.Z1500000392.«a39», KzLaw.Acts.Z1500000392.«a39-1», KzLaw.Acts.Z1500000392.«a40», KzLaw.Acts.Z1500000392.«a41», KzLaw.Acts.Z1500000392.«a42», KzLaw.Acts.Z1500000392.«a43», KzLaw.Acts.Z1500000392.«a44», KzLaw.Acts.Z1500000392.«a45», KzLaw.Acts.Z1500000392.«a46», KzLaw.Acts.Z1500000392.«a47», KzLaw.Acts.Z1500000392.«a48», KzLaw.Acts.Z1500000392.«a49», KzLaw.Acts.Z1500000392.«a50», KzLaw.Acts.Z1500000392.«a51», KzLaw.Acts.Z1500000392.«a52», KzLaw.Acts.Z1500000392.«a53», KzLaw.Acts.Z1500000392.«a54», KzLaw.Acts.Z1500000392.«a55», KzLaw.Acts.Z1500000392.«a56», KzLaw.Acts.Z1500000392.«a57», KzLaw.Acts.Z1500000392.«a58», KzLaw.Acts.Z1500000392.«a58-1», KzLaw.Acts.Z1500000392.«a58-2», KzLaw.Acts.Z1500000392.«a58-3», KzLaw.Acts.Z1500000392.«a58-4», KzLaw.Acts.Z1500000392.«a58-5», KzLaw.Acts.Z1500000392.«a58-6», KzLaw.Acts.Z1500000392.«a59», KzLaw.Acts.Z1500000392.«a60», KzLaw.Acts.Z1500000392.«a60-1», KzLaw.Acts.Z1500000392.«a60-2», KzLaw.Acts.Z1500000392.«a60-3», KzLaw.Acts.Z1500000392.«a60-4», KzLaw.Acts.Z1500000392.«a60-5», KzLaw.Acts.Z1500000392.«a60-6», KzLaw.Acts.Z1500000392.«a61», KzLaw.Acts.Z1500000392.«a62»]⟩
+
+/-- Every article of the act belongs to it. -/
+theorem own : act.own = true := by decide +kernel
+
+end KzLaw.Acts.Z1500000392

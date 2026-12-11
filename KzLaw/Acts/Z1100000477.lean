@@ -1,0 +1,14 @@
+import KzLaw.Acts.Z1100000477.S0
+
+/-! О миграции населения (law, 2011-07-22); consolidated text as captured 2026-07-12:
+https://data.commoncrawl.org/crawl-data/CC-MAIN-2026-30/segments/1783663951589.47/warc/CC-MAIN-20260712080722-20260712110722-00809.warc.gz -/
+
+namespace KzLaw.Acts.Z1100000477
+open KzLaw
+
+noncomputable def act : Act := ⟨"Z1100000477", .inForce, [KzLaw.Acts.Z1100000477.«a1», KzLaw.Acts.Z1100000477.«a2», KzLaw.Acts.Z1100000477.«a3», KzLaw.Acts.Z1100000477.«a4», KzLaw.Acts.Z1100000477.«a5», KzLaw.Acts.Z1100000477.«a6», KzLaw.Acts.Z1100000477.«a6-1», KzLaw.Acts.Z1100000477.«a7», KzLaw.Acts.Z1100000477.«a8», KzLaw.Acts.Z1100000477.«a8-1», KzLaw.Acts.Z1100000477.«a9», KzLaw.Acts.Z1100000477.«a10», KzLaw.Acts.Z1100000477.«a11», KzLaw.Acts.Z1100000477.«a12», KzLaw.Acts.Z1100000477.«a13», KzLaw.Acts.Z1100000477.«a14», KzLaw.Acts.Z1100000477.«a15», KzLaw.Acts.Z1100000477.«a16», KzLaw.Acts.Z1100000477.«a17», KzLaw.Acts.Z1100000477.«a17-1», KzLaw.Acts.Z1100000477.«a18», KzLaw.Acts.Z1100000477.«a19», KzLaw.Acts.Z1100000477.«a19-1», KzLaw.Acts.Z1100000477.«a19-2», KzLaw.Acts.Z1100000477.«a20», KzLaw.Acts.Z1100000477.«a21», KzLaw.Acts.Z1100000477.«a21-1», KzLaw.Acts.Z1100000477.«a22», KzLaw.Acts.Z1100000477.«a23», KzLaw.Acts.Z1100000477.«a24», KzLaw.Acts.Z1100000477.«a25», KzLaw.Acts.Z1100000477.«a25-1», KzLaw.Acts.Z1100000477.«a26», KzLaw.Acts.Z1100000477.«a27», KzLaw.Acts.Z1100000477.«a28», KzLaw.Acts.Z1100000477.«a29», KzLaw.Acts.Z1100000477.«a30», KzLaw.Acts.Z1100000477.«a31», KzLaw.Acts.Z1100000477.«a32», KzLaw.Acts.Z1100000477.«a33», KzLaw.Acts.Z1100000477.«a34», KzLaw.Acts.Z1100000477.«a35», KzLaw.Acts.Z1100000477.«a36», KzLaw.Acts.Z1100000477.«a36-1», KzLaw.Acts.Z1100000477.«a37», KzLaw.Acts.Z1100000477.«a37-1», KzLaw.Acts.Z1100000477.«a37-2», KzLaw.Acts.Z1100000477.«a37-3», KzLaw.Acts.Z1100000477.«a38», KzLaw.Acts.Z1100000477.«a39», KzLaw.Acts.Z1100000477.«a40», KzLaw.Acts.Z1100000477.«a41», KzLaw.Acts.Z1100000477.«a42», KzLaw.Acts.Z1100000477.«a43», KzLaw.Acts.Z1100000477.«a43-1», KzLaw.Acts.Z1100000477.«a43-2», KzLaw.Acts.Z1100000477.«a44», KzLaw.Acts.Z1100000477.«a45», KzLaw.Acts.Z1100000477.«a46», KzLaw.Acts.Z1100000477.«a47», KzLaw.Acts.Z1100000477.«a48», KzLaw.Acts.Z1100000477.«a49», KzLaw.Acts.Z1100000477.«a50», KzLaw.Acts.Z1100000477.«a51», KzLaw.Acts.Z1100000477.«a52», KzLaw.Acts.Z1100000477.«a53», KzLaw.Acts.Z1100000477.«a54», KzLaw.Acts.Z1100000477.«a55», KzLaw.Acts.Z1100000477.«a55-1», KzLaw.Acts.Z1100000477.«a56», KzLaw.Acts.Z1100000477.«a57», KzLaw.Acts.Z1100000477.«a58», KzLaw.Acts.Z1100000477.«a58-1», KzLaw.Acts.Z1100000477.«a58-2», KzLaw.Acts.Z1100000477.«a59», KzLaw.Acts.Z1100000477.«a60», KzLaw.Acts.Z1100000477.«a60-1», KzLaw.Acts.Z1100000477.«a61», KzLaw.Acts.Z1100000477.«a62», KzLaw.Acts.Z1100000477.«a63»]⟩
+
+/-- Every article of the act belongs to it. -/
+theorem own : act.own = true := by decide +kernel
+
+end KzLaw.Acts.Z1100000477

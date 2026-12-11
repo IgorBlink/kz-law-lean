@@ -1,0 +1,65 @@
+import KzLaw.Acts.K030000477_.S0
+import KzLaw.Acts.K1500000375.S0
+import KzLaw.Acts.Z1400000188.S0
+
+namespace KzLaw.Refs.Z1400000188.R0
+open KzLaw
+
+noncomputable def r0 : List Ref := [
+  ⟨⟨KzLaw.Acts.Z1400000188.«a12», "1", some 0⟩, ⟨KzLaw.Acts.K1500000375.«a143», "", none⟩⟩,
+  ⟨⟨KzLaw.Acts.Z1400000188.«a12-2», "", none⟩, ⟨KzLaw.Acts.K1500000375.«a143», "", none⟩⟩,
+  ⟨⟨KzLaw.Acts.Z1400000188.«a15», "4/1", some 35⟩, ⟨KzLaw.Acts.Z1400000188.«a103», "3", some 2⟩⟩,
+  ⟨⟨KzLaw.Acts.Z1400000188.«a15», "4/1", some 35⟩, ⟨KzLaw.Acts.Z1400000188.«a103», "4", some 3⟩⟩,
+  ⟨⟨KzLaw.Acts.Z1400000188.«a15», "4/1", some 35⟩, ⟨KzLaw.Acts.Z1400000188.«a103», "5", some 6⟩⟩,
+  ⟨⟨KzLaw.Acts.Z1400000188.«a15», "4/1", some 35⟩, ⟨KzLaw.Acts.Z1400000188.«a103», "7", some 8⟩⟩,
+  ⟨⟨KzLaw.Acts.Z1400000188.«a16», "3", some 20⟩, ⟨KzLaw.Acts.Z1400000188.«a16», "2", some 7⟩⟩,
+  ⟨⟨KzLaw.Acts.Z1400000188.«a16», "4", some 53⟩, ⟨KzLaw.Acts.Z1400000188.«a16», "3/18", some 42⟩⟩,
+  ⟨⟨KzLaw.Acts.Z1400000188.«a16», "5", some 54⟩, ⟨KzLaw.Acts.Z1400000188.«a16», "2", some 7⟩⟩,
+  ⟨⟨KzLaw.Acts.Z1400000188.«a18», "3", some 20⟩, ⟨KzLaw.Acts.Z1400000188.«a18», "2", some 9⟩⟩,
+  ⟨⟨KzLaw.Acts.Z1400000188.«a22», "3-1", some 5⟩, ⟨KzLaw.Acts.Z1400000188.«a22», "1/1", some 1⟩⟩,
+  ⟨⟨KzLaw.Acts.Z1400000188.«a32», "4", some 3⟩, ⟨KzLaw.Acts.Z1400000188.«a32», "2", some 1⟩⟩,
+  ⟨⟨KzLaw.Acts.Z1400000188.«a37», "4", some 9⟩, ⟨KzLaw.Acts.Z1400000188.«a37-1», "", none⟩⟩,
+  ⟨⟨KzLaw.Acts.Z1400000188.«a37-1», "3/11", some 19⟩, ⟨KzLaw.Acts.Z1400000188.«a37-1», "18", some 69⟩⟩,
+  ⟨⟨KzLaw.Acts.Z1400000188.«a37-1», "3/11", some 19⟩, ⟨KzLaw.Acts.Z1400000188.«a37-1», "19", some 75⟩⟩,
+  ⟨⟨KzLaw.Acts.Z1400000188.«a38», "1", some 0⟩, ⟨KzLaw.Acts.Z1400000188.«a38», "2", some 1⟩⟩,
+  ⟨⟨KzLaw.Acts.Z1400000188.«a38», "1", some 0⟩, ⟨KzLaw.Acts.Z1400000188.«a38-1», "", none⟩⟩,
+  ⟨⟨KzLaw.Acts.Z1400000188.«a38-1», "4", some 3⟩, ⟨KzLaw.Acts.K1500000375.«a143», "", none⟩⟩,
+  ⟨⟨KzLaw.Acts.Z1400000188.«a38-1», "5", some 4⟩, ⟨KzLaw.Acts.K1500000375.«a153», "", none⟩⟩,
+  ⟨⟨KzLaw.Acts.Z1400000188.«a38-1», "10", some 9⟩, ⟨KzLaw.Acts.K1500000375.«a144», "5/2-1", some 7⟩⟩,
+  ⟨⟨KzLaw.Acts.Z1400000188.«a38-1», "11", some 10⟩, ⟨KzLaw.Acts.Z1400000188.«a38-1», "5", some 4⟩⟩,
+  ⟨⟨KzLaw.Acts.Z1400000188.«a38-1», "11", some 10⟩, ⟨KzLaw.Acts.Z1400000188.«a38-1», "8", some 7⟩⟩,
+  ⟨⟨KzLaw.Acts.Z1400000188.«a38-1», "12", some 11⟩, ⟨KzLaw.Acts.Z1400000188.«a38-1», "10", some 9⟩⟩,
+  ⟨⟨KzLaw.Acts.Z1400000188.«a39-1», "2", some 1⟩, ⟨KzLaw.Acts.Z1400000188.«a12-2», "0/2-1", some 4⟩⟩,
+  ⟨⟨KzLaw.Acts.Z1400000188.«a39-1», "9", some 22⟩, ⟨KzLaw.Acts.Z1400000188.«a39-2», "7/2", some 26⟩⟩,
+  ⟨⟨KzLaw.Acts.Z1400000188.«a39-1», "10", some 23⟩, ⟨KzLaw.Acts.Z1400000188.«a39-3», "12", some 41⟩⟩,
+  ⟨⟨KzLaw.Acts.Z1400000188.«a39-3», "4/11", some 20⟩, ⟨KzLaw.Acts.Z1400000188.«a39-6», "", none⟩⟩,
+  ⟨⟨KzLaw.Acts.Z1400000188.«a39-3», "21", some 74⟩, ⟨KzLaw.Acts.Z1400000188.«a39-2», "7/3", some 27⟩⟩,
+  ⟨⟨KzLaw.Acts.Z1400000188.«a39-5», "1/1", some 1⟩, ⟨KzLaw.Acts.Z1400000188.«a39-3», "2", some 4⟩⟩,
+  ⟨⟨KzLaw.Acts.Z1400000188.«a39-6», "1", some 0⟩, ⟨KzLaw.Acts.Z1400000188.«a39-2», "7/4", some 28⟩⟩,
+  ⟨⟨KzLaw.Acts.Z1400000188.«a39-6», "1", some 0⟩, ⟨KzLaw.Acts.Z1400000188.«a39-2», "7/5", some 29⟩⟩,
+  ⟨⟨KzLaw.Acts.Z1400000188.«a39-6», "1", some 0⟩, ⟨KzLaw.Acts.Z1400000188.«a39-2», "7/6", some 30⟩⟩,
+  ⟨⟨KzLaw.Acts.Z1400000188.«a39-6», "1", some 0⟩, ⟨KzLaw.Acts.Z1400000188.«a39-2», "7/7", some 31⟩⟩,
+  ⟨⟨KzLaw.Acts.Z1400000188.«a39-6», "1", some 0⟩, ⟨KzLaw.Acts.Z1400000188.«a39-7», "2", some 1⟩⟩,
+  ⟨⟨KzLaw.Acts.Z1400000188.«a39-6», "1/6", some 6⟩, ⟨KzLaw.Acts.Z1400000188.«a39-6», "1/5", some 5⟩⟩,
+  ⟨⟨KzLaw.Acts.Z1400000188.«a57», "", none⟩, ⟨KzLaw.Acts.Z1400000188.«a49-1», "", none⟩⟩,
+  ⟨⟨KzLaw.Acts.Z1400000188.«a63», "1", some 0⟩, ⟨KzLaw.Acts.K030000477_.«a65-1», "", none⟩⟩,
+  ⟨⟨KzLaw.Acts.Z1400000188.«a63», "8/3", some 12⟩, ⟨KzLaw.Acts.Z1400000188.«a33», "3/5", some 7⟩⟩,
+  ⟨⟨KzLaw.Acts.Z1400000188.«a63», "8/3", some 12⟩, ⟨KzLaw.Acts.Z1400000188.«a33», "3/7", some 9⟩⟩,
+  ⟨⟨KzLaw.Acts.Z1400000188.«a68», "8", some 15⟩, ⟨KzLaw.Acts.Z1400000188.«a68», "5", some 9⟩⟩,
+  ⟨⟨KzLaw.Acts.Z1400000188.«a68», "8", some 15⟩, ⟨KzLaw.Acts.Z1400000188.«a68», "6", some 10⟩⟩,
+  ⟨⟨KzLaw.Acts.Z1400000188.«a68», "8", some 15⟩, ⟨KzLaw.Acts.Z1400000188.«a68», "7", some 13⟩⟩,
+  ⟨⟨KzLaw.Acts.Z1400000188.«a71», "1", some 0⟩, ⟨KzLaw.Acts.Z1400000188.«a70», "", none⟩⟩,
+  ⟨⟨KzLaw.Acts.Z1400000188.«a86», "3", some 2⟩, ⟨KzLaw.Acts.Z1400000188.«a87», "4", some 3⟩⟩,
+  ⟨⟨KzLaw.Acts.Z1400000188.«a86», "7", some 6⟩, ⟨KzLaw.Acts.Z1400000188.«a87», "4", some 3⟩⟩,
+  ⟨⟨KzLaw.Acts.Z1400000188.«a86», "8", some 7⟩, ⟨KzLaw.Acts.Z1400000188.«a39-2», "7/1", some 25⟩⟩,
+  ⟨⟨KzLaw.Acts.Z1400000188.«a92», "2", some 2⟩, ⟨KzLaw.Acts.Z1400000188.«a96-1», "2", some 1⟩⟩,
+  ⟨⟨KzLaw.Acts.Z1400000188.«a103», "6", some 7⟩, ⟨KzLaw.Acts.Z1400000188.«a103», "3", some 2⟩⟩,
+  ⟨⟨KzLaw.Acts.Z1400000188.«a103», "6", some 7⟩, ⟨KzLaw.Acts.Z1400000188.«a103», "4", some 3⟩⟩,
+  ⟨⟨KzLaw.Acts.Z1400000188.«a103», "6", some 7⟩, ⟨KzLaw.Acts.Z1400000188.«a103», "5", some 6⟩⟩,
+  ⟨⟨KzLaw.Acts.Z1400000188.«a103», "8", some 9⟩, ⟨KzLaw.Acts.Z1400000188.«a103», "3", some 2⟩⟩,
+  ⟨⟨KzLaw.Acts.Z1400000188.«a103», "8", some 9⟩, ⟨KzLaw.Acts.Z1400000188.«a103», "4", some 3⟩⟩,
+  ⟨⟨KzLaw.Acts.Z1400000188.«a103», "8", some 9⟩, ⟨KzLaw.Acts.Z1400000188.«a103», "5", some 6⟩⟩,
+  ⟨⟨KzLaw.Acts.Z1400000188.«a103», "8", some 9⟩, ⟨KzLaw.Acts.Z1400000188.«a103», "7", some 8⟩⟩]
+theorem r0_ok : r0.all Ref.ok = true := by decide +kernel
+
+end KzLaw.Refs.Z1400000188.R0
