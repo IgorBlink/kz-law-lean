@@ -14,7 +14,11 @@ catalog={a['id']:[a['title'],a['scope'],a['ru_date'],a['kk_date'],a['category']]
 for r in rows('instruments'):
     catalog[r['id']].append(r['evidence'])
 hits=[]
-for r,c in zip(rows('faults'),rows('crosscheck'),strict=True):
+with open('results/review.csv',encoding='utf-8-sig') as f:
+    notes=list(csv.DictReader(f))
+for r,c,note in zip(rows('faults'),rows('crosscheck'),notes,strict=True):
+    assert c['index']==note['№'] and r['words']==note['Цитата']
+    r.update(review=note['Группа'],comment=note['Что проверить'])
     assert int(c['index'])==len(hits)+1
     r.update(c)
     for stem in ('citing','cited'):
@@ -25,6 +29,7 @@ notes={r['chapter']+'.'+r['question']:r['note'] for r in rows('labour_findings')
 for q in labour:q['note']=notes.get(q['id'],'')
 summary=load('summary')
 summary['coverage']=load('coverage')
+summary['bilingual']=load('bilingual')
 frags=rows('fragments')
 summary['modal']=sum(not r['unit'] for r in frags)
 summary['bounds']=len(frags)-summary['modal']
@@ -39,6 +44,13 @@ for a in acts:
         for x in a['arts']:
             index[a['id']].append([x['num'],x['heading'][:180],int(x['status']=='in-force'),
                                    sum(s=='in-force' for _,s,_ in x['units'])])
-emit('report',dict(summary=summary,hits=hits,questions=labour,catalog=catalog))
+edges=[[r[k] for k in ('act','article','path','index','target','target_article','target_path','level','theorem','offset')]
+       for r in rows('edges') if r['act']!=r['target']]
+summary['pairs']=len({(e[0],e[4]) for e in edges})
+direct=collections.defaultdict(collections.Counter)
+with open('results/coverage.csv') as f:
+    for r in csv.DictReader(f):
+        if r['index']!='-1':direct[r['act']][r['reading']]+=1
+emit('report',dict(summary=summary,edges=edges,direct=direct,hits=hits,questions=labour,catalog=catalog,schedules=load('schedules')))
 emit('articles',index)
 emit('phrases',[[r[k] for k in ['act','article','path','phrase','op','unit','number','line','module','row']] for r in frags])

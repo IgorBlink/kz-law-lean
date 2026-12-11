@@ -16,7 +16,11 @@ class Release(unittest.TestCase):
         articles=js('articles')
         self.assertEqual(s['acts_in_force'],len(articles))
         self.assertTrue(all(articles.values()))
-        self.assertEqual(s['articles'],sum(n!='body' for a in articles.values() for n,*_ in a))
+        self.assertEqual(s['articles'],sum(n!='body' and not n.startswith('annex') for a in articles.values() for n,*_ in a))
+        self.assertEqual(s['appendices'],sum(n.startswith('annex') for a in articles.values() for n,*_ in a))
+        eco={n:c for n,_,_,c in articles['K2100000400']}
+        self.assertEqual([n for n in eco if n.startswith('annex')],['annex1','annex2','annex3','annex4'])
+        self.assertLess(eco['418'],30)
         self.assertEqual(s['references_not_placed'],{})
         self.assertEqual(sum(s['faults'].values()),len(table('faults')))
         self.assertEqual(len(table('catalog')),len(js('report')['catalog']))
@@ -82,6 +86,88 @@ class Release(unittest.TestCase):
         articles={p[0] for q in rows for p in q['provs']}
         self.assertEqual(articles,{r['article'] for r in table('labour_coverage')})
         self.assertEqual(len(articles),224)
+    def test_cross_language(self):
+        records=table('bilingual')
+        self.assertEqual(collections.Counter(r['status'] for r in records),js('report')['summary']['bilingual'])
+        self.assertTrue(all(r['ru_digits']==r['kk_digits'] and r['ru_line'] and r['kk_line'] for r in records if r['status']=='match'))
+        self.assertEqual(sum(r['status']=='match' for r in records),956)
+        fields=('article','point','printed_row','unit','rate')
+        for r,k in zip(table('schedules'),table('kk_rates'),strict=True):
+            r['point']=r['path']
+            self.assertEqual([r[f] for f in fields],[k[f] for f in fields])
+    def test_rates(self):
+        data=js('report')['schedules']
+        self.assertEqual(len(table('schedules')),334)
+        dips=[]
+        for name in ['steppe','desert','industry']:
+            xs=data[name]
+            self.assertEqual(len(xs),102 if name=='industry' else 101)
+            dips.extend((name,i,a,b) for i,(a,b) in enumerate(zip(xs,xs[1:])) if a>=b)
+        self.assertEqual(dips,[('industry',46,237979,234022)])
+        bands=data['property']
+        self.assertEqual(len(bands),16)
+        for (l,h,b,r),(n,_,a,s) in zip(bands,bands[1:]):
+            self.assertEqual(h,n)
+            self.assertEqual(b*10000+(h-l)*r,a*10000)
+            self.assertLessEqual(r,s)
+        self.assertEqual(bands[-1],[450000000,None,2946600,200])
+        for fees in data['registration']:
+            for age in range(151):
+                self.assertEqual(sum(l<=age and (h is None or age<h) for l,h,fee in fees),1)
+    def test_review(self):
+        reviews=js('report')['hits']
+        self.assertTrue(all(r['review'] and r['comment'] for r in reviews))
+        self.assertEqual(reviews[28]['review'],'Табличная строка')
+        self.assertEqual(reviews[28]['citing_article'],'830')
+        with open('results/review.csv',encoding='utf-8-sig') as f:
+            for r,h in zip(csv.DictReader(f),reviews,strict=True):
+                self.assertEqual((r['№'],r['Цитата'],r['Что проверить']),(h['index'],h['words'],h['comment']))
+    @unittest.skipUnless(Path('build/indices.json').exists(),'needs input corpus')
+    def test_occurrences(self):
+        with open('build/acts.json') as f:
+            units={(act['id'],art['num']):art['units'] for act in json.load(f) for art in act['arts']}
+        with open('build/indices.json') as f:indices=json.load(f)
+        visited=collections.defaultdict(set)
+        with open('build/lines.jsonl') as f:
+            for i,line in zip(indices,f,strict=True):
+                act,n,p,t=json.loads(line)
+                if i==-1:self.assertEqual(p,'')
+                else:
+                    self.assertGreaterEqual(i,0)
+                    self.assertEqual(units[act,n][i][0],p)
+                    visited[act,n].add(i)
+        for k,v in units.items():self.assertEqual(len(visited[k]),len(v))
+        for r in table('fragments'):
+            self.assertEqual(int(r['index']),indices[int(r['line'])-1])
+        with open('build/refs.jsonl') as f:
+            refs=[json.loads(line) for line in f]
+        for r in refs:
+            a,n,p=r['src']
+            i=r['src_index']
+            self.assertEqual(p,'' if i==-1 else units[a,n][i][0])
+            if r['verdict'] in ('ok','ambiguous-target') and r['checked']:
+                count=sum(u==r['checked'] for u,s,j in units[r['dst_act'],r['art']])
+                if r['verdict']=='ok':self.assertEqual(count,1)
+                else:self.assertGreater(count,1)
+    def test_edges(self):
+        rs=table('edges')
+        report=js('report')
+        self.assertEqual(len(rs),report['summary']['references_proved_exact']+report['summary']['references_proved_at_article'])
+        self.assertEqual(len(rs),len(set((r['theorem'],r['offset']) for r in rs)))
+        self.assertEqual([list(r.values()) for r in rs if r['act']!=r['target']],report['edges'])
+        counts=collections.Counter()
+        for c in report['direct'].values():counts.update(c)
+        self.assertEqual(counts,report['summary']['coverage'])
+        proofs={}
+        for r in rs:
+            m,t=r['theorem'].rsplit('.',1)
+            if m not in proofs:
+                f=Path(m.replace('.','/')+'.lean').read_text()
+                proofs[m]={'r'+i+'_ok':body.count('⟨⟨') for i,body in re.findall(r'def r(\d+) : List Ref := \[(.*?)\]\ntheorem',f,re.S)}
+            self.assertLess(int(r['offset']),proofs[m][t])
+        self.assertEqual(sum(sum(c.values()) for c in proofs.values()),len(rs))
+        self.assertEqual(sum(r['reason']=='act not named' for r in table('skipped')),1129)
+        self.assertEqual(sum(r['reason']=='ambiguous-target' for r in table('deferred')),13)
     def test_imports(self):
         todo=['KzLaw','Logic'];seen=set()
         while todo:

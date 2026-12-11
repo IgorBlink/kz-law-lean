@@ -18,8 +18,7 @@ inductive Op where
   deriving Repr
 
 structure Row where
-  art : Art
-  path : String
+  site : Loc
   line : Nat
   offset : Nat
   op : Op
@@ -63,9 +62,9 @@ example : (Op.ceiling .workingDay 5).run true (some ⟨.calendarDay,3,1⟩) = no
 example : (Op.floor .hour 8).run true (some ⟨.hour,15,2⟩) = some (.fits false) := by decide
 example : (Op.ceiling .year 2).run true (some ⟨.year,0,0⟩) = none := by decide
 
-def Row.valid (r : Row) : Bool := r.art.live r.path && decide (0 < r.line)
+def Row.valid (r : Row) : Bool := r.site.inForce && decide (0 < r.line)
 theorem source (rs : List Row) (h : rs.all Row.valid = true) (r : Row) (hr : r ∈ rs) :
-    r.art.live r.path = true :=
+    r.site.inForce = true :=
   by
     have hv := List.all_eq_true.mp h r hr
     simp only [Row.valid, Bool.and_eq_true] at hv

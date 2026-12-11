@@ -35,5 +35,11 @@ noncomputable def «a14» : Art := ⟨"Z070000258_", "14", .inForce, []⟩
 noncomputable def «a15» : Art := ⟨"Z070000258_", "15", .inForce, []⟩
 /-- Статья 16. Порядок введения в действие настоящего Конституционного закона -/
 noncomputable def «a16» : Art := ⟨"Z070000258_", "16", .inForce, [("1", .inForce), ("2", .inForce)]⟩
+/-- Приложение. Приложение 1 -/
+noncomputable def «aannex1» : Art := ⟨"Z070000258_", "annex1", .inForce, []⟩
+/-- Приложение. Приложение 2 -/
+noncomputable def «aannex2» : Art := ⟨"Z070000258_", "annex2", .inForce, []⟩
+/-- Приложение. Приложение 3 -/
+noncomputable def «aannex3» : Art := ⟨"Z070000258_", "annex3", .inForce, []⟩
 
 end KzLaw.Acts.Z070000258_

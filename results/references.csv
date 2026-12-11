@@ -1,11 +1,12 @@
 verdict,references
-ok,20518
+ok,20522
 other-edition,261
 article,85
 range,50
 level-slip,31
 excluded,30
 stale-snapshot,15
+ambiguous-target,13
 missing-unit,10
 transitional,8
 unit-in-gap,2

@@ -9,9 +9,8 @@ open KzLaw
 noncomputable def r0 : List Ref := [
   ⟨⟨KzLaw.Acts.Z1700000062.«a3», "2-1", some 2⟩, ⟨KzLaw.Acts.Z980000220_.«a12-1», "", none⟩⟩,
   ⟨⟨KzLaw.Acts.Z1700000062.«a3», "3/3", some 6⟩, ⟨KzLaw.Acts.Z1700000062.«a9», "1", some 0⟩⟩,
-  ⟨⟨KzLaw.Acts.Z1700000062.«a4», "1", some 0⟩, ⟨KzLaw.Acts.Z980000220_.«a12-1», "2", some 1⟩⟩,
   ⟨⟨KzLaw.Acts.Z1700000062.«a4», "3/13", some 15⟩, ⟨KzLaw.Acts.Z1700000062.«a9», "5", some 22⟩⟩,
-  ⟨⟨KzLaw.Acts.Z1700000062.«a4», "3/6", some 8⟩, ⟨KzLaw.Acts.Z1700000062.«a15», "1/1", some 1⟩⟩,
+  ⟨⟨KzLaw.Acts.Z1700000062.«a4», "3/6", some 22⟩, ⟨KzLaw.Acts.Z1700000062.«a15», "1/1", some 1⟩⟩,
   ⟨⟨KzLaw.Acts.Z1700000062.«a5», "2", some 6⟩, ⟨KzLaw.Acts.Z1700000062.«a16», "2", some 10⟩⟩,
   ⟨⟨KzLaw.Acts.Z1700000062.«a5», "3", some 14⟩, ⟨KzLaw.Acts.Z1700000062.«a16», "", none⟩⟩,
   ⟨⟨KzLaw.Acts.Z1700000062.«a5», "4", some 15⟩, ⟨KzLaw.Acts.Z1700000062.«a5», "1", some 0⟩⟩,

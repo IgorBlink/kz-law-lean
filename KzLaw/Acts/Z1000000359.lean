@@ -6,7 +6,7 @@ https://web.archive.org/web/20200225211605/https://adilet.zan.kz/rus/docs/Z10000
 namespace KzLaw.Acts.Z1000000359
 open KzLaw
 
-noncomputable def act : Act := ⟨"Z1000000359", .inForce, [KzLaw.Acts.Z1000000359.«a1», KzLaw.Acts.Z1000000359.«a2», KzLaw.Acts.Z1000000359.«a3», KzLaw.Acts.Z1000000359.«a4»]⟩
+noncomputable def act : Act := ⟨"Z1000000359", .inForce, [KzLaw.Acts.Z1000000359.«a1», KzLaw.Acts.Z1000000359.«a2», KzLaw.Acts.Z1000000359.«a3», KzLaw.Acts.Z1000000359.«a4», KzLaw.Acts.Z1000000359.«aannex0»]⟩
 
 /-- Every article of the act belongs to it. -/
 theorem own : act.own = true := by decide +kernel

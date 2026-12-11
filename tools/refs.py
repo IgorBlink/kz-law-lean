@@ -22,7 +22,7 @@ article's one point), `excluded` (it exists and was excluded or expired), `trans
 are a transitional rule about that very unit: "пункт 2-2 статьи 5 действует до ..."), `repealed-act` (the act named is no
 longer in force), `range` ("статьи 458-477", a range written with a hyphen).
 """
-import json, re, sys
+import csv, json, re, sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -141,11 +141,13 @@ def inside(pos, spans):
 
 
 # ---------- the structure, for the verdicts ----------
+repeated=set()
 arts = {}      # (act, num) -> (status, {path: status})
 for a in acts.values():
     for x in a["arts"]:
         units = {}
         for p, st, _ in x["units"]:
+            if p in units: repeated.add((a["id"],x["num"],p))
             if p not in units or st == "in-force":
                 units[p] = st
         arts[(a["id"], x["num"])] = (x["status"], units)
@@ -174,6 +176,13 @@ heads = {(a["id"], x["num"]): x["heading"] for a in acts.values() for x in a["ar
 
 
 def verdict(ids, num, path, part_word):
+    status,act,checked=read_target(ids,num,path,part_word)
+    if status in ("ok","excluded","level-slip") and (act,num,checked) in repeated:
+        # A number alone cannot distinguish repeated lists. Keep this pending.
+        return "ambiguous-target",act,checked
+    return status,act,checked
+
+def read_target(ids, num, path, part_word):
     """(verdict, act holding the article, path checked). `part_word`: the unit was named "часть", which in an article
     without numbered parts means a paragraph, so a missing part is checked at the article, not reported."""
     if ids == ["OTHER-EDITION"]:
@@ -233,21 +242,29 @@ def verdict(ids, num, path, part_word):
 
 
 out = open(B / "refs.jsonl", "w", encoding="utf-8")
+def export_skipped(reason):
+    skipped.append([reason,act,art,path,src_index,line_no,m.start(),m.end()])
+
+skipped=[]
 stats = Counter()
 seen = set()
-for ln in open(B / "lines.jsonl", encoding="utf-8"):
+indices=json.load(open(B / "indices.json"))
+for line_no,(src_index,ln) in enumerate(zip(indices,open(B / "lines.jsonl", encoding="utf-8"),strict=True),1):
     act, art, path, words = json.loads(ln)
     spans = quoted_spans(words)
     claimed = []
     for m in REF.finditer(words):
         if inside(m.start(), spans):
+            export_skipped("inside quotation")
             stats["inside quotation"] += 1
             continue
         ids = target_acts(m.group("q"), act)
         if not ids:
+            export_skipped("act not named")
             stats["act not named"] += 1
             continue
         if m.group("rng"):
+            export_skipped("range")
             stats["range"] += 1
             continue
         claimed.append((m.start(), m.end()))
@@ -270,12 +287,12 @@ for ln in open(B / "lines.jsonl", encoding="utf-8"):
                     if v not in ("ok", "article", "other-edition") and ids[0] in acts and \
                             acts[act]["captured"] < max(acts[i]["date"] for i in ids):
                         v = "stale-snapshot"      # the citing text predates the act it cites (the 2026 Constitution)
-                    key = (act, art, path, tuple(ids), n, dpath)
+                    key = (act, art, path, src_index, tuple(ids), n, dpath)
                     if key in seen:
                         continue
                     seen.add(key)
                     stats[v] += 1
-                    out.write(json.dumps({"src": [act, art, path], "dst_acts": ids, "dst_act": dact, "art": n,
+                    out.write(json.dumps({"src": [act, art, path], "src_index":src_index, "dst_acts": ids, "dst_act": dact, "art": n,
                                           "path": dpath, "checked": cpath, "verdict": v,
                                           "words": words[max(0, m.start() - 60): m.end("art") + 80]},
                                          ensure_ascii=False) + "\n")
@@ -302,15 +319,20 @@ for ln in open(B / "lines.jsonl", encoding="utf-8"):
                                              kind == "art" and (m.group("lvl") or "").startswith("част"))
                     if v == "excluded" and (TRANSITIONAL.search(words) or FINAL.search(heads.get((act, art), ""))):
                         v = "transitional"
-                    key = (act, art, path, (act,), art, dpath)
+                    key = (act, art, path, src_index, (act,), art, dpath)
                     if key in seen:
                         continue
                     seen.add(key)
                     stats[v] += 1
-                    out.write(json.dumps({"src": [act, art, path], "dst_acts": [act], "dst_act": dact, "art": art,
+                    out.write(json.dumps({"src": [act, art, path], "src_index":src_index, "dst_acts": [act], "dst_act": dact, "art": art,
                                           "path": dpath, "checked": cpath, "verdict": v, "self": kind,
                                           "words": words[max(0, m.start() - 60): m.end() + 40]},
                                          ensure_ascii=False) + "\n")
 out.close()
 for k, v in stats.most_common():
     print(f"{v:8d} {k}")
+
+with (B/'skipped.csv').open('w',newline='') as stream:
+    w=csv.writer(stream,lineterminator='\n')
+    w.writerow(['reason','act','article','path','index','line','start','end'])
+    w.writerows(skipped)

@@ -36,20 +36,24 @@ def main():
     sites={}
     for a in json.load(open('build/acts.json')):
         for j,x in enumerate(a['arts']):
-            sites[a['id'],x['num']]=(j//300,{''}|{p for p,s,_ in x['units'] if s=='in-force'} if x['status']=='in-force' else set())
+            sites[a['id'],x['num']]=(j//300,x)
+    indices=json.load(open('build/indices.json'))
     rows=[];mods=[];counts=collections.Counter()
     with open('results/fragments.csv','w',newline='') as fp:
         write=csv.writer(fp,lineterminator="\n").writerow
-        write(['act','article','path','line','offset','op','unit','number','phrase','module','row'])
+        write(['act','article','path','line','offset','op','unit','number','phrase','module','row','index'])
         for i,line in enumerate(open('build/lines.jsonl'),1):
             a,n,p,t=json.loads(line)
-            j,live=sites[a,n]
-            if p not in live:continue
+            j,art=sites[a,n]
+            ix=indices[i-1]
+            assert (ix==-1 and not p) or (ix>=0 and art['units'][ix][0]==p)
+            if art['status']!='in-force' or ix>=0 and art['units'][ix][1]!='in-force':continue
+            idx='none' if ix==-1 else 'some '+str(ix)
             for m,op,u,v in sorted(read(t),key=lambda r:r[0].start()):
                 k,b=divmod(len(rows),180)
-                write([a,n,p,i,m.start(),op,u,v if u else '',t[m.start():m.end()],f'F{k}',b])
+                write([a,n,p,i,m.start(),op,u,v if u else '',t[m.start():m.end()],f'F{k}',b,ix])
                 term=f'.{op} .{u} {v}' if u else f'.modal .{op}'
-                rows.append((f'KzLaw.Acts.{a}.S{j}',f'  ⟨KzLaw.Acts.{a}.«a{n}», "{p}", {i}, {m.start()}, {term}⟩'))
+                rows.append((f'KzLaw.Acts.{a}.S{j}',f'  ⟨⟨KzLaw.Acts.{a}.«a{n}», "{p}", {idx}⟩, {i}, {m.start()}, {term}⟩'))
                 counts[op]+=1
     for k,start in enumerate(range(0,len(rows),180)):
         chunk=rows[start:start+180]

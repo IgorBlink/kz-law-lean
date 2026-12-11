@@ -95,5 +95,7 @@ noncomputable def «a45» : Art := ⟨"Z930005000_", "45", .inForce, []⟩
 noncomputable def «a46» : Art := ⟨"Z930005000_", "46", .inForce, []⟩
 /-- Статья 47. Предусмотреть выплату компенсации затрат -/
 noncomputable def «a47» : Art := ⟨"Z930005000_", "47", .inForce, []⟩
+/-- Приложение. Приложение -/
+noncomputable def «aannex0» : Art := ⟨"Z930005000_", "annex0", .inForce, []⟩
 
 end KzLaw.Acts.Z930005000_

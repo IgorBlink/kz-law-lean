@@ -81,5 +81,9 @@ noncomputable def «a36» : Art := ⟨"Z980000279_", "36", .inForce, [("1", .inF
 noncomputable def «a37» : Art := ⟨"Z980000279_", "37", .inForce, []⟩
 /-- Статья 38. Ответственность за нарушения законодательства Республики Казахстан о наркотических средствах, психотропных веществах, их -/
 noncomputable def «a38» : Art := ⟨"Z980000279_", "38", .inForce, []⟩
+/-- Приложение. Приложение 1 -/
+noncomputable def «aannex1» : Art := ⟨"Z980000279_", "annex1", .inForce, []⟩
+/-- Приложение. Приложение 2 -/
+noncomputable def «aannex2» : Art := ⟨"Z980000279_", "annex2", .inForce, []⟩
 
 end KzLaw.Acts.Z980000279_

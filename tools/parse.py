@@ -42,6 +42,11 @@ PLAIN_ART = re.compile(r"^[СC]татья\s+(\d+(?:-\d+)*)\.(\s+.*|)$")
 # "> Сноска. Статья 16 исключена ...", "> Сноска. Статьи 14 и 15 исключены ...": an article Adilet prints only as a note
 NOTE_ART = re.compile(r"^>\s*Сноска\.\s*Стать[яи]\s+(\d+(?:-\d+)*(?:\s*(?:,|и)\s*\d+(?:-\d+)*)*)\s+"
                       r"(?:и\w{0,4}ключен[аоы]?\b|утратил)", re.I)
+# Printed appendix headers are often cells in a two-column layout. Do not
+# mistake "Приложение к лицензии выдается..." in prose for a new document.
+APPENDIX = re.compile(r"^(?:\|\s*\|\s*)?приложение(?:\s+(?:N ?)?(\d+(?:-\d+)*))?(?:<br>|\s*\|?$)", re.I)
+SECTION = re.compile(r"^#+\s*Раздел\s+(\d+(?:-\d+)*)\.\s*(.*)$", re.I)
+DOTTED = re.compile(r"^(\d+(?:\.\d+)+)\.\s+(.+)$")
 CHAPTER = re.compile(r"^#+\s*Глава\s+(\d+(?:-\d+)*)")
 POINT = re.compile(r"^(\d+(?:-\d+)*)\\?\.\s*(.*)$")
 SUBPOINT = re.compile(r"^(\d+(?:-\d+)*)\\?\)\s*(.*)$")
@@ -82,6 +87,16 @@ def parse_articles(body):
     arts, chapter, noted = [], "", []
     cur = None
     for line in body.split("\n"):
+        annex = APPENDIX.match(line)
+        if annex:
+            label = annex[1] or "0"
+            cur = {"num": "annex"+label, "heading":"Приложение"+(" "+label if annex[1] else ""),
+                   "chapter":"", "raw":[]}
+            arts.append(cur)
+            continue
+        if cur and cur["num"].startswith("annex") and SECTION.match(line):
+            cur["raw"].append(line)
+            continue
         m = CHAPTER.match(line)
         if m:
             chapter = m.group(1)
@@ -112,6 +127,15 @@ def parse_articles(body):
         units, lines, point, run, last_top = [], [], None, 0, None
         a["status"] = "excluded" if GONE.match(a["heading"]) or (a.pop("noted_gone", False) and not raw) else "in-force"
         inq, prev = False, ""
+        section = ""
+        def local(path):
+            return section + path if path else section.rstrip("/")
+        latest = {"":-1}
+        def record(path,words):
+            # A paragraph may resume its parent after several numbered subpoints.
+            if path and units and units[-1][0]==path:
+                latest[path]=len(units)-1
+            lines.append([path,words,latest[path]])
         for l in raw:
             # a quotation opens on a line that begins with '"', leaves an odd number of marks and follows words that
             # announce quoted text ("изложить в следующей редакции:", "дополнить ... следующего содержания:"), and
@@ -125,34 +149,48 @@ def parse_articles(body):
                 inq = True
                 continue
             prev = l
+            if a["num"].startswith("annex"):
+                m = SECTION.match(l)
+                if m:
+                    section = "s"+m[1]+"/"
+                    point, last_top, run = None, None, run+1
+                    units.append([section[:-1],"in-force",run])
+                    record(section[:-1],m[2])
+                    continue
+                m = DOTTED.match(l)
+                if m:
+                    point,run=m[1],run+1
+                    units.append([local(point), "excluded" if GONE.match(m[2]) else "in-force",run])
+                    record(local(point),l)
+                    continue
             if NOTE.match(l):
                 point, run = "n", run + 1
-                lines.append(["", l])
+                record("",l)
                 continue
             m = POINT.match(l)
             if m and point == "n" and not after(m.group(1), last_top):
                 # "1." inside a note numbers the note's own items, not the article's points
-                units.append(["n/" + m.group(1), "in-force", run])
-                lines.append(["", l])
+                units.append([local("n/" + m.group(1)), "in-force", run])
+                record(units[-1][0],l)
                 continue
             if m:
                 point, run, last_top = m.group(1), run + 1, m.group(1)
                 st = "excluded" if GONE.match(m.group(2)) else "in-force"
-                units.append([point, st, 0])
-                lines.append([point, l])
+                units.append([local(point), st, 0])
+                record(local(point),l)
                 continue
             m = SUBPOINT.match(l)
             if m:
                 path = f"{point or '0'}/{m.group(1)}"
                 st = "excluded" if GONE.match(m.group(2)) else "in-force"
-                if point is not None and any(u[0] == point and u[1] == "excluded" for u in units):
+                if point not in (None, "n") and units[latest[local(point)]][1] == "excluded":
                     st = "excluded"
-                units.append([path, st, run])
-                lines.append([path, l])
+                units.append([local(path), st, run])
+                record(local(path),l)
                 continue
             # a paragraph without a designation belongs to the open point, or to the article, and ends a list
             run += 1
-            lines.append([point if point not in (None, "n") else "", l])
+            record(local(point if point not in (None, "n") else ""),l)
         a["units"], a["lines"] = units, lines
     have = {a["num"] for a in arts}
     for n, note, ch in noted:
@@ -162,7 +200,7 @@ def parse_articles(body):
     return arts
 
 
-acts, n_lines = [], 0
+acts, n_lines, indices = [], 0, []
 with open(OUT / "lines.jsonl", "w", encoding="utf-8") as fl:
     for f in sorted(SRC.glob("**/*.md")):
         text = f.read_text(encoding="utf-8")
@@ -196,16 +234,20 @@ with open(OUT / "lines.jsonl", "w", encoding="utf-8") as fl:
             # Numbered points without articles. 'body' is a synthetic location, never article 1.
             parsed = parse_articles("## Статья 0. Текст без разбивки на статьи\n" + body)
             parsed[0]["num"] = "body"
+        if len({a["num"] for a in parsed}) != len(parsed):
+            raise ValueError("Duplicate article or appendix in "+act["id"])
         for a in parsed:
-            for path, words in a.pop("lines"):
+            for path, words, index in a.pop("lines"):
+                indices.append(index)
                 fl.write(json.dumps([act["id"], a["num"], path, words], ensure_ascii=False) + "\n")
                 n_lines += 1
             act["arts"].append(a)
         acts.append(act)
 
+(OUT / "indices.json").write_text(json.dumps(indices))
 (OUT / "acts.json").write_text(json.dumps(acts, ensure_ascii=False), encoding="utf-8")
 live = [a for a in acts if a["status"] == "in-force"]
 print("acts", len(acts), "in force", len(live), "repealed", len(acts) - len(live))
-print("articles", sum(len(a["arts"]) for a in live), "excluded", sum(1 for a in live for x in a["arts"] if x["status"] != "in-force"))
+print("articles", sum(1 for a in live for x in a["arts"] if x["num"]!="body" and not x["num"].startswith("annex")), "excluded", sum(1 for a in live for x in a["arts"] if x["status"] != "in-force"))
 print("units", sum(len(x["units"]) for a in live for x in a["arts"]), "lines", n_lines)
 print("acts with no articles", [a["id"] for a in live if not a["arts"]])

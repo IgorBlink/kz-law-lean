@@ -49,7 +49,7 @@ for a in acts:
         lines = ["import KzLaw.Kernel.Basic", "", f"namespace {ns}", "open KzLaw", ""]
         for x in chunk:
             subs = ", ".join(f"({lit(p)}, {ST[s]})" for p, s, _ in x["units"])
-            label = "Раздел без номера" if x["num"] == "body" else "Статья " + x["num"]
+            label = "Раздел без номера" if x["num"] == "body" else "Приложение" if x["num"].startswith("annex") else "Статья " + x["num"]
             lines.append(f"/-- {label}. {x['heading'][:120].replace('-/', '- /').replace('/-', '/ -')} -/")
             lines.append(f"noncomputable def {aname(x['num'])} : Art := ⟨{lit(a['id'])}, {lit(x['num'])}, {ST[x['status']]}, [{subs}]⟩")
             where[(a["id"], x["num"])] = (f"{ns}.{aname(x['num'])}", mod)
@@ -73,17 +73,18 @@ for a in acts:
     modules["Acts"].append(ns)
 
 
-def loc(act, num, path, live):
+def loc(act, num, path, live, index=None):
     name, mod = where[(act, num)]
     if path == "":
         return f"⟨{name}, \"\", none⟩", mod
-    pos = (pos_live if live else pos_first)[(act, num)].get(path)
+    pos = index if index is not None else (pos_live if live else pos_first)[(act, num)].get(path)
     if pos is None:
         return None, mod
     return f"⟨{name}, {lit(path)}, some {pos}⟩", mod
 
 
 # ---------- references ----------
+evidence = {}
 good, coarse = defaultdict(list), defaultdict(list)
 seen = set()
 unplaced = Counter()
@@ -91,7 +92,7 @@ for r in refs:
     if r["verdict"] not in ("ok", "article"):
         continue
     sa, sn, sp = r["src"]
-    src, smod = loc(sa, sn, sp, False)
+    src, smod = loc(sa, sn, sp, False, r["src_index"])
     dst, dmod = loc(r["dst_act"], r["art"], r["checked"] if r["verdict"] == "ok" else "", True)
     if src is None or dst is None:
         unplaced[r["verdict"]] += 1
@@ -100,8 +101,10 @@ for r in refs:
     if key in seen:
         continue
     seen.add(key)
+    evidence[key] = r
     (good if r["verdict"] == "ok" else coarse)[sa].append((src, dst, smod, dmod))
 
+edges=[]
 n_good = n_coarse = 0
 for kind, groups, letter in (("exact", good, "R"), ("article", coarse, "C")):
     for act, rs in sorted(groups.items()):
@@ -120,6 +123,11 @@ for kind, groups, letter in (("exact", good, "R"), ("article", coarse, "C")):
             lines += [f"namespace {ns}.{letter}{k // (PER_DEF * 10)}", "open KzLaw", ""]
             for j in range(0, len(chunk), PER_DEF):
                 part = chunk[j:j + PER_DEF]
+                for i,(src,dst,_,_) in enumerate(part):
+                    ref=evidence[src,dst]
+                    path=ref['checked'] if kind=='exact' else ''
+                    edges.append([*ref['src'],ref['src_index'],ref['dst_act'],ref['art'],path,
+                                  kind,f'{mod}.r{j // PER_DEF}_ok',i])
                 body = ",\n  ".join(f"⟨{s}, {t}⟩" for s, t, _, _ in part)
                 lines.append(f"noncomputable def r{j // PER_DEF} : List Ref := [\n  {body}]")
                 lines.append(f"theorem r{j // PER_DEF}_ok : r{j // PER_DEF}.all Ref.ok = true := by decide +kernel")
@@ -131,6 +139,12 @@ for kind, groups, letter in (("exact", good, "R"), ("article", coarse, "C")):
             n_good += len(rs)
         else:
             n_coarse += len(rs)
+
+(L/'results').mkdir(exist_ok=True)
+with (L/'results'/'edges.csv').open('w',newline='') as stream:
+    table=csv.writer(stream,lineterminator='\n')
+    table.writerow(['act','article','path','index','target','target_article','target_path','level','theorem','offset'])
+    table.writerows(edges)
 
 # ---------- faults ----------
 FAULTY = {"missing-article": "danglingRef", "missing-unit": "danglingRef", "unit-in-gap": "danglingRef",
@@ -154,7 +168,7 @@ for r in refs:
     if v not in FAULTY:
         continue
     sa, sn, sp = r["src"]
-    src, smod = loc(sa, sn, sp, False)
+    src, smod = loc(sa, sn, sp, False, r["src_index"])
     if src is None:
         continue
     imports = {smod}
@@ -207,7 +221,7 @@ for k in range(0, len(faults), PER_FAULTS):
 for root, ms in modules.items():
     (L / "KzLaw" / f"{root}.lean").write_text("\n".join(f"import {m}" for m in ms) + "\n", encoding="utf-8")
 (L / "KzLaw.lean").write_text("import KzLaw.Kernel.Basic\nimport KzLaw.Kernel.Fault\n" +
-                              "".join(f"import KzLaw.{r}\n" for r in modules) + "import KzLaw.Labour\nimport KzLaw.Fragments\nimport KzLaw.Checks\nimport KzLaw.Instruments\n", encoding="utf-8")
+                              "".join(f"import KzLaw.{r}\n" for r in modules) + "import KzLaw.Labour\nimport KzLaw.Fragments\nimport KzLaw.Checks\nimport KzLaw.Instruments\nimport KzLaw.Tables\nimport KzLaw.Insurance\n", encoding="utf-8")
 
 # ---------- results ----------
 R = L / "results"
@@ -225,7 +239,8 @@ with open(R / "references.csv", "w", newline="", encoding="utf-8") as f:
 live = [a for a in acts if a["status"] == "in-force"]
 summary = {
     "acts_in_force": len(live), "acts_repealed": len(acts) - len(live),
-    "articles": sum(x["num"] != "body" for a in live for x in a["arts"]),
+    "appendices": sum(x["num"].startswith("annex") for a in live for x in a["arts"]),
+    "articles": sum(x["num"] != "body" and not x["num"].startswith("annex") for a in live for x in a["arts"]),
     "bodies": sum(x["num"] == "body" for a in live for x in a["arts"]),
     "articles_excluded": sum(1 for a in live for x in a["arts"] if x["status"] != "in-force"),
     "units": sum(len(x["units"]) for a in live for x in a["arts"]),

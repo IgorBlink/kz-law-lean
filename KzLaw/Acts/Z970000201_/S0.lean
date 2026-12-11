@@ -89,5 +89,7 @@ noncomputable def «a41» : Art := ⟨"Z970000201_", "41", .inForce, []⟩
 noncomputable def «a42» : Art := ⟨"Z970000201_", "42", .inForce, []⟩
 /-- Статья 43. Настоящий Закон вводится в действие с 1 января 1998 -/
 noncomputable def «a43» : Art := ⟨"Z970000201_", "43", .inForce, []⟩
+/-- Приложение. Приложение 1 -/
+noncomputable def «aannex1» : Art := ⟨"Z970000201_", "annex1", .inForce, []⟩
 
 end KzLaw.Acts.Z970000201_

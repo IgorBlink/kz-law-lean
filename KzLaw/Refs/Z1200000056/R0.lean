@@ -4,7 +4,6 @@ import KzLaw.Acts.Z1200000056.S0
 import KzLaw.Acts.Z1400000202.S0
 import KzLaw.Acts.Z1500000390.S0
 import KzLaw.Acts.Z1600000011.S0
-import KzLaw.Acts.Z980000220_.S0
 
 namespace KzLaw.Refs.Z1200000056.R0
 open KzLaw
@@ -56,8 +55,6 @@ noncomputable def r0 : List Ref := [
   ⟨⟨KzLaw.Acts.Z1200000056.«a7», "2/1-1", some 9⟩, ⟨KzLaw.Acts.Z1200000056.«a14», "6", some 5⟩⟩,
   ⟨⟨KzLaw.Acts.Z1200000056.«a7», "2/4-2", some 17⟩, ⟨KzLaw.Acts.K990000409_.«a842», "2", some 1⟩⟩,
   ⟨⟨KzLaw.Acts.Z1200000056.«a7», "2/11-3", some 30⟩, ⟨KzLaw.Acts.Z1200000056.«a3», "1", some 0⟩⟩,
-  ⟨⟨KzLaw.Acts.Z1200000056.«a7», "3/6", some 46⟩, ⟨KzLaw.Acts.Z980000220_.«a12-1», "2", some 1⟩⟩,
-  ⟨⟨KzLaw.Acts.Z1200000056.«a7», "3/7", some 47⟩, ⟨KzLaw.Acts.Z980000220_.«a12-1», "2", some 1⟩⟩,
   ⟨⟨KzLaw.Acts.Z1200000056.«a9-1», "5", some 4⟩, ⟨KzLaw.Acts.Z1200000056.«a9-1», "4", some 3⟩⟩,
   ⟨⟨KzLaw.Acts.Z1200000056.«a9-1», "5-1/1", some 11⟩, ⟨KzLaw.Acts.Z1200000056.«a9-1», "5", some 4⟩⟩,
   ⟨⟨KzLaw.Acts.Z1200000056.«a9-1», "5-1/2", some 12⟩, ⟨KzLaw.Acts.Z1200000056.«a9-1», "5", some 4⟩⟩,
@@ -129,12 +126,12 @@ noncomputable def r0 : List Ref := [
   ⟨⟨KzLaw.Acts.Z1200000056.«a25-1», "3", some 2⟩, ⟨KzLaw.Acts.Z030000474_.«a9-5», "", none⟩⟩,
   ⟨⟨KzLaw.Acts.Z1200000056.«a25-2», "1/5", some 5⟩, ⟨KzLaw.Acts.Z030000474_.«a9-5», "", none⟩⟩,
   ⟨⟨KzLaw.Acts.Z1200000056.«a25-2», "1/9", some 9⟩, ⟨KzLaw.Acts.Z1200000056.«a25-3», "", none⟩⟩,
-  ⟨⟨KzLaw.Acts.Z1200000056.«a25-2», "1/12", some 12⟩, ⟨KzLaw.Acts.Z1200000056.«a28», "", none⟩⟩]
+  ⟨⟨KzLaw.Acts.Z1200000056.«a25-2», "1/12", some 12⟩, ⟨KzLaw.Acts.Z1200000056.«a28», "", none⟩⟩,
+  ⟨⟨KzLaw.Acts.Z1200000056.«a25-2», "1/13", some 13⟩, ⟨KzLaw.Acts.Z1200000056.«a25-1», "", none⟩⟩,
+  ⟨⟨KzLaw.Acts.Z1200000056.«a25-2», "3", some 15⟩, ⟨KzLaw.Acts.Z030000474_.«a9-5», "", none⟩⟩]
 theorem r0_ok : r0.all Ref.ok = true := by decide +kernel
 
 noncomputable def r1 : List Ref := [
-  ⟨⟨KzLaw.Acts.Z1200000056.«a25-2», "1/13", some 13⟩, ⟨KzLaw.Acts.Z1200000056.«a25-1», "", none⟩⟩,
-  ⟨⟨KzLaw.Acts.Z1200000056.«a25-2», "3", some 15⟩, ⟨KzLaw.Acts.Z030000474_.«a9-5», "", none⟩⟩,
   ⟨⟨KzLaw.Acts.Z1200000056.«a25-3», "2/5", some 6⟩, ⟨KzLaw.Acts.Z1200000056.«a25-4», "", none⟩⟩,
   ⟨⟨KzLaw.Acts.Z1200000056.«a25-3», "2/8", some 9⟩, ⟨KzLaw.Acts.Z030000474_.«a9-4», "", none⟩⟩,
   ⟨⟨KzLaw.Acts.Z1200000056.«a25-3», "2/9", some 10⟩, ⟨KzLaw.Acts.Z1200000056.«a25-3», "2/1", some 2⟩⟩,

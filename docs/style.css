@@ -40,3 +40,8 @@ blockquote{margin:16px 0;padding:10px 19px;border-left:3px solid var(--green);ba
 summary{padding:14px 0;cursor:pointer}details{border-top:1px solid var(--line)}
 footer{border-top:1px solid var(--line);padding:20px 0 38px;font-size:14px;color:var(--muted)}.tag{color:var(--green);font-size:14px}
 @media(max-width:800px){#intro,.split{display:block}#intro{padding:30px 0}aside{margin-top:22px;padding:20px}nav{gap:2px 17px}nav a{font-size:14px;padding:6px 0}header{justify-content:space-between}header span{display:none}.row{align-items:flex-start;flex-wrap:wrap;gap:8px}.row>span{min-width:0;width:100%;text-align:left;margin-left:38px}.row>div{flex-basis:76%}.brand{font-size:17px}h1{font-size:clamp(31px,7.8vw,48px)}#intro>div p{font-size:16px}.bar select{flex:1;min-width:170px}.detail h2{font-size:26px}.row b{font-size:15px}.route{gap:10px}#panel{padding-top:15px}.button,button{font-size:14px}}
+.taxes section{margin:28px 0;padding:4px 0;border-top:1px solid var(--line)}
+.taxes label{display:block;font-size:15px;margin-bottom:10px}
+.taxes input:not([type=checkbox]),.taxes select{display:block;width:100%;margin:4px 0}
+.taxes output{display:block;background:#e3eee8;color:var(--green);padding:20px;line-height:1.6;white-space:pre-line;font-size:clamp(17px,2vw,23px);font-variant-numeric:tabular-nums}
+.taxes small{display:block;margin-top:14px}

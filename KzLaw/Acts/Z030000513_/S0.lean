@@ -55,5 +55,7 @@ noncomputable def «a20-1» : Art := ⟨"Z030000513_", "20-1", .inForce, [("1", 
 noncomputable def «a21» : Art := ⟨"Z030000513_", "21", .inForce, []⟩
 /-- Статья 22. Ответственность за нарушение законодательства Республики Казахстан об обязательном страховании туриста -/
 noncomputable def «a22» : Art := ⟨"Z030000513_", "22", .inForce, []⟩
+/-- Приложение. Приложение -/
+noncomputable def «aannex0» : Art := ⟨"Z030000513_", "annex0", .inForce, []⟩
 
 end KzLaw.Acts.Z030000513_

@@ -8,6 +8,19 @@ namespace KzLaw.Refs.K1400000235.R1
 open KzLaw
 
 noncomputable def r0 : List Ref := [
+  ⟨⟨KzLaw.Acts.K1400000235.«a826-4», "2", some 5⟩, ⟨KzLaw.Acts.K1400000235.«a822», "", none⟩⟩,
+  ⟨⟨KzLaw.Acts.K1400000235.«a826-5», "", none⟩, ⟨KzLaw.Acts.K1400000235.«a741», "", none⟩⟩,
+  ⟨⟨KzLaw.Acts.K1400000235.«a826-5», "", none⟩, ⟨KzLaw.Acts.K1400000235.«a742», "", none⟩⟩,
+  ⟨⟨KzLaw.Acts.K1400000235.«a826-5», "", none⟩, ⟨KzLaw.Acts.K1400000235.«a841», "", none⟩⟩,
+  ⟨⟨KzLaw.Acts.K1400000235.«a826-5», "", none⟩, ⟨KzLaw.Acts.K1400000235.«a842», "", none⟩⟩,
+  ⟨⟨KzLaw.Acts.K1400000235.«a826-5», "", none⟩, ⟨KzLaw.Acts.K1400000235.«a843», "", none⟩⟩,
+  ⟨⟨KzLaw.Acts.K1400000235.«a826-5», "", none⟩, ⟨KzLaw.Acts.K1400000235.«a844», "", none⟩⟩,
+  ⟨⟨KzLaw.Acts.K1400000235.«a826-5», "", none⟩, ⟨KzLaw.Acts.K1400000235.«a845», "", none⟩⟩,
+  ⟨⟨KzLaw.Acts.K1400000235.«a829-1», "2", some 1⟩, ⟨KzLaw.Acts.K1400000235.«a333», "", none⟩⟩,
+  ⟨⟨KzLaw.Acts.K1400000235.«a829-1», "2", some 1⟩, ⟨KzLaw.Acts.K1400000235.«a334», "", none⟩⟩,
+  ⟨⟨KzLaw.Acts.K1400000235.«a829-1», "2", some 1⟩, ⟨KzLaw.Acts.K1400000235.«a571», "", none⟩⟩,
+  ⟨⟨KzLaw.Acts.K1400000235.«a829-1», "2", some 1⟩, ⟨KzLaw.Acts.K1400000235.«a572», "", none⟩⟩,
+  ⟨⟨KzLaw.Acts.K1400000235.«a829-1», "2", some 1⟩, ⟨KzLaw.Acts.K1400000235.«a590», "", none⟩⟩,
   ⟨⟨KzLaw.Acts.K1400000235.«a829-1», "2", some 1⟩, ⟨KzLaw.Acts.K1400000235.«a591», "", none⟩⟩,
   ⟨⟨KzLaw.Acts.K1400000235.«a829-1», "2", some 1⟩, ⟨KzLaw.Acts.K1400000235.«a592», "", none⟩⟩,
   ⟨⟨KzLaw.Acts.K1400000235.«a829-1», "2", some 1⟩, ⟨KzLaw.Acts.K1400000235.«a593», "", none⟩⟩,
@@ -114,7 +127,10 @@ noncomputable def r0 : List Ref := [
   ⟨⟨KzLaw.Acts.K1400000235.«a829-15», "", none⟩, ⟨KzLaw.Acts.K1400000235.«a842», "", none⟩⟩,
   ⟨⟨KzLaw.Acts.K1400000235.«a829-15», "", none⟩, ⟨KzLaw.Acts.K1400000235.«a843», "", none⟩⟩,
   ⟨⟨KzLaw.Acts.K1400000235.«a829-15», "", none⟩, ⟨KzLaw.Acts.K1400000235.«a844», "", none⟩⟩,
-  ⟨⟨KzLaw.Acts.K1400000235.«a829-15», "", none⟩, ⟨KzLaw.Acts.K1400000235.«a845», "", none⟩⟩,
+  ⟨⟨KzLaw.Acts.K1400000235.«a829-15», "", none⟩, ⟨KzLaw.Acts.K1400000235.«a845», "", none⟩⟩]
+theorem r0_ok : r0.all Ref.ok = true := by decide +kernel
+
+noncomputable def r1 : List Ref := [
   ⟨⟨KzLaw.Acts.K1400000235.«a829-16», "4", some 4⟩, ⟨KzLaw.Acts.K1400000235.«a484», "", none⟩⟩,
   ⟨⟨KzLaw.Acts.K1400000235.«a829-16», "4", some 4⟩, ⟨KzLaw.Acts.K1400000235.«a485», "", none⟩⟩,
   ⟨⟨KzLaw.Acts.K1400000235.«a829-17», "", none⟩, ⟨KzLaw.Acts.K1400000235.«a822», "1", some 0⟩⟩,
@@ -127,10 +143,7 @@ noncomputable def r0 : List Ref := [
   ⟨⟨KzLaw.Acts.K1400000235.«a830», "2", some 1⟩, ⟨KzLaw.Acts.K1400000235.«a829-10», "4", some 15⟩⟩,
   ⟨⟨KzLaw.Acts.K1400000235.«a831», "2", some 1⟩, ⟨KzLaw.Acts.K1400000235.«a830», "2", some 1⟩⟩,
   ⟨⟨KzLaw.Acts.K1400000235.«a832», "1", some 0⟩, ⟨KzLaw.Acts.K1400000235.«a744», "", none⟩⟩,
-  ⟨⟨KzLaw.Acts.K1400000235.«a832», "1", some 0⟩, ⟨KzLaw.Acts.K1400000235.«a745», "", none⟩⟩]
-theorem r0_ok : r0.all Ref.ok = true := by decide +kernel
-
-noncomputable def r1 : List Ref := [
+  ⟨⟨KzLaw.Acts.K1400000235.«a832», "1", some 0⟩, ⟨KzLaw.Acts.K1400000235.«a745», "", none⟩⟩,
   ⟨⟨KzLaw.Acts.K1400000235.«a832», "1", some 0⟩, ⟨KzLaw.Acts.K1400000235.«a746», "", none⟩⟩,
   ⟨⟨KzLaw.Acts.K1400000235.«a832», "1", some 0⟩, ⟨KzLaw.Acts.K1400000235.«a747», "", none⟩⟩,
   ⟨⟨KzLaw.Acts.K1400000235.«a832», "1", some 0⟩, ⟨KzLaw.Acts.K1400000235.«a748», "", none⟩⟩,

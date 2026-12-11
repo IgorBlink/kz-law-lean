@@ -37,5 +37,11 @@ noncomputable def «a14-1» : Art := ⟨"Z060000157_", "14-1", .inForce, []⟩
 noncomputable def «a15» : Art := ⟨"Z060000157_", "15", .inForce, []⟩
 /-- Статья 16. Порядок введения в действие и прекращение действия настоящего Закона -/
 noncomputable def «a16» : Art := ⟨"Z060000157_", "16", .inForce, []⟩
+/-- Приложение. Приложение 1 -/
+noncomputable def «aannex1» : Art := ⟨"Z060000157_", "annex1", .inForce, []⟩
+/-- Приложение. Приложение 2 -/
+noncomputable def «aannex2» : Art := ⟨"Z060000157_", "annex2", .inForce, []⟩
+/-- Приложение. Приложение 3 -/
+noncomputable def «aannex3» : Art := ⟨"Z060000157_", "annex3", .inForce, []⟩
 
 end KzLaw.Acts.Z060000157_

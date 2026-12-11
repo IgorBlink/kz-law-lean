@@ -6,7 +6,7 @@ https://data.commoncrawl.org/crawl-data/CC-MAIN-2026-34/segments/1786091385258.3
 namespace KzLaw.Acts.Z070000258_
 open KzLaw
 
-noncomputable def act : Act := ⟨"Z070000258_", .inForce, [KzLaw.Acts.Z070000258_.«a1», KzLaw.Acts.Z070000258_.«a2», KzLaw.Acts.Z070000258_.«a3», KzLaw.Acts.Z070000258_.«a4», KzLaw.Acts.Z070000258_.«a5», KzLaw.Acts.Z070000258_.«a6», KzLaw.Acts.Z070000258_.«a7», KzLaw.Acts.Z070000258_.«a8», KzLaw.Acts.Z070000258_.«a9», KzLaw.Acts.Z070000258_.«a10», KzLaw.Acts.Z070000258_.«a11», KzLaw.Acts.Z070000258_.«a12», KzLaw.Acts.Z070000258_.«a13», KzLaw.Acts.Z070000258_.«a14», KzLaw.Acts.Z070000258_.«a15», KzLaw.Acts.Z070000258_.«a16»]⟩
+noncomputable def act : Act := ⟨"Z070000258_", .inForce, [KzLaw.Acts.Z070000258_.«a1», KzLaw.Acts.Z070000258_.«a2», KzLaw.Acts.Z070000258_.«a3», KzLaw.Acts.Z070000258_.«a4», KzLaw.Acts.Z070000258_.«a5», KzLaw.Acts.Z070000258_.«a6», KzLaw.Acts.Z070000258_.«a7», KzLaw.Acts.Z070000258_.«a8», KzLaw.Acts.Z070000258_.«a9», KzLaw.Acts.Z070000258_.«a10», KzLaw.Acts.Z070000258_.«a11», KzLaw.Acts.Z070000258_.«a12», KzLaw.Acts.Z070000258_.«a13», KzLaw.Acts.Z070000258_.«a14», KzLaw.Acts.Z070000258_.«a15», KzLaw.Acts.Z070000258_.«a16», KzLaw.Acts.Z070000258_.«aannex1», KzLaw.Acts.Z070000258_.«aannex2», KzLaw.Acts.Z070000258_.«aannex3»]⟩
 
 /-- Every article of the act belongs to it. -/
 theorem own : act.own = true := by decide +kernel

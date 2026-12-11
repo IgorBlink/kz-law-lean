@@ -308,8 +308,8 @@ noncomputable def r2 : List Ref := [
   ⟨⟨KzLaw.Acts.K1400000226.«a218-1», "4", some 6⟩, ⟨KzLaw.Acts.K1400000226.«a218-1», "1", some 0⟩⟩,
   ⟨⟨KzLaw.Acts.K1400000226.«a218-1», "4", some 6⟩, ⟨KzLaw.Acts.K1400000226.«a218-1», "2", some 1⟩⟩,
   ⟨⟨KzLaw.Acts.K1400000226.«a218-1», "4", some 6⟩, ⟨KzLaw.Acts.K1400000226.«a218-1», "3", some 2⟩⟩,
-  ⟨⟨KzLaw.Acts.K1400000226.«a218-1», "", none⟩, ⟨KzLaw.Acts.K1400000226.«a218-1», "3", some 2⟩⟩,
-  ⟨⟨KzLaw.Acts.K1400000226.«a218-1», "", none⟩, ⟨KzLaw.Acts.K1400000226.«a218-1», "4", some 6⟩⟩,
+  ⟨⟨KzLaw.Acts.K1400000226.«a218-1», "n/1", some 10⟩, ⟨KzLaw.Acts.K1400000226.«a218-1», "3", some 2⟩⟩,
+  ⟨⟨KzLaw.Acts.K1400000226.«a218-1», "n/1", some 10⟩, ⟨KzLaw.Acts.K1400000226.«a218-1», "4", some 6⟩⟩,
   ⟨⟨KzLaw.Acts.K1400000226.«a221», "3", some 2⟩, ⟨KzLaw.Acts.K1400000226.«a221», "1", some 0⟩⟩,
   ⟨⟨KzLaw.Acts.K1400000226.«a221», "3", some 2⟩, ⟨KzLaw.Acts.K1400000226.«a221», "2", some 1⟩⟩,
   ⟨⟨KzLaw.Acts.K1400000226.«a221», "", none⟩, ⟨KzLaw.Acts.K1400000226.«a221», "1", some 0⟩⟩,
@@ -350,8 +350,8 @@ noncomputable def r2 : List Ref := [
   ⟨⟨KzLaw.Acts.K1400000226.«a253», "5", some 4⟩, ⟨KzLaw.Acts.K1400000226.«a253», "4", some 3⟩⟩,
   ⟨⟨KzLaw.Acts.K1400000226.«a253», "6", some 9⟩, ⟨KzLaw.Acts.K1400000226.«a253», "4", some 3⟩⟩,
   ⟨⟨KzLaw.Acts.K1400000226.«a253», "6", some 9⟩, ⟨KzLaw.Acts.K1400000226.«a253», "5", some 4⟩⟩,
-  ⟨⟨KzLaw.Acts.K1400000226.«a253», "", none⟩, ⟨KzLaw.Acts.K1400000226.«a253», "1", some 0⟩⟩,
-  ⟨⟨KzLaw.Acts.K1400000226.«a253», "", none⟩, ⟨KzLaw.Acts.K1400000226.«a253», "2", some 1⟩⟩,
+  ⟨⟨KzLaw.Acts.K1400000226.«a253», "n/1", some 10⟩, ⟨KzLaw.Acts.K1400000226.«a253», "1", some 0⟩⟩,
+  ⟨⟨KzLaw.Acts.K1400000226.«a253», "n/1", some 10⟩, ⟨KzLaw.Acts.K1400000226.«a253», "2", some 1⟩⟩,
   ⟨⟨KzLaw.Acts.K1400000226.«a255», "3", some 4⟩, ⟨KzLaw.Acts.K1400000226.«a255», "1", some 0⟩⟩,
   ⟨⟨KzLaw.Acts.K1400000226.«a255», "3", some 4⟩, ⟨KzLaw.Acts.K1400000226.«a255», "2", some 1⟩⟩,
   ⟨⟨KzLaw.Acts.K1400000226.«a257», "3", some 2⟩, ⟨KzLaw.Acts.K1400000226.«a257», "1", some 0⟩⟩,
@@ -572,7 +572,8 @@ noncomputable def r4 : List Ref := [
   ⟨⟨KzLaw.Acts.K1400000226.«a367», "4", some 6⟩, ⟨KzLaw.Acts.K1400000226.«a367», "1", some 0⟩⟩,
   ⟨⟨KzLaw.Acts.K1400000226.«a367», "4", some 6⟩, ⟨KzLaw.Acts.K1400000226.«a367», "2", some 1⟩⟩,
   ⟨⟨KzLaw.Acts.K1400000226.«a367», "4", some 6⟩, ⟨KzLaw.Acts.K1400000226.«a367», "3", some 2⟩⟩,
-  ⟨⟨KzLaw.Acts.K1400000226.«a367», "", none⟩, ⟨KzLaw.Acts.K1400000226.«a366», "1", some 0⟩⟩,
+  ⟨⟨KzLaw.Acts.K1400000226.«a367», "n/1", some 7⟩, ⟨KzLaw.Acts.K1400000226.«a366», "1", some 0⟩⟩,
+  ⟨⟨KzLaw.Acts.K1400000226.«a367», "n/2", some 8⟩, ⟨KzLaw.Acts.K1400000226.«a366», "1", some 0⟩⟩,
   ⟨⟨KzLaw.Acts.K1400000226.«a369», "3", some 3⟩, ⟨KzLaw.Acts.K1400000226.«a369», "1", some 0⟩⟩,
   ⟨⟨KzLaw.Acts.K1400000226.«a369», "4", some 4⟩, ⟨KzLaw.Acts.K1400000226.«a369», "1", some 0⟩⟩,
   ⟨⟨KzLaw.Acts.K1400000226.«a370-2», "2", some 1⟩, ⟨KzLaw.Acts.K1400000226.«a370-2», "1", some 0⟩⟩,
@@ -617,11 +618,11 @@ noncomputable def r4 : List Ref := [
   ⟨⟨KzLaw.Acts.K1400000226.«a416», "5", some 4⟩, ⟨KzLaw.Acts.K1400000226.«a416», "1", some 0⟩⟩,
   ⟨⟨KzLaw.Acts.K1400000226.«a416», "5", some 4⟩, ⟨KzLaw.Acts.K1400000226.«a416», "2", some 1⟩⟩,
   ⟨⟨KzLaw.Acts.K1400000226.«a416», "5", some 4⟩, ⟨KzLaw.Acts.K1400000226.«a416», "3", some 2⟩⟩,
-  ⟨⟨KzLaw.Acts.K1400000226.«a416», "5", some 4⟩, ⟨KzLaw.Acts.K1400000226.«a416», "4", some 3⟩⟩,
-  ⟨⟨KzLaw.Acts.K1400000226.«a419», "3", some 2⟩, ⟨KzLaw.Acts.K1400000226.«a419», "2", some 1⟩⟩]
+  ⟨⟨KzLaw.Acts.K1400000226.«a416», "5", some 4⟩, ⟨KzLaw.Acts.K1400000226.«a416», "4", some 3⟩⟩]
 theorem r4_ok : r4.all Ref.ok = true := by decide +kernel
 
 noncomputable def r5 : List Ref := [
+  ⟨⟨KzLaw.Acts.K1400000226.«a419», "3", some 2⟩, ⟨KzLaw.Acts.K1400000226.«a419», "2", some 1⟩⟩,
   ⟨⟨KzLaw.Acts.K1400000226.«a419», "4", some 3⟩, ⟨KzLaw.Acts.K1400000226.«a419», "2", some 1⟩⟩,
   ⟨⟨KzLaw.Acts.K1400000226.«a419», "4", some 3⟩, ⟨KzLaw.Acts.K1400000226.«a419», "3", some 2⟩⟩,
   ⟨⟨KzLaw.Acts.K1400000226.«a422», "3", some 2⟩, ⟨KzLaw.Acts.K1400000226.«a422», "2", some 1⟩⟩,

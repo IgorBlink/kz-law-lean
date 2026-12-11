@@ -7,3 +7,5 @@ import KzLaw.Labour
 import KzLaw.Fragments
 import KzLaw.Checks
 import KzLaw.Instruments
+import KzLaw.Tables
+import KzLaw.Insurance

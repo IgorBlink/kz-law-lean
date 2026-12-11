@@ -6,7 +6,7 @@ https://data.commoncrawl.org/crawl-data/CC-MAIN-2025-26/segments/1749709481673.3
 namespace KzLaw.Acts.Z1900000275
 open KzLaw
 
-noncomputable def act : Act := ⟨"Z1900000275", .inForce, [KzLaw.Acts.Z1900000275.«a1», KzLaw.Acts.Z1900000275.«a2», KzLaw.Acts.Z1900000275.«a3», KzLaw.Acts.Z1900000275.«a4»]⟩
+noncomputable def act : Act := ⟨"Z1900000275", .inForce, [KzLaw.Acts.Z1900000275.«a1», KzLaw.Acts.Z1900000275.«a2», KzLaw.Acts.Z1900000275.«a3», KzLaw.Acts.Z1900000275.«a4», KzLaw.Acts.Z1900000275.«aannex1», KzLaw.Acts.Z1900000275.«aannex2», KzLaw.Acts.Z1900000275.«aannex3»]⟩
 
 /-- Every article of the act belongs to it. -/
 theorem own : act.own = true := by decide +kernel

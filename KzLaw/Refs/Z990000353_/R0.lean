@@ -29,6 +29,7 @@ noncomputable def r0 : List Ref := [
   ⟨⟨KzLaw.Acts.Z990000353_.«a44», "2/5", some 14⟩, ⟨KzLaw.Acts.Z990000353_.«a44», "1/4", some 4⟩⟩,
   ⟨⟨KzLaw.Acts.Z990000353_.«a44», "2/6", some 15⟩, ⟨KzLaw.Acts.Z990000353_.«a44», "1/2", some 2⟩⟩,
   ⟨⟨KzLaw.Acts.Z990000353_.«a44», "2/6", some 15⟩, ⟨KzLaw.Acts.Z990000353_.«a44», "1/4", some 4⟩⟩,
+  ⟨⟨KzLaw.Acts.Z990000353_.«a44», "2/7", some 16⟩, ⟨KzLaw.Acts.Z990000353_.«a44», "1", some 0⟩⟩,
   ⟨⟨KzLaw.Acts.Z990000353_.«a46», "2", some 1⟩, ⟨KzLaw.Acts.Z990000353_.«a17», "", none⟩⟩,
   ⟨⟨KzLaw.Acts.Z990000353_.«a46», "3", some 5⟩, ⟨KzLaw.Acts.Z990000353_.«a46», "2", some 1⟩⟩,
   ⟨⟨KzLaw.Acts.Z990000353_.«a46-3», "2", some 1⟩, ⟨KzLaw.Acts.Z990000353_.«a46-3», "1", some 0⟩⟩,

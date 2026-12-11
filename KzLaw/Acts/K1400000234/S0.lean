@@ -358,6 +358,8 @@ noncomputable def «a175» : Art := ⟨"K1400000234", "175", .inForce, [("1", .i
 /-- Статья 176. Ответственность лица, осужденного условно -/
 noncomputable def «a176» : Art := ⟨"K1400000234", "176", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/2-1", .inForce), ("1/3", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce)]⟩
 /-- Статья 177. Порядок введения в действие настоящего Кодекса -/
-noncomputable def «a177» : Art := ⟨"K1400000234", "177", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("2/4", .inForce), ("2/5", .inForce), ("2/6", .inForce), ("2/7", .inForce), ("2/8", .inForce), ("2/9", .inForce), ("2/10", .inForce)]⟩
+noncomputable def «a177» : Art := ⟨"K1400000234", "177", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce)]⟩
+/-- Приложение. Приложение -/
+noncomputable def «aannex0» : Art := ⟨"K1400000234", "annex0", .inForce, [("0/1", .inForce), ("0/2", .inForce), ("0/3", .inForce), ("0/4", .inForce), ("0/5", .inForce), ("0/6", .inForce), ("0/7", .inForce), ("0/8", .inForce), ("0/9", .inForce), ("0/10", .inForce)]⟩
 
 end KzLaw.Acts.K1400000234

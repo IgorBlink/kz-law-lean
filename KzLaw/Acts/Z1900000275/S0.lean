@@ -11,5 +11,11 @@ noncomputable def «a2» : Art := ⟨"Z1900000275", "2", .inForce, [("1", .inFor
 noncomputable def «a3» : Art := ⟨"Z1900000275", "3", .inForce, []⟩
 /-- Статья 4. Порядок введения в действие настоящего Закона -/
 noncomputable def «a4» : Art := ⟨"Z1900000275", "4", .inForce, []⟩
+/-- Приложение. Приложение 1 -/
+noncomputable def «aannex1» : Art := ⟨"Z1900000275", "annex1", .inForce, []⟩
+/-- Приложение. Приложение 2 -/
+noncomputable def «aannex2» : Art := ⟨"Z1900000275", "annex2", .inForce, []⟩
+/-- Приложение. Приложение 3 -/
+noncomputable def «aannex3» : Art := ⟨"Z1900000275", "annex3", .inForce, []⟩
 
 end KzLaw.Acts.Z1900000275
