@@ -1,5 +1,8 @@
 name = "KzLaw"
-defaultTargets = ["KzLaw"]
+defaultTargets = ["KzLaw", "Logic"]
 
 [[lean_lib]]
 name = "KzLaw"
+
+[[lean_lib]]
+name = "Logic"

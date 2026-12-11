@@ -1,0 +1,15 @@
+{
+ "act": "K1500000414",
+ "questions": 268,
+ "rules": 554,
+ "articles_cited": 166,
+ "articles_skipped": 58,
+ "by_status": {
+  "consistent": 253,
+  "ordered-by-text": 1,
+  "special": 7,
+  "gap": 2,
+  "contradiction": 2,
+  "dead": 3
+ }
+}
