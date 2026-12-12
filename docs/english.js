@@ -41,6 +41,8 @@ const entries=(items,describe)=>items.map((item,i)=>{
 });
 function home(){
  const cards=[
+ ['reporting','Tax Code · Article 55','One reporting rule, two thresholds','Compare the 2026 bank reporting criteria and see why the same commencement rule is numbered 4 in Russian and 3 in Kazakh.'],
+ ['parents','4,650 lists · 274 acts','What happens after an exception?','A heading inside one item interrupted 28 lists. Follow the restored numbering and test which conditions apply.'],
  ['plates','Tax Code · Article 667','What makes 777 so expensive?','Try any three digits. The same 118 numbers appear on two exclusion lists, and matching letters add exactly 57 index units to every listed price.'],
  ['indices/2022','Monthly calculation index · 2005–2026','One month, two index values','Compare the two April 2022 rates, then try a threshold from 90 acts.'],
  ['zones','Semipalatinsk · Articles 12 and 13','Which year sets the amount?','Compare whole years of residence with the index on the day of payment.'],
@@ -132,6 +134,8 @@ const bankRows=new Map(E.priority.bank.map(([n,p,i,k])=>[n+'/'+i,k]));
 const mcLinks=new Map();
 E.mci.forEach(r=>{const key=[r.act,r.article,r.index].join(':');if(!mcLinks.has(key))mcLinks.set(key,r.id)});
 function priorNote(a,n,i){
+ const parentId=parMap.get([a,n,i].join(':'));
+ if(parentId!==undefined)return '<p>'+local('bound/'+parentId,'Check the entire numbered list')+'</p>';
  if(a==='K2500000214'&&n==='667'&&[38,45].includes(+i))return '<p>'+local('plates','Compare the car registration fees')+'</p>';
  if(a==='Z920003600_'&&['12','13'].includes(n))return '<p>'+local('zones','Check the residence schedule')+'</p>';
  const id=mcLinks.get([a,n,i].join(':'));
@@ -1503,11 +1507,101 @@ function zones(){
  });
 }
 
+const parModes={every:'All applicable items',someOf:'At least one',one:'Exactly one',noneOf:'Prohibited acts',witness:'Listed basis',exceptionAt:'Exception or negative rule'};
+const parHead=g=>({lists:R.ruleGroups,relations:R.relations,scope_lists:E.scopeLists,filings:E.filings})[g.source][g.group];
+const parMap=new Map();
+E.parents.forEach(p=>{
+ parMap.set([p.act,p.article,p.index].join(':'),p.id);
+ for(const [,i,,live] of p.slots)if(live)parMap.set([p.act,p.article,i].join(':'),p.id);
+});
+function parentList(){
+ const top=head('274 acts · 4,650 numbered paragraphs','How do the items fit together?',
+  'Choose a numbered list, then test its conditions. Excluded items have no input. An internal heading can introduce exceptions and the numbered list can resume afterwards.')+
+  '<p>'+local('bound/1360','Bank duties · 25 items')+' · '+local('bound/1154','Social Code · one exclusion')+' · '+local('reporting','Compare the bank reporting criteria')+'</p>';
+ list(top,entries(E.parents,p=>[[p.act,title(p.act),p.article,p.parent,p.kind,parHead(p).lead].join(' '),
+    p.mode,+p.live>+p.prior?'repaired':'',+p.excluded?'removed':'']),
+  ({item:p})=>row('bound/'+p.id,place(p.article,p.parent),title(p.act),parModes[p.mode]+' · '+p.live+' active · '+p.excluded+' excluded',
+     +p.live>+p.prior?'Restored '+(p.live-p.prior):'Test'), 'Act, article, rule or original lead',{repaired:'28 interrupted lists',removed:'Contains exclusions',...parModes});
+}
+const parAnswers={O:'No applicable items',D:'Disputed evidence',Y:'List test met',N:'List test failed',F:'Listed basis found',M:'No listed match',X:'Negative or exception item matched',B:'Prohibited act reported','?':'Evidence incomplete'};
+function parVerdict(mode,xs){
+ const present=xs.filter(x=>x==='p').length,u=xs.includes('u');
+ if(xs.includes('d'))return 'D';
+ if(xs.every(x=>x==='e'))return 'O';
+ if(mode==='every')return xs.includes('a')?'N':u?'?':'Y';
+ if(mode==='one'&&present>1)return 'N';
+ if(mode==='one'&&u)return '?';
+ if(present)return ({witness:'F',exceptionAt:'X',noneOf:'B'})[mode]||'Y';
+ if(u)return '?';
+ return ({witness:'M',exceptionAt:'M',noneOf:'Y'})[mode]||'N';
+}
+function bound(id){
+ const p=at(E.parents,id);if(!p)return parentList();
+ const g=parHead(p),isBank=id==='1360',base=['lists','relations'].includes(p.source);
+ const old=new Map(g.items.map(x=>[+x[base?4:1],x[3]]));
+ const active=p.slots.filter(x=>x[3]);
+ const labels=p.mode==='every'?['Satisfied','Missing']:p.mode==='noneOf'?['Act occurred','Did not occur']:p.mode==='one'?['Selected','Not selected']:['Matches','Does not match'];
+ const options={u:'Unknown',p:labels[0],a:labels[1],e:'Does not apply',d:'Disputed'};
+ main.innerHTML=local('parents','← All numbered lists')+head(place(p.article,p.parent)+' · '+title(p.act),parModes[p.mode],
+  p.live+' active items and '+p.excluded+' excluded. '+(p.mode==='witness'?'A match identifies a listed basis. Other grounds may exist.':'Test the selected list in isolation.'))+
+  (+p.live>+p.prior?'<p class="callout">The earlier parser stopped after '+p.prior+' of '+p.live+' active items. The restored list keeps the intervening text with its source positions.</p>':'')+
+  (isBank?'<p>Notice exceptions under item 1 leave the reporting test in item 24 open. '+local('reporting','Compare two editions →')+'</p>':'')+
+  '<details><summary>Read the introductory clause</summary><blockquote lang="ru">'+h(g.lead)+'</blockquote></details>'+
+  '<div class="line">'+field('parScope','Edition, purpose, conditions and context',{no:'Unconfirmed',yes:'Assume confirmed'},'no')+
+  '<label>Set all active items<select id="parAll"><option value="">Choose a preset</option>'+Object.entries(options).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select></label></div>'+
+  '<output id="parOut" class="callout" aria-live="polite"></output>'+
+  '<p class="note">Each input covers a whole subpoint. Check the linked source for any additional conditions. This test alone cannot establish a right or a legal violation.</p>'+
+  p.slots.map(([q,i,line,live,t])=>{
+   const text=t||old.get(i)||'';
+   const tag=isBank&&q==='2/24'?' · Reporting criterion':isBank&&q==='2/1'?' · Account notice':'';
+   return '<div class="line"><div><b>'+h(q+tag)+'</b><details><summary>Source wording</summary><p lang="ru">'+h(text).replaceAll('\n','<br>')+'</p>'+file(p.file+'#L'+line,'Line '+line)+'</details></div>'+
+       (live?field('parItem'+i,'Evidence for '+q,options,'u'):'<p class="note">Excluded in this snapshot</p>')+'</div>';
+  }).join('')+
+  '<p>'+file(p.file+'#L'+p.line+'-L'+p.endLine,'Full source range')+' · '+official(p.act)+' · '+official(p.act,'Kazakh version','kaz')+
+  ' · <code>ParentData.'+h(p.module)+' · '+h(p.offset)+'</code></p>';
+ const update=()=>{
+   const xs=active.map(x=>$('#parItem'+x[1]).value);
+   $('#parOut').textContent=$('#parScope').value!=='yes'?'Confirm scope before running the test.':
+     parAnswers[parVerdict(p.mode,xs)]+' · '+xs.filter(v=>v==='u').length+' unknown · '+xs.filter(v=>v==='e').length+' outside scope';
+ };
+ $('#parAll').onchange=()=>{
+   if(!$('#parAll').value)return;
+   for(const x of active)$('#parItem'+x[1]).value=$('#parAll').value;
+   $('#parAll').value='';update();
+ };
+ main.querySelectorAll('select').forEach(s=>s.addEventListener('change',update));update();
+}
+function reporting(){
+ const order='V2500037396',change='V2600040244';
+ main.innerHTML=local('home','← Findings')+head('Tax Code · Article 55(2)(24)','One reporting rule, two thresholds',
+    'For one hypothetical recipient, compare three consecutive calendar months in 2026. Use the number of distinct senders each month and the total received across qualifying personal accounts.')+
+  '<div class="line mcLine">'+mcInput('pa1','Month 1 · senders','100')+mcInput('pa2','Month 2 · senders','100')+
+  mcInput('pa3','Month 3 · senders','100')+mcInput('paT','Three-month total in ₸','1200000',18)+'</div>'+
+  '<output id="parBank" aria-live="polite"></output>'+
+  '<p>Both editions require 100 or more different senders in each month. Several transfers from one sender in a month still count once. The total must strictly exceed the threshold. Equality fails the amount test.</p>'+
+  '<h2>Why two numbers?</h2><p>The original amount was 12 minimum monthly wages. The amendment uses 360 monthly calculation indices. Both use January 1 values for the relevant year. In 2026 the difference is ₸537,000.</p>'+
+  table(['2026 edition','Formula','Strict threshold'],[['Original','12 × ₸85,000','₸1,020,000'],['Amended','360 × ₸4,325','₸1,557,000']])+
+  '<h2>One start date, two clause numbers</h2><p>The Russian text of Order 718 labels the commencement provision 4. The Kazakh version labels it 3. Both specify ten full calendar days after first official publication. Counting from October 30 gives November 10, 2026.</p>'+
+  '<p>'+sourceAt(change,'rus','z22','Russian clause 4')+' · '+sourceAt(change,'kaz','z23','Kazakh clause 3')+' · '+
+  link('https://old.adilet.zan.kz/rus/docs/'+change+'/info','Publication record')+'</p>'+
+  '<p>This comparison leaves the treatment of periods spanning the amendment open. Meeting the numerical criteria alone cannot establish business income, tax due or a violation. No personal data are needed.</p>'+
+  '<p>'+link('https://old.adilet.zan.kz/rus/archive/docs/'+order+'/12.11.2025#z242','Original criterion')+' · '+sourceAt(order,'rus','z242','Amended criterion')+' · '+
+  sourceAt(order,'kaz','z363','Kazakh criterion')+' · '+local('bound/1360','All 25 numbered bank duties')+'</p>';
+ mcListen(()=>{
+    const vals=['pa1','pa2','pa3','paT'].map(k=>$('#'+k).value),out=$('#parBank');
+    if(!vals.every(x=>/^\d+$/.test(x))){out.textContent='Enter nonnegative whole numbers for all four inputs.';return}
+    const amount=BigInt(vals[3]),low=vals.slice(0,3).findIndex(x=>+x<100);
+    const box=(title,n)=>ageBox(title,low<0&&amount>n?'Criteria met':'Criteria missed',
+       low>=0?'Month '+(low+1)+' has fewer than 100 senders.':amount===n?'Exactly at the threshold.':(amount>n?'Above ':'Below ')+mcCost(n)+'.');
+    out.innerHTML='<div class="pair">'+box('Original · 12 wages',1020000n)+box('Amended · 360 MCI',1557000n)+'</div>';
+ });
+}
+
 function render(){
  main.oninput=null;
  const [k,a,b,c]=(location.hash.slice(1)||'home').split('/');
- const route={home,indices,plates,mci,mcis:mciIndex,zones,spending,transfers,identity,filings,filing,priority,bank,housing,revision,ages,age,scientist,pensions,duplicates,duplicate,affiliates,vat,scopes:scopeIndex,scope,care,restrictions,restriction,percent,percentage,percentages,ombudsman,ends,openings,amnesty,tax,excise,oil,profit,votes,ballot,commission,deal,company,coverage,act,refs,ref:reference,calendar,labour,lab,budgets,budget,years:()=>fiscal('years'),sums:()=>fiscal('sums'),skips:()=>fiscal('skips'),publications,pub:imprint,browse,entry,catalogue,source,method,land,debt,teachers};
- const current=({indices:'budgets',plates:'tax',mci:'coverage',mcis:'coverage',zones:'home',spending:'budgets',transfers:'budgets',identity:'home',filing:'browse',filings:'browse',priority:'home',bank:'coverage',housing:'refs',revision:'refs',ages:'coverage',age:'coverage',scientist:'home',pensions:'home',affiliates:'home',duplicates:'refs',duplicate:'refs',vat:'tax',scope:'browse',scopes:'browse',care:'home',restrictions:'browse',restriction:'browse',percent:'home',percentage:'coverage',percentages:'coverage',ombudsman:'home',ends:'coverage',openings:'coverage',amnesty:'coverage',excise:'tax',oil:'tax',profit:'tax',commission:'votes',company:'votes',deal:'votes',ballot:'votes',act:'coverage',ref:'refs',lab:'labour',budget:'budgets',years:'budgets',sums:'budgets',skips:'budgets',pub:'publications',entry:'browse',source:'catalogue',land:'home',debt:'home',teachers:'home'})[k]||k;
+ const route={home,parents:parentList,bound,reporting,indices,plates,mci,mcis:mciIndex,zones,spending,transfers,identity,filings,filing,priority,bank,housing,revision,ages,age,scientist,pensions,duplicates,duplicate,affiliates,vat,scopes:scopeIndex,scope,care,restrictions,restriction,percent,percentage,percentages,ombudsman,ends,openings,amnesty,tax,excise,oil,profit,votes,ballot,commission,deal,company,coverage,act,refs,ref:reference,calendar,labour,lab,budgets,budget,years:()=>fiscal('years'),sums:()=>fiscal('sums'),skips:()=>fiscal('skips'),publications,pub:imprint,browse,entry,catalogue,source,method,land,debt,teachers};
+ const current=({reporting:'home',parents:'browse',bound:'browse',indices:'budgets',plates:'tax',mci:'coverage',mcis:'coverage',zones:'home',spending:'budgets',transfers:'budgets',identity:'home',filing:'browse',filings:'browse',priority:'home',bank:'coverage',housing:'refs',revision:'refs',ages:'coverage',age:'coverage',scientist:'home',pensions:'home',affiliates:'home',duplicates:'refs',duplicate:'refs',vat:'tax',scope:'browse',scopes:'browse',care:'home',restrictions:'browse',restriction:'browse',percent:'home',percentage:'coverage',percentages:'coverage',ombudsman:'home',ends:'coverage',openings:'coverage',amnesty:'coverage',excise:'tax',oil:'tax',profit:'tax',commission:'votes',company:'votes',deal:'votes',ballot:'votes',act:'coverage',ref:'refs',lab:'labour',budget:'budgets',years:'budgets',sums:'budgets',skips:'budgets',pub:'publications',entry:'browse',source:'catalogue',land:'home',debt:'home',teachers:'home'})[k]||k;
  $('nav').innerHTML=Object.entries(nav).map(([id,text])=>`<a href="#${id}" ${current===id?'aria-current="page"':''}>${text}</a>`).join('');
  (has(route,k)?route[k]:home)(a,b,c);
  window.scrollTo(0,0);$('nav [aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest'});

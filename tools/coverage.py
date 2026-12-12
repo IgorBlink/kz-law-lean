@@ -169,6 +169,14 @@ def main():
     checks.update(('K2500000214','667',p) for p in ('3','3/7'))
     with open('results/mci.csv') as f:
         mci={(r['act'],r['article'],int(r['index'])) for r in csv.DictReader(f)}
+    # The parent-level direction and the newly recovered items are separate
+    # from earlier individual tests. Preserve every earlier automatic label.
+    checks.update(('K2500000214','55',p) for p in ('2','2/1','2/24'))
+    parent_groups=set()
+    for name in ('parents','parent_items'):
+        with open('results/'+name+'.csv') as f:
+            parent_groups.update((r['act'],r['article'],int(r['index'])) for r in csv.DictReader(f)
+                                 if name=='parents' or r['added']=='1')
     ballots=set()
     for name in ['ballot_rules','meeting_sites']:
         with open('results/'+name+'.csv') as f:
@@ -227,6 +235,7 @@ def main():
                     elif position in ages:scope='age'
                     elif position in filings:scope='list-rule'
                     elif position in mci:scope='fragment'
+                    elif position in parent_groups:scope='list-rule'
                     else:scope='unmodelled'
                     exact=live and counts[p]<=1
                     add([a,n,p,idx,'live' if live else 'excluded',scope,

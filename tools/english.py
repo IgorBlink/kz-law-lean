@@ -114,7 +114,14 @@ def main():
             transfer['tables'].setdefault(r['annex']+'/'+r['section'],{})[r['region']]=[
                 int(r[k]) if r[k] else None for k in ('2026','2027','2028')]+[int(r['line'])]
     mci=[{k:v for k,v in r.items() if k not in ('sha256','mirror','mirrorLine','shard')} for r in table('mci')]
-    raw=dict(mci=mci,mciStats=load('mci'),mciRates=[r for r in table('mci_rates') if r['language']=='ru'],
+    parents=[{k:r[k] for k in ('id','act','article','parent','index','source','group','kind','mode','live','excluded',
+                               'prior','file','line','endLine','context','module','offset')} for r in table('parents')]
+    extra={(r['id'],r['index']):r['body'] for r in table('parent_context')}
+    for p in parents:p['slots']=[]
+    for r in table('parent_items'):
+        g=parents[int(r['id'])]
+        g['slots'].append([r['path'],int(r['index']),int(r['line']),int(r['live']),extra.get((r['id'],r['index']),'')])
+    raw=dict(parents=parents,parentStats=load('parents'),mci=mci,mciStats=load('mci'),mciRates=[r for r in table('mci_rates') if r['language']=='ru'],
              carFees=[r for r in table('plate_fees') if r['language']=='ru'],
              zoneRates={r['row']:r for r in table('zone_rates') if r['language']=='ru'},
              mciSources=table('mci_sources'),transfer=transfer,filings=filings,profiles=profiles,filingStats=load('filings'),priority=priority,citationReview=review,ages=table('ages'),ageStats=load('ages'),ageEdits=table('scientist_edits'),

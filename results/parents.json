@@ -1,0 +1,26 @@
+{
+ "acts": 274,
+ "added": 148,
+ "batches": 149,
+ "context": 2455,
+ "deferred": 317,
+ "excluded": 1044,
+ "live": 27385,
+ "modes": {
+  "every": 930,
+  "exceptionAt": 175,
+  "noneOf": 140,
+  "one": 47,
+  "someOf": 129,
+  "witness": 3229
+ },
+ "numbered": 4967,
+ "parents": 4650,
+ "recovered": 28,
+ "sources": {
+  "filings": 95,
+  "lists": 1882,
+  "relations": 2425,
+  "scope_lists": 248
+ }
+}
