@@ -57514,7 +57514,7 @@ K2500000214,537,3,2,live,dependency,0,0,0
 K2500000214,537,4,3,live,unmodelled,0,0,0
 K2500000214,537,5,4,live,dependency,0,0,0
 K2500000214,537,6,5,live,dependency,0,0,0
-K2500000214,537,6/1,6,live,unmodelled,0,0,0
+K2500000214,537,6/1,6,live,manual-partial,0,0,0
 K2500000214,537,n/2,7,live,unmodelled,0,0,0
 K2500000214,538,,-1,live,unmodelled,0,0,0
 K2500000214,538,1,0,live,dependency,0,0,0
@@ -59547,8 +59547,8 @@ K2500000214,777,2,1,live,unmodelled,0,0,0
 K2500000214,777,3,2,live,gate,0,0,1
 K2500000214,778,,-1,live,unmodelled,0,0,0
 K2500000214,778,1,0,live,dependency,0,0,0
-K2500000214,778,1/1,1,live,unmodelled,0,0,0
-K2500000214,778,1/2,2,live,unmodelled,0,0,0
+K2500000214,778,1/1,1,live,manual-partial,0,0,0
+K2500000214,778,1/2,2,live,manual-partial,0,0,0
 K2500000214,778,2,3,live,dependency,0,0,0
 K2500000214,779,,-1,live,unmodelled,0,0,0
 K2500000214,780,,-1,live,unmodelled,0,0,0
@@ -59651,7 +59651,7 @@ K2500000214,799,2,1,live,unmodelled,0,0,0
 K2500000214,799,2/1,2,live,unmodelled,0,0,0
 K2500000214,799,2/2,3,live,unmodelled,0,0,0
 K2500000214,799,2/3,4,live,unmodelled,0,0,0
-K2500000214,800,,-1,live,clause,0,0,0
+K2500000214,800,,-1,live,manual-partial,0,0,0
 K2500000214,801,,-1,live,unmodelled,0,0,0
 K2500000214,801,1,0,live,clause,0,0,0
 K2500000214,801,2,1,live,dependency,0,0,0
@@ -59673,11 +59673,11 @@ K2500000214,807,,-1,live,unmodelled,0,0,0
 K2500000214,807,1,0,live,unmodelled,0,0,0
 K2500000214,807,2,1,live,fragment,0,0,1
 K2500000214,807,2/1,2,live,unmodelled,0,0,0
-K2500000214,807,2/2,3,live,unmodelled,0,0,0
-K2500000214,807,2/3,4,live,unmodelled,0,0,0
-K2500000214,807,2/4,5,live,dependency,0,0,0
-K2500000214,807,2/5,6,live,unmodelled,0,0,0
-K2500000214,808,,-1,live,dependency,0,0,0
+K2500000214,807,2/2,3,live,manual-partial,0,0,0
+K2500000214,807,2/3,4,live,manual-partial,0,0,0
+K2500000214,807,2/4,5,live,manual-partial,0,0,0
+K2500000214,807,2/5,6,live,manual-partial,0,0,0
+K2500000214,808,,-1,live,manual-partial,0,0,0
 K2500000214,809,,-1,live,unmodelled,0,0,0
 K2500000214,809,1,0,live,clause,0,0,0
 K2500000214,809,2,1,live,clause,0,0,0

@@ -45,3 +45,4 @@ import KzLaw.Kernel.Publication
 import KzLaw.Teachers
 import KzLaw.Wages
 import KzLaw.DealVotes
+import KzLaw.Tax

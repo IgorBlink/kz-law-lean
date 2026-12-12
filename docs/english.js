@@ -16,7 +16,7 @@ const field=(id,label,options,value)=>`<label>${h(label)}<select id="${id}">${Ob
 const row=(where,id,t,sub,badge,flag=false)=>`<a class="row" href="#${h(where)}"><code>${h(id)}</code><div><b>${h(t)}</b><small>${h(sub)}</small></div><span class="tag ${flag?'alert':''}">${h(badge)} ↗</span></a>`;
 const metrics=arr=>`<div class="metrics">${arr.map(([n,t,k])=>`<a href="#${h(k)}"><b>${num(n)}</b>${h(t)} ↗</a>`).join('')}</div>`;
 const table=(hs,rows)=>`<div class="table"><table><thead><tr>${hs.map(t=>`<th>${h(t)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-const nav={home:'Findings',coverage:'Coverage',refs:'Citations',votes:'Voting',calendar:'Working days',labour:'Labour',budgets:'Budgets',publications:'Publication dates',browse:'Rule index',catalogue:'All sources'};
+const nav={home:'Findings',coverage:'Coverage',refs:'Citations',votes:'Voting',tax:'Tax tables',calendar:'Working days',labour:'Labour',budgets:'Budgets',publications:'Publication dates',browse:'Rule index',catalogue:'All sources'};
 const memory=new Map();
 function list(top,entries,draw,placeholder,filters={},key=location.hash,focus=''){
   const m=memory.get(key)||{text:focus,page:0,filter:''};memory.set(key,m);
@@ -42,6 +42,9 @@ const entries=(items,describe)=>items.map((item,i)=>{
 function home(){
  const cards=[
  ['budget/7578','Budget arithmetic','A 400 billion tenge difference','Two language versions disagree on a 2012 allocation. Add up nine programmes and check the parent total.'],
+ ['excise','Tax Code · Article 537','Two texts, two excise rates','The printed rates differ for two products. Compare the amounts for any volume.'],
+ ['oil','Tax Code · Article 778','Where does the last band start?','All 190 percentages match, yet one volume limit appears twice.'],
+ ['profit','Tax Code · Article 808','A reference that leads to gas reserves','Trace seven bands of excess profit and check the final citation.'],
  ['commission','Land Code · Article 43','Four yes votes, two answers','Six members of a nine-member commission attend. Does a majority of those present carry the decision?'],
  ['deal','Company votes · Article 73','Whose votes count?','Try two ways to count the same votes on a transaction involving an interested party.'],
  ['company','Company votes · Article 36','Enough to meet, enough to pass?','Keep the votes fixed and change the motion. See which threshold moves.'],
@@ -462,11 +465,69 @@ function deal(){
  function preset(a,b){$('#d').value=40;$('#o').value=60;$('#a').value=a;$('#b').value=b;main.dispatchEvent(new Event('input'))}
  $('#firstPoll').onclick=()=>preset(25,0);$('#secondPoll').onclick=()=>preset(19,35);
 }
+const T=E.tax;
+const lawTax=(lang,anchor)=>official('K2500000214',lang==='rus'?'Adilet in Russian':'Adilet in Kazakh',lang,'#z'+anchor);
+function sourceTax(ru,kk,rid,kid){
+ return '<h3>Compare the sources</h3><p>'+file('ru/kodeksy/K2500000214.md#L'+ru,'Russian snapshot · Sep 10, 2026')+' · '+file('kk/kodekster/K2500000214.md#L'+kk,'Kazakh snapshot · Aug 27, 2026')+'</p><p>'+lawTax('rus',rid)+' · '+lawTax('kaz',kid)+'</p>';
+}
+function tax(){
+ main.innerHTML=head('Tax Code · 30 articles','What changes across languages?','A comparison of 5,137 cells found two rows with different numbers. A repeated volume limit and an unexpected reference required a separate reading.')+
+ row('excise','Article 537','Two products, two pairs of rates','Compare both texts at the same volume.','Excise',true)+
+ row('oil','Article 778','Where does the last band start?','Try a volume above 10 million tonnes. Compare all 190 rates.','Oil',true)+
+ row('profit','Articles 800–808','A reference that leads to gas reserves','Follow net income through seven bands.','Excess profit')+
+ '<h3>What the numbers can tell us</h3>'+table(['Result','Aligned rows'],[['Same digits in the same order','1,264'],['Same numbers in a different order inside a cell','33'],['Different numbers','2'],['No digits, including separators','124']])+
+ '<p>The screen compares numeric strings in corresponding cells. It can miss changes in meaning, signs, units and conditions. The archived texts have different capture dates. These examples illustrate readings of the texts. Check the applicable edition and official interpretations before relying on a rate.</p>';
+}
+const taxBack=()=>local('tax','← Tax tables');
+function excise(){
+ main.innerHTML=taxBack()+head('Tax Code · Article 537(6)(1)','Two texts, two excise rates','Row 8 uses the equivalent volume of pure alcohol. Row 10 uses litres of qualifying bulk wine. Enter whole litres for either example.')+
+ '<div class="line excise">'+field('product','Printed row',{8:'8 · Pure alcohol equivalent',10:'10 · Bulk wine'},8)+'<label>Litres in the specified unit<input type="number" id="litres" required min="0" max="1000000000000" step="1" value="100"></label></div>'+
+ '<output id="comparison" aria-live="polite"></output>'+
+ '<h3>Which products count?</h3><p>Row 8 excludes wine, bulk wine, beer and beer drinks. Row 10 excludes bulk wine sold or used to make ethyl alcohol or alcoholic products. The row for wine is separate.</p>'+
+ '<p>A '+link('https://www.gov.kz/org/kgd-kostanay/press/news/details/1213829?lang=kk','Kazakh-language tax authority notice')+' gives ₸2,805 and ₸187. This comparison leaves legal priority open.</p>'+sourceTax('18579-L18581','18567-L18569',9155,9157);
+ listenVotes('#comparison',v=>{
+   const [a,b]=T.excise[$('#product').value==='8'?0:1];
+   return '<div class="pair">'+[a,b].map((r,i)=>'<div class="box"><div class="label">'+(i?'Kazakh':'Russian')+' text</div><h2>₸'+num(r*v)+'</h2><p>₸'+num(r)+' × '+num(v)+' L</p></div>').join('')+'</div><p class="tag alert">Difference of ₸'+num(Math.abs(a-b)*v)+'</p>';
+ });
+}
+function oil(){
+ main.innerHTML=taxBack()+head('Tax Code · Article 778(1)','The last two volume bands','In the 2027 table, the Russian text ends with “above 10 million tonnes”. The Kazakh text says “up to 10 million tonnes” twice.')+
+ voteInputs([['tonnes','Annual tonnes under the contract',10000001],['usd','US dollars per barrel',190]])+
+ '<output id="comparison" aria-live="polite"></output>'+
+ '<p>Use the first matching row with an inclusive upper limit. The 2026 texts agree on the final boundary. Prices must be listed multiples of $10 from $20 to $200. Domestic adjustments, unlisted prices and special fields are outside this comparison.</p>'+
+ '<h3>What happens at $200?</h3><p>Each row drops one percentage point between the final two columns. The two languages agree on all 190 percentages. The decline alone tells us nothing about legislative intent.</p>'+
+ table(['Printed row','$180','$190','$200'],T.matrix.map((r,i)=>[i+1,...r.slice(-3).map(n=>n+'%')]))+
+ sourceTax('26624-L26635','26604-L26632',12613,12613);
+ listenVotes('#comparison',(t,p)=>{
+   const i=T.bounds.filter(c=>c<t).length,k=T.kkUpper.findIndex(c=>t<=c),j=T.prices.indexOf(p);
+   const value=r=>r<0?'No matching band':j<0?'Price not listed':T.matrix[r][j]+'%';
+   return '<div class="pair">'+[i,k].map((r,n)=>'<div class="box"><div class="label">'+(n?'Kazakh':'Russian')+' · 2027</div><h2>'+value(r)+'</h2><p>'+(r<0?'Both upper limits are 10 million.':'Row '+(r+1))+'</p></div>').join('')+'</div><p>2026 table in both languages · '+T.old[i]+'%</p>';
+ });
+}
+function scaled(x,unit){
+ const remain=x%unit;
+ return num(Math.floor(x/unit))+(remain?'.'+String(remain).padStart(String(unit).length-1,'0').replace(/0+$/,''):'');
+}
+function profit(){
+ main.innerHTML=taxBack()+head('Tax Code · Articles 800, 807 and 808','Where does the seventh band lead?','Article 808 cites Article 761(2)(2), a provision on raw gas in the signature bonus rules. This example uses the separate level-seven formula in Article 807(2)(2).')+
+ voteInputs([['income','Net income in whole units',80],['deductions','Deductions in the same unit',100]])+
+ '<output id="comparison" aria-live="polite"></output><h3>What happens at exactly 25%?</h3><p>Article 807 gives strict comparisons for the first level. We assign the entire income to that level at equality to preserve the total. Article 800 taxes only the excess. This calculation takes the two statutory inputs as given and keeps fractional amounts without rounding.</p>'+
+ '<p>'+file('ru/kodeksy/K2500000214.md#L26231','Article 761(2)(2)')+' · '+file('ru/kodeksy/K2500000214.md#L27243-L27273','Article 807(2)')+'</p>'+sourceTax('27282-L27288','27279-L27285',12887,12890);
+ listenVotes('#comparison',(n,d)=>{
+   let rest=n*100,total=0;
+   const rows=T.percents.map((p,i)=>{
+     const allocated=i<6?Math.min(rest,d*T.widths[i]):rest;
+     rest-=allocated;total+=allocated*p;
+     return [i+1,scaled(allocated,100),i?p+'%':'Exempt',scaled(allocated*p,10000)];
+   });
+   return '<div class="pair"><div class="box">Amount over 25%<h2>'+scaled(Math.max(0,n*100-d*25),100)+'</h2></div><div class="box">Calculated tax<h2>'+scaled(total,10000)+'</h2></div></div>'+table(['Level','Allocated','Rate','Tax'],rows);
+ });
+}
 function render(){
  main.oninput=null;
  const [k,a,b,c]=(location.hash.slice(1)||'home').split('/');
- const route={home,votes,ballot,commission,deal,company,coverage,act,refs,ref:reference,calendar,labour,lab,budgets,budget,years:()=>fiscal('years'),sums:()=>fiscal('sums'),skips:()=>fiscal('skips'),publications,pub:imprint,browse,entry,catalogue,source,method,land,debt,teachers};
- const current=({commission:'votes',company:'votes',deal:'votes',ballot:'votes',act:'coverage',ref:'refs',lab:'labour',budget:'budgets',years:'budgets',sums:'budgets',skips:'budgets',pub:'publications',entry:'browse',source:'catalogue',land:'home',debt:'home',teachers:'home'})[k]||k;
+ const route={home,tax,excise,oil,profit,votes,ballot,commission,deal,company,coverage,act,refs,ref:reference,calendar,labour,lab,budgets,budget,years:()=>fiscal('years'),sums:()=>fiscal('sums'),skips:()=>fiscal('skips'),publications,pub:imprint,browse,entry,catalogue,source,method,land,debt,teachers};
+ const current=({excise:'tax',oil:'tax',profit:'tax',commission:'votes',company:'votes',deal:'votes',ballot:'votes',act:'coverage',ref:'refs',lab:'labour',budget:'budgets',years:'budgets',sums:'budgets',skips:'budgets',pub:'publications',entry:'browse',source:'catalogue',land:'home',debt:'home',teachers:'home'})[k]||k;
  $('nav').innerHTML=Object.entries(nav).map(([id,text])=>`<a href="#${id}" ${current===id?'aria-current="page"':''}>${text}</a>`).join('');
  (has(route,k)?route[k]:home)(a,b,c);
  window.scrollTo(0,0);$('nav [aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest'});

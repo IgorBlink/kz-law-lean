@@ -26,6 +26,11 @@ def main():
     checks.update(('K1500000414','87',p) for p in
                   ['1','1/1','1/2','2','3','3/1','3/2','4','5','5/1','5/2','5/3','5/4','5/5','5/6','5/7','6'])
     checks.update(('K2000000360','87',str(i)) for i in range(1,6))
+    # Selected excise, extraction and excess-profit calculations. The cell audit
+    # alone does not count as a model, nor does the reference to Article 761.
+    for n,paths in [('537',['6/1']), ('778',['1/1','1/2']), ('800',['']),
+                    ('807',['2/2','2/3','2/4','2/5']), ('808',[''])]:
+        checks.update(('K2500000214',n,p) for p in paths)
     # Constitution: restrictions, changeover and the separate rule on holidays.
     for art,total in [('41',3),('94',2),('95',6),('96',3)]:
         checks.update(('K2600000000',art,str(i)) for i in range(1,total+1))

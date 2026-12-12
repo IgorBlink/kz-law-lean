@@ -36,6 +36,10 @@ Suppose an employment contract ends on Wednesday, August 26, 2026. Article 113(4
 
 [Lean checks](KzLaw/Kernel/WorkCalendar.lean) the two calendars over the whole year. [The wage model](KzLaw/Wages.lean) connects the example to the payment rule. A shift roster or special rule needs its own facts. [Inspect the assumptions and results](CALENDAR.md).
 
+## What changes between Tax Code versions?
+
+For 100 litres of pure alcohol equivalent in Article 537, row 8 gives ₸280,500 using the Russian text and ₸285,000 using the Kazakh text. In row 10 the direction reverses. The [table comparison](TAX.md) traces both figures and two other issues to their sources. Try the [English calculators](docs/index.html#tax) locally.
+
 ## Which votes count?
 
 A nine-member land commission has six members present and four yes votes. That clears a majority of those present and falls one vote short of a majority of the whole commission. [Compare both readings of Article 43](VOTING.md) and try the [voting explorer](docs/index.html#votes) in a local copy.
@@ -55,8 +59,8 @@ The archives have different capture dates. Neither the union of their identifier
 | Articles | 21,176 | Includes articles marked as excluded |
 | Numbered positions | 148,715 | Of these, 5,494 are marked as excluded |
 | Remaining positions | 143,221 | Denominator for direct coverage |
-| Without a direct model | 66,226 | No category below applies |
-| With a manual model of some part | 1,188 | Includes hand-checked fragments of provisions |
+| Without a direct model | 66,220 | No category below applies |
+| With a manual model of some part | 1,195 | Includes hand-checked fragments of provisions |
 
 **A complete formalisation is still open.** A position may have a model for one condition, reference or amount while most of its meaning remains unresolved. The [coverage categories](results/coverage.json) assign one label per numbered position to avoid double counting. Unnumbered paragraphs have no separate place in this denominator.
 
@@ -85,7 +89,7 @@ python3 tools/test.py
 python3 tools/standalone.py Kazakhstan-Law-in-Lean.html
 ```
 
-The tests that need the source archives are skipped when their inputs are absent. The [audit](tools/audit.sh) checks for proof shortcuts and inspects the axiom dependencies of 1,732 theorems. The accepted standard axioms are `propext`, `Classical.choice` and `Quot.sound`. The language parsers, archive capture and legal interpretation remain outside the Lean kernel.
+The tests that need the source archives are skipped when their inputs are absent. The [audit](tools/audit.sh) checks for proof shortcuts and inspects the axiom dependencies of 1,758 theorems. The accepted standard axioms are `propext`, `Classical.choice` and `Quot.sound`. The language parsers, archive capture and legal interpretation remain outside the Lean kernel.
 
 To regenerate the data in a clean checkout, use the exact source revisions below. The archives stay in the ignored `data/` directory. The optional external captures are documented separately in [CALENDAR.md](CALENDAR.md) and [POWERS.md](POWERS.md).
 
