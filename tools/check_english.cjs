@@ -31,6 +31,22 @@ const {pathToFileURL}=require('node:url');
     await page.selectOption('#filter','sentence');await match('#count',/118 of 280/);
     await page.selectOption('#filter','review');await match('#count',/7 of 280/);
     await page.selectOption('#filter','');await match('#count',/280 of 280/);
+    await go('scientist');await match('#scienceOut .box:first-child',/Fail/);await match('#scienceOut .box:last-child',/Pass/);
+    if(process.env.SHOTS)await page.screenshot({path:process.env.SHOTS+'/science-'+width+'.png'});
+    await page.fill('#sYears','40');await page.fill('#sService','121');await match('#scienceOut .box:last-child',/Fail/);
+    await page.fill('#sCare','1');await match('#scienceOut .box:last-child',/Pass/);
+    await page.fill('#sCare','122');await match('#scienceOut',/cannot exceed/);
+    await go('pensions');await match('#pAge',/Fail/);await match('#pRate',/120%/);
+    if(process.env.SHOTS)await page.screenshot({path:process.env.SHOTS+'/pension-'+width+'.png'});
+    await page.fill('#pDate','2028-07-01');await match('#pAge',/Pass/);
+    await page.fill('#pDate','2028-06-30');await match('#pAge',/Fail/);
+    await page.fill('#pDate','2026-12-31');await match('#pRate',/118%/);
+    await page.fill('#pYears','33');await match('#pRate',/116%/);
+    await page.fill('#pDate','');await match('#pAge',/Choose/);
+    await go('ages');await page.selectOption('#filter','range');await match('#count',/^106 of 740/);
+    await page.selectOption('#filter','');await match('#count',/^740 of 740/);
+    await go('age/697');await page.fill('#ageN','491');await match('#ageOut',/Pass/);
+    await page.fill('#ageN','492');await match('#ageOut',/Fail/);
     await go('affiliates');await match('h1',/Which paragraph 2/);await match('#affResult',/Yes.*participant/is);
     assert.equal(await page.locator('tbody a').count(),5);
     if(process.env.SHOTS)await page.screenshot({path:process.env.SHOTS+'/occ-'+width+'.png'});
@@ -225,6 +241,13 @@ const {pathToFileURL}=require('node:url');
         ['Five working days after crossing','Before the planned deal'];
       if(!expected.every(x=>out.includes(x)))throw Error('VAT inputs '+p+' '+d);
     }
+    for(const r of window.english.ages){
+      const el=visit('age/'+r.id);
+      if(el.querySelector('blockquote').textContent!==r.phrase)throw Error('Age text '+r.id);
+      const out=el.querySelector('#ageOut').textContent;
+      if(out.includes('Pass')!==!['below','older'].includes(r.op)||
+        out.includes('Fail')!==['below','range','older'].includes(r.op))throw Error('Age test '+r.id);
+    }
     let totalPlaces=0;
     for(const g of window.english.duplicates){
       const page=visit('duplicate/'+g.group);
@@ -246,7 +269,9 @@ const {pathToFileURL}=require('node:url');
     return [window.english.questions.length,new Set(ids.map(String)).size,Object.keys(window.english.titles).length];
   });
   assert.deepEqual(totals,[340,44,313]);
-  console.log('All 340 questions, 44 comparisons and 313 acts rendered. Checked 300 ballot pages, 247 threshold controls, 2,094 signed items and 121 VAT amount pairs.');
+  console.log('All 340 questions, 44 comparisons and 313 acts rendered. Checked 300 ballot pages, 247 threshold controls, 2,094 signed items and 121 VAT amount pairs, 1,233 repeated occurrences and 740 age expressions.');
   assert.deepEqual(errors,[]);
+  await page.close();
  }finally{await browser.close()}
-})().catch(e=>{console.error(e);process.exitCode=1});
+ console.log('Temporary browser closed.');
+})().then(()=>process.exit(0),e=>{console.error(e);process.exit(1)});

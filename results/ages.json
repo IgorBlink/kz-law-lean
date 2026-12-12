@@ -1,0 +1,24 @@
+{
+ "acts": 105,
+ "comparison": {
+  "different": 6,
+  "noArticle": 152,
+  "same": 578,
+  "several": 4
+ },
+ "lines": 657,
+ "ops": {
+  "atLeast": 229,
+  "below": 366,
+  "inclusive": 3,
+  "older": 33,
+  "range": 106,
+  "through": 3
+ },
+ "positions": 554,
+ "skipped": {
+  "noRule": 472,
+  "repeated": 6
+ },
+ "tests": 740
+}

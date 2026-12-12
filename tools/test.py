@@ -15,6 +15,7 @@ from test_percentages import Percentages
 from test_care import Care
 from test_vat import VAT
 from test_occurrences import Occurrences
+from test_ages import Ages
 
 def table(name):
     with Path('results',name+'.csv').open() as fp:return list(csv.DictReader(fp))
@@ -640,7 +641,7 @@ class Release(unittest.TestCase):
             for k,v in q.items():self.assertEqual(x[k],str(v))
             z=str(i if first else i+len(doc['ruleGroups']))
             self.assertEqual(doc['qualifications'][z][x['child']],[x['sign'],x['words']])
-        self.assertEqual(doc['summary']['coverage']['unmodelled'],62906)
+        self.assertEqual(doc['summary']['coverage']['unmodelled'],62593)
         self.assertEqual(sum(doc['summary']['coverage'].values()),148713)
 
     def test_decisions(self):
@@ -1029,7 +1030,7 @@ class Release(unittest.TestCase):
         self.assertEqual(sum(k[2]!='-1' for k in positions),3518)
         self.assertEqual([i for i in coverage if coverage[i]=='time-window' and i not in positions],[])
         self.assertEqual(d['summary']['coverage']['time-window'],3039)
-        self.assertEqual(d['summary']['coverage']['manual-partial'],1257)
+        self.assertEqual(d['summary']['coverage']['manual-partial'],1279)
         self.assertEqual([int(rows[i]['parsed']) for i in [177,178,179,1167,1168,1178,1179,1180,1315,1316]],
                          [11568,11577,11577,42007,42008,42098,42100,42100,47694,47694])
 

@@ -38,7 +38,7 @@ class VAT(unittest.TestCase):
         self.assertFalse(new&{key(x) for x in read('list_items')+read('relation_items')})
         counts={key(x):x['reading'] for x in read('coverage')}
         self.assertEqual(Counter(counts[k] for k in new),{'relation':2070,'manual-partial':24})
-        self.assertEqual(sum(r=='unmodelled' and a==vat.CODE and i!='-1' for (a,n,i),r in counts.items()),4143)
+        self.assertEqual(sum(r=='unmodelled' and a==vat.CODE and i!='-1' for (a,n,i),r in counts.items()),4141)
 
     def test_polarity(self):
         for lead in ('1. Не могут являться:', 'Заявители не являются и не признаются:',

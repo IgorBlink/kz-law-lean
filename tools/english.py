@@ -81,7 +81,8 @@ def main():
     for r in table('occurrence_refs'):
         r['lines']=[m['line'] for m in mentions if m['reference']==r['reference']] or [r['line']]
         groups[int(r['group'])]['links'].append(r)
-    raw=dict(duplicates=groups,duplicateStats=load('occurrences'),scopeLists=scope,scopeStats=load('scope_lists'),vatNotes={k:proofs[k][0] for k in ('ulytau','kostanay')},titles=names,labels=labels,tips=tips,calendar=load('work_calendar'),questions=questions,
+    raw=dict(ages=table('ages'),ageStats=load('ages'),ageEdits=table('scientist_edits'),
+             pensionSources=table('pension_sources'),duplicates=groups,duplicateStats=load('occurrences'),scopeLists=scope,scopeStats=load('scope_lists'),vatNotes={k:proofs[k][0] for k in ('ulytau','kostanay')},titles=names,labels=labels,tips=tips,calendar=load('work_calendar'),questions=questions,
              restrictions=[{k:r[k] for k in ('termId','head','join','alternative','cue','start','parent','alternativeParent')}
                            for r in table('restrictions')],restrictionStats=load('restrictions'),
              carePublication=json.loads(Path('tools/care_evidence.json').read_text())['publication'],

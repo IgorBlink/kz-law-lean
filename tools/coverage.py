@@ -6,10 +6,17 @@ def main():
     manual=collections.Counter()
     for q in json.load(open('results/labour.json')):
         for n,p,*_ in q['provs']:manual['K1500000414',n,p]+=1
+    with open('results/ages.csv') as f:
+        ages={(r['act'],r['article'],int(r['index'])) for r in csv.DictReader(f)}
     # Article 12-1. Check point 1 and the eleven listed grounds.
     # Both printed points 2 remain flagged as ambiguous.
     checks={('Z980000220_','12-1','1')}
     checks.update(('Z980000220_','12-1','2/'+str(i)) for i in range(1,12))
+    # Keep specific filing, age, calculation and programme tests separate.
+    for art,paths in [('199',['1','3']),('200',['1','1/1','1/2','1/3','1/4','1/5','2','2/1','2/2']),
+                      ('205',['0/2']),('206',['1']),('207',['1','2','2/1','2/2','3','4'])]:
+        checks.update(('K2300000224',art,p) for p in paths)
+    checks.update(('Z2400000103',art,p) for art,p in [('30','2'),('31','1'),('31','3')])
     for a,n,paths in [('K2500000214','363',['0/1','0/2','0/3','0/4']),('K2500000214','403',['']),
                       ('Z1500000314','11',['2/1','2/3','2/4']),('Z1500000314','12',['2'])]:
         checks.update((a,n,p) for p in paths)
@@ -183,6 +190,7 @@ def main():
                     elif position in dependencies:scope='dependency'
                     elif bounds[position] or modal[position]:scope='fragment'
                     elif position in percentages:scope='percentage'
+                    elif position in ages:scope='age'
                     else:scope='unmodelled'
                     exact=live and counts[p]<=1
                     add([a,n,p,idx,'live' if live else 'excluded',scope,

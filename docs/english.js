@@ -45,6 +45,9 @@ function home(){
  ['percent','Social Code · Article 58','A decimal place worth checking','The Russian text reads 0.008% and the Kazakh text reads 0.08%. See how the common cap changes the result.'],
  ['percent/707','Railway Transport Act · Article 5-2','Below 75% or at least 75%?','Test the shareholding after a disposal against both published versions of the prohibition.'],
  ['percent/1033','Gas Supply Act · Article 14','A threshold that flips direction','At 0.1%, the two printed conditions for an exception give opposite answers.'],
+ ['scientist','Science Act · August 2026','When did 40 become 44?','Compare the old and amended conditions for young scientists, including childcare and time in research.'],
+ ['pensions','Social Code · Articles 199–207','One birthday, two thresholds','Test a birth date against the ordinary pension age, then calculate the basic pension percentage.'],
+ ['ages','Age conditions · 105 acts','What happens on a birthday?','Check 740 age expressions, including ranges with different possible endpoints.'],
  ['affiliates','Partnerships Act · Article 12-1','Which paragraph 2?','Five passages cite the same number. One paragraph lists affiliates and the other defines control.'],
  ['vat','Tax Code · Articles 99–102','One deal or annual turnover?','Try a ₸1 million deal that crosses the VAT threshold and compare two filing triggers.'],
  ['scopes','List interpretation · 118 acts','What does this list establish?','Check how explicit negation and uncertain evidence affect a listed condition.'],
@@ -79,7 +82,7 @@ function home(){
  <div class="cards">${cards.map(([path,label,t,d],i)=>`<a href="#${path}"><div class="index">0${i+1} · ${label}</div><h3>${t} ↗</h3><p>${d}</p></a>`).join('')}</div>
  <p>Lean checks statements about the encoded data and assumptions. The model is incomplete. A discrepancy between editions or two incompatible model outputs needs a separate legal review.</p>`;
 }
-const tags=['Excluded in snapshot','Repeated address','Manually modelled in part','List rule','List relationship','Isolated phrase','No direct model','Sentence rule','Time limit','Sanction','Condition or exception','Definition with a condition','Source or authority','Percentage expression'];
+const tags=['Excluded in snapshot','Repeated address','Manually modelled in part','List rule','List relationship','Isolated phrase','No direct model','Sentence rule','Time limit','Sanction','Condition or exception','Definition with a condition','Source or authority','Percentage expression','Age condition'];
 const tagName=Object.fromEntries(R.tags.map((t,i)=>[t,tags[i]]));
 function bars(c){
  const total=R.tags.slice(1).reduce((s,k)=>s+(c[k]||0),0);
@@ -106,7 +109,7 @@ function act(a){
  const intro=local('coverage','← Coverage')+head(a,title(a))+
  `<p>${official(a)} · ${official(a,'Kazakh source','kaz')} · ${local('source/'+a,'Archive record')} · ${local('browse/intervals/'+a,'Time limits')}</p><details><summary>Source title and coverage by category</summary><p lang="ru">${h(R.catalog[a][0])}</p>${bars(R.direct[a]||{})}<p><code>KzLaw.Coverage.${mod}.ok_${a}</code></p></details><p class="note">The search below covers numbered positions. Article headings are quoted in their source language. The index distinguishes repeated numbers within an article.</p>`;
  list(intro,entries(data,([n,p,t,i,s])=>[[n,p,t,tagName[t],s].join(' '),t]),({item:[n,p,t,i,s]})=>
- `<details><summary>${h(place(n,p))} · ${tagName[t]} · index ${i}</summary><p lang="ru">${h(s)}</p><p>${official(a)} · ${local(scopeLinks.get([a,n,i].join(':'))||(t==='percentage'?'percentages/'+a+'/'+n:'browse/'+({dependency:'dependencies','time-window':'intervals',gate:'gates',sanction:'sanctions',subject:'termsView',clause:'clauses','list-rule':'ruleGroups',relation:'relations'}[t]||'clauses')+'/'+a+'/'+n),'Look for rules in this article')}</p></details>`,'Article, path or original heading',tagName);
+ `<details><summary>${h(place(n,p))} · ${tagName[t]} · index ${i}</summary><p lang="ru">${h(s)}</p><p>${official(a)} · ${local(scopeLinks.get([a,n,i].join(':'))||(t==='age'?'ages/'+a+'/'+n:t==='percentage'?'percentages/'+a+'/'+n:'browse/'+({dependency:'dependencies','time-window':'intervals',gate:'gates',sanction:'sanctions',subject:'termsView',clause:'clauses','list-rule':'ruleGroups',relation:'relations'}[t]||'clauses')+'/'+a+'/'+n),'Look for rules in this article')}</p></details>`,'Article, path or original heading',tagName);
 }
 function refs(){
  list(head('Cross-references','75 citations to review','These 75 references come from 41 articles. An omitted level, a different edition or a parsing mistake can explain a flag.')+
@@ -519,6 +522,105 @@ function duplicate(id){
   `<div class="pair split">${places}</div><h2>Citation records · ${g.links.length}</h2>
   ${citations||'<p>No citation to this group in the ambiguous-target register.</p>'}
   <p class="note">These are possible matches. Each source line opens the pinned file. Matching words alone cannot establish which edition applies.</p>`;
+}
+const monthName=n=>Math.floor(n/12)+' y'+(n%12?' '+(n%12)+' mo':'');
+const ageKinds={atLeast:'At least',below:'Below',older:'Older than',inclusive:'Through',range:'From / to',through:'From / through'};
+function ageLabel(x){
+ const m=monthName(+x.months);
+ return +x.low?monthName(+x.low)+(x.op==='range'?' to ':' through ')+m:ageKinds[x.op]+' '+m;
+}
+function ages(a,n){
+ const rows=E.ages.filter(r=>!a||r.act===a&&(!n||r.article===n));
+ list(head('Numerical conditions · '+E.ageStats.acts+' acts','Age tests',
+  'Search '+E.ageStats.tests+' expressions in the Russian archive. Each test covers the age phrase alone. A provision may refer to more than one person or date.')+
+  `<p>${local('scientist','When did 40 become 44?')} · ${local('pensions','Pension age calendar')} ${a?' · '+local('ages','Clear article filter'):''}</p>`,
+  entries(rows,r=>[[r.act,r.article,r.path,title(r.act),r.phrase,ageLabel(r)].join(' '),r.op]),
+  ({item:r})=>row('age/'+r.id,place(r.article,r.path),title(r.act),ageLabel(r),r.op==='range'?'Check endpoint':'Test age'),
+  'Act, article, years or original phrase',ageKinds);
+}
+const monthField=(id,label,value)=>`<label>${h(label)}<input type="text" inputmode="numeric" maxlength="4" id="${id}" value="${value}"></label>`;
+const readMonth=id=>{const v=$('#'+id).value.trim();return /^\d{1,4}$/.test(v)&&+v<=1500?+v:null};
+const ageBox=(label,value,note)=>`<div class="box"><div class="label">${h(label)}</div><h2>${h(value)}</h2><p>${h(note)}</p></div>`;
+function age(id){
+ const r=at(E.ages,id);if(!r)return ages();
+ const status={same:'One exact line match',several:'Multiple matching lines',noArticle:'No matched article',different:'Different wording'};
+ const cutoff=+r.months;
+ main.innerHTML=local('ages','← Age tests')+head(place(r.article,r.path)+' · '+r.act,ageLabel(r),title(r.act))+
+  `<blockquote lang="ru">${h(r.phrase)}</blockquote>
+  <div class="line">${monthField('ageN','Age in completed months',cutoff)}</div>
+  <output id="ageOut" aria-live="polite"></output>
+  <p>For an unspecified range, the two tests either stop at the stated birthday or include the entire upper age year. “Older than” uses completed years. Each remaining condition, time and person must be checked separately.</p>
+  <p>${file(r.file+'#L'+r.line,'Archive line '+r.line)} · ${official(r.act)} · ${local('act/'+r.act,'Act coverage')}</p>
+  <p class="note">Second archive · ${h(status[r.comparison])}. Lean module AgeData.${h(r.module)}, entry ${h(r.offset)}.</p>
+  ${r.act==='Z2400000103'?'<div class="callout">'+local('scientist','This expression changed in 2026. See the amendment →')+'</div>':''}
+  ${r.act==='K2300000224'&&r.article==='207'?local('pensions','See the effective years for this schedule →'):''}`;
+ function calc(){
+  const n=readMonth('ageN'),out=$('#ageOut');if(n===null){out.textContent='Enter whole months from 0 through 1,500.';return}
+  const test=inclusive=>({below:n<cutoff,atLeast:n>=cutoff,older:n>=cutoff+12,inclusive:n<cutoff+12,
+    through:n>=+r.low&&n<cutoff+12,range:n>=+r.low&&n<cutoff+(inclusive?12:0)})[r.op];
+  const result=ok=>ok?'Pass':'Fail';
+  out.innerHTML=r.op==='range'?'<div class="pair split">'+ageBox('Upper age excluded',result(test(false)),monthName(n))+ageBox('Upper age included',result(test(true)),monthName(n))+'</div>':
+   ageBox('Age test only',result(test(false)),monthName(n));
+ }
+ main.oninput=calc;calc();
+}
+function scientist(){
+ const a='Z2400000103',b='Z2600000321';
+ main.innerHTML=local('ages','← Age tests')+head('Science Act · Articles 1, 30 and 31','When did 40 become 44?',
+  'The August 25, 2026 amendment removed three age limits and added one definition. The new test also limits qualifying experience to ten years.')+
+  `<div class="line">${monthField('sYears','Completed age in years',44)}${monthField('sService','Qualifying service in months',120)}${monthField('sCare','Eligible childcare overlap in months',0)}</div>
+  <div class="line">${field('sActs','Active in qualifying work, obtaining and implementing results',{yes:'All established',no:'At least one absent'},'yes')}</div>
+  <output id="scienceOut" aria-live="polite"></output>
+  <p class="note">Assume earlier young-scientist status and compare the same person under each text. Enter exact whole months. Exclude only verified overlap with qualifying care before a child turns three. Other conditions and award decisions are separate.</p>
+  <div class="callout">Try age 40 and 121 months of service. Add one qualifying month of care and compare again.</div>
+  <h2>What changed?</h2>
+  <p>${official(b,'Act 321-VIII','rus','#z165')} appeared in two newspapers on ${link('https://old.adilet.zan.kz/rus/docs/'+b+'/info','June 25')}. The default 60-day waiting period ended on August 24. The new definition appears in ${official(a,'Article 1(27-1)','rus','#z665')} · ${official(a,'Kazakh text','kaz','#z670')}.</p>
+  ${table(['Provision','Earlier test','Amendment','Consolidated text'],E.ageEdits.filter(x=>x.language==='rus').map((x,i)=>[
+    ['30(2) · Housing','31(1) · State scholarships','31(3) · Endowment funding'][i],local('age/'+(697+i),'Through age 40'),official(b,'Deletion','rus','#'+x.editAnchor),official(a,'Russian','rus','#'+x.anchor)+' · '+official(a,'Kazakh','kaz','#'+E.ageEdits[i+3].anchor)]))}
+  <p>Housing has its own accredited primary employer and three-year work conditions. Scholarship routes have additional criteria and may also be available to other groups.</p>`;
+ function update(){
+  const n=readMonth('sYears'),s=readMonth('sService'),c=readMonth('sCare'),out=$('#scienceOut');
+  if(n===null||s===null||c===null||n>125||c>s||s>n*12+11){out.textContent='Enter valid whole numbers. Overlap cannot exceed service and service cannot exceed age.';return}
+  const ok=$('#sActs').value==='yes',now=n<=44&&s-c<=120&&ok;
+  out.innerHTML='<div class="pair split">'+ageBox('Earlier age condition',n<=40?'Pass':'Fail','Through age 40, assuming earlier status.')+
+    ageBox('Amended definition',now?'Pass':'Fail',(s-c)+' counted months. '+(!ok?'Activity or results missing.':n>44?'Above age 44.':s-c>120?'Above 120 months.':'Within both limits.'))+'</div>';
+ }
+ main.oninput=update;update();
+}
+function pensions(){
+ const a='K2300000224';
+ const date=(id,label,v)=>`<label>${label}<input id="${id}" type="date" required min="1800-01-01" max="9999-12-31" value="${v}"></label>`;
+ main.innerHTML=local('ages','← Age tests')+head('Social Code · Articles 199–207','One birthday, two thresholds',
+ 'The ordinary threshold for women increases by six months on January 1, 2028. Compare December 31, 1966 with January 1, 1967 as birth dates.')+
+ `<div class="line">${field('pGroup','Schedule',{w:'Women',m:'Men'},'w')}${date('pBirth','Date of birth','1967-01-01')}${date('pDate','Date to test','2028-01-01')}</div>
+ <output id="pAge" aria-live="polite"></output>
+ <p class="note">This is the ordinary age test on one date. An earlier positive result may change when the threshold rises. The model cannot cancel or determine an existing right. It counts anniversary months and uses the last day of shorter months.</p>
+ <div class="callout">Try July 1, 2028. A person born January 1, 1967 reaches 61 years and six months that day.</div>
+ <h2>Basic pension percentage</h2>
+ <p>Article 206 uses full credited years of participation. This is a separate calculation. Enter established years independently of age.</p>
+ <div class="line">${monthField('pYears','Full credited years',35)}</div>
+ <output id="pRate" aria-live="polite"></output>
+ <p>Article 205(2) refers to the ordinary age requirement and has its own exclusions. Special conditions in Article 207 include residence in specified areas during a historical period, raising five qualifying children and exclusions for certain judges. Additional application and registration conditions apply.</p>
+ <p>${official(a,'Registration','rus','#z2566')} · ${official(a,'Basic percentage','rus','#z2625')} · ${official(a,'Age schedule','rus','#z2650')} · ${official(a,'Kazakh schedule','kaz','#z2653')}</p>
+ ${table(['From January','Ordinary age for women','Ordinary age for men'],[[2023,732],[2028,738],[2029,744],[2030,750],[2031,756]].map(([year,m])=>[year,monthName(m),'63 y']))}`;
+ function update(){
+  const d=$('#pDate').value,b=$('#pBirth').value,y=+d.slice(0,4),w=$('#pGroup').value==='w',out=$('#pAge'),rate=$('#pRate'),yrs=readMonth('pYears');
+  const good=id=>$('#'+id).checkValidity();
+  if(!good('pDate')||d<'2023-07-01'){out.textContent='Choose a test date from July 1, 2023.';rate.textContent='';return}
+  if(!good('pBirth')||b>d)out.textContent='Choose a valid birth date on or before the test date.';
+  else{
+   const [by,bm,bd]=b.split('-').map(Number),[,m,day]=d.split('-').map(Number);
+   const n=(y-by)*12+(m-bm)-(day<Math.min(bd,new Date(Date.UTC(y,m,0)).getUTCDate())?1:0);
+   const limit=w?Math.min(756,732+6*Math.max(y-2027,0)):756;
+   out.innerHTML='<div class="pair split">'+ageBox('Age on test date',monthName(n),n+' completed months')+
+    ageBox('Ordinary age test',n>=limit?'Pass':'Fail','Threshold · '+monthName(limit))+'</div>';
+  }
+  if(yrs===null||yrs>125){rate.textContent='Enter 0 to 125 full years.';return}
+  const base=y===2023?60:y===2024?65:70,cap=y===2023?100:y===2024?105:y===2025?110:y===2026?118:120;
+  const raw=base+2*Math.max(yrs-10,0);
+  rate.innerHTML=ageBox('Percentage of subsistence minimum',Math.min(cap,raw)+'%',base+'% plus two points per full year beyond ten. Cap for this date · '+cap+'%.');
+ }
+ main.oninput=update;update();
 }
 function affiliates(){
  const a='Z980000220_',g=E.duplicates[291];
@@ -941,8 +1043,8 @@ function amnesty(){
 function render(){
  main.oninput=null;
  const [k,a,b,c]=(location.hash.slice(1)||'home').split('/');
- const route={home,duplicates,duplicate,affiliates,vat,scopes:scopeIndex,scope,care,restrictions,restriction,percent,percentage,percentages,ombudsman,ends,openings,amnesty,tax,excise,oil,profit,votes,ballot,commission,deal,company,coverage,act,refs,ref:reference,calendar,labour,lab,budgets,budget,years:()=>fiscal('years'),sums:()=>fiscal('sums'),skips:()=>fiscal('skips'),publications,pub:imprint,browse,entry,catalogue,source,method,land,debt,teachers};
- const current=({affiliates:'home',duplicates:'refs',duplicate:'refs',vat:'tax',scope:'browse',scopes:'browse',care:'home',restrictions:'browse',restriction:'browse',percent:'home',percentage:'coverage',percentages:'coverage',ombudsman:'home',ends:'coverage',openings:'coverage',amnesty:'coverage',excise:'tax',oil:'tax',profit:'tax',commission:'votes',company:'votes',deal:'votes',ballot:'votes',act:'coverage',ref:'refs',lab:'labour',budget:'budgets',years:'budgets',sums:'budgets',skips:'budgets',pub:'publications',entry:'browse',source:'catalogue',land:'home',debt:'home',teachers:'home'})[k]||k;
+ const route={home,ages,age,scientist,pensions,duplicates,duplicate,affiliates,vat,scopes:scopeIndex,scope,care,restrictions,restriction,percent,percentage,percentages,ombudsman,ends,openings,amnesty,tax,excise,oil,profit,votes,ballot,commission,deal,company,coverage,act,refs,ref:reference,calendar,labour,lab,budgets,budget,years:()=>fiscal('years'),sums:()=>fiscal('sums'),skips:()=>fiscal('skips'),publications,pub:imprint,browse,entry,catalogue,source,method,land,debt,teachers};
+ const current=({ages:'coverage',age:'coverage',scientist:'home',pensions:'home',affiliates:'home',duplicates:'refs',duplicate:'refs',vat:'tax',scope:'browse',scopes:'browse',care:'home',restrictions:'browse',restriction:'browse',percent:'home',percentage:'coverage',percentages:'coverage',ombudsman:'home',ends:'coverage',openings:'coverage',amnesty:'coverage',excise:'tax',oil:'tax',profit:'tax',commission:'votes',company:'votes',deal:'votes',ballot:'votes',act:'coverage',ref:'refs',lab:'labour',budget:'budgets',years:'budgets',sums:'budgets',skips:'budgets',pub:'publications',entry:'browse',source:'catalogue',land:'home',debt:'home',teachers:'home'})[k]||k;
  $('nav').innerHTML=Object.entries(nav).map(([id,text])=>`<a href="#${id}" ${current===id?'aria-current="page"':''}>${text}</a>`).join('');
  (has(route,k)?route[k]:home)(a,b,c);
  window.scrollTo(0,0);$('nav [aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest'});
