@@ -57,6 +57,8 @@ python3 tools/age_sources.py "$law" "$lex"
 python3 tools/citation_review.py
 python3 tools/citation_sources.py "$law" "$lex"
 python3 tools/priority_sources.py "$law" "$lex"
+python3 tools/filings.py "$law"
+python3 tools/filing_sources.py "$law" "$lex"
 python3 tools/coverage.py
 python3 tools/atlas.py
 lake build
@@ -90,6 +92,7 @@ python3 tools/check_occurrences.py
 python3 tools/check_ages.py
 python3 tools/check_citations.py
 python3 tools/check_priority.py
+python3 tools/check_filings.py
 python3 tools/constitution.py "$law" "$lex"
 python3 tools/site.py
 python3 tools/english.py

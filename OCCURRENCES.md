@@ -35,7 +35,7 @@ These three suggestions depend on the supplied source interpretation. Ten refere
 
 The parser recovered Civil Code Article 147 and Constitutional Court Articles 23 and 29 from combined chapter headings. It distinguished numbered notes, a quoted provision and a wrapped reference. The text of all 200,578 parsed lines is unchanged. Position assignments changed for 52 lines. Two false positions disappeared and 46 other positions left the repeated category. Existing proof input order was preserved and newly recovered matches appended.
 
-The corrected index contains 21,180 article records and 148,713 numbered positions. Of 143,214 positions without an exclusion marker, 79,431 have at least one partial model, 62,550 have none and 1,233 have repeated addresses. The twelve manually modelled positions in Article 12-1 include six that previously had a different partial model. Both paragraphs numbered 2 remain in the repeated category.
+The corrected index contains 21,180 article records and 148,713 numbered positions. Of 143,214 positions without an exclusion marker, 80,038 have at least one partial model, 61,943 have none and 1,233 have repeated addresses. The twelve manually modelled positions in Article 12-1 include six that previously had a different partial model. Both paragraphs numbered 2 remain in the repeated category.
 
 The [offline rebuild](tools/rebuild.sh) checks [86 passage digests](tools/occurrence_evidence.json). To repeat the live-source comparison, save the HTML for each recorded act and language from https://old.adilet.zan.kz/{language}/docs/{act} as {act}-{language}.html, then run the following commands from the repository.
 

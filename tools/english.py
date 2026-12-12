@@ -90,7 +90,16 @@ def main():
     priority['bank']=[[v['article'],v['path'],v['index'],v['tag']] for v in table('bank_repeal')]
     priority['evidence']=[{k:r[k] for k in ('rule','act','article','path','line','anchor','kazAnchor')}
                           for r in table('priority_sources') if r['offset']=='0']
-    raw=dict(priority=priority,citationReview=review,ages=table('ages'),ageStats=load('ages'),ageEdits=table('scientist_edits'),
+    from check_filings import profile
+    from itertools import product
+    profiles={f'{n}/{e}/{r}/{g}':profile(n,bool(e),bool(r),[None,False,True][g])
+              for n,e,r,g in product(range(1,13),range(2),range(2),range(3))}
+    filings=[{k:r[k] for k in ('act','article','parent','title','lead','kind','mode','line','file','module','offset','excluded')}
+             for r in table('filings')]
+    for g in filings:g['items']=[]
+    for r in table('filing_items'):
+        filings[int(r['group'])]['items'].append([r[k] for k in ('path','index','line','body')])
+    raw=dict(filings=filings,profiles=profiles,filingStats=load('filings'),priority=priority,citationReview=review,ages=table('ages'),ageStats=load('ages'),ageEdits=table('scientist_edits'),
              pensionSources=table('pension_sources'),duplicates=groups,duplicateStats=load('occurrences'),scopeLists=scope,scopeStats=load('scope_lists'),vatNotes={k:proofs[k][0] for k in ('ulytau','kostanay')},titles=names,labels=labels,tips=tips,calendar=load('work_calendar'),questions=questions,
              restrictions=[{k:r[k] for k in ('termId','head','join','alternative','cue','start','parent','alternativeParent')}
                            for r in table('restrictions')],restrictionStats=load('restrictions'),

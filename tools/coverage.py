@@ -146,6 +146,14 @@ def main():
         checks.update(('K2500000214',art,p) for p in paths)
     # Each threshold has a manually reviewed unit and base. Do not count skipped hits.
     # Keep the occurrence index. An article-level hit cannot cover a numbered child.
+    # Act 73-V. Only Art. 6(1)'s twelve document types, the Art. 7
+    # field and language tests and the ten surviving Art. 19 alternatives.
+    for n,paths in [('6',['1']+['1/'+str(i) for i in range(1,13)]),
+                    ('7',['1','2','2-1','3']+['1/'+str(i) for i in range(1,10)]),
+                    ('19',['0/'+str(i) for i in range(1,12) if i!=5])]:
+        checks.update(('Z1300000073',n,p) for p in paths)
+    with open('results/filing_items.csv') as f:
+        filings={(r['act'],r['article'],int(r['index'])) for r in csv.DictReader(f)}
     ballots=set()
     for name in ['ballot_rules','meeting_sites']:
         with open('results/'+name+'.csv') as f:
@@ -202,6 +210,7 @@ def main():
                     elif bounds[position] or modal[position]:scope='fragment'
                     elif position in percentages:scope='percentage'
                     elif position in ages:scope='age'
+                    elif position in filings:scope='list-rule'
                     else:scope='unmodelled'
                     exact=live and counts[p]<=1
                     add([a,n,p,idx,'live' if live else 'excluded',scope,

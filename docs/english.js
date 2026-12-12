@@ -41,6 +41,8 @@ const entries=(items,describe)=>items.map((item,i)=>{
 });
 function home(){
  const cards=[
+ ['identity','Identity Documents Act · Article 7','Why does a birth certificate need no photo?','Compare twelve document types, five exceptions and a separate identification number rule.'],
+ ['filings','Document lists · 57 acts','All items or one alternative?','Test a set of attachments or a choice of documents. Check what happens when a numbered item is removed.'],
  ['priority/newBank','Seven payment schedules','Where does the next tenge go?','Move a penalty in the payment order and see why the result changes by ₸8,000.'],
  ['bank','Banking law · Article 135','One law, three repeal dates','Look up 1,686 positions and check how earlier agreements affect the choice of law.'],
  ['housing','Housing Act · Article 42','Which owners count?','Two lists have items 9 and 11. The cited paragraph has neither. Compare the results of two votes.'],
@@ -102,6 +104,7 @@ function coverage(){
 }
 const scopeLinks=new Map();
 E.scopeLists.forEach((g,j)=>g.items.forEach((r,k)=>scopeLinks.set([g.act,g.article,r[1]].join(':'),'scope/'+j+'/'+k)));
+E.filings.forEach((g,j)=>g.items.forEach((r,k)=>scopeLinks.set([g.act,g.article,r[1]].join(':'),'filing/'+j+'/'+k)));
 function act(a){
  if(!has(R.atlas,a))return catalogue();
  const [mod,arts]=R.atlas[a],labels=new Map((window.articles[a]||[]).map(([n,s])=>[n,s]));
@@ -122,6 +125,7 @@ const priDates={march:'2026-03-19',july:'2026-07-01',january:'2027-01-01'};
 const priTag=k=>priDates[k]||({excluded:'Excluded in snapshot',mixed:'Several dates'})[k];
 const bankRows=new Map(E.priority.bank.map(([n,p,i,k])=>[n+'/'+i,k]));
 function priorNote(a,n,i){
+ if(a===identityAct&&['6','7','19'].includes(n))return '<p>'+local(n==='19'?'filing/83':'identity','Check the identity document rules')+'</p>';
  if(a!=='Z950002444_')return '';
  const tag=bankRows.get(n+'/'+i);
  return tag?'<p>Article 135(6) · '+(priDates[tag]?'Repeal date ':'')+local('bank/'+n,priTag(tag))+'</p>':'';
@@ -873,11 +877,81 @@ function vat(){
  }
  main.oninput=update;update();
 }
+
+const filingKinds={contents:'Document fields',state:'Recorded facts',attach:'Attachments',submit:'Submissions',basis:'Alternative grounds',publish:'Disclosures'};
+const identityAct='Z1300000073';
+const idTypes=['Citizen passport','National ID card','Foreign resident permit','Stateless person’s certificate','Diplomatic passport','Service passport','Refugee certificate','Seafarer identity document','Foreign passport','Certificate of return','Birth certificate','Travel document'];
+const idFields=['Name and patronymic if any','Date and place of birth','Sex','Ethnic affiliation','Citizenship','Photograph','Issuing authority','Issue date, number and validity','Holder’s signature','Individual identification number','Fingerprints'];
+const idGrounds=['Birth register entry','Birth certificate','Citizen passport','National ID card',null,'Certificate of return','Stateless person’s certificate','Foreign passport','Citizenship status certificate under item 9','Refugee status request approved by the authority','Refugee certificate'];
+function identity(){
+ const types=Object.fromEntries(idTypes.map((v,i)=>[i+1,(i+1)+'. '+v]));
+ main.innerHTML=local('filings','← Document lists')+head('Identity Documents Act · Articles 6 and 7','Which fields belong on the document?',
+ 'A birth certificate is one of twelve listed documents. Five fields have an explicit exception for it. The personal identification number follows a separate rule.')+
+ '<div class="line">'+field('docType','Article 6(1) · document type',types,'11')+
+ field('docChoice','Requested language',{0:'Kazakh',1:'Russian'},'0')+'</div>'+
+ '<div class="line">'+field('docRequest','Ethnic affiliation requested',{0:'No',1:'Yes'},'0')+
+ field('docGate','Does the separate registration law require fingerprints here?',{0:'Unknown',1:'No',2:'Yes'},'0')+
+ '</div><div id="docResult" aria-live="polite"></div>'+
+ '<p>“Unlisted” means this clause gives no positive requirement. Other rules can still apply. The language test gives the specific clauses priority and lists only the languages they call for. Special criminal procedure cases are outside this example.</p>'+
+ '<p>'+local('filing/82','Inspect the nine fields in Article 7(1)')+' · '+local('filing/83','Try the grounds for issuance in Article 19')+'</p>'+
+ '<p>'+sourceAt(identityAct,'rus','z38','Article 6')+' · '+sourceAt(identityAct,'rus','z54','Article 7 in Russian')+' · '+sourceAt(identityAct,'kaz','z54','Article 7 in Kazakh')+' · <code>KzLaw.FilingCases</code></p>';
+ function update(){
+   const [marks,lang]=E.profiles[['docType','docRequest','docChoice','docGate'].map(x=>$('#'+x).value).join('/')];
+   const count=code=>[...marks].filter(c=>c===code).length;
+   const names={K:'Kazakh',R:'Russian',E:'English'},key={R:'Required',E:'Excepted',O:'On request','?':'Conditional','-':'Unlisted'};
+   $('#docResult').innerHTML='<div class="pair">'+ageBox(idTypes[+$('#docType').value-1],count('R')+' required',count('E')+' explicit exceptions · '+count('?')+' unresolved conditions')+
+     ageBox('Article 7(3)',[...lang].map(c=>names[c]).join(' + '),'The document type can limit the holder’s choice.')+'</div>'+
+     table(['Article 7','Field','Reading'],idFields.map((label,i)=>[i<9?'1/'+(i+1):i===9?'2':'2-1',h(label),'<b>'+key[marks[i]]+'</b>']));
+ }
+ main.oninput=update;update();
+}
+function filings(){
+ const s=E.filingStats;
+ const top=local('identity','Try identity documents →')+head('Document lists · '+s.acts+' acts','All items or one alternative?',
+  num(s.items)+' items appear in '+s.groups+' lists. A check can cover attachments, fields or evidence. Each item still needs a reading of its own conditions.')+
+  '<p>'+local('filing/83','Article 19 · One listed basis')+' · '+local('filing/19','Labour Code · Employment contract')+' · '+num(s.skipped)+' other lists await review.</p>';
+ list(top,entries(E.filings,g=>[[g.title,g.act,title(g.act),g.article,g.parent,g.lead,...g.items.map(x=>x[3])].join(' '),g.kind]),
+  ({item:g,i})=>row('filing/'+i,place(g.article,g.parent),g.title,title(g.act),filingKinds[g.kind]+' · '+g.items.length),
+  'Document, act, article or original wording',filingKinds);
+}
+function filing(id,focus){
+ const g=at(E.filings,id);
+ if(!g)return filings();
+ const any=g.mode==='any',isID=g.act===identityAct,basis=isID&&g.article==='19';
+ const options={unknown:'Unknown',present:'Satisfied',absent:'Missing',excused:'Does not apply',disputed:'Disputed'};
+ main.innerHTML=local('filings','← Document lists')+head(place(g.article,g.parent)+' · '+title(g.act),g.title,
+  any?'Check whether at least one listed alternative is supported. This test cannot decide whether several may be submitted together.':
+      'Check each applicable item. Confirm its conditions and exceptions before treating it as satisfied or missing.')+
+  (isID?'<p>'+local('identity','Compare the twelve document types →')+'</p>':'')+
+  (basis?'<p class="note">Item 5 was removed. The next alternative is item 6, the certificate of return.</p>':'')+
+  '<details><summary>Introductory clause in Russian</summary><blockquote lang="ru">'+h(g.lead)+'</blockquote></details>'+
+  '<div class="line">'+field('fileScope','Edition, scope and reading of the whole list',{no:'Unconfirmed',yes:'Assume confirmed'},'no')+'</div>'+
+  '<output class="callout" id="fileResult" aria-live="polite"></output>'+
+  '<p>This is a test of the selected list only. It cannot establish a right to a document or an official decision.</p>'+
+  g.items.map(([p,ix,line,body],k)=>{
+    const label=Number(p.split('/').pop()),name=isID?(basis?idGrounds:idFields)[label-1]:'';
+    return '<div class="line"><div><b>'+h(p+(name?' · '+name:''))+'</b><details'+(String(k)===focus?' open':'')+'><summary>Source wording</summary><p lang="ru">'+h(body)+'</p></details></div>'+
+    field('fileItem'+k,'Evidence for '+p,options,'unknown')+'</div>';
+  }).join('')+
+  '<p>'+file(g.file+'#L'+g.line+'-L'+g.items.at(-1)[2],'Archive')+' · '+official(g.act)+' · '+official(g.act,'Kazakh source','kaz')+' · <code>KzLaw.FilingData.'+h(g.module)+' · '+h(g.offset)+'</code></p>';
+ function update(){
+   const set=new Set(g.items.map((_,k)=>$('#fileItem'+k).value));
+   set.delete('excused');
+   $('#fileResult').textContent=$('#fileScope').value!=='yes'?'Confirm scope to run this example.':
+     set.has('disputed')?'Review disputed evidence first.':!set.size?'No applicable items.':
+     !any&&set.has('absent')?'At least one applicable item is missing.':
+     any&&set.has('present')?'At least one alternative is supported.':
+     set.has('unknown')?'Evidence remains incomplete.':
+     any?'No alternative is supported.':'Every applicable item is satisfied.';
+ }
+ main.oninput=update;update();
+}
+
 function scopeIndex(){
  const s=E.scopeStats;
  const top=local('vat','← VAT example')+head('Listed conditions · '+num(s.acts)+' acts','What does this list establish?',
   num(s.items)+' items share '+num(s.groups)+' introductory clauses. '+num(s.negative)+' clauses explicitly negate a predicate. Read the full item before selecting a result.')+
-  `<p>${local('scope/80','Article 99(3) · VAT registration exclusions')} · ${num(s.skipped)} other lists remain for review.</p>`;
+  `<p>${local('scope/80','Article 99(3) · VAT registration exclusions')} · ${local('filings','Review the next '+E.filingStats.groups+' document lists')}.</p>`;
  list(top,entries(E.scopeLists,g=>[[g.act,title(g.act),g.article,g.parent,g.lead,...g.items.map(x=>x[3])].join(' '),g.kind,+g.negative?'negative':'positive']),
   ({item:g,i})=>row('scope/'+i,place(g.article,g.parent),title(g.act),g.lead,(+g.negative?'Negative':'Positive')+' · '+g.items.length),
   'Act, article or source words',{negative:'Negative clauses',positive:'Positive clauses',subject:'Subject to a rule',application:'Application',member:'Inclusion',status:'Status',charged:'Charges',accounted:'Taken into account',relief:'Exemption or release'});
@@ -1211,8 +1285,8 @@ function amnesty(){
 function render(){
  main.oninput=null;
  const [k,a,b,c]=(location.hash.slice(1)||'home').split('/');
- const route={home,priority,bank,housing,revision,ages,age,scientist,pensions,duplicates,duplicate,affiliates,vat,scopes:scopeIndex,scope,care,restrictions,restriction,percent,percentage,percentages,ombudsman,ends,openings,amnesty,tax,excise,oil,profit,votes,ballot,commission,deal,company,coverage,act,refs,ref:reference,calendar,labour,lab,budgets,budget,years:()=>fiscal('years'),sums:()=>fiscal('sums'),skips:()=>fiscal('skips'),publications,pub:imprint,browse,entry,catalogue,source,method,land,debt,teachers};
- const current=({priority:'home',bank:'coverage',housing:'refs',revision:'refs',ages:'coverage',age:'coverage',scientist:'home',pensions:'home',affiliates:'home',duplicates:'refs',duplicate:'refs',vat:'tax',scope:'browse',scopes:'browse',care:'home',restrictions:'browse',restriction:'browse',percent:'home',percentage:'coverage',percentages:'coverage',ombudsman:'home',ends:'coverage',openings:'coverage',amnesty:'coverage',excise:'tax',oil:'tax',profit:'tax',commission:'votes',company:'votes',deal:'votes',ballot:'votes',act:'coverage',ref:'refs',lab:'labour',budget:'budgets',years:'budgets',sums:'budgets',skips:'budgets',pub:'publications',entry:'browse',source:'catalogue',land:'home',debt:'home',teachers:'home'})[k]||k;
+ const route={home,identity,filings,filing,priority,bank,housing,revision,ages,age,scientist,pensions,duplicates,duplicate,affiliates,vat,scopes:scopeIndex,scope,care,restrictions,restriction,percent,percentage,percentages,ombudsman,ends,openings,amnesty,tax,excise,oil,profit,votes,ballot,commission,deal,company,coverage,act,refs,ref:reference,calendar,labour,lab,budgets,budget,years:()=>fiscal('years'),sums:()=>fiscal('sums'),skips:()=>fiscal('skips'),publications,pub:imprint,browse,entry,catalogue,source,method,land,debt,teachers};
+ const current=({identity:'home',filing:'browse',filings:'browse',priority:'home',bank:'coverage',housing:'refs',revision:'refs',ages:'coverage',age:'coverage',scientist:'home',pensions:'home',affiliates:'home',duplicates:'refs',duplicate:'refs',vat:'tax',scope:'browse',scopes:'browse',care:'home',restrictions:'browse',restriction:'browse',percent:'home',percentage:'coverage',percentages:'coverage',ombudsman:'home',ends:'coverage',openings:'coverage',amnesty:'coverage',excise:'tax',oil:'tax',profit:'tax',commission:'votes',company:'votes',deal:'votes',ballot:'votes',act:'coverage',ref:'refs',lab:'labour',budget:'budgets',years:'budgets',sums:'budgets',skips:'budgets',pub:'publications',entry:'browse',source:'catalogue',land:'home',debt:'home',teachers:'home'})[k]||k;
  $('nav').innerHTML=Object.entries(nav).map(([id,text])=>`<a href="#${id}" ${current===id?'aria-current="page"':''}>${text}</a>`).join('');
  (has(route,k)?route[k]:home)(a,b,c);
  window.scrollTo(0,0);$('nav [aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest'});

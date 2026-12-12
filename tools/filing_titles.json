@@ -1,0 +1,572 @@
+{
+ "K030000442_ 96-1 1521": [
+  "Land seizure register",
+  "all",
+  "f9fe26aa36e80b67a0c6fe20671a1e5f948df04e39b9ffd950808313e8c91bec"
+ ],
+ "K1100000518 201 4483": [
+  "Birth record",
+  "all",
+  "b9a90f2725eb2c6990e638a09632a12fd14303cbee889ee6e3bdb241981e36c6"
+ ],
+ "K1100000518 232 4569": [
+  "Capacity to marry certificate",
+  "all",
+  "9d0b5f80c60fdff0b7e9206445168c53c4bfac471716cf2bed511456e1269e9b"
+ ],
+ "K1100000518 234 4574": [
+  "Marriage record",
+  "all",
+  "cf54eac7f72c255fcd608b4da027fd2c80075eba840111c857e81786c353df2e"
+ ],
+ "K1100000518 245 4622": [
+  "Divorce record",
+  "all",
+  "96082b485d83cd784edb94b94b1f1dd817f564410e4611c54d63d34459bea6b9"
+ ],
+ "K1100000518 272 4678": [
+  "Death record",
+  "all",
+  "186547f3a0a439d192b76c25fb8f82d1f7624807b24a3e5878964ac43732b86d"
+ ],
+ "K1400000231 347-1 11264": [
+  "Short record of a court hearing",
+  "all",
+  "e2d7b2039e53db68efa3d4453807657156aacf42624c415c417775179d45bd33"
+ ],
+ "K1400000231 396 11481": [
+  "Introduction to a criminal judgment",
+  "all",
+  "2d0c16f87a1df6f346732673599267362ba6e558e0445a30017224bcb009265f"
+ ],
+ "K1400000231 400 11515": [
+  "Operative part of an acquittal",
+  "all",
+  "c0060fa271777d1c4166059c162dab2f355bdf4e9cf93d68fa2a0ebbd4427c20"
+ ],
+ "K1400000231 589 12543": [
+  "Detention pending extradition",
+  "all",
+  "d8c162811f9aa9df75280d88bcd198c53029edcb8f0659f0543275b6d18ecb91"
+ ],
+ "K1400000231 627 12880": [
+  "Reasons in a judgment following a plea agreement",
+  "all",
+  "aeca6587777167f9b43cb43bf04c36b739eb76e2267ed17ec3c390677ca9ad63"
+ ],
+ "K1400000231 668 13208": [
+  "Opinion on confiscation proceedings",
+  "all",
+  "ee09bd839eafa40db309eac10667fc904edc1258d7f09a27147a8fe54fbdaadc"
+ ],
+ "K1400000235 772 20474": [
+  "Order for an expert examination",
+  "all",
+  "003dff03f7aaf8874e1052260fd70cfea3a0ddbc01c0be39515b79bbec74a8b6"
+ ],
+ "K1500000375 85-2 22385": [
+  "Inspection order",
+  "all",
+  "f37a370215e8890b177829ea50faafd2054aa8ad2763d8bab6252af3842e93ff"
+ ],
+ "K1500000375 85-2 22436": [
+  "Findings from remote monitoring",
+  "all",
+  "c04910e422d76bcfc75639cf42bbf988545b3dc0252a8949a612a10b4a29607f"
+ ],
+ "K1500000375 85-2 22448": [
+  "Inspection report",
+  "all",
+  "c6c4d728add80b728f334e03c3634a46118eb396bb24cd2149e564a30b0a7e59"
+ ],
+ "K1500000375 96 22728": [
+  "Public information on business support",
+  "all",
+  "630589a5bd22e7d3fd880e4f03851d25a29e9b72aac63659578cb715cd513c4e"
+ ],
+ "K1500000377 149 26022": [
+  "Claims under Article 27(1-2)",
+  "all",
+  "24ccc434b7dc112baff7e427fa7072784807da92dce7f81a9db44141eaa18061"
+ ],
+ "K1500000377 441 27255": [
+  "Cassation complaints and petitions",
+  "all",
+  "98299f9b178046357015601e3076609ede2b8703ba3bbdbbd7482ab5e6aeec68"
+ ],
+ "K1500000414 32 28023": [
+  "Entering an employment contract",
+  "all",
+  "c2727f167f9407df845688e00e8e8002f9d7d61a933766b068f9eadbde7a47a9"
+ ],
+ "K1700000123 155 31606": [
+  "Carrier disclosures",
+  "all",
+  "381bda9140617d8044c4600301f7b3646a30ec1e7abd8601dc357e7b3d66bc74"
+ ],
+ "K1700000123 248 32895": [
+  "Processing inside the customs territory",
+  "all",
+  "f09c1acea96a676932b3a0ff2a34dc944b9b8322ddae761d7ba1ecdfcc41daaa"
+ ],
+ "K1700000123 261 33015": [
+  "Processing outside the customs territory",
+  "all",
+  "c4fef7359142b85c32054903fd8f3224a6343dad4bc69c93f123513be97a2dea"
+ ],
+ "K1700000123 273 33138": [
+  "Processing for domestic consumption",
+  "all",
+  "8dba4cd8793539fbf0135dd9e3193fc635dcc0184161b66b78038bba6b0a5ba4"
+ ],
+ "K1700000125 29 37730": [
+  "Register of subsoil licences",
+  "all",
+  "c1a33602f9784caad1625f6fc461eb646499f8e9a823b35b0a5ba5113b4f6e22"
+ ],
+ "K1700000125 37 37895": [
+  "Amending a subsoil contract",
+  "all",
+  "7ef809feb1eb0f7ce40b9477d912ff5701ef9628659b878d4cb8e6bbab3f220a"
+ ],
+ "K1700000125 70 38295": [
+  "State subsoil management programme",
+  "all",
+  "9af43312e68876de2b63923ea2d0dacfb3f88a77531ca0495c30ddde85492c93"
+ ],
+ "K1700000125 72 38316": [
+  "State subsoil register",
+  "all",
+  "d8c9926004f7d86b86f001185d62f109c438a09ab7c0c06460283d5a151caa37"
+ ],
+ "K1700000125 94 38519": [
+  "Application for a hydrocarbon auction",
+  "all",
+  "e2a4ed76b25431ea64d3dfc803f903579c2f066b3506e4b297b73573ea5e4fd5"
+ ],
+ "K1700000125 104 38685": [
+  "Direct negotiations with a strategic partner",
+  "all",
+  "5783a720c65773a91ddadc5d13012ce194f25fdeadd8e87183688366832a0091"
+ ],
+ "K1700000125 118 39009": [
+  "Preparatory period",
+  "all",
+  "e8da39085032a35168a206c80860e3a6602bb5069c30655a738daf2b4dabd92b"
+ ],
+ "K1700000125 119 39047": [
+  "Hydrocarbon production period",
+  "all",
+  "ba48205bf1e0129d8d07341c381f76a653f8b662d29edde63058fd9a4a3ad1e0"
+ ],
+ "K1700000125 119 39067": [
+  "Transition to production",
+  "all",
+  "67b3dd75dec192af94c3e3308665381d35d5ac50f952a04fe4d3a0d17edc6ef3"
+ ],
+ "K1700000125 187 40010": [
+  "Financial capacity for exploration",
+  "any",
+  "510078121f14e8ac77430016e865fbeefd5b07f774b3d084cfbc469b4652b1c8"
+ ],
+ "K1700000125 204 40253": [
+  "Financial capacity for extraction",
+  "any",
+  "942a91bfac97c83895ac9d41bd9586fa3a93d70f7daf0d41a9442c2ab6586fb7"
+ ],
+ "K2000000350 152 42663": [
+  "Reasons for a judicial decision",
+  "all",
+  "c621bfc5dabdac34d2e2aafebdc14dac1216f706be61970eab02f3caf2bfb68f"
+ ],
+ "K2100000400 113 47889": [
+  "Best available techniques reference documents",
+  "all",
+  "62a4e09275232acf88eb510d604f8b4e8de89087af8da69441b6454710c4b4a7"
+ ],
+ "K2100000400 336 49769": [
+  "Hazardous waste licence",
+  "all",
+  "ab1b98bbf1af88fef9af1b588796eef87af02aadde630582fd05e7a23598ec2a"
+ ],
+ "K2300000224 120 52896": [
+  "Poverty indicators in the media",
+  "all",
+  "f3281d7b910428e035c1c00ad95e1b7c929ec6faa4584a301c571a6364bfe02a"
+ ],
+ "K2500000171 87 56546": [
+  "Draft regional and city budgets",
+  "all",
+  "8fa4f86307cca6d7f3a255378763581698dbb5b78ebdd5bb1a156ab58768584f"
+ ],
+ "K2500000171 89 56591": [
+  "Draft local budgets",
+  "all",
+  "9dc95aaf676e534e706c61f162374da13c94ef1bc9724eeeea8c39f4dc1bb0fd"
+ ],
+ "K2500000178 30 58748": [
+  "Integrated water management plan",
+  "all",
+  "d7b9d0c6750bac44b5208066eaee055b30b1014df4236b3b7d8f474ef6aa56e5"
+ ],
+ "K2500000214 336 65296": [
+  "Disputing a controlled foreign company notice",
+  "any",
+  "6d47411f8f38bbc2cf442c5b9e4c127b50e39c40bad7c90b6c50ea55eec4cdf5"
+ ],
+ "K2500000214 819 73060": [
+  "Additional agreement on tax in kind",
+  "all",
+  "60e7afb5285602226a0560a5bec5a4e1e49bb14126f4b033fd17c1ca6b3a4043"
+ ],
+ "K990000409_ 567 78208": [
+  "Leasing contract",
+  "all",
+  "5457724f1a87457263bde3f1c2a051ff9ca873b899b28a784bfcab7402f69e2d"
+ ],
+ "Z950002198_ 6-3 87667": [
+  "Registering a reorganised legal entity",
+  "all",
+  "241a40f25016f2e4f2e3ff5ccd9756ba24914169637f9088baf4885a5b1d67a0"
+ ],
+ "Z950002486_ 6 90715": [
+  "Production cooperative charter",
+  "all",
+  "908d54a1ef2f36c2ab44c0e7368eb4cec406e2d53a2ac3bd586eed2462aa28aa"
+ ],
+ "Z970000094_ 50 92816": [
+  "Registration of a property owners association",
+  "all",
+  "349ca344203d83b724b2d86009d5fa07abf7156bd676adb27ea3f1afcd76cf29"
+ ],
+ "Z970000127_ 19-2 94082": [
+  "Notice of identified violations",
+  "all",
+  "efe65717fb1342fb70e7fa52da9ff73173d83ca526c575824907c89198149ed5"
+ ],
+ "Z970000151_ 25-6 94424": [
+  "Time to comply with an inspection report",
+  "all",
+  "b75a8edb779e23b9d12476d743e7b789c9f6130f20907231c5da74ad66639fc7"
+ ],
+ "Z980000254_ 13 96938": [
+  "Movable property pledge certificate",
+  "all",
+  "1610b22c4d4070f4fe3881f4308a8f25bf0d0929268f006af425a1f6fc5b567c"
+ ],
+ "Z980000278_ 16-2 97331": [
+  "Livestock technician notification",
+  "all",
+  "677670bc807d1742206293c78c233c54105965170198f6d48ca843a2385ec704"
+ ],
+ "Z980000278_ 16-2 97336": [
+  "Specialist notification",
+  "all",
+  "04227f1685ac23d6c2f3d4523357b52be3ad6d0a85c7e44542e1f118a50c9b39"
+ ],
+ "Z020000339_ 13-1 114206": [
+  "Veterinary business notification",
+  "all",
+  "a0552c6ff5dade2f1554eb2408dd769c721ed28f0d483c26861640bf4e8510c4"
+ ],
+ "Z030000415_ 30 117006": [
+  "Converting obligations into ordinary shares",
+  "any",
+  "05de61f92f6d068a1a54a8c4d723ba3d5b1271e4bb980ee7c35ba70ee5ffb2c9"
+ ],
+ "Z030000415_ 41 117163": [
+  "Shareholder meeting notice",
+  "all",
+  "00bc5faf583d59781a672f3b0d25660671ec2a5bad8dc4e18ddd2cd0c82fed36"
+ ],
+ "Z030000415_ 82 117598": [
+  "Merger resolution",
+  "all",
+  "cf4900b158550a7eb3da95d9497e613bff29ca167cb6a435e84d74785590c979"
+ ],
+ "Z030000474_ 15-4 121930": [
+  "Request in a documentary inspection",
+  "all",
+  "f2a75df57def93d62fcee7759513ef73cccd99b20cd8782f7e868622faac0b80"
+ ],
+ "Z040000574_ 28 126170": [
+  "Vessel registration",
+  "all",
+  "b23128026b2eafc66c77f0bcea787810dfd6242020bf3720d912d74500add539"
+ ],
+ "Z040000574_ 28 126185": [
+  "Small vessel registration",
+  "all",
+  "a419554f7fb91cc878fafc634ee149a43dee1dcf862a559bf520f7777e641945"
+ ],
+ "Z040000588_ 15-5 128450": [
+  "Application for the energy register",
+  "all",
+  "b48c8800815f49397ab585dd940da3a62138783e1ef59e0bd298683fa0a97029"
+ ],
+ "Z040000588_ 15-6 128481": [
+  "Tender package for generating facilities",
+  "all",
+  "89215df8c1acd7d40fa172e7367a410d145cd8edfa2fa2f47265b61e336bfed5"
+ ],
+ "Z040000593_ 19 129259": [
+  "Notification concerning listed species",
+  "all",
+  "b64007c43ee983b3e06df737a342f2fc426227ae9973e7766d34c9585ac0d45f"
+ ],
+ "Z040000593_ 49-3 129774": [
+  "Record of inspection findings",
+  "all",
+  "1d34ff3dca40a17c852f840904d92d5978b03561301d8b008388792dd2a2e4e1"
+ ],
+ "Z060000169_ 21-1 134046": [
+  "Agreement concerning unclaimed guaranteed compensation",
+  "all",
+  "db2bb94cd088548fd33b21019f04ab5a238e8e8cc0029de60f41a96eea8a61e9"
+ ],
+ "Z070000223_ 7 135869": [
+  "National identification number registers",
+  "all",
+  "765ef4d2442df539a4ef668371ab8e728742fc24497f935a71f8e1b14ca171ae"
+ ],
+ "Z070000302_ 19 136852": [
+  "Instructions for retail chemical products",
+  "all",
+  "f6fac8de90a10461a65eec69717e445696de0917e6cd5617fa971959fd3ace71"
+ ],
+ "Z080000061_ 25 139663": [
+  "Inspection record",
+  "all",
+  "bb31fdbbb87feeaba032448e49ad152be93666a3451bbd56fb513ee1734b592b"
+ ],
+ "Z090000155_ 15 140505": [
+  "List of exchange commodities",
+  "all",
+  "bc3e6df982db2004742fb029e25ccb7db332449c3aeb52ab4876bc88f90ba71c"
+ ],
+ "Z090000191_ 6-1 141106": [
+  "Beneficial ownership register",
+  "all",
+  "bb417fa0b73a0f3cf4a98ffd04b5a6113bb045d521a36cc8ea95f82771719d5f"
+ ],
+ "Z100000257_ 12-1 142202": [
+  "Order starting an inspection",
+  "all",
+  "9b022c193cd9032248398f04315257130731f3860b45137fab85f2fd8033ccb0"
+ ],
+ "Z1100000401 14 147653": [
+  "Register of professional mediators",
+  "all",
+  "79cd426a6bba30e5ba3339d3a9e0d4ff6a8ed93bb823d2f84fe288ce0e0526f5"
+ ],
+ "Z1100000401 16 147672": [
+  "Register of community mediators",
+  "all",
+  "96bf74efa04f030e6c2b71cffb234e4da73934f658218097b0d8a1246097b9e4"
+ ],
+ "Z1100000413 42 148256": [
+  "Requisition during a state of emergency",
+  "all",
+  "516da6c3678015bd88357475e46956a329b9e742212c1512d0c681cc30fc53e8"
+ ],
+ "Z1100000413 43 148267": [
+  "Requisition during emergency recovery",
+  "all",
+  "238898f3b1af51761f0f54b0107739cdddc901392900435526af691167c94a69"
+ ],
+ "Z1100000413 50 148301": [
+  "Wartime requisition",
+  "all",
+  "139ddeb595a4e0763fda4b96df058b0421b04adfc6b67c061b5829dbb0b78ae1"
+ ],
+ "Z1100000413 51 148311": [
+  "Requisition during hostilities",
+  "all",
+  "8bb9611594f5f40e3c4bda4dbc3999a77f52cfc77854b5a115b78fcb2bf412fd"
+ ],
+ "Z1100000463 18 149881": [
+  "Petroleum products supply plan",
+  "all",
+  "fe5cf76186763f8679d787462677bc7b3ce6e1c1e2737f1cfac5dc51598b5fa1"
+ ],
+ "Z1100000483 15 150862": [
+  "Registering a religious association",
+  "all",
+  "76b0d14084e90b6cf1dac6841ae91de3d48ead6cb1ab9e9935a85ca37d3b45f3"
+ ],
+ "Z1100000483 16 150877": [
+  "Charter of a religious association",
+  "all",
+  "c1f2cb4905a060eace6e5f36db7c33ea6f9ab2931815100271b2c65cc3327a25"
+ ],
+ "Z1200000541 18-1 153702": [
+  "Energy service contract",
+  "all",
+  "0fc58645e65f7f2a96f899070655ca0b3196bb8b552f264e0e0d294557e42307"
+ ],
+ "Z1200000550 12 153909": [
+  "Agreement between the government and the fund",
+  "all",
+  "7d7a27bf4fa27004977716230170930986b1338a762b2a0a3cc623816f7cddbf"
+ ],
+ "Z1300000073 7 157310": [
+  "Fields on identity documents",
+  "all",
+  "15c33339ee04cf8792d10c88e7371902ddab0eb2131d1e886c82fbe89003bd47"
+ ],
+ "Z1300000073 19 157374": [
+  "Documentary grounds for issuance",
+  "any",
+  "681660260bc8e870f1e944dcccbf13b04af63dbdd4f6e61f57c4de706b2e8b67"
+ ],
+ "Z1400000176 12 160008": [
+  "Administrator notification",
+  "all",
+  "3277b17d3c42701b2c78dd376536a1b68ed001c1554255473ebcf8d7749fa075"
+ ],
+ "Z1400000176 26 160203": [
+  "Minutes of a creditors meeting",
+  "all",
+  "0e70f1257cc9777d228c097e894f8f599b4bc3a194087784a5e5d0244b63895b"
+ ],
+ "Z1400000176 28-4 160284": [
+  "Debt restructuring application",
+  "all",
+  "34f33506d6a0de5088486bab653f0920136ba5fb6ba6569c81b1e30896df538c"
+ ],
+ "Z1400000176 42 160337": [
+  "Bankruptcy petition by a debtor",
+  "all",
+  "1a172eb8423da2991280dcb16c96d59b373a0bf3443876b5e5464fe5b8c807c4"
+ ],
+ "Z1400000176 42 160351": [
+  "Rehabilitation evidence from a debtor",
+  "all",
+  "e99268cee5aa57c619f1594dfece06886386f6e6b22f13e7de3222b188518b7e"
+ ],
+ "Z1400000176 42 160361": [
+  "Additional rehabilitation attachments",
+  "all",
+  "b10aa5a0fb9e7cbebd22485028582a503b5e86cafbff6d088d0cd46625d67d5b"
+ ],
+ "Z1400000176 45 160382": [
+  "Bankruptcy petition by a creditor",
+  "all",
+  "76ea920d24d1fc151b500d286cca2892f713a8fe7424055fdaf772d7f04fdfbf"
+ ],
+ "Z1400000176 45 160392": [
+  "Rehabilitation evidence from creditors",
+  "all",
+  "09ddf85548e189006acfe0d825fc129b6fef4eab2196e11f18a4f4964424c39a"
+ ],
+ "Z1400000176 115 161185": [
+  "Bankruptcy filing for tax debt",
+  "all",
+  "834ff1d5aab6bb9f91ed403b267cd601268c1809e1ce9b14cfce3f928af27adf"
+ ],
+ "Z1400000188 37-1 162140": [
+  "Inspection appointment",
+  "all",
+  "af8fbbd818aa6665ad2e7af93df6f332443551801844ad77888ecb5f8fed587f"
+ ],
+ "Z1400000188 37-1 162172": [
+  "Record of inspection results",
+  "all",
+  "9f5e81723599632b4697b8d62ac5a2eceea89986827acfe0971b5d2d3604a054"
+ ],
+ "Z1400000188 80 163019": [
+  "Emergency response plan",
+  "all",
+  "760e8edc926a3e07d44081d12a482749c403a81c07b27fe1772ad3a890d0b835"
+ ],
+ "Z1400000202 22 164963": [
+  "Notes to permit annexes",
+  "all",
+  "9c5f4ae2519c054edc2fd79fa4fd9625217d912294e5efd524c96c65cef41d5a"
+ ],
+ "Z1500000316 21 168538": [
+  "Circumvention of an anti-dumping measure",
+  "all",
+  "dee784251c264e7e73d2ddcb2f41046d940bb9a92b6b469f535db808bc144e04"
+ ],
+ "Z1500000316 31 168663": [
+  "Circumvention of a countervailing measure",
+  "all",
+  "818c1fc5038ee42433ce67f3655ef610aa5a25783e10f9ddbdc76dbe3e460c9a"
+ ],
+ "Z1500000383 10 170009": [
+  "Competition for public council membership",
+  "all",
+  "757bad50ba910806635329d94c37583a7231da88cf8a3a0b2fb0b8724e85307c"
+ ],
+ "Z1500000383 21 170114": [
+  "Public hearing minutes",
+  "all",
+  "e1f000a75593fc7fbbb2566ca623cc5c14ae958bd73dc78fc0eee5bfbbf4fc0b"
+ ],
+ "Z1500000383 23 170137": [
+  "Minutes of a reporting session",
+  "all",
+  "f75d0c63983d588a4db50b4c630be7c6cf48cb57b16f3e1167b9f92049fd1771"
+ ],
+ "Z1500000383 23 170142": [
+  "Resolution after hearing a report",
+  "all",
+  "dacd02e07666a9ef5ba7f86bc813322c5aa1462ea76bad6febc6b49742378c4d"
+ ],
+ "Z1500000401 12 171269": [
+  "Information displayed on the premises",
+  "all",
+  "c0074dc87c3b832c6081a5f54c3f84ce5b1d583601d9d7f2bc9d6482d18e7288"
+ ],
+ "Z1500000402 15 171695": [
+  "Charitable organisation charter",
+  "all",
+  "98743804c20cce2ecef769ce98bc557888dca667bf9e9e9849556d461c6fb1f7"
+ ],
+ "Z1600000038 16 175645": [
+  "Individual social and legal assistance programme",
+  "all",
+  "9af20bc479e7af911852933c1cfbdcc7044218a8e05aacfe61e6e91a2625abee"
+ ],
+ "Z1600000486 22 177675": [
+  "Company disclosures on its website",
+  "all",
+  "a3da930bc1def15f447be8572d212730e89f06b67f6c91ccc8c49075fcdecff1"
+ ],
+ "Z1800000133 18 180129": [
+  "Membership of a chamber of appraisers",
+  "all",
+  "77db0c71ce7d5f157e3690ca203f1a79677c0891d8877b99126a9772c7a28329"
+ ],
+ "Z1800000176 83 181658": [
+  "Membership of a chamber of legal advisers",
+  "all",
+  "cf28f2a6a7983717d9cc9c7f21fc0f93ebbcb263584f19e5bf7025b606fc04c7"
+ ],
+ "Z2100000086 16 186249": [
+  "Industrial policy information system",
+  "all",
+  "6562b65b4d3b676ae31361cd122336aa0bf2dae45591771d52b73e4b57be6682"
+ ],
+ "Z2100000086 51-1 186501": [
+  "Register of domestic producers",
+  "all",
+  "4caa05558dc128f1de3321de81140e64a0a527a144105c450c010da8c793d32b"
+ ],
+ "Z2500000199 10 193768": [
+  "Founding decision for an endowment fund",
+  "all",
+  "6ad8fbe4730c7c80c8ad9e0bf890bd8ab83c1b839a0e4103801975719a86a26a"
+ ],
+ "Z2500000201 23 194253": [
+  "Inspection appointment",
+  "all",
+  "b4b465e4aad0978f4625e2f10fdb6fe1df3e9ccef72b61cdcdec2d5d1d999832"
+ ],
+ "Z2500000201 23 194308": [
+  "Inspection results",
+  "all",
+  "f0e16699f3532f0ca2a7a0552ad0b244e5cc79b1adeaa0059370c898ee4bc294"
+ ]
+}

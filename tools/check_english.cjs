@@ -31,6 +31,25 @@ const {pathToFileURL}=require('node:url');
     await page.selectOption('#filter','sentence');await match('#count',/118 of 280/);
     await page.selectOption('#filter','review');await match('#count',/7 of 280/);
     await page.selectOption('#filter','');await match('#count',/280 of 280/);
+    await go('identity');await match('#docResult',/5 explicit exceptions/);
+    assert.equal(await page.locator('#docResult tbody tr').count(),11);
+    assert(!/[А-Яа-яЁё]/.test(await page.innerText('body')));
+    if(process.env.SHOTS)await page.screenshot({path:process.env.SHOTS+'/filing-'+width+'.png'});
+    await page.selectOption('#docChoice','1');await match('#docResult',/Russian/);
+    await page.selectOption('#docType','5');await match('#docResult',/Kazakh \+ English/);
+    await page.selectOption('#docType','1');await match('#docResult',/Russian \+ English/);
+    await match('#docResult',/1 unresolved/);
+    await page.selectOption('#docGate','2');await page.selectOption('#docRequest','1');
+    await match('#docResult',/11 required/);
+    await go('filings');await match('#count',/114 of 114/);
+    await page.selectOption('#filter','basis');await match('#count',/5 of 114/);
+    await page.selectOption('#filter','');await match('#count',/114 of 114/);
+    await go('filing/83');await match('#fileResult',/Confirm scope/);
+    await page.selectOption('#fileScope','yes');await match('#fileResult',/incomplete/);
+    await page.selectOption('#fileItem4','present');await match('#fileResult',/alternative is supported/);
+    await page.selectOption('#fileItem1','disputed');await match('#fileResult',/disputed/);
+    await go('filing/82/4');await page.selectOption('#fileScope','yes');
+    await page.selectOption('#fileItem2','absent');await match('#fileResult',/item is missing/);
     await go('priority/newBank');await match('#alloc',/Difference · ₸8,000/);
     assert.equal(await page.locator('#alloc tbody tr').count(),7);
     if(process.env.SHOTS)await page.screenshot({path:process.env.SHOTS+'/payments-'+width+'.png',fullPage:true});
@@ -279,6 +298,18 @@ const {pathToFileURL}=require('node:url');
     for(const [id,label] of Object.entries(window.english.titles)){
       if(visit('act/'+id).querySelector('h1').textContent!==label)throw Error('Act '+id);
     }
+    let totalItems=0;
+    window.english.filings.forEach((g,i)=>{
+      const page=visit('filing/'+i+'/0');
+      if(page.querySelector('h1').textContent!==g.title||page.querySelectorAll('select').length!==g.items.length+1||
+        page.querySelector('#fileScope').value!=='no')throw Error('Filing '+i);
+      const words=page.querySelectorAll('details p[lang=ru]');
+      g.items.forEach((r,j)=>{
+        if(words[j].textContent!==r[3])throw Error('Filing body '+i+'/'+j);
+        totalItems++;
+      });
+    });
+    if(totalItems!==623)throw Error('Filing total');
     let signed=0;
     window.english.scopeLists.forEach((group,index)=>{
       group.items.forEach((item,k)=>{

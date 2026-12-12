@@ -43,7 +43,7 @@ class VAT(unittest.TestCase):
         self.assertEqual(len(housing),22)
         self.assertTrue(all(counts[k]=='manual-partial' for k in housing))
         self.assertEqual(Counter(counts[k] for k in new-housing),{'relation':2048,'manual-partial':24})
-        self.assertEqual(sum(r=='unmodelled' and a==vat.CODE and i!='-1' for (a,n,i),r in counts.items()),4137)
+        self.assertEqual(sum(r=='unmodelled' and a==vat.CODE and i!='-1' for (a,n,i),r in counts.items()),4133)
 
     def test_polarity(self):
         for lead in ('1. Не могут являться:', 'Заявители не являются и не признаются:',

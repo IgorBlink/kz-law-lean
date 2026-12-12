@@ -1,0 +1,34 @@
+{
+ "acts": 57,
+ "batches": 7,
+ "excluded": 10,
+ "groups": 114,
+ "items": 623,
+ "kinds": {
+  "attach": 20,
+  "basis": 5,
+  "contents": 46,
+  "publish": 3,
+  "state": 30,
+  "submit": 10
+ },
+ "modes": {
+  "all": 109,
+  "any": 5
+ },
+ "reasons": {
+  "ambiguous-child": 12,
+  "basis": 2,
+  "open-end": 1,
+  "other": 7038,
+  "position": 24,
+  "punctuation": 2,
+  "role": 17,
+  "scope": 79,
+  "source": 2,
+  "target": 38,
+  "unfinished": 9
+ },
+ "skipped": 7224,
+ "taxItems": 4
+}
