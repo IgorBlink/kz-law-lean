@@ -70,10 +70,10 @@ class Percentages(unittest.TestCase):
         self.assertEqual(len(keys),1061)
         cs=[r for r in table('coverage') if r['index']!='-1']
         covered={key(r) for r in cs if r['reading']=='percentage'}
-        self.assertEqual(len(covered),307)
+        self.assertEqual(len(covered),304)
         self.assertTrue(covered<=keys)
         self.assertFalse(keys & {key(r) for r in cs if r['reading'] in ('unmodelled','excluded','ambiguous-path')})
-        self.assertEqual(sum(r['reading']=='unmodelled' for r in cs),65907)
+        self.assertEqual(sum(r['reading']=='unmodelled' for r in cs),64803)
         self.assertEqual(sum(r['reading']!='excluded' for r in cs),143216)
 
     def test_pairs(self):

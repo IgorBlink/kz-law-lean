@@ -1,0 +1,280 @@
+{
+  "kaz clause 698": {
+    "anchor": "z393",
+    "sha": "1fbae8d3e35e40ce7effadf207db89ca1f3143175213ddd102bb9cc7e9484d89"
+  },
+  "kaz clause 700": {
+    "anchor": "z394",
+    "sha": "38f86fa2ce9a1316a7acb376bfe17b58e904bcd704c8c13a36a9af5dc6acda3a"
+  },
+  "kaz clause 702": {
+    "anchor": "z395",
+    "sha": "ee4117ef00b379f367e534d60dbe69222487d3d60b825782fcd8e088b88d9759"
+  },
+  "kaz clause 704": {
+    "anchor": "",
+    "sha": "e9671359b20a0cb7da22df583bf69ee622acb27508ab7c25cbb6aea7988aa8f9"
+  },
+  "kaz clause 706": {
+    "anchor": "",
+    "sha": "dbc384b32f68bb6e7dbb4df2af072fb865cf48f6dad4f614e3f2e7f402c94e13"
+  },
+  "kaz clause 708": {
+    "anchor": "",
+    "sha": "43ef0e6aeb4671fba719dad5b543597c4cd741bd18a4f3bb3e162510c7111a3f"
+  },
+  "kaz clause 710": {
+    "anchor": "",
+    "sha": "b2a6dd7b8064bde732be02fc730d0268f4a4ec5e1149f5db32438d57484881ea"
+  },
+  "kaz clause 712": {
+    "anchor": "",
+    "sha": "7388ee0b86d7e5028fdc0354f6d517f037aed38f59352306b7093d077ddc3d2f"
+  },
+  "kaz clause 714": {
+    "anchor": "",
+    "sha": "722c86e2a8b08c55d20e3319bd5c99ca0290f634332fcf2fdb1f1b46e2d2edfa"
+  },
+  "kaz clause 716": {
+    "anchor": "",
+    "sha": "e55ddbddd6fd4edce05b1402cd4111fa63013622c4996bc96d89d8624c623f47"
+  },
+  "kaz clause 718": {
+    "anchor": "",
+    "sha": "774af4aa4f77877906252a5646ec3b334ad85c1c421cc35e8ddf27aec85965ad"
+  },
+  "kaz clause 720": {
+    "anchor": "",
+    "sha": "544c04df5b36f2c3113d6a5d02ffdaf6f8d653aca653b3267e53135b510c641e"
+  },
+  "kaz clause 726": {
+    "anchor": "",
+    "sha": "25e0be04d758ca64e5182dd25c83c83622a7b176a7cd8255a151acabc0dd760d"
+  },
+  "kaz clause 728": {
+    "anchor": "",
+    "sha": "9f11c37c0db6cc3662753e450319cab80b1bd4d4bbc1bcf05e6af3f224ada82b"
+  },
+  "kaz clause 734": {
+    "anchor": "",
+    "sha": "88154744301b5c3b73dac3b604f0fb093d8f56908c62a07aac16f267c89aefc2"
+  },
+  "kaz clause 742": {
+    "anchor": "",
+    "sha": "0309b75ee610242c4e08ac887820dffb5ad86ccf50ccc48db6ec5c145fe329f5"
+  },
+  "kaz clause 748": {
+    "anchor": "",
+    "sha": "ce303c762f0ce343ca01c829aa49c7ae1860fc3355df93bc0b74b65cf3301f0f"
+  },
+  "kaz edit 511": {
+    "anchor": "z247",
+    "sha": "c3a01d96a9c39c377b15231c29a404285b403f2f2069ac4fb87d84212a86afde"
+  },
+  "kaz edit 519": {
+    "anchor": "z251",
+    "sha": "ec1e7b8cb116a14a85196112cd2eeac581c20a902ad1ef00187850d5dcd8481d"
+  },
+  "kaz edit 521": {
+    "anchor": "z252",
+    "sha": "2a11012c19a94fa603642e53c5616b5f89149c74dd0f436b009b361e08915eee"
+  },
+  "kaz edit 523": {
+    "anchor": "z253",
+    "sha": "e76ff8aaff2a20880cc8e5385d6763a00860ed72c68aea29c5963ecd67dcd064"
+  },
+  "kaz edit 525": {
+    "anchor": "z254",
+    "sha": "135aaee07d3cc8554a5ed372936571a38bf45859a25b940ecb51e4b0a5663213"
+  },
+  "kaz edit 527": {
+    "anchor": "z255",
+    "sha": "310ab72f144946033899657b767022531fcd211d40cb1a034bfb739dc627a3b9"
+  },
+  "kaz edit 529": {
+    "anchor": "z256",
+    "sha": "3a4ffb6c1d20c8bd2d8187104960cfb0c478434e26d5c2e1fe69dda24ed5dad9"
+  },
+  "kaz edit 531": {
+    "anchor": "z257",
+    "sha": "e651a736758ae29485e0f0a3d7175887ca10b4078cb3bab3288f8ba8828fe536"
+  },
+  "kaz edit 533": {
+    "anchor": "z258",
+    "sha": "d7334fb7cb90e1e58e48d50d4573303d79101967df10cf1cc7dd971d78948373"
+  },
+  "kaz family 57": {
+    "anchor": "z617",
+    "sha": "ea29b109c97cc8268b4e86ede6dbb16e345485d5de431444e17280b5d85ad5f6"
+  },
+  "kaz family 63": {
+    "anchor": "z620",
+    "sha": "f78a6b50487ab1995b730ece711ae761c94eca0b16ae481b5fb6c7868227619c"
+  },
+  "kaz family 89": {
+    "anchor": "z630",
+    "sha": "4f0d353f288dad7b0de08fd9a6c916ba0223d109a778dd13f16b355846d243fc"
+  },
+  "kaz name 38": {
+    "anchor": "",
+    "sha": "0e166d3cb00f9d528db51cb3485d10f03b43669423830a1cb98fdd4f8a5ec2a1"
+  },
+  "kaz name 40": {
+    "anchor": "z66",
+    "sha": "31117c935dc971082adff4901a20ad57c92d8b6a536a5a6f604e5ba02f83b7a6"
+  },
+  "kaz name 54": {
+    "anchor": "z72",
+    "sha": "6366c003e32aca63ff2dbf455d57b9f215e90be38e6b3b86e6afdf69bfab4704"
+  },
+  "kaz name 56": {
+    "anchor": "z390",
+    "sha": "ffff2f6a74dfd6401b983fc74d6a3b580f86b492851f8c589b2fcc1771d19ba9"
+  },
+  "kaz name 58": {
+    "anchor": "z391",
+    "sha": "5dfac30ee5b0b92c925e090eca4c66623c619ef9e308e40c5a1ef459ac32772b"
+  },
+  "publication": {
+    "date": "2025-12-05",
+    "kk": "235 (32215)",
+    "ru": "235 (30613)",
+    "source": "https://www.zanorda.kz/ru/content/218154-z2500000236"
+  },
+  "rus clause 698": {
+    "anchor": "z422",
+    "sha": "0cbf7e9f334daa00f4ec7f770908706cbbb6aff0308f5540ba301f3912cdc81e"
+  },
+  "rus clause 700": {
+    "anchor": "z423",
+    "sha": "7e91a2bd11dbac1fe7b889f0d21215524758e768f8fa518d70633499e40f4013"
+  },
+  "rus clause 702": {
+    "anchor": "z424",
+    "sha": "513ac7f2e59b20d98c632de7bdcac20f49ec1e3b316d51159b60bd7f004af9bc"
+  },
+  "rus clause 704": {
+    "anchor": "z425",
+    "sha": "1e58c06c235d360d3d57637a3b5f421b5f9688ce52898ebf3f45dfbffe4b91d2"
+  },
+  "rus clause 706": {
+    "anchor": "z426",
+    "sha": "07482b280a01f365dee560dd8aba47adbc97bdb6abff92e0ac3022214f4f47a4"
+  },
+  "rus clause 708": {
+    "anchor": "z427",
+    "sha": "056cae4820dce74551f9c701224efd2158b55a8f9586677e5dd24f5ec861c5af"
+  },
+  "rus clause 710": {
+    "anchor": "z428",
+    "sha": "ffaf6b1f7369235612086ec6c55d05257c1eb007c43cee25e7c4fc985336efa5"
+  },
+  "rus clause 712": {
+    "anchor": "z429",
+    "sha": "8902e4432aac3c5b6081d5113b1bf18d3f4e359747626a1ff886102c68a13c21"
+  },
+  "rus clause 714": {
+    "anchor": "z430",
+    "sha": "34cf4082a6e65ac8c13d318eb801a0ef00ab20dff4a406320c14d791ff1863de"
+  },
+  "rus clause 716": {
+    "anchor": "z431",
+    "sha": "553a9faa3a715acad6ac3b2aad0a3f03ee74227d376531766fa1fce481e8fd36"
+  },
+  "rus clause 718": {
+    "anchor": "z432",
+    "sha": "b80419a9f3a5efbe5577db1b72d65fb2721e4b5364fa01fa3875032f2bdbba9e"
+  },
+  "rus clause 720": {
+    "anchor": "z433",
+    "sha": "5b9c1e3af62bd1e8c3129abc76ca58cc34063a02c36d257f41f17e807bd35f61"
+  },
+  "rus clause 726": {
+    "anchor": "z434",
+    "sha": "4db341a3015365642dc5729b819d021ae51f902db2b791069558926c58aa92b2"
+  },
+  "rus clause 728": {
+    "anchor": "z435",
+    "sha": "22623edb8d2b5b1005bc284a317a8d2303d1d8c822c1414406c47b2be6570b37"
+  },
+  "rus clause 734": {
+    "anchor": "z436",
+    "sha": "5c42657c5badc34526d9105c3fde5da77c14004c2df409be45cf5f7b88caf169"
+  },
+  "rus clause 742": {
+    "anchor": "z684",
+    "sha": "b8457dbd8ec9be7c7150e90a14753821e9bb69d686e1613169feff741224bb86"
+  },
+  "rus clause 748": {
+    "anchor": "z438",
+    "sha": "c5c121a9d77be1fe2c7d19450b26e520c5243f8cef69261a8fa4fb9ee97098f7"
+  },
+  "rus edit 511": {
+    "anchor": "z247",
+    "sha": "58aaaf989302fa4bc383431304c80fa35d849b82bc1672008bce1d80283d0842"
+  },
+  "rus edit 519": {
+    "anchor": "z251",
+    "sha": "8d7b05ad397ce2da19eaf73849485d5138b2ea262209c5a95ad92a1d0db2f164"
+  },
+  "rus edit 521": {
+    "anchor": "z252",
+    "sha": "f2b0e32f58378c4e7b564d5614c8270e80479a423bdb44167fcd2b09b7a18aaa"
+  },
+  "rus edit 523": {
+    "anchor": "z253",
+    "sha": "15deb0390bb00c94628ee23a5bef037d3c89f2d82c519a9fb3ab5e40bc3db722"
+  },
+  "rus edit 525": {
+    "anchor": "z254",
+    "sha": "782eb8cbe67197de9be80a51062094a603eae3debfcc825762cfc52b2f878fa0"
+  },
+  "rus edit 527": {
+    "anchor": "z255",
+    "sha": "439430ddaf03da15d5493487def28600e2e8c8d396efd6644fadad20fe0b2db6"
+  },
+  "rus edit 529": {
+    "anchor": "z256",
+    "sha": "6857879ee393f395a9fd72500ae07ddf4b447d2f96b520e02a60fb4077e7c0f2"
+  },
+  "rus edit 531": {
+    "anchor": "z257",
+    "sha": "450956a7cf9ac9d0a681f9e3ef15eacff4e1141432b8ea848fb98a24a31bc1a4"
+  },
+  "rus edit 533": {
+    "anchor": "z258",
+    "sha": "235c5891103b6da2bb8ec3bd355934e029ca95b05cb5d184dd8a2f74c702b945"
+  },
+  "rus family 57": {
+    "anchor": "",
+    "sha": "7f11401d8599c75cfa61c60e90c0f6a71ff962d8169321aabc51c88bc603c5a8"
+  },
+  "rus family 63": {
+    "anchor": "z14",
+    "sha": "84afcfab37c245788527f7443dbecd47da2016098873f655a26cbad503aed498"
+  },
+  "rus family 89": {
+    "anchor": "z24",
+    "sha": "d1cdea86245aa622e27d3c5a7559f904cbc23194e930a7fb34ffaae840e5e00b"
+  },
+  "rus name 38": {
+    "anchor": "z352",
+    "sha": "2be07c476fc9be41e49181a8e3ecd43d492f7eb2876ec6fb3838f01fc0865393"
+  },
+  "rus name 40": {
+    "anchor": "z116",
+    "sha": "ca6d80fb7c4b2dd493b00511fb8c160877ac189800b8a6d8590a833558f1e65d"
+  },
+  "rus name 54": {
+    "anchor": "z122",
+    "sha": "15d6c48c27bbfe020b2f396d196c41e4eb109850f8ff5f3723d1ef7392aeb07d"
+  },
+  "rus name 56": {
+    "anchor": "z419",
+    "sha": "b9112b03f0bc3e533e5ce75602aad198d9de0da0adb9c341368b51790497e23a"
+  },
+  "rus name 58": {
+    "anchor": "z654",
+    "sha": "9708c1a549eaaaea1149ab88dce13a1a63db06a63610d16e6ffcd1dc82c6bcf9"
+  }
+}

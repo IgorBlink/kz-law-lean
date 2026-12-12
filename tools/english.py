@@ -65,6 +65,9 @@ def main():
     assert all(len(row['tests'])==int(row['components']) for row in ballots)
     loadEvidence=json.loads(Path('tools/percentage_evidence.json').read_text())
     raw=dict(titles=names,labels=labels,tips=tips,calendar=load('work_calendar'),questions=questions,
+             restrictions=[{k:r[k] for k in ('termId','head','join','alternative','cue','start','parent','alternativeParent')}
+                           for r in table('restrictions')],restrictionStats=load('restrictions'),
+             carePublication=json.loads(Path('tools/care_evidence.json').read_text())['publication'],
              percentages=[{k:v for k,v in r.items() if k not in ('sha256','kkHash','shard')} for r in table('percentages')],
              percentPairs=table('percentage_pairs'),percentEvidence=loadEvidence,percentStats=load('percentages'),
              ombudsman=[{k:v for k,v in r.items() if not k.endswith('Sha256')} for r in table('ombudsman')],

@@ -109,6 +109,12 @@ def main():
                       ('61',['1','2','3']),('113',['1','2','3','4'])]:
         checks.update(('K1500000414',art,p) for p in paths)
     checks.update(('Z010000267_',n,'') for n in ['2','5'])
+    # Limit direct coverage to the tested parts of the definitions, age,
+    # identity and agreement. Routing a cross-reference to another item
+    # does not model that item's substantive disqualification.
+    checks.update(('K1100000518','1',p) for p in ('1/5','1/17'))
+    checks.update(('Z020000345_','1',p) for p in ('0/1-1','0/8','0/8-1','0/8-2'))
+    checks.update(('Z020000345_','28-2',p) for p in ('1','2','3','3/1'))
     # Each threshold has a manually reviewed unit and base. Do not count skipped hits.
     # Keep the occurrence index. An article-level hit cannot cover a numbered child.
     ballots=set()
@@ -119,6 +125,8 @@ def main():
         dependencies={(r['act'],r['article'],int(r['index'])) for r in csv.DictReader(f)}
     with open('results/subjects.csv') as f:
         subjects={(r['act'],r['article'],int(r['index'])) for r in csv.DictReader(f)}
+    with open('results/restrictions.csv') as f:
+        subjects.update((r['act'],r['article'],int(r['index'])) for r in csv.DictReader(f))
     with open('results/gates.csv') as f:
         gates={(r['act'],r['article'],int(r['index'])) for r in csv.DictReader(f)}
     with open('results/sanctions.csv') as f:

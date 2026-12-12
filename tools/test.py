@@ -12,6 +12,7 @@ from test_tax import TaxTables
 from test_history import History
 from test_ombudsman import Ombudsman
 from test_percentages import Percentages
+from test_care import Care
 
 def table(name):
     with Path('results',name+'.csv').open() as fp:return list(csv.DictReader(fp))
@@ -637,7 +638,7 @@ class Release(unittest.TestCase):
             for k,v in q.items():self.assertEqual(x[k],str(v))
             z=str(i if first else i+len(doc['ruleGroups']))
             self.assertEqual(doc['qualifications'][z][x['child']],[x['sign'],x['words']])
-        self.assertEqual(doc['summary']['coverage']['unmodelled'],65907)
+        self.assertEqual(doc['summary']['coverage']['unmodelled'],64803)
         self.assertEqual(sum(doc['summary']['coverage'].values()),148715)
 
     def test_decisions(self):
@@ -1026,7 +1027,7 @@ class Release(unittest.TestCase):
         self.assertEqual(sum(k[2]!='-1' for k in positions),3516)
         self.assertEqual([i for i in coverage if coverage[i]=='time-window' and i not in positions],[])
         self.assertEqual(d['summary']['coverage']['time-window'],3041)
-        self.assertEqual(d['summary']['coverage']['manual-partial'],1199)
+        self.assertEqual(d['summary']['coverage']['manual-partial'],1209)
         self.assertEqual([int(rows[i]['parsed']) for i in [177,178,179,1167,1168,1178,1179,1180,1315,1316]],
                          [11568,11577,11577,42007,42008,42098,42100,42100,47694,47694])
 
@@ -1586,10 +1587,14 @@ class Release(unittest.TestCase):
         terms=table('term_text')
         ids={(r['act'],r['article'],r['index']) for r in table('subjects')}
         marked={k for k,r in coverage.items() if r['reading']=='subject'}
-        self.assertEqual(len(marked),2577)
-        self.assertFalse(marked-ids)
+        extra={(r['act'],r['article'],r['index']) for r in table('restrictions')}
+        self.assertEqual(len(marked),3820)
+        self.assertFalse(marked-(ids|extra))
+        self.assertFalse(ids&extra)
+        self.assertEqual(collections.Counter(coverage[k]['reading'] for k in extra),
+                         {'subject':1245,'manual-partial':4})
         self.assertEqual(collections.Counter(coverage[k]['reading'] for k in ids),
-                         {'subject':2577,'manual-partial':19,'time-window':1,'ambiguous-path':1})
+                         {'subject':2575,'manual-partial':21,'time-window':1,'ambiguous-path':1})
         owner='Z030000476_'
         paths=[r['path'] for k,r in coverage.items() if k[0]==owner and k[1]=='1']
         self.assertFalse(any(p.startswith('n/') for p in paths))

@@ -1,0 +1,25 @@
+{
+ "acts": 197,
+ "alternatives": 19,
+ "deferred": 3046,
+ "kinds": {
+  "exception": 4,
+  "modifier": 859,
+  "relative": 386
+ },
+ "parentLinks": 54,
+ "rules": 1249,
+ "skips": {
+  "attachment": 1192,
+  "coordination": 5,
+  "exception-scope": 12,
+  "head": 74,
+  "modifier-open": 1039,
+  "new-subject": 2,
+  "no-split": 488,
+  "punctuation": 15,
+  "scope": 214,
+  "self": 4,
+  "term-ambiguous": 1
+ }
+}

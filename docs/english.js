@@ -45,6 +45,8 @@ function home(){
  ['percent','Social Code · Article 58','A decimal place worth checking','The Russian text reads 0.008% and the Kazakh text reads 0.08%. See how the common cap changes the result.'],
  ['percent/707','Railway Transport Act · Article 5-2','Below 75% or at least 75%?','Test the shareholding after a disposal against both published versions of the prohibition.'],
  ['percent/1033','Gas Supply Act · Article 14','A threshold that flips direction','At 0.1%, the two printed conditions for an exception give opposite answers.'],
+ ['care','Children’s Rights Act · Article 28-2','Who counts as a mentor?','Compare a definition with the first exclusion and trace an amendment across two archive copies.'],
+ ['restrictions','Definitions · 197 acts','Which alternative does the condition modify?','Test a qualifier against two possible readings. Keep missing evidence and conflicting evidence separate.'],
  ['excise','Tax Code · Article 537','Two texts, two excise rates','The printed rates differ for two products. Compare the amounts for any volume.'],
  ['oil','Tax Code · Article 778','Where does the last band start?','All 190 percentages match, yet one volume limit appears twice.'],
  ['profit','Tax Code · Article 808','A reference that leads to gas reserves','Trace seven bands of excess profit and check the final citation.'],
@@ -335,6 +337,7 @@ function entry(t,id){
  if(!has(views,t)||!at(R[t],id))return browse();
  const x=R[t][id],[a,n,p,text,path,line,type,proof]=record(t,x);
  let extra='';
+ if(t==='termsView'&&E.restrictions.some(r=>r.termId===id))extra='<p>'+local('restriction/'+id,'Test the condition →')+'</p>';
  if(t==='intervals'&&x[8]==='work'&&x[10]==='upper')extra=`<p><a class="button" href="#calendar/${id}">Count working days →</a></p>`;
  if(t==='intervals')extra+=`<p>Trigger in the model · ${h(x[11])}. Check the event, unit, exceptions and governing edition before using this limit.</p>`;
  if(t==='dependencies')extra=`<p>The quotation stops at the recognised head of the reference. Confirm each premise separately.</p>
@@ -566,6 +569,85 @@ const pctPass=(r,p,b)=>{
  return {lt:x<y,gt:x>y,ge:x>=y,le:x<=y}[r.op];
 };
 const pctSource=(r,lang,label)=>official(r.act,label,lang,'#'+r[lang==='rus'?'ruAnchor':'kkAnchor']);
+function care(){
+ const act='Z020000345_',edit='Z2500000236',yes={yes:'Yes',no:'No'};
+ main.innerHTML=local('home','← Findings')+
+ head('Children’s Rights Act · Articles 1 and 28-2','Who counts as a mentor?',
+ 'Article 1 requires both adulthood and citizenship. The first exclusion in Article 28-2 uses “and” between two negative conditions. Try reading that exclusion on its own.')+
+ `<div class="line">${field('adult','Adult',yes,'yes')}${field('citizen','Citizen of Kazakhstan',yes,'no')}</div>
+ <output id="identityOut" class="callout" aria-live="polite"></output>
+ <p>The combined reading keeps the definition. This comparison covers two attributes only. It cannot establish whether anyone can be appointed.</p>
+ <p>${official(act,'Definition','rus','#z654')} · ${official(act,'First exclusion','rus','#z425')} · ${official(act,'Kazakh text','kaz','#z391')}</p>
+ <h2>Which list applies on the selected date?</h2>
+ <p>Two archive copies dated 5 March 2026 show different stages of the same amendment. The Russian copy still describes the changes as forthcoming. The Kazakh copy incorporates them.</p>
+ <div class="line"><label>Compare editions on<input id="careDate" type="date" min="2025-12-05" max="2026-03-05" value="2026-02-04"></label>
+ ${field('careList','List for',{family:'Spouse or co-resident',individual:'Mentor'},'family')}</div>
+ <output id="editionOut" class="callout" aria-live="polite"></output>
+ <p>Both newspapers printed Act 236-VIII on 5 December 2025. Counting 60 full calendar days after publication puts this edit on 4 February 2026. This simulation isolates one change. It preserves both original captures.</p>
+ <p>${link(E.carePublication.source,'Publication register')} · ${official(edit,'Amendment','rus','#z251')} · ${official(edit,'Kazakh amendment','kaz','#z251')}</p>
+ <p>${file('ru/zakony/2002/Z020000345_.md#L724-L748','Russian archive')} · ${file('kk/zandar/2002/Z020000345_.md#L720-L730','Kazakh archive')}</p>
+ <h2>Follow the definitions</h2>
+ <p>Compare the two references to a child in the ${local('restriction/164','Family Code')} and the ${local('restriction/2332','Children’s Rights Act')}. Each link stays within its own act.</p>
+ <p>${local('restrictions','Explore the full set of conditional definitions →')}</p>`;
+ function update(){
+   const a=$('#adult').value==='yes',c=$('#citizen').value==='yes',defined=a&&c,bar=!a&&!c;
+   $('#identityOut').className='callout'+(a!==c?' alert':'');
+   $('#identityOut').textContent=(defined?'Both attributes are present. ':'The definition is unmet. ')+
+     (bar?'The first exclusion also applies. ': 'The first exclusion does not apply. ')+
+     (a!==c?'Reading the exclusion alone misses a requirement.':'The two tests agree on this example.');
+   const input=$('#careDate'),out=$('#editionOut'),family=$('#careList').value==='family';
+   if(!input.value||!input.validity.valid){out.textContent='Choose a date from 5 December 2025 through 5 March 2026.';return}
+   const changed=input.value>='2026-02-04';
+   const numbers=family?[4,5,6,10,12,13]:Array.from({length:14},(_,i)=>i+1);
+   out.textContent=(changed?'Amended':'Earlier')+' list · '+numbers.filter(i=>!changed||i!==13).join(', ')+'. '+
+     (changed?'Items 10 and 12 have new wording. Item 13 is removed. The new wording needs a separate assessment.':'Items 10 and 12 retain their earlier wording and item 13 is still listed.');
+ }
+ main.oninput=update;update();
+}
+function restrictions(){
+ const s=E.restrictionStats;
+ const top=local('care','← Mentoring example')+head('Defined terms · '+num(s.acts)+' acts','Conditional definitions',
+  num(s.rules)+' definitions have a trailing condition. '+num(s.alternatives)+' contain two explicit alternatives. Compare how the condition affects each reading. The original passages are in Russian.')+
+  `<p>${local('restriction/2458','Try a two-branch example')} · ${local('restriction/384','Try an exception')} · ${num(s.deferred)} await review.</p>`;
+ list(top,entries(E.restrictions,r=>{
+   const [a,n,p,,,term,body]=R.termsView[r.termId];
+   return [[a,title(a),n,p,term,body,r.termId].join(' '),r.cue,r.alternative?'two':'one',+r.parent>=0||+r.alternativeParent>=0?'linked':'unlinked'];
+ }),({item:r})=>{
+   const [a,n,p,,,term]=R.termsView[r.termId];
+   return row('restriction/'+r.termId,place(n,p),term,title(a),r.alternative?'Two alternatives':r.cue);
+ },'Act, article, term or phrase',{two:'Two alternatives',linked:'Linked to a local definition',relative:'Relative clause',modifier:'Modifier',exception:'Exception'});
+}
+function restriction(id){
+ const r=E.restrictions.find(x=>x.termId===id);
+ if(!r)return restrictions();
+ const [a,n,p,,,term,body,path,line]=R.termsView[id],two=!!r.alternative,exception=r.cue==='exception';
+ const labels={yes:'Established',no:'Rejected',missing:'Unknown',both:'Disputed'};
+ const parent=(k,name)=>+k<0?'':`<p>${local('entry/termsView/'+k,'Read the local definition of '+name)}</p>`;
+ main.innerHTML=local('restrictions','← Conditional definitions')+head(title(a)+' · '+place(n,p),two?'Which alternative does the condition modify?':exception?'Testing an exception':'Testing a condition',
+ 'First check the wording and the scope. The model takes evidence about each phrase as input. It does not decide what the words mean.')+
+ `<blockquote lang="ru"><b>${h(term)}</b> — ${h(body)}</blockquote>
+ <p>${file(path+'#L'+line,'Archive line '+line)} · ${official(a)} · ${local('entry/termsView/'+id,'Definition record')}</p>
+ ${parent(r.parent,r.head)}${parent(r.alternativeParent,r.alternative)}
+ <div class="line">${field('scopeOk','Scope and phrase split',{no:'Unconfirmed',yes:'Assume this reading'},'no')}</div>
+ <div class="line">${field('firstEv',(two?'First alternative · ':'Base · ')+r.head,labels,'yes')}
+ ${two?field('otherEv','Second alternative · '+r.alternative,labels,'no'):''}</div>
+ <p>${exception?'Exception':'Condition'} · <span lang="ru">${h(Array.from(body).slice(+r.start).join(''))}</span></p>
+ <div class="line">${field('testEv',exception?'Evidence for the exception':'Evidence for the condition',labels,two?'no':'missing')}</div>
+ <output class="callout" id="conditionOut" aria-live="polite"></output>
+ <p>Unknown means there is no evidence in either direction. Disputed means there is evidence on both sides. ${two?'The comparison tests whether a qualifier applies to both alternatives or only to the second. Grammar or legal context may rule out one reading.':exception?'An established exception defeats this reading. Missing evidence about an exception leaves it unresolved.':'Both the base and the condition need support.'}</p>`;
+ function update(){
+   const out=$('#conditionOut');
+   if($('#scopeOk').value!=='yes'){out.textContent='No result until the scope and phrase split are confirmed.';return}
+   const ev=id=>({yes:1,no:2,missing:0,both:3})[$(id).value];
+   const and=(x,y)=>(x&y&1)|((x|y)&2),or=(x,y)=>((x|y)&1)|(x&y&2);
+   const say=v=>[labels.missing,labels.yes,labels.no,labels.both][v];
+   const first=ev('#firstEv'),q=ev('#testEv'),test=exception?((q&1)<<1)|(q>>1):q;
+   if(!two){out.textContent='Result · '+say(and(first,test));return}
+   const other=ev('#otherEv');
+   out.textContent='Both alternatives · '+say(and(or(first,other),test))+'. Second alternative only · '+say(or(first,and(other,test)))+'.';
+ }
+ main.oninput=update;update();
+}
 function percentages(a,n){
  const items=E.percentages.map((r,i)=>({r,i})).filter(({r})=>(!a||r.act===a)&&(!n||r.article===n));
  const top=local('percent','← Language comparisons')+head('Numerical rules · 138 acts','Percentage tests',num(E.percentStats.tests)+' local expressions. Each test isolates a comparison or a rate. The base, surrounding conditions and legal consequences still need review.')+
@@ -701,8 +783,8 @@ function amnesty(){
 function render(){
  main.oninput=null;
  const [k,a,b,c]=(location.hash.slice(1)||'home').split('/');
- const route={home,percent,percentage,percentages,ombudsman,ends,openings,amnesty,tax,excise,oil,profit,votes,ballot,commission,deal,company,coverage,act,refs,ref:reference,calendar,labour,lab,budgets,budget,years:()=>fiscal('years'),sums:()=>fiscal('sums'),skips:()=>fiscal('skips'),publications,pub:imprint,browse,entry,catalogue,source,method,land,debt,teachers};
- const current=({percent:'home',percentage:'coverage',percentages:'coverage',ombudsman:'home',ends:'coverage',openings:'coverage',amnesty:'coverage',excise:'tax',oil:'tax',profit:'tax',commission:'votes',company:'votes',deal:'votes',ballot:'votes',act:'coverage',ref:'refs',lab:'labour',budget:'budgets',years:'budgets',sums:'budgets',skips:'budgets',pub:'publications',entry:'browse',source:'catalogue',land:'home',debt:'home',teachers:'home'})[k]||k;
+ const route={home,care,restrictions,restriction,percent,percentage,percentages,ombudsman,ends,openings,amnesty,tax,excise,oil,profit,votes,ballot,commission,deal,company,coverage,act,refs,ref:reference,calendar,labour,lab,budgets,budget,years:()=>fiscal('years'),sums:()=>fiscal('sums'),skips:()=>fiscal('skips'),publications,pub:imprint,browse,entry,catalogue,source,method,land,debt,teachers};
+ const current=({care:'home',restrictions:'browse',restriction:'browse',percent:'home',percentage:'coverage',percentages:'coverage',ombudsman:'home',ends:'coverage',openings:'coverage',amnesty:'coverage',excise:'tax',oil:'tax',profit:'tax',commission:'votes',company:'votes',deal:'votes',ballot:'votes',act:'coverage',ref:'refs',lab:'labour',budget:'budgets',years:'budgets',sums:'budgets',skips:'budgets',pub:'publications',entry:'browse',source:'catalogue',land:'home',debt:'home',teachers:'home'})[k]||k;
  $('nav').innerHTML=Object.entries(nav).map(([id,text])=>`<a href="#${id}" ${current===id?'aria-current="page"':''}>${text}</a>`).join('');
  (has(route,k)?route[k]:home)(a,b,c);
  window.scrollTo(0,0);$('nav [aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest'});

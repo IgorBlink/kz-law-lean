@@ -35,6 +35,8 @@ python3 tools/exceptions.py "$law"
 python3 tools/case_sites.py
 python3 tools/moves.py "$law" "$lex"
 python3 tools/subjects.py "$law" "$lex"
+python3 tools/restrictions.py "$law"
+python3 tools/care_sources.py "$law"
 python3 tools/budgets.py "$law"
 python3 tools/periods.py
 python3 tools/period_audit.py "$law"
@@ -73,6 +75,7 @@ python3 tools/tax_cases.py
 python3 tools/check_amnesty.py
 python3 tools/check_ombudsman.py
 python3 tools/check_percentages.py
+python3 tools/check_care.py
 python3 tools/constitution.py "$law" "$lex"
 python3 tools/site.py
 python3 tools/english.py
