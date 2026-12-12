@@ -2,16 +2,16 @@
  "age": 303,
  "ambiguous-path": 1233,
  "clause": 6309,
- "dependency": 12494,
+ "dependency": 12493,
  "excluded": 5499,
- "fragment": 10470,
- "gate": 2693,
+ "fragment": 10468,
+ "gate": 2692,
  "list-rule": 17724,
- "manual-partial": 1454,
+ "manual-partial": 1459,
  "percentage": 289,
  "relation": 22252,
  "sanction": 2744,
  "subject": 3820,
  "time-window": 3130,
- "unmodelled": 58299
+ "unmodelled": 58298
 }

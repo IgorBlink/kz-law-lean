@@ -41,6 +41,9 @@ const entries=(items,describe)=>items.map((item,i)=>{
 });
 function home(){
  const cards=[
+ ['numbering','Six bilingual checks','Did the amendment add item 1 or 1-1?','Compare the requested number with the printed quotation and follow the two gaps explained by later changes.'],
+ ['changes','21,460 amendments · 243 acts','Where did the new wording land?','Find full matches, later texts and one passage that exactly matches another act’s amendment.'],
+ ['cargo','Merchant Shipping · Article 95','Who gets the sale proceeds?','Change the sale price and see which costs remain uncovered.'],
  ['insurance','Article 4(3) · Insurance','Why are passengers in the auditors’ law?','Compare three lines against two neighboring amendments in Russian and Kazakh.'],
  ['conjunction','Article 11(2) · Administrative procedure','One act, one action, or both?','Compare “and/or” with a repeated “and” and test when the readings differ.'],
  ['paired','1,321 pairs · 148 acts','Does one alternative suffice?','Change the facts behind a crew appointment or a filmed stage performance.'],
@@ -1876,11 +1879,97 @@ function pairTest(id){
  main.oninput=update;update();
 }
 
+const edits=E.edits;
+const editStates={same:'Full match',different:'Different text',leadOnly:'Same opening',longer:'Longer destination',shorter:'Shorter destination',noAddress:'Item not located',oldUnit:'Inactive item',oldArticle:'Inactive article',noArticle:'Article not located',multiple:'Repeated number'};
+function changes(){
+ const top=head('Amendment index · 612 amending acts','Where did the new wording land?',
+ 'Search 21,460 additions and replacements in 243 acts. Each comparison uses one archived edition. Later amendments can explain a difference. No archived text has been changed.')+
+ '<p>'+local('edit/19744','The one match in another act')+' · '+local('numbering','Six numbering warnings')+' · '+local('cargo','Cargo sale example')+'</p>';
+ const index=entries(edits.ops,([src,g,,,end,op,a,n,p,status,other,later],i)=>
+  [[i,src,g,op,a,n,p,title(a),place(n,p),editStates[status]].join(' '),op,status,other?'cross':'',later?'later':'']);
+ list(top,index,({item:[src,g,,,,op,a,n,p,status,other],i})=>
+   row('edit/'+i,'#'+i+' · '+op,title(a),place(n,p)+' · '+src+(g==='0'?'':' · item '+g),other?'Other act matches':editStates[status],!!other),
+   'Act ID, title, article or edit number',{cross:'Matches another act',later:'Matches a later text',add:'Add',replace:'Replace',...editStates});
+}
+function edit(id){
+ const item=at(edits.ops,id);
+ if(!item)return changes();
+ const [src,g,cmd,lo,hi,op,a,n,p,status,other,later]=item;
+ const info=edits.acts.find(v=>v.source===src);
+ const show=ids=>ids.split(' ').map(k=>local('edit/'+k,'Edit '+k+' · '+edits.ops[k][0])).join(', ');
+ main.innerHTML=head('Edit '+id+' · '+(op==='add'?'Addition':'Replacement'),title(a),place(n,p)+' · '+editStates[status])+
+ table(['Amending act','Instruction','Quoted text','Destination'],[[
+  official(src,src)+(g==='0'?'':' · item '+h(g))+'<br>'+h(info.date),
+  file(info.file+'#L'+cmd,'Line '+cmd),file(info.file+'#L'+lo+'-L'+hi,'Lines '+lo+'–'+hi),official(a,a)
+ ]])+
+ (other?'<p>The destination matches the complete wording assigned to a different act in this amendment. '+show(other)+' · '+local('insurance','Compare both languages')+'</p>':'')+
+ (later?'<p>A later dated amendment to this address matches the archived wording. '+show(later)+'</p>':'')+
+ '<p>A match checks the complete normalized text, including subordinate items. The date above belongs to the amending act. The effective date and earlier version require separate evidence.</p>'+
+ '<h2>Try a hypothetical change</h2><div class="line">'+
+ field('editReview','Scope and dates',{unknown:'Unconfirmed',before:'Before the start',live:'Confirmed and in force',ended:'At or after the end'},'unknown')+
+ field('editPrior','Earlier item',{unknown:'Unknown',absent:'Absent',existing:'Present'},'unknown')+
+ '</div><p id="editAnswer" class="note" role="status"></p><p>'+local('changes','Back to all edits')+' · '+local('numbering','Review numbering')+'</p>';
+ function decide(){
+  const state=$('#editReview').value,prior=$('#editPrior').value;
+  $('#editAnswer').textContent=state==='unknown'?'Withheld until scope and dates are confirmed.':
+    state==='before'?'Too early.':state==='ended'?'The review window has ended.':
+    prior==='unknown'?'Withheld until the earlier text is known.':
+    op==='add'&&prior==='existing'?'Blocked. An addition cannot overwrite an existing item.':
+    op==='replace'&&prior==='absent'?'Blocked. A replacement needs an existing item.':
+    'Applies in this hypothetical scenario. The archive stays unchanged.';
+ }
+ main.oninput=decide;decide();
+}
+function sectionLink(section,lang,label){
+ const part=edits.sources.filter(r=>r.section===section&&r.language===lang);
+ const r=part[0],end=part[part.length-1];
+ return file(r.file+'#L'+r.line+(end===r?'':'-L'+end.line),label);
+}
+function numbering(){
+ const issues=[
+ ['Electricity','remove','A later amendment removes paragraphs 6, 9 and 10. Counting from the instruction puts items 17, 20 and 21 at those positions.'],
+ ['Trade','sunset','The 2026 change removes the three paragraphs of point 2-3. The printed gap follows that transition.'],
+ ['Doctoral students','title','Only the Russian directive requests 19-2. Both quotations print 19-1. A later definition appears at 28.'],
+ ['Administrative offences','officer','Both languages request item 64 and print 65. The archived role appears at 65 with changed wording.'],
+ ['Shipping','definitions','The Russian quotation repeats 1, which already defines a shipping accident. Both destination texts use 1-1.'],
+ ['Insurance','insurer','Both directives request 18-4. The wording printed at 18-3 matches the corresponding archived definition.']
+ ];
+ main.innerHTML=head('Bilingual source review','Which number did the amendment mean?',
+ 'Two gaps follow dated changes. Four instructions disagree with the quoted number in at least one language. The scanner sets all six aside for review.')+
+ issues.map(([t,other,explain],i)=>{
+  const q=edits.warnings[i];
+  return '<h2>'+h(t)+'</h2><p>'+h(explain)+'</p>'+
+  table(['Source','Requested','Printed','Review'],['rus','kaz'].map(lang=>{
+   const r=edits.labels.find(v=>+v.id===i&&v.language===lang);
+   return [sectionLink(r.case,lang,lang==='rus'?'Russian':'Kazakh'),h(r.requested),h(r.printed),
+    sectionLink(other,lang,i<2?'Date rule':'Item '+r.destination)];
+  }))+'<p class="note">'+official(q.source,q.source)+' · '+official(q.target,place(q.article,q.path))+(i===4?' · '+local('cargo','Try Article 95'):'')+'</p>';
+ }).join('')+'<p>'+local('changes','Explore 21,460 accepted edits')+'</p>';
+}
+function cargo(){
+ const input=(k,label,v)=>'<label>'+label+'<input inputmode="numeric" id="'+k+'" value="'+v+'" maxlength="24"></label>';
+ main.innerHTML=head('Merchant Shipping · Article 95(5)','Who gets the sale proceeds?',
+ 'Assume a permitted sale of retained cargo. Enter whole tenge. Paragraph 1 charges are supplied separately from the expenses of selling the cargo.')+
+ '<div class="line">'+input('saleGross','Gross proceeds',105000)+input('saleDue','Charges due',100000)+input('saleCosts','Sale costs',10000)+'</div>'+
+ '<div id="saleAnswer" role="status"></div><p>The recipient gets any positive balance after charges and sale costs. The shortfall test compares gross proceeds with charges alone. This calculation leaves responsibility for uncovered sale costs open.</p>'+
+ '<p>'+sectionLink('cargo','rus','Russian source')+' · '+sectionLink('cargo','kaz','Kazakh source')+' · '+local('numbering','Shipping definition')+'</p>';
+ function calculate(){
+  const values=['Gross','Due','Costs'].map(k=>$('#sale'+k).value.trim());
+  if(values.some(v=>!/^[0-9]{1,24}$/.test(v))){
+   $('#saleAnswer').textContent='Enter a nonnegative whole number in each field.';return;
+  }
+  const [g,d,c]=values.map(v=>BigInt(v)),positive=v=>v>0n?v:0n;
+  const amount=v=>'₸'+positive(v).toLocaleString('en-US');
+  $('#saleAnswer').innerHTML=table(['To recipient','Charge shortfall','Uncovered sale costs'],
+   [[amount(g-d-c),amount(d-g),amount(c-positive(g-d))]]);
+ }
+ main.oninput=calculate;calculate();
+}
 function render(){
  main.oninput=null;
  const [k,a,b,c]=(location.hash.slice(1)||'home').split('/');
- const route={home,insurance,conjunction,paired,pairTest,sharedText,starts,start:startCase,petition,editions,parents:parentList,bound,reporting,indices,plates,mci,mcis:mciIndex,zones,spending,transfers,identity,filings,filing,priority,bank,housing,revision,ages,age,scientist,pensions,duplicates,duplicate,affiliates,vat,scopes:scopeIndex,scope,care,restrictions,restriction,percent,percentage,percentages,ombudsman,ends,openings,amnesty,tax,excise,oil,profit,votes,ballot,commission,deal,company,coverage,act,refs,ref:reference,calendar,labour,lab,budgets,budget,years:()=>fiscal('years'),sums:()=>fiscal('sums'),skips:()=>fiscal('skips'),publications,pub:imprint,browse,entry,catalogue,source,method,land,debt,teachers};
- const current=({insurance:'home',conjunction:'home',paired:'browse',pairTest:'browse',sharedText:'home',starts:'publications',start:'publications',petition:'publications',editions:'home',reporting:'home',parents:'browse',bound:'browse',indices:'budgets',plates:'tax',mci:'coverage',mcis:'coverage',zones:'home',spending:'budgets',transfers:'budgets',identity:'home',filing:'browse',filings:'browse',priority:'home',bank:'coverage',housing:'refs',revision:'refs',ages:'coverage',age:'coverage',scientist:'home',pensions:'home',affiliates:'home',duplicates:'refs',duplicate:'refs',vat:'tax',scope:'browse',scopes:'browse',care:'home',restrictions:'browse',restriction:'browse',percent:'home',percentage:'coverage',percentages:'coverage',ombudsman:'home',ends:'coverage',openings:'coverage',amnesty:'coverage',excise:'tax',oil:'tax',profit:'tax',commission:'votes',company:'votes',deal:'votes',ballot:'votes',act:'coverage',ref:'refs',lab:'labour',budget:'budgets',years:'budgets',sums:'budgets',skips:'budgets',pub:'publications',entry:'browse',source:'catalogue',land:'home',debt:'home',teachers:'home'})[k]||k;
+ const route={home,numbering,changes,edit,cargo,insurance,conjunction,paired,pairTest,sharedText,starts,start:startCase,petition,editions,parents:parentList,bound,reporting,indices,plates,mci,mcis:mciIndex,zones,spending,transfers,identity,filings,filing,priority,bank,housing,revision,ages,age,scientist,pensions,duplicates,duplicate,affiliates,vat,scopes:scopeIndex,scope,care,restrictions,restriction,percent,percentage,percentages,ombudsman,ends,openings,amnesty,tax,excise,oil,profit,votes,ballot,commission,deal,company,coverage,act,refs,ref:reference,calendar,labour,lab,budgets,budget,years:()=>fiscal('years'),sums:()=>fiscal('sums'),skips:()=>fiscal('skips'),publications,pub:imprint,browse,entry,catalogue,source,method,land,debt,teachers};
+ const current=({numbering:'home',changes:'home',edit:'home',cargo:'home',insurance:'home',conjunction:'home',paired:'browse',pairTest:'browse',sharedText:'home',starts:'publications',start:'publications',petition:'publications',editions:'home',reporting:'home',parents:'browse',bound:'browse',indices:'budgets',plates:'tax',mci:'coverage',mcis:'coverage',zones:'home',spending:'budgets',transfers:'budgets',identity:'home',filing:'browse',filings:'browse',priority:'home',bank:'coverage',housing:'refs',revision:'refs',ages:'coverage',age:'coverage',scientist:'home',pensions:'home',affiliates:'home',duplicates:'refs',duplicate:'refs',vat:'tax',scope:'browse',scopes:'browse',care:'home',restrictions:'browse',restriction:'browse',percent:'home',percentage:'coverage',percentages:'coverage',ombudsman:'home',ends:'coverage',openings:'coverage',amnesty:'coverage',excise:'tax',oil:'tax',profit:'tax',commission:'votes',company:'votes',deal:'votes',ballot:'votes',act:'coverage',ref:'refs',lab:'labour',budget:'budgets',years:'budgets',sums:'budgets',skips:'budgets',pub:'publications',entry:'browse',source:'catalogue',land:'home',debt:'home',teachers:'home'})[k]||k;
  $('nav').innerHTML=Object.entries(nav).map(([id,text])=>`<a href="#${id}" ${current===id?'aria-current="page"':''}>${text}</a>`).join('');
  (has(route,k)?route[k]:home)(a,b,c);
  window.scrollTo(0,0);$('nav [aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest'});

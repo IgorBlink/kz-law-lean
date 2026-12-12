@@ -1,0 +1,1562 @@
+[
+ {
+  "section": "power",
+  "act": "Z1200000025",
+  "language": "rus",
+  "offset": 0,
+  "line": 541,
+  "file": "ru/zakony/2012/Z1200000025.md",
+  "anchor": "z120",
+  "sha256": "9ca5652a2d0987840513335c45732e02a889b85cf07e6f17b90748461b222d10"
+ },
+ {
+  "section": "power",
+  "act": "Z1200000025",
+  "language": "rus",
+  "offset": 1,
+  "line": 543,
+  "file": "ru/zakony/2012/Z1200000025.md",
+  "anchor": "z121",
+  "sha256": "560e12e9b6959abcda7a19f7968fd3c82165c8e4fc9ffb6a6c7ee6ca5ab3ecc2"
+ },
+ {
+  "section": "power",
+  "act": "Z1200000025",
+  "language": "rus",
+  "offset": 2,
+  "line": 545,
+  "file": "ru/zakony/2012/Z1200000025.md",
+  "anchor": "z121",
+  "sha256": "137ecd67053b5e6b3d63f4be54ba5393b2f83c835e4ac01a1d4a03f24620a351"
+ },
+ {
+  "section": "power",
+  "act": "Z1200000025",
+  "language": "rus",
+  "offset": 3,
+  "line": 547,
+  "file": "ru/zakony/2012/Z1200000025.md",
+  "anchor": "z122",
+  "sha256": "2ebe1348e7939babb48606dcf5925e8d1407fdb5bc25905e0c6b6aa468466b92"
+ },
+ {
+  "section": "power",
+  "act": "Z1200000025",
+  "language": "rus",
+  "offset": 4,
+  "line": 549,
+  "file": "ru/zakony/2012/Z1200000025.md",
+  "anchor": "z122",
+  "sha256": "5ffcd9f3747c3d6216564ee088bd7281ee09fd2a33a6c8d04158b476f5497a92"
+ },
+ {
+  "section": "power",
+  "act": "Z1200000025",
+  "language": "rus",
+  "offset": 5,
+  "line": 551,
+  "file": "ru/zakony/2012/Z1200000025.md",
+  "anchor": "z204",
+  "sha256": "32217edd72354137f2778f752ffd45a571757237bd360dfe8a16efe7b9a93e98"
+ },
+ {
+  "section": "power",
+  "act": "Z1200000025",
+  "language": "rus",
+  "offset": 6,
+  "line": 553,
+  "file": "ru/zakony/2012/Z1200000025.md",
+  "anchor": "z204",
+  "sha256": "115de9b7a71142c621918f36db063390c54612edcca2307d62e071b0d1a007ed"
+ },
+ {
+  "section": "power",
+  "act": "Z1200000025",
+  "language": "rus",
+  "offset": 7,
+  "line": 555,
+  "file": "ru/zakony/2012/Z1200000025.md",
+  "anchor": "z206",
+  "sha256": "9b345ecfce62ff34bc381a4fe5a318c7b6fba2d021187cb80d396f2209a57315"
+ },
+ {
+  "section": "power",
+  "act": "Z1200000025",
+  "language": "kaz",
+  "offset": 0,
+  "line": 529,
+  "file": "kk/zandar/2012/Z1200000025.md",
+  "anchor": "z215",
+  "sha256": "067275dc2bbc38e0db815223442200bc2228297446d13e918281b4f952181294"
+ },
+ {
+  "section": "power",
+  "act": "Z1200000025",
+  "language": "kaz",
+  "offset": 1,
+  "line": 531,
+  "file": "kk/zandar/2012/Z1200000025.md",
+  "anchor": "z216",
+  "sha256": "bcc1aede1e00a413d3cb16dbc4fdb5633f7020d9d6a7ea6e6db5633ff549e4ac"
+ },
+ {
+  "section": "power",
+  "act": "Z1200000025",
+  "language": "kaz",
+  "offset": 2,
+  "line": 533,
+  "file": "kk/zandar/2012/Z1200000025.md",
+  "anchor": "z217",
+  "sha256": "b676f064347900b4b75a501c2af7a79d50bf5b52bf287de9f02958ee99446702"
+ },
+ {
+  "section": "power",
+  "act": "Z1200000025",
+  "language": "kaz",
+  "offset": 3,
+  "line": 535,
+  "file": "kk/zandar/2012/Z1200000025.md",
+  "anchor": "z218",
+  "sha256": "ab986d231c368e2ae6a02623a3a9551853f1a8aa1efd411f9ac9b5616aa5624f"
+ },
+ {
+  "section": "power",
+  "act": "Z1200000025",
+  "language": "kaz",
+  "offset": 4,
+  "line": 537,
+  "file": "kk/zandar/2012/Z1200000025.md",
+  "anchor": "z219",
+  "sha256": "c451fc424c4555f33da3c47e53f5f13c3ef76c60f7a7ae5d3b7a7b81f189c10b"
+ },
+ {
+  "section": "power",
+  "act": "Z1200000025",
+  "language": "kaz",
+  "offset": 5,
+  "line": 539,
+  "file": "kk/zandar/2012/Z1200000025.md",
+  "anchor": "z221",
+  "sha256": "337510c43e8c9f58ca5a40ac51472344bdb792e177c1b815b0a56f94010040c4"
+ },
+ {
+  "section": "power",
+  "act": "Z1200000025",
+  "language": "kaz",
+  "offset": 6,
+  "line": 541,
+  "file": "kk/zandar/2012/Z1200000025.md",
+  "anchor": "z222",
+  "sha256": "be91613ca1cffb9babc2a6eb9b0b54be2db6d61fe35c3ae95c502a640c3db50d"
+ },
+ {
+  "section": "power",
+  "act": "Z1200000025",
+  "language": "kaz",
+  "offset": 7,
+  "line": 543,
+  "file": "kk/zandar/2012/Z1200000025.md",
+  "anchor": "z225",
+  "sha256": "0076060207a0a88d340f0d5d4bd7753d9a160eda25211a85408b33e37de65435"
+ },
+ {
+  "section": "remove",
+  "act": "Z1500000394",
+  "language": "rus",
+  "offset": 0,
+  "line": 829,
+  "file": "ru/zakony/2015/Z1500000394.md",
+  "anchor": "z77",
+  "sha256": "3b6d72beee05b338e736c12eb38b80f2338b168d869fa7cc3803298671186021"
+ },
+ {
+  "section": "remove",
+  "act": "Z1500000394",
+  "language": "rus",
+  "offset": 1,
+  "line": 831,
+  "file": "ru/zakony/2015/Z1500000394.md",
+  "anchor": "z78",
+  "sha256": "6b63b2ca0abfa4d019040173858aaf26c357b32660ead68de5402fe48bfd9463"
+ },
+ {
+  "section": "remove",
+  "act": "Z1500000394",
+  "language": "rus",
+  "offset": 2,
+  "line": 833,
+  "file": "ru/zakony/2015/Z1500000394.md",
+  "anchor": "z79",
+  "sha256": "1c1e908c013de5bc3affa081936f3e7dde8e3c6432a2fa8f09a79d703991fb8c"
+ },
+ {
+  "section": "remove",
+  "act": "Z1500000394",
+  "language": "rus",
+  "offset": 3,
+  "line": 835,
+  "file": "ru/zakony/2015/Z1500000394.md",
+  "anchor": "",
+  "sha256": "4eecc75fbe97ec20b96bedbe9c54682691d57f5bdb11d5cdf7f16a7fd3040e1a"
+ },
+ {
+  "section": "remove",
+  "act": "Z1500000394",
+  "language": "rus",
+  "offset": 4,
+  "line": 837,
+  "file": "ru/zakony/2015/Z1500000394.md",
+  "anchor": "z80",
+  "sha256": "05606f5a7681922ba2e55a30cb86675a69f627b73e4a83aa77731b857c74a9cd"
+ },
+ {
+  "section": "remove",
+  "act": "Z1500000394",
+  "language": "rus",
+  "offset": 5,
+  "line": 839,
+  "file": "ru/zakony/2015/Z1500000394.md",
+  "anchor": "z81",
+  "sha256": "7bfd7f933e9f600925bc1f59ff0ce4cdda2625965edc66ff75ed8cdf886e97ee"
+ },
+ {
+  "section": "remove",
+  "act": "Z1500000394",
+  "language": "kaz",
+  "offset": 0,
+  "line": 825,
+  "file": "kk/zandar/2015/Z1500000394.md",
+  "anchor": "z401",
+  "sha256": "56cc8348d5e97c50e9760b78ccf252ff3fd97d9345c4913dff96771232782041"
+ },
+ {
+  "section": "remove",
+  "act": "Z1500000394",
+  "language": "kaz",
+  "offset": 1,
+  "line": 827,
+  "file": "kk/zandar/2015/Z1500000394.md",
+  "anchor": "z402",
+  "sha256": "6ba5fd8abd85548d4bc5cbc9fc0843bfb46c016dc0a242768a5c735a6c54ac53"
+ },
+ {
+  "section": "remove",
+  "act": "Z1500000394",
+  "language": "kaz",
+  "offset": 2,
+  "line": 829,
+  "file": "kk/zandar/2015/Z1500000394.md",
+  "anchor": "z403",
+  "sha256": "ae586fffa170541e9591c63d127a822dd89200ef9d5d6d17e98ae1acc8a04dd2"
+ },
+ {
+  "section": "remove",
+  "act": "Z1500000394",
+  "language": "kaz",
+  "offset": 3,
+  "line": 831,
+  "file": "kk/zandar/2015/Z1500000394.md",
+  "anchor": "z404",
+  "sha256": "e60b787bdec15248320440ce28ab72530bf3cb0d37305a5fb86dd80b304adecc"
+ },
+ {
+  "section": "remove",
+  "act": "Z1500000394",
+  "language": "kaz",
+  "offset": 4,
+  "line": 833,
+  "file": "kk/zandar/2015/Z1500000394.md",
+  "anchor": "z405",
+  "sha256": "108872005ece45d66bbb9bba6ea1b9cb8cbc01a610a5f5eccf8da8847489a6f9"
+ },
+ {
+  "section": "remove",
+  "act": "Z1500000394",
+  "language": "kaz",
+  "offset": 5,
+  "line": 835,
+  "file": "kk/zandar/2015/Z1500000394.md",
+  "anchor": "z406",
+  "sha256": "b9629ad1ee5d0f5c46850e4a011148f86a04437a8ddbcb886c22b7286c3498dd"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "rus",
+  "offset": 0,
+  "line": 301,
+  "file": "ru/zakony/2015/Z1500000364.md",
+  "anchor": "z42",
+  "sha256": "a29f567c3787df2dae376f3b6884fc1661d4f6ac42d11d74c7b00bd7f59b1783"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "rus",
+  "offset": 1,
+  "line": 303,
+  "file": "ru/zakony/2015/Z1500000364.md",
+  "anchor": "z112",
+  "sha256": "ebf2d1147a36a6a52e9b2b35cf59c827848c9bc0f9a7ca01a3a8f152efbe7355"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "rus",
+  "offset": 2,
+  "line": 305,
+  "file": "ru/zakony/2015/Z1500000364.md",
+  "anchor": "",
+  "sha256": "d3dad39ff99cb56a1f015e54a302d7685004003da22431887916b88fb324ddc6"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "rus",
+  "offset": 3,
+  "line": 307,
+  "file": "ru/zakony/2015/Z1500000364.md",
+  "anchor": "",
+  "sha256": "27290ffaa354ffefe5f1dc9f1e59b702c7b130b7e6a180c0fa160f595671713b"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "rus",
+  "offset": 4,
+  "line": 309,
+  "file": "ru/zakony/2015/Z1500000364.md",
+  "anchor": "",
+  "sha256": "aa2fe6fc15c70c5cd0a4f779e9ce13ffda414f73fb9b8ed2e18dfdfd9d62cedd"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "rus",
+  "offset": 5,
+  "line": 311,
+  "file": "ru/zakony/2015/Z1500000364.md",
+  "anchor": "",
+  "sha256": "0556936c28eff47db79f279f088b944f062a6c3b18b1c97d5454badccba5dadd"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "rus",
+  "offset": 6,
+  "line": 313,
+  "file": "ru/zakony/2015/Z1500000364.md",
+  "anchor": "",
+  "sha256": "ba049ca0d37476918c6f0591bf4f8ddbb3a712dacfa428d1f9236ba2658d8cf3"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "rus",
+  "offset": 7,
+  "line": 315,
+  "file": "ru/zakony/2015/Z1500000364.md",
+  "anchor": "",
+  "sha256": "f1dfed100214f9bdca7e0162afa858e03537b8dfc0d3e8a32c6e37b26d463ba9"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "rus",
+  "offset": 8,
+  "line": 317,
+  "file": "ru/zakony/2015/Z1500000364.md",
+  "anchor": "",
+  "sha256": "db6ecfed08d16c3cb980516aa65a4cdff4afc3b1c48dacfc23303bf35762fa11"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "rus",
+  "offset": 9,
+  "line": 319,
+  "file": "ru/zakony/2015/Z1500000364.md",
+  "anchor": "z43",
+  "sha256": "20d11d76ebfd292c40eb22fa50862808fd5e7cdb5ddc8474be43ee67b9561205"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "rus",
+  "offset": 10,
+  "line": 321,
+  "file": "ru/zakony/2015/Z1500000364.md",
+  "anchor": "",
+  "sha256": "37204ccef226473240192404efbc6e8abd187a7c560dcc40ff550e0dd3d5ca48"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "rus",
+  "offset": 11,
+  "line": 323,
+  "file": "ru/zakony/2015/Z1500000364.md",
+  "anchor": "",
+  "sha256": "460af58da4febffd9109fe2b1df554b19052699c95d30b3034ebeca940a02cc0"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "rus",
+  "offset": 12,
+  "line": 325,
+  "file": "ru/zakony/2015/Z1500000364.md",
+  "anchor": "",
+  "sha256": "ecfb525053d46e2746910478269c3d9e6dba11a6716f18899461947d5fb802bc"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "rus",
+  "offset": 13,
+  "line": 327,
+  "file": "ru/zakony/2015/Z1500000364.md",
+  "anchor": "",
+  "sha256": "885b1e4be457ae4207881f243bb36b29997b7b045a43b6f82b849dbfa4545757"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "rus",
+  "offset": 14,
+  "line": 329,
+  "file": "ru/zakony/2015/Z1500000364.md",
+  "anchor": "",
+  "sha256": "3e3ff49b06f98dd843783e5c36e685ced381e191d329168e4a767f8a0a7d2086"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "rus",
+  "offset": 15,
+  "line": 331,
+  "file": "ru/zakony/2015/Z1500000364.md",
+  "anchor": "",
+  "sha256": "5d89a0e524c2b953ffe0afd4684196e5e4ed60aac2d2a6f8ceada1db2e8c4fc2"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "rus",
+  "offset": 16,
+  "line": 333,
+  "file": "ru/zakony/2015/Z1500000364.md",
+  "anchor": "",
+  "sha256": "0d7ce71f37e5221d814467ddd6dd7e27992deeb11abc7e095cf36a43c115c8c1"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "rus",
+  "offset": 17,
+  "line": 335,
+  "file": "ru/zakony/2015/Z1500000364.md",
+  "anchor": "",
+  "sha256": "f3c759eff56228b1a2461f6124f72143d7a75fb719c7d8c38588549abeae611b"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "rus",
+  "offset": 18,
+  "line": 337,
+  "file": "ru/zakony/2015/Z1500000364.md",
+  "anchor": "",
+  "sha256": "4ceffea24e60fd9af3b4aef49ac5334d74bb6fe48fd306834cae5833ae956548"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "rus",
+  "offset": 19,
+  "line": 339,
+  "file": "ru/zakony/2015/Z1500000364.md",
+  "anchor": "",
+  "sha256": "307741557c50c2fcc7c017eef317cc8b18113727b359c64eda323f0af0c9f5dc"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "rus",
+  "offset": 20,
+  "line": 341,
+  "file": "ru/zakony/2015/Z1500000364.md",
+  "anchor": "z122",
+  "sha256": "acbe26ec83f9c9fe745d17ad8fa692f23407f3c48057d02f92fb00209b2052fe"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "rus",
+  "offset": 21,
+  "line": 343,
+  "file": "ru/zakony/2015/Z1500000364.md",
+  "anchor": "z123",
+  "sha256": "25779ee4f5e1cb98c592455352d84fabd92bac045c0bc3867ff1878df821c9ec"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "rus",
+  "offset": 22,
+  "line": 345,
+  "file": "ru/zakony/2015/Z1500000364.md",
+  "anchor": "",
+  "sha256": "d3c5e72e3553bd74f44971f5fc32bf397baea97e913b532de7f04b32e2669580"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "rus",
+  "offset": 23,
+  "line": 347,
+  "file": "ru/zakony/2015/Z1500000364.md",
+  "anchor": "",
+  "sha256": "7c24d92bad702501d32ec0e33f65ef871899df6c3941f2e15bb52e1588a45c33"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "rus",
+  "offset": 24,
+  "line": 349,
+  "file": "ru/zakony/2015/Z1500000364.md",
+  "anchor": "",
+  "sha256": "25645315fb8bf982787963790e3e3b8e9c00e8ff108d7e50c3ad921e33f8691f"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "rus",
+  "offset": 25,
+  "line": 351,
+  "file": "ru/zakony/2015/Z1500000364.md",
+  "anchor": "",
+  "sha256": "fdf19fcaadda673ec2a463d7170357f9cd2cd7daf17715723cde70b64742d2ff"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "rus",
+  "offset": 26,
+  "line": 353,
+  "file": "ru/zakony/2015/Z1500000364.md",
+  "anchor": "",
+  "sha256": "ea7e571d8307ef52779b7075e17d7f95b3a19af68a23a42d4d2e44737f296b93"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "rus",
+  "offset": 27,
+  "line": 355,
+  "file": "ru/zakony/2015/Z1500000364.md",
+  "anchor": "",
+  "sha256": "aa0a068f2c6f41189657eb1fb90a04412adb0fc8def0fab7187c683b302de95d"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "rus",
+  "offset": 28,
+  "line": 357,
+  "file": "ru/zakony/2015/Z1500000364.md",
+  "anchor": "",
+  "sha256": "b36388b19e15bf78e63b409ec86506156c5e3cd72259e583169a21557116664d"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "rus",
+  "offset": 29,
+  "line": 359,
+  "file": "ru/zakony/2015/Z1500000364.md",
+  "anchor": "",
+  "sha256": "771e6db83533b9c35dec61bb4972c0a7b272ec8154f2bb00c23abec70929657b"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "rus",
+  "offset": 30,
+  "line": 361,
+  "file": "ru/zakony/2015/Z1500000364.md",
+  "anchor": "",
+  "sha256": "71c4a98d39a4873c8121d1c01934849424ae7ba816240fab028f535df624010d"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "rus",
+  "offset": 31,
+  "line": 363,
+  "file": "ru/zakony/2015/Z1500000364.md",
+  "anchor": "",
+  "sha256": "0ebfce6e24dc22ab34e4b1ae5c86e6b5c6949d5d264cd14b2841d6b1aab5f8e0"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "rus",
+  "offset": 32,
+  "line": 365,
+  "file": "ru/zakony/2015/Z1500000364.md",
+  "anchor": "",
+  "sha256": "713551e3089a881b770a48836ba9eddd87ba991d0a3b8e9e11726e56542aa058"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "rus",
+  "offset": 33,
+  "line": 367,
+  "file": "ru/zakony/2015/Z1500000364.md",
+  "anchor": "",
+  "sha256": "319946c97c95f3f679253ca9854ba778a4c13cd4585956b29df4c8ecc9e16de0"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "rus",
+  "offset": 34,
+  "line": 369,
+  "file": "ru/zakony/2015/Z1500000364.md",
+  "anchor": "",
+  "sha256": "f2368a3913d302c55cb27b70f22a5106c9fa4d8f2b752dd5fbf4382fef663ecb"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "rus",
+  "offset": 35,
+  "line": 371,
+  "file": "ru/zakony/2015/Z1500000364.md",
+  "anchor": "",
+  "sha256": "9a852c196d714bf6426f0371fe39083f8c3f0d9123515d18482e9a6e256bd409"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "kaz",
+  "offset": 0,
+  "line": 299,
+  "file": "kk/zandar/2015/Z1500000364.md",
+  "anchor": "z51",
+  "sha256": "2e66f19e72af26e97c3795b16e3c9bd89cc6c2a2e24b414e2f8724543b012db8"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "kaz",
+  "offset": 1,
+  "line": 301,
+  "file": "kk/zandar/2015/Z1500000364.md",
+  "anchor": "z52",
+  "sha256": "389c03265ac06bca71661f245e7a8d766c1152133e60a132f135142e30310f40"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "kaz",
+  "offset": 2,
+  "line": 303,
+  "file": "kk/zandar/2015/Z1500000364.md",
+  "anchor": "z190",
+  "sha256": "b97fdff635dab95c283b6289ba673dd682b75c078c4f3472e9984b53cf639256"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "kaz",
+  "offset": 3,
+  "line": 305,
+  "file": "kk/zandar/2015/Z1500000364.md",
+  "anchor": "",
+  "sha256": "369e2adb0988e31bdc6598238842b678a75161e9a7ed57773b7864b4f71e5b10"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "kaz",
+  "offset": 4,
+  "line": 307,
+  "file": "kk/zandar/2015/Z1500000364.md",
+  "anchor": "",
+  "sha256": "f9fd03dc35446f7e1f5254e79ff1ec25e2cf1a29e0c5177f043f170d820445a0"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "kaz",
+  "offset": 5,
+  "line": 309,
+  "file": "kk/zandar/2015/Z1500000364.md",
+  "anchor": "",
+  "sha256": "f654e872078af2d391bec80636995f07309942704f3565f0ae5f3829573f145a"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "kaz",
+  "offset": 6,
+  "line": 311,
+  "file": "kk/zandar/2015/Z1500000364.md",
+  "anchor": "",
+  "sha256": "181aba699c0a7dc7fe74fee23e89f85ec2141f81df68a09bb848c7e64039b966"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "kaz",
+  "offset": 7,
+  "line": 313,
+  "file": "kk/zandar/2015/Z1500000364.md",
+  "anchor": "",
+  "sha256": "0f0e3dfc1d812f238ddc5559c39a8df3eae71fe8b4015129a819f882e120d7e6"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "kaz",
+  "offset": 8,
+  "line": 315,
+  "file": "kk/zandar/2015/Z1500000364.md",
+  "anchor": "",
+  "sha256": "e6eea8bf060914773323473ad6f5bb3116531f975367ac61c2b1526669513990"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "kaz",
+  "offset": 9,
+  "line": 317,
+  "file": "kk/zandar/2015/Z1500000364.md",
+  "anchor": "z53",
+  "sha256": "be1d473057ab5f856e78d0468792df3df21518f799b20a0e4ac6b72c11051ba2"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "kaz",
+  "offset": 10,
+  "line": 319,
+  "file": "kk/zandar/2015/Z1500000364.md",
+  "anchor": "z191",
+  "sha256": "ded5320b91e7e0b62868ab75c384184b80f8c72515ad9558a7a8cd83eda62af9"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "kaz",
+  "offset": 11,
+  "line": 321,
+  "file": "kk/zandar/2015/Z1500000364.md",
+  "anchor": "",
+  "sha256": "788b0c4c9cd3a6d99dd5fabb6fcc13bf87cb0c1afaaecc6f543cac74ed5e4bec"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "kaz",
+  "offset": 12,
+  "line": 323,
+  "file": "kk/zandar/2015/Z1500000364.md",
+  "anchor": "",
+  "sha256": "90519d8a15174c78dc154b77b6e2d8e30d1c94258bbe84514b24e24cd7bcaf32"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "kaz",
+  "offset": 13,
+  "line": 325,
+  "file": "kk/zandar/2015/Z1500000364.md",
+  "anchor": "",
+  "sha256": "ef56452faee74ed95b9915a4b782b72e4f117ff24483e6d06c00325d82630ee0"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "kaz",
+  "offset": 14,
+  "line": 327,
+  "file": "kk/zandar/2015/Z1500000364.md",
+  "anchor": "",
+  "sha256": "2b9e9e037e6e6ed30cd5546eb6db114b66265a177a95d6ee4d5007ea4452b50e"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "kaz",
+  "offset": 15,
+  "line": 329,
+  "file": "kk/zandar/2015/Z1500000364.md",
+  "anchor": "",
+  "sha256": "bbf20d75d0603598fafd16ff9b86a0f338f826fd7ce72f16ab6173c9629342cb"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "kaz",
+  "offset": 16,
+  "line": 331,
+  "file": "kk/zandar/2015/Z1500000364.md",
+  "anchor": "",
+  "sha256": "4712b1e8604e25210afe7a484c289d54858c5dbb10191e9e0c80675430403ce4"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "kaz",
+  "offset": 17,
+  "line": 333,
+  "file": "kk/zandar/2015/Z1500000364.md",
+  "anchor": "z192",
+  "sha256": "1408da81978cf089d230dc94f8ec4687ead14ddce6c64ed93dd7d57b95a9de03"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "kaz",
+  "offset": 18,
+  "line": 335,
+  "file": "kk/zandar/2015/Z1500000364.md",
+  "anchor": "",
+  "sha256": "cbdcddb27cf96cee6cdd112e480db44a30b16bfb692226b68ab802e1bbeddf05"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "kaz",
+  "offset": 19,
+  "line": 337,
+  "file": "kk/zandar/2015/Z1500000364.md",
+  "anchor": "",
+  "sha256": "bb0bfec4bd5c6ff2a03f4024e98cdf7e457c8b6d3dff60ea5d3728d091e3114a"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "kaz",
+  "offset": 20,
+  "line": 339,
+  "file": "kk/zandar/2015/Z1500000364.md",
+  "anchor": "z193",
+  "sha256": "f2c2c3d59b3fc47dfdae8005e5ff5b638dfb898cc2e1911ffe4444cdc02c48dd"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "kaz",
+  "offset": 21,
+  "line": 341,
+  "file": "kk/zandar/2015/Z1500000364.md",
+  "anchor": "z194",
+  "sha256": "805dddcdbad09b69527121a38569c2a2956d7e82b2a3f529e5e6001853d6d334"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "kaz",
+  "offset": 22,
+  "line": 343,
+  "file": "kk/zandar/2015/Z1500000364.md",
+  "anchor": "",
+  "sha256": "5375acdb83db1e53e20b4b6d41fab5d3dd65175b554f7115a89c796a42a5f45d"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "kaz",
+  "offset": 23,
+  "line": 345,
+  "file": "kk/zandar/2015/Z1500000364.md",
+  "anchor": "",
+  "sha256": "525e834c7243f9d6e2201a6e02af45711bc4aacd847ff8660f3bd33523ec901e"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "kaz",
+  "offset": 24,
+  "line": 347,
+  "file": "kk/zandar/2015/Z1500000364.md",
+  "anchor": "z195",
+  "sha256": "392bb42fc5fb8b37f57b04cee8254e42153f1a6e712a54742f2ffaeadf725276"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "kaz",
+  "offset": 25,
+  "line": 349,
+  "file": "kk/zandar/2015/Z1500000364.md",
+  "anchor": "",
+  "sha256": "fd83e990dd5913e76c2bbfaf269d8c5a03d9b3bcddeee670135d845b18a264fc"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "kaz",
+  "offset": 26,
+  "line": 351,
+  "file": "kk/zandar/2015/Z1500000364.md",
+  "anchor": "z196",
+  "sha256": "50680387cf1eed7b3ea13fb91afeae840e6f204adb3a92e70509871c7af6daca"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "kaz",
+  "offset": 27,
+  "line": 353,
+  "file": "kk/zandar/2015/Z1500000364.md",
+  "anchor": "",
+  "sha256": "a83f7aa54891d6883ca91f6993efd50235057235e0ad15761438c5b85528e8b6"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "kaz",
+  "offset": 28,
+  "line": 355,
+  "file": "kk/zandar/2015/Z1500000364.md",
+  "anchor": "",
+  "sha256": "01667bb1fcb0cb64657dd8f8c572914e98ef04c221e3b6103a1f0af998be31b3"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "kaz",
+  "offset": 29,
+  "line": 357,
+  "file": "kk/zandar/2015/Z1500000364.md",
+  "anchor": "",
+  "sha256": "111bc486f89b17562f9bb5d32687d3c77f6af94296dff3a2883d52b638ca70f2"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "kaz",
+  "offset": 30,
+  "line": 359,
+  "file": "kk/zandar/2015/Z1500000364.md",
+  "anchor": "",
+  "sha256": "bc5df6c4a7a20b22c264d330792d5ce65a0ecb7b6cc0dac4ac48b72b8a492bb9"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "kaz",
+  "offset": 31,
+  "line": 361,
+  "file": "kk/zandar/2015/Z1500000364.md",
+  "anchor": "",
+  "sha256": "333065d1f4a78b076f30585a0b216678a7d0df45da79bf8ed316ca00c07968b1"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "kaz",
+  "offset": 32,
+  "line": 363,
+  "file": "kk/zandar/2015/Z1500000364.md",
+  "anchor": "",
+  "sha256": "435f0c905cede378705a61dd578544c970c62deacde72f5892adc2bdaffa16dc"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "kaz",
+  "offset": 33,
+  "line": 365,
+  "file": "kk/zandar/2015/Z1500000364.md",
+  "anchor": "",
+  "sha256": "85bbd3ade5c62f78cf7ddbb4f44f4ce6417644308d82b3edb864b3ffbd6df511"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "kaz",
+  "offset": 34,
+  "line": 367,
+  "file": "kk/zandar/2015/Z1500000364.md",
+  "anchor": "",
+  "sha256": "1417181334e1b729b0e272eba4ccebdb355a4cedbb89abca87f1ae77ee4c3b01"
+ },
+ {
+  "section": "trade",
+  "act": "Z1500000364",
+  "language": "kaz",
+  "offset": 35,
+  "line": 369,
+  "file": "kk/zandar/2015/Z1500000364.md",
+  "anchor": "z197",
+  "sha256": "0f302693fe69f134e1acc825b4aebae86e66071ffa0dab3814066257ed77b66e"
+ },
+ {
+  "section": "sunset",
+  "act": "Z1500000364",
+  "language": "rus",
+  "offset": 0,
+  "line": 751,
+  "file": "ru/zakony/2015/Z1500000364.md",
+  "anchor": "z89",
+  "sha256": "ef0457df6230036184545c2b80ea6ffa860920d68cd9db1ac1a18dff5d8fdf84"
+ },
+ {
+  "section": "sunset",
+  "act": "Z1500000364",
+  "language": "rus",
+  "offset": 1,
+  "line": 753,
+  "file": "ru/zakony/2015/Z1500000364.md",
+  "anchor": "z90",
+  "sha256": "391ec53ca39f9d8e0c2ce6056089ec4a7b4f70a4f99cf07a0fc0b63fff0155c6"
+ },
+ {
+  "section": "sunset",
+  "act": "Z1500000364",
+  "language": "rus",
+  "offset": 2,
+  "line": 755,
+  "file": "ru/zakony/2015/Z1500000364.md",
+  "anchor": "z91",
+  "sha256": "ac6cf84db70e7097b12d3c0d89cd67687643e55af2df9924a35c54a2277b549b"
+ },
+ {
+  "section": "sunset",
+  "act": "Z1500000364",
+  "language": "rus",
+  "offset": 3,
+  "line": 757,
+  "file": "ru/zakony/2015/Z1500000364.md",
+  "anchor": "z92",
+  "sha256": "6ec187c2d7eb7bbb7709e04ad8acdd7e84dc851dde51e9ddc8d7b8cc2b4ae4e2"
+ },
+ {
+  "section": "sunset",
+  "act": "Z1500000364",
+  "language": "kaz",
+  "offset": 0,
+  "line": 753,
+  "file": "kk/zandar/2015/Z1500000364.md",
+  "anchor": "z117",
+  "sha256": "c6e34b4048444e10ef2bd40c804b7ab0fb549af47b7bb0dad359f4c81131123a"
+ },
+ {
+  "section": "sunset",
+  "act": "Z1500000364",
+  "language": "kaz",
+  "offset": 1,
+  "line": 755,
+  "file": "kk/zandar/2015/Z1500000364.md",
+  "anchor": "z123",
+  "sha256": "39196b3e9e8bb9c2e92739af8be84e9c4576bd32ccdf3be07f1d628a05bc343c"
+ },
+ {
+  "section": "sunset",
+  "act": "Z1500000364",
+  "language": "kaz",
+  "offset": 2,
+  "line": 757,
+  "file": "kk/zandar/2015/Z1500000364.md",
+  "anchor": "z118",
+  "sha256": "9dcab6574a8ee6875c82902024a3273966f0156d39ddfb868c28fc4309c8f362"
+ },
+ {
+  "section": "sunset",
+  "act": "Z1500000364",
+  "language": "kaz",
+  "offset": 3,
+  "line": 759,
+  "file": "kk/zandar/2015/Z1500000364.md",
+  "anchor": "z119",
+  "sha256": "f19c85f07cb75ace1f57c292d7d7c6c9414e56b3f512ad021c6ba655075b5f85"
+ },
+ {
+  "section": "degree",
+  "act": "Z1500000398",
+  "language": "rus",
+  "offset": 0,
+  "line": 1563,
+  "file": "ru/zakony/2015/Z1500000398.md",
+  "anchor": "z413",
+  "sha256": "3055f87a40c1dfc8da3eb78141736aa8421bf486c5c2584a10449dc5ad73d251"
+ },
+ {
+  "section": "degree",
+  "act": "Z1500000398",
+  "language": "rus",
+  "offset": 1,
+  "line": 1565,
+  "file": "ru/zakony/2015/Z1500000398.md",
+  "anchor": "",
+  "sha256": "e5eacb64cec12800aeeb1e56462f0a67654fbb58f0764bfeebf1ab5b5f8a3c30"
+ },
+ {
+  "section": "degree",
+  "act": "Z1500000398",
+  "language": "rus",
+  "offset": 2,
+  "line": 1567,
+  "file": "ru/zakony/2015/Z1500000398.md",
+  "anchor": "",
+  "sha256": "6a93813d01898417e8082e7d55d0732c9bf76b65d8e46f03c0718df08b40ed99"
+ },
+ {
+  "section": "degree",
+  "act": "Z1500000398",
+  "language": "rus",
+  "offset": 3,
+  "line": 1569,
+  "file": "ru/zakony/2015/Z1500000398.md",
+  "anchor": "",
+  "sha256": "1d81b37ae6af14b06cf4286ed3c75486333f0f3dc25002cae45a0ca4625da6d5"
+ },
+ {
+  "section": "degree",
+  "act": "Z1500000398",
+  "language": "kaz",
+  "offset": 0,
+  "line": 1561,
+  "file": "kk/zandar/2015/Z1500000398.md",
+  "anchor": "z374",
+  "sha256": "189c83621ec224df3665650edacdbe528954f6955e17b852989f15775779bb0b"
+ },
+ {
+  "section": "degree",
+  "act": "Z1500000398",
+  "language": "kaz",
+  "offset": 1,
+  "line": 1563,
+  "file": "kk/zandar/2015/Z1500000398.md",
+  "anchor": "",
+  "sha256": "a88bbd55a9285e3f12966dc096212f38c15a7748fd51761e467f28f5e923a700"
+ },
+ {
+  "section": "degree",
+  "act": "Z1500000398",
+  "language": "kaz",
+  "offset": 2,
+  "line": 1565,
+  "file": "kk/zandar/2015/Z1500000398.md",
+  "anchor": "",
+  "sha256": "bdb1af1083bacc80a3e4900e667a6de0c85571a9b1c4905f849f3880602a31c3"
+ },
+ {
+  "section": "degree",
+  "act": "Z1500000398",
+  "language": "kaz",
+  "offset": 3,
+  "line": 1567,
+  "file": "kk/zandar/2015/Z1500000398.md",
+  "anchor": "",
+  "sha256": "d32db81c06de0661e200b90feb2f1d30cd9573cc30b7fb28e6044ed782740695"
+ },
+ {
+  "section": "title",
+  "act": "Z1200000561",
+  "language": "rus",
+  "offset": 0,
+  "line": 125,
+  "file": "ru/zakony/2012/Z1200000561.md",
+  "anchor": "z826",
+  "sha256": "c9baa3c17153fc44ae27b7a4272007fd4f1eed023e7b52a8a5d654f2b49ea247"
+ },
+ {
+  "section": "title",
+  "act": "Z1200000561",
+  "language": "kaz",
+  "offset": 0,
+  "line": 127,
+  "file": "kk/zandar/2012/Z1200000561.md",
+  "anchor": "z785",
+  "sha256": "570ff2e7369354eb9a81780c30babe25c47a2268d262be39b034381b44d2408c"
+ },
+ {
+  "section": "agency",
+  "act": "Z1700000127",
+  "language": "rus",
+  "offset": 0,
+  "line": 2861,
+  "file": "ru/zakony/2017/Z1700000127.md",
+  "anchor": "z1485",
+  "sha256": "929f34bc74cb5ec90a7bf633a4027e574a939d3767bd9e7c72d774e75d111678"
+ },
+ {
+  "section": "agency",
+  "act": "Z1700000127",
+  "language": "rus",
+  "offset": 1,
+  "line": 2863,
+  "file": "ru/zakony/2017/Z1700000127.md",
+  "anchor": "z1486",
+  "sha256": "6edee9aaaf9be9b19952b91590b4aaa80c67e61d62ddcf9462ab9d2dbc2fe290"
+ },
+ {
+  "section": "agency",
+  "act": "Z1700000127",
+  "language": "kaz",
+  "offset": 0,
+  "line": 2863,
+  "file": "kk/zandar/2017/Z1700000127.md",
+  "anchor": "z1423",
+  "sha256": "54961d7b2f89862bb96a6a3f94c7842fa14060d324f2f354f7cd199c447eb4c0"
+ },
+ {
+  "section": "agency",
+  "act": "Z1700000127",
+  "language": "kaz",
+  "offset": 1,
+  "line": 2865,
+  "file": "kk/zandar/2017/Z1700000127.md",
+  "anchor": "z1424",
+  "sha256": "2af9788f00753ec651f4c84a259ccc5d8969fdb2ccd74204b2af0dee93d93204"
+ },
+ {
+  "section": "officer",
+  "act": "K1400000235",
+  "language": "rus",
+  "offset": 0,
+  "line": 15713,
+  "file": "ru/kodeksy/K1400000235.md",
+  "anchor": "",
+  "sha256": "afd0dd2719398c736a69e3d9d3166554539a689287a450755169d4cd9365eb6c"
+ },
+ {
+  "section": "officer",
+  "act": "K1400000235",
+  "language": "kaz",
+  "offset": 0,
+  "line": 15517,
+  "file": "kk/kodekster/K1400000235.md",
+  "anchor": "",
+  "sha256": "99ede6f29fc28a7379762db2d11db162b784e8c832e7ef8017f625e65f4cb711"
+ },
+ {
+  "section": "deposit",
+  "act": "Z1900000249",
+  "language": "rus",
+  "offset": 0,
+  "line": 409,
+  "file": "ru/zakony/2019/Z1900000249.md",
+  "anchor": "z194",
+  "sha256": "b3f5610f9d23c03c1f1ac9901318e0abe893527b6b9adb28d04fe82d7fbf40f4"
+ },
+ {
+  "section": "deposit",
+  "act": "Z1900000249",
+  "language": "rus",
+  "offset": 1,
+  "line": 411,
+  "file": "ru/zakony/2019/Z1900000249.md",
+  "anchor": "z195",
+  "sha256": "28905bcf98c60ac1fe86b1d8f9f10d85f5cae65fc47e2e966cbb6eb498627d73"
+ },
+ {
+  "section": "deposit",
+  "act": "Z1900000249",
+  "language": "kaz",
+  "offset": 0,
+  "line": 409,
+  "file": "kk/zandar/2019/Z1900000249.md",
+  "anchor": "z190",
+  "sha256": "2ed13123c0b4622016a46f94687ef5ef5474a7ebe72ae5f1cdd3bd895fa0b452"
+ },
+ {
+  "section": "deposit",
+  "act": "Z1900000249",
+  "language": "kaz",
+  "offset": 1,
+  "line": 411,
+  "file": "kk/zandar/2019/Z1900000249.md",
+  "anchor": "z191",
+  "sha256": "07b7c10ef7114c22b75dee47dd89559d7587add47dcd3889596a1af81722bcce"
+ },
+ {
+  "section": "definitions",
+  "act": "Z020000284_",
+  "language": "rus",
+  "offset": 0,
+  "line": 39,
+  "file": "ru/zakony/2002/Z020000284_.md",
+  "anchor": "z879",
+  "sha256": "0a66cc227bc31a2ae13349a99c5a9531aad285a2589095d6279e8ea83fa9fd37"
+ },
+ {
+  "section": "definitions",
+  "act": "Z020000284_",
+  "language": "rus",
+  "offset": 1,
+  "line": 41,
+  "file": "ru/zakony/2002/Z020000284_.md",
+  "anchor": "z1004",
+  "sha256": "7ada003f60ad00560e5232cf3bc545ce86d4af507cce187a2889838fb8a4c45b"
+ },
+ {
+  "section": "definitions",
+  "act": "Z020000284_",
+  "language": "kaz",
+  "offset": 0,
+  "line": 34,
+  "file": "kk/zandar/2002/Z020000284_.md",
+  "anchor": "",
+  "sha256": "f90136c921ecaa3d9e52eff76c918219b21db0661457d5c21be79e7506c01049"
+ },
+ {
+  "section": "definitions",
+  "act": "Z020000284_",
+  "language": "kaz",
+  "offset": 1,
+  "line": 36,
+  "file": "kk/zandar/2002/Z020000284_.md",
+  "anchor": "z1069",
+  "sha256": "a0d78f209744db07621f32cd1d6e8be200133d3e42163229fd0630793ce3e1bc"
+ },
+ {
+  "section": "cargo",
+  "act": "Z020000284_",
+  "language": "rus",
+  "offset": 0,
+  "line": 2387,
+  "file": "ru/zakony/2002/Z020000284_.md",
+  "anchor": "",
+  "sha256": "9c11789d4998cb1e9e9e3b2d2e2116dfe7b89fa563c1181230a807d28ce24014"
+ },
+ {
+  "section": "cargo",
+  "act": "Z020000284_",
+  "language": "rus",
+  "offset": 1,
+  "line": 2389,
+  "file": "ru/zakony/2002/Z020000284_.md",
+  "anchor": "",
+  "sha256": "80f13b08eb79d24ee28cbfaae3e8ddc83afe832d0711519e749df4ffd8e83d7c"
+ },
+ {
+  "section": "cargo",
+  "act": "Z020000284_",
+  "language": "rus",
+  "offset": 2,
+  "line": 2391,
+  "file": "ru/zakony/2002/Z020000284_.md",
+  "anchor": "",
+  "sha256": "59d54dca7fadcceef2a997cb011c104c9143ad737bae32f26e269199c4e24fe5"
+ },
+ {
+  "section": "cargo",
+  "act": "Z020000284_",
+  "language": "rus",
+  "offset": 3,
+  "line": 2393,
+  "file": "ru/zakony/2002/Z020000284_.md",
+  "anchor": "",
+  "sha256": "4971a7e6664a3fe35a9dd9e99eb4090d2293342c5a8619c14b205d99a0679b44"
+ },
+ {
+  "section": "cargo",
+  "act": "Z020000284_",
+  "language": "rus",
+  "offset": 4,
+  "line": 2395,
+  "file": "ru/zakony/2002/Z020000284_.md",
+  "anchor": "",
+  "sha256": "a69a5cd67fabd6ef14034bf895de6a806e050bd9a3fb0cf6d069e4349641b54a"
+ },
+ {
+  "section": "cargo",
+  "act": "Z020000284_",
+  "language": "rus",
+  "offset": 5,
+  "line": 2397,
+  "file": "ru/zakony/2002/Z020000284_.md",
+  "anchor": "",
+  "sha256": "2416214f9bd539cfb233d4c58e28a61c822167e522f541ec3f4e28b05a6a28b0"
+ },
+ {
+  "section": "cargo",
+  "act": "Z020000284_",
+  "language": "rus",
+  "offset": 6,
+  "line": 2399,
+  "file": "ru/zakony/2002/Z020000284_.md",
+  "anchor": "",
+  "sha256": "583dbbebaf0120493afa87ef84569f048b003b2994974ce08bda1998d729acd3"
+ },
+ {
+  "section": "cargo",
+  "act": "Z020000284_",
+  "language": "rus",
+  "offset": 7,
+  "line": 2401,
+  "file": "ru/zakony/2002/Z020000284_.md",
+  "anchor": "",
+  "sha256": "33f6be3b40f7d86bc23e541150965027de4d1399367c150ffe60b9cf7b3731d5"
+ },
+ {
+  "section": "cargo",
+  "act": "Z020000284_",
+  "language": "kaz",
+  "offset": 0,
+  "line": 2290,
+  "file": "kk/zandar/2002/Z020000284_.md",
+  "anchor": "",
+  "sha256": "713d9b90fc5d6d60b0bab37f8d4ad5696ba6aea7f4f2d543b9c6d735b77cd3de"
+ },
+ {
+  "section": "cargo",
+  "act": "Z020000284_",
+  "language": "kaz",
+  "offset": 1,
+  "line": 2292,
+  "file": "kk/zandar/2002/Z020000284_.md",
+  "anchor": "",
+  "sha256": "7d1de9e6d2b490b99e5a63f86353645d916496dcae9fc98317818db44dd76fc8"
+ },
+ {
+  "section": "cargo",
+  "act": "Z020000284_",
+  "language": "kaz",
+  "offset": 2,
+  "line": 2294,
+  "file": "kk/zandar/2002/Z020000284_.md",
+  "anchor": "z705",
+  "sha256": "a74f98321d40bfeb3e23dde9ae1360e5a36bde4bc8dacb424a63d479f74a73e9"
+ },
+ {
+  "section": "cargo",
+  "act": "Z020000284_",
+  "language": "kaz",
+  "offset": 3,
+  "line": 2296,
+  "file": "kk/zandar/2002/Z020000284_.md",
+  "anchor": "",
+  "sha256": "56001d7511dfbb6adc486defdeeab13ed980bd9b6e20129e7eb40ab7cc84cc52"
+ },
+ {
+  "section": "cargo",
+  "act": "Z020000284_",
+  "language": "kaz",
+  "offset": 4,
+  "line": 2298,
+  "file": "kk/zandar/2002/Z020000284_.md",
+  "anchor": "z706",
+  "sha256": "c7a2e1cd3a9512e0dd1875bb387f91540f128fe4438c864214e3bfc2c635b8f9"
+ },
+ {
+  "section": "cargo",
+  "act": "Z020000284_",
+  "language": "kaz",
+  "offset": 5,
+  "line": 2300,
+  "file": "kk/zandar/2002/Z020000284_.md",
+  "anchor": "z707",
+  "sha256": "7c00ffe39e8d07209ac1982a1a56869251e232ba73dbc03fc3ce5448e460b9ff"
+ },
+ {
+  "section": "cargo",
+  "act": "Z020000284_",
+  "language": "kaz",
+  "offset": 6,
+  "line": 2302,
+  "file": "kk/zandar/2002/Z020000284_.md",
+  "anchor": "z708",
+  "sha256": "caf1c1d4f72e4f6e98592a29843de04621fee331a98094b19aff52412cbc723e"
+ },
+ {
+  "section": "cargo",
+  "act": "Z020000284_",
+  "language": "kaz",
+  "offset": 7,
+  "line": 2304,
+  "file": "kk/zandar/2002/Z020000284_.md",
+  "anchor": "",
+  "sha256": "f4a4d67f3694ea983c19953bf52a79af6e767019c539f952cee99fee192dd379"
+ },
+ {
+  "section": "pool",
+  "act": "Z2200000138",
+  "language": "rus",
+  "offset": 0,
+  "line": 851,
+  "file": "ru/zakony/2022/Z2200000138.md",
+  "anchor": "z419",
+  "sha256": "9cfd872dd01cbb8d3a4899cc05bc7cbf31266fa74901cf4a1c84c11d5a34dc84"
+ },
+ {
+  "section": "pool",
+  "act": "Z2200000138",
+  "language": "rus",
+  "offset": 1,
+  "line": 853,
+  "file": "ru/zakony/2022/Z2200000138.md",
+  "anchor": "z420",
+  "sha256": "1da637e1ae71faac2dcb330575424b56b04f16215ff1bc3433816d652aeb0c3d"
+ },
+ {
+  "section": "pool",
+  "act": "Z2200000138",
+  "language": "rus",
+  "offset": 2,
+  "line": 855,
+  "file": "ru/zakony/2022/Z2200000138.md",
+  "anchor": "z421",
+  "sha256": "f296393d63d27fa2541691352c90953bbb1e835b09c77f35062aefe3db0740a4"
+ },
+ {
+  "section": "pool",
+  "act": "Z2200000138",
+  "language": "kaz",
+  "offset": 0,
+  "line": 855,
+  "file": "kk/zandar/2022/Z2200000138.md",
+  "anchor": "z420",
+  "sha256": "79aaa935ed47f07e0347c2d345501f73cc504f417e600231079689561e528780"
+ },
+ {
+  "section": "pool",
+  "act": "Z2200000138",
+  "language": "kaz",
+  "offset": 1,
+  "line": 857,
+  "file": "kk/zandar/2022/Z2200000138.md",
+  "anchor": "z421",
+  "sha256": "b31eb2a1b5e03595b0710be4a40bf33186e002198415a018cb5318fa3d3f655e"
+ },
+ {
+  "section": "pool",
+  "act": "Z2200000138",
+  "language": "kaz",
+  "offset": 2,
+  "line": 859,
+  "file": "kk/zandar/2022/Z2200000138.md",
+  "anchor": "z422",
+  "sha256": "3e179ef7a8d52e3e230283c04ad5ca08cbb25cf2a80f792c9bfeb7153b433777"
+ },
+ {
+  "section": "insurer",
+  "act": "Z000000126_",
+  "language": "rus",
+  "offset": 0,
+  "line": 149,
+  "file": "ru/zakony/2000/Z000000126_.md",
+  "anchor": "z463",
+  "sha256": "681f6546e71a06413b488379f0ed2f55ac234ed26e9971c161223263749e3db0"
+ },
+ {
+  "section": "insurer",
+  "act": "Z000000126_",
+  "language": "kaz",
+  "offset": 0,
+  "line": 148,
+  "file": "kk/zandar/2000/Z000000126_.md",
+  "anchor": "z1809",
+  "sha256": "b51eede840015e625f19c9695854c8a06ac01fc124cf839f2fcbe97dc418f5a8"
+ }
+]

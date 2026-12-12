@@ -93979,11 +93979,11 @@ Z020000284_,94,2,1,live,unmodelled,0,0,0
 Z020000284_,94,3,2,live,time-window,0,0,1
 Z020000284_,94,4,3,live,fragment,0,0,1
 Z020000284_,95,,-1,live,unmodelled,0,0,0
-Z020000284_,95,1,0,live,fragment,0,0,2
-Z020000284_,95,2,1,live,fragment,0,0,1
-Z020000284_,95,3,2,live,gate,0,0,0
-Z020000284_,95,4,3,live,unmodelled,0,0,0
-Z020000284_,95,5,4,live,dependency,0,0,1
+Z020000284_,95,1,0,live,manual-partial,0,0,2
+Z020000284_,95,2,1,live,manual-partial,0,0,1
+Z020000284_,95,3,2,live,manual-partial,0,0,0
+Z020000284_,95,4,3,live,manual-partial,0,0,0
+Z020000284_,95,5,4,live,manual-partial,0,0,1
 Z020000284_,96,,-1,live,fragment,0,0,1
 Z020000284_,97,,-1,live,unmodelled,0,0,0
 Z020000284_,97,1,0,live,unmodelled,0,0,0

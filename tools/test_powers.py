@@ -24,7 +24,9 @@ class Powers(unittest.TestCase):
             if r['index']!='-1':positions.add((r['act'],r['article'],r['index']))
         self.assertEqual(len(positions),18551)
         marked={(r['act'],r['article'],r['index']) for r in pub.rows('coverage') if r['reading']=='dependency' and r['index']!='-1'}
-        self.assertEqual(len(marked),12494)
+        self.assertEqual(len(marked),12493)
+        self.assertIn(('Z020000284_','95','4'),positions)
+        self.assertNotIn(('Z020000284_','95','4'),marked)
         # Article 9-5(13) is now manual. Its separate power record is still present.
         self.assertIn(('Z030000474_','9-5','43'),positions)
         self.assertNotIn(('Z030000474_','9-5','43'),marked)

@@ -76,6 +76,8 @@ def main():
                       ('Z030000476_','20',['1','1/4','1/6']),('Z020000284_','112',['3','3/1','3/2']),
                       ('Z040000574_','52',['1','1/2'])]:
         checks.update((a,n,p) for p in paths)
+    # Only the five modeled shipping rules count. An amendment match alone earns no credit.
+    checks.update(('Z020000284_', '95', str(i)) for i in range(1,6))
     # Temporal scope, not a claim about the substantive activity regulated.
     for a,n,paths in [('Z2600000297','60',['1','2','2/1','2/2']),('Z2600000298','23',['1','2']),
                       ('K2600000253','148',['1','1/1','1/2','2','2/1','2/2']),
