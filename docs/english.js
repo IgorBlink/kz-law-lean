@@ -42,6 +42,9 @@ const entries=(items,describe)=>items.map((item,i)=>{
 function home(){
  const cards=[
  ['budget/7578','Budget arithmetic','A 400 billion tenge difference','Two language versions disagree on a 2012 allocation. Add up nine programmes and check the parent total.'],
+ ['percent','Social Code · Article 58','A decimal place worth checking','The Russian text reads 0.008% and the Kazakh text reads 0.08%. See how the common cap changes the result.'],
+ ['percent/707','Railway Transport Act · Article 5-2','Below 75% or at least 75%?','Test the shareholding after a disposal against both published versions of the prohibition.'],
+ ['percent/1033','Gas Supply Act · Article 14','A threshold that flips direction','At 0.1%, the two printed conditions for an exception give opposite answers.'],
  ['excise','Tax Code · Article 537','Two texts, two excise rates','The printed rates differ for two products. Compare the amounts for any volume.'],
  ['oil','Tax Code · Article 778','Where does the last band start?','All 190 percentages match, yet one volume limit appears twice.'],
  ['profit','Tax Code · Article 808','A reference that leads to gas reserves','Trace seven bands of excess profit and check the final citation.'],
@@ -71,7 +74,7 @@ function home(){
  <div class="cards">${cards.map(([path,label,t,d],i)=>`<a href="#${path}"><div class="index">0${i+1} · ${label}</div><h3>${t} ↗</h3><p>${d}</p></a>`).join('')}</div>
  <p>Lean checks statements about the encoded data and assumptions. The model is incomplete. A discrepancy between editions or two incompatible model outputs needs a separate legal review.</p>`;
 }
-const tags=['Excluded in snapshot','Repeated address','Manually modelled in part','List rule','List relationship','Isolated phrase','No direct model','Sentence rule','Time limit','Sanction','Condition or exception','Definition with a condition','Source or authority'];
+const tags=['Excluded in snapshot','Repeated address','Manually modelled in part','List rule','List relationship','Isolated phrase','No direct model','Sentence rule','Time limit','Sanction','Condition or exception','Definition with a condition','Source or authority','Percentage expression'];
 const tagName=Object.fromEntries(R.tags.map((t,i)=>[t,tags[i]]));
 function bars(c){
  const total=R.tags.slice(1).reduce((s,k)=>s+(c[k]||0),0);
@@ -96,7 +99,7 @@ function act(a){
  const intro=local('coverage','← Coverage')+head(a,title(a))+
  `<p>${official(a)} · ${official(a,'Kazakh source','kaz')} · ${local('source/'+a,'Archive record')} · ${local('browse/intervals/'+a,'Time limits')}</p><details><summary>Source title and coverage by category</summary><p lang="ru">${h(R.catalog[a][0])}</p>${bars(R.direct[a]||{})}<p><code>KzLaw.Coverage.${mod}.ok_${a}</code></p></details><p class="note">The search below covers numbered positions. Article headings are quoted in their source language. The index distinguishes repeated numbers within an article.</p>`;
  list(intro,entries(data,([n,p,t,i,s])=>[[n,p,t,tagName[t],s].join(' '),t]),({item:[n,p,t,i,s]})=>
- `<details><summary>${h(place(n,p))} · ${tagName[t]} · index ${i}</summary><p lang="ru">${h(s)}</p><p>${official(a)} · ${local('browse/'+({dependency:'dependencies','time-window':'intervals',gate:'gates',sanction:'sanctions',subject:'termsView',clause:'clauses','list-rule':'ruleGroups',relation:'relations'}[t]||'clauses')+'/'+a+'/'+n,'Look for rules in this article')}</p></details>`,'Article, path or original heading',tagName);
+ `<details><summary>${h(place(n,p))} · ${tagName[t]} · index ${i}</summary><p lang="ru">${h(s)}</p><p>${official(a)} · ${local(t==='percentage'?'percentages/'+a+'/'+n:'browse/'+({dependency:'dependencies','time-window':'intervals',gate:'gates',sanction:'sanctions',subject:'termsView',clause:'clauses','list-rule':'ruleGroups',relation:'relations'}[t]||'clauses')+'/'+a+'/'+n,'Look for rules in this article')}</p></details>`,'Article, path or original heading',tagName);
 }
 function refs(){
  list(head('Cross-references','75 citations to review','These 75 references come from 41 articles. An omitted level, a different edition or a parsing mistake can explain a flag.')+
@@ -547,6 +550,92 @@ function openings(){
     ' · '+local('act/'+r.act,'Act coverage')+'</p></section>',
    'Act, article or category',{...types,once:'One exact match',review:'No unique match'});
 }
+const testsLabel={lt:'<',le:'≤',gt:'>',ge:'≥',rate:'Rate'};
+const percentId=r=>r.act+' '+r.article+' '+r.path;
+const ratioName=r=>testsLabel[r.op]+' '+decimalPct(BigInt(r.n),BigInt(r.d))+'%';
+function decimalPct(a,b){
+ let s=(a/b).toLocaleString('en-US'),r=a%b;
+ if(r)s+='.';
+ while(r){r*=10n;s+=String(r/b);r%=b}
+ return s;
+}
+const pctInput=(id,label,value)=>'<label>'+h(label)+'<input type="text" inputmode="numeric" maxlength="30" id="'+id+'" value="'+value+'"></label>';
+const pctRead=id=>/^\d{1,30}$/.test($('#'+id).value)?BigInt($('#'+id).value):null;
+const pctPass=(r,p,b)=>{
+ const x=p*100n*BigInt(r.d),y=b*BigInt(r.n);
+ return {lt:x<y,gt:x>y,ge:x>=y,le:x<=y}[r.op];
+};
+const pctSource=(r,lang,label)=>official(r.act,label,lang,'#'+r[lang==='rus'?'ruAnchor':'kkAnchor']);
+function percentages(a,n){
+ const items=E.percentages.map((r,i)=>({r,i})).filter(({r})=>(!a||r.act===a)&&(!n||r.article===n));
+ const top=local('percent','← Language comparisons')+head('Numerical rules · 138 acts','Percentage tests',num(E.percentStats.tests)+' local expressions. Each test isolates a comparison or a rate. The base, surrounding conditions and legal consequences still need review.')+
+ (a?'<p>'+h(title(a))+' · '+h(place(n,''))+' · '+local('percentages','Remove filter')+'</p>':'');
+ list(top,entries(items,({r})=>[[title(r.act),r.act,r.article,r.path,r.text,ratioName(r)].join(' '),r.op]),
+ ({item:{r,i}})=>row('percentage/'+i,place(r.article,r.path),title(r.act),r.text,ratioName(r)),
+ 'Act, provision, percentage or phrase',{lt:'Less than',gt:'More than',le:'At most',ge:'At least',rate:'Rate'});
+}
+function percentage(id){
+ const r=at(E.percentages,id);
+ if(!r)return percentages();
+ const rate=r.op==='rate',pair=E.percentPairs.find(x=>x.row===id);
+ main.innerHTML=local('percentages','← All percentage tests')+head(place(r.article,r.path),title(r.act),ratioName(r)+' · Russian snapshot dated '+r.ruDate)+
+ '<blockquote lang="ru">'+h(r.text)+'</blockquote><p>'+file(r.file+'#L'+r.line,'Russian source line '+r.line)+'</p>'+
+ (r.kkText?'<blockquote lang="kk">'+h(r.kkText)+'</blockquote><p>'+file(r.kkFile+'#L'+r.kkLine,'Kazakh source · '+r.kkDate)+'</p>':'')+
+ (pair?'<p>'+local('percent/'+id,'See the later official wording')+'</p>':'')+
+ '<div class="line">'+(rate?'':pctInput('part','Part',r.n))+pctInput('base','Base',rate?1000000:Number(r.d)*100)+'</div>'+
+ '<output id="pctOut" class="callout" aria-live="polite"></output><p>Only this expression is evaluated. Confirm the relevant base and whether any negation, exception or cap applies. No rounding is applied.</p>'+
+ '<p><code>KzLaw.PercentageData.'+h(r.module)+'.checked</code> · row '+h(r.offset)+' (zero-based)</p>';
+ main.oninput=()=>{
+  const p=rate?0n:pctRead('part'),b=pctRead('base');
+  $('#pctOut').textContent=p===null||b===null?'Enter whole numbers from zero upwards.':rate?'Uncapped amount · '+decimalPct(b*BigInt(r.n),100n*BigInt(r.d)):
+      !b?'A comparison needs a positive base.':pctPass(r,p,b)?'Comparison satisfied.':'Comparison not satisfied.';
+ };
+ main.oninput();
+}
+function percent(id='306'){
+ const record=E.percentPairs.find(x=>x.row===id);
+ if(!record)return percent();
+ const evidence=E.percentEvidence[percentId(record)],ru=evidence.rus,kk=evidence.kaz;
+ const fee=record.act==='K2300000224',rail=record.act==='Z010000266_',gas=record.act==='Z1200000532';
+ const label=fee?'How much does the cap change?':rail?'Which holding triggers the ban?':gas?'Does the exception apply at 0.1%?':'The later texts agree on this test';
+ const intro=fee?'Both versions of Article 58(1) cap the monthly pension fund fee. One percentage is ten times the other. Try changing the assets to see when the cap erases the difference.':
+ rail?'Compare the share retained by the national managing holding after a disposal of railway company shares. Both texts describe a prohibition.':
+ gas?'Article 14(7)(4) sets a share condition for an exception to the state’s priority right. Assume that the other conditions are met.':
+ 'This address had different figures in the two archives. The later comparison uses the same article and numbered point in both languages.';
+ const options=Object.fromEntries([...E.percentPairs].sort((a,b)=>(a.status==='same')-(b.status==='same')).map(r=>['r'+r.row,title(r.act)+' · '+place(r.article,r.path)]));
+ const source=(lang,r)=>'<div><b>'+(lang==='rus'?'Russian':'Kazakh')+' · '+h(ratioName(r))+'</b><p lang="'+(lang==='rus'?'ru':'kk')+'">'+h(r.phrase)+'</p>'+pctSource(record,lang,'Check Adilet')+'</div>';
+ main.innerHTML=local('home','← Findings')+head('Bilingual review · 12 December 2026',label,intro)+
+ '<div class="line">'+field('casePct','Compare a provision',options,'r'+id)+'</div>'+
+ '<div class="pairs">'+source('rus',ru)+source('kaz',kk)+'</div>'+
+ '<div class="line">'+(fee?pctInput('assets','Pension assets · ₸',1000000)+pctInput('mci','January MCI · ₸',4000)+pctInput('accounts','Qualifying accounts',1):
+ pctInput('part',rail?'Shares retained':'Part',rail?75:gas?1:50)+pctInput('base','Total',gas?1000:100))+'</div>'+
+ '<output id="pctOut" class="callout" aria-live="polite"></output>'+
+ (fee?'<p>Illustrative inputs. The cap equals 4% of the January monthly calculation index (MCI) times the number of qualifying accounts at the start of the month. No rounding is applied.</p>':'')+
+ (rail?'<p>The July amendment replaced the old wording. Compare point 12 in '+official('Z2600000350','Russian','rus','#z380')+' and '+official('Z2600000350','Kazakh','kaz','#z382')+'.</p>':'')+
+ '<p>This compares the printed mathematics. It cannot determine which wording a court would apply.</p>'+
+ '<p>'+local('percentage/'+id,'Inspect the archive pair')+' · '+local('percentages','Browse all '+num(E.percentStats.tests)+' expressions')+'</p>'+
+ '<h2>Seven differences in the archives</h2><p>Four have the same test in the later texts. A change of date or context can change the result. Other articles may contain differences that this scan missed.</p>'+
+ table(['Article','Later Russian','Later Kazakh'],E.percentPairs.map(r=>{
+  const z=E.percentEvidence[percentId(r)];
+  return [local('percent/'+r.row,title(r.act)+' · '+place(r.article,r.path)),h(ratioName(z.rus)),h(ratioName(z.kaz))];
+ }));
+ $('#casePct').onchange=e=>location.hash='percent/'+e.target.value.slice(1);
+ const update=()=>{
+  const out=$('#pctOut');
+  if(fee){
+   const a=pctRead('assets'),m=pctRead('mci'),k=pctRead('accounts');
+   if([a,m,k].includes(null)){out.textContent='Enter nonnegative whole numbers.';return}
+   const c=500n*m*k,calc=x=>'₸'+decimalPct(x<c?x:c,12500n);
+   out.textContent='Russian · '+calc(a)+'   /   Kazakh · '+calc(10n*a)+'   /   Cap · ₸'+decimalPct(c,12500n);
+  }else{
+   const p=pctRead('part'),b=pctRead('base');
+   if(p===null||!b||p>b){out.textContent='Use a positive total and a whole part between zero and the total.';return}
+   const result=r=>pctPass(r,p,b)?'yes':'no';
+   out.textContent=(rail?'Prohibition triggered? ':gas?'Share condition met? ':'Comparison satisfied? ')+'Russian · '+result(ru)+'   /   Kazakh · '+result(kk);
+  }
+ };
+ main.oninput=update;update();
+}
 function ombudsman(){
  const intake=['Outside the ombudsman’s remit','A court has accepted the matter','A court act is in force','An enforcement inscription exists','Written proof of prior contact with the provider','Repeat submission','New circumstances'];
  const review=['Ineligibility discovered during review','Provider satisfied the complaint before review ended','Applicant or representative missed the deadline for documents or explanations','Parties settled through mutual concessions','Outside the procedure and no decision possible','No breach of law or contract found','Consumer died or was declared missing or dead','Provider liquidated'];
@@ -612,8 +701,8 @@ function amnesty(){
 function render(){
  main.oninput=null;
  const [k,a,b,c]=(location.hash.slice(1)||'home').split('/');
- const route={home,ombudsman,ends,openings,amnesty,tax,excise,oil,profit,votes,ballot,commission,deal,company,coverage,act,refs,ref:reference,calendar,labour,lab,budgets,budget,years:()=>fiscal('years'),sums:()=>fiscal('sums'),skips:()=>fiscal('skips'),publications,pub:imprint,browse,entry,catalogue,source,method,land,debt,teachers};
- const current=({ombudsman:'home',ends:'coverage',openings:'coverage',amnesty:'coverage',excise:'tax',oil:'tax',profit:'tax',commission:'votes',company:'votes',deal:'votes',ballot:'votes',act:'coverage',ref:'refs',lab:'labour',budget:'budgets',years:'budgets',sums:'budgets',skips:'budgets',pub:'publications',entry:'browse',source:'catalogue',land:'home',debt:'home',teachers:'home'})[k]||k;
+ const route={home,percent,percentage,percentages,ombudsman,ends,openings,amnesty,tax,excise,oil,profit,votes,ballot,commission,deal,company,coverage,act,refs,ref:reference,calendar,labour,lab,budgets,budget,years:()=>fiscal('years'),sums:()=>fiscal('sums'),skips:()=>fiscal('skips'),publications,pub:imprint,browse,entry,catalogue,source,method,land,debt,teachers};
+ const current=({percent:'home',percentage:'coverage',percentages:'coverage',ombudsman:'home',ends:'coverage',openings:'coverage',amnesty:'coverage',excise:'tax',oil:'tax',profit:'tax',commission:'votes',company:'votes',deal:'votes',ballot:'votes',act:'coverage',ref:'refs',lab:'labour',budget:'budgets',years:'budgets',sums:'budgets',skips:'budgets',pub:'publications',entry:'browse',source:'catalogue',land:'home',debt:'home',teachers:'home'})[k]||k;
  $('nav').innerHTML=Object.entries(nav).map(([id,text])=>`<a href="#${id}" ${current===id?'aria-current="page"':''}>${text}</a>`).join('');
  (has(route,k)?route[k]:home)(a,b,c);
  window.scrollTo(0,0);$('nav [aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest'});

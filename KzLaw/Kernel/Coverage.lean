@@ -6,7 +6,7 @@ entries have a separate denominator. -/
 namespace KzLaw.Coverage
 
 inductive Tag where
-  | excluded | ambiguous | manual | listRule | related | fragment | unmodelled | clause | interval | sanction | gate | subject | dependency
+  | excluded | ambiguous | manual | listRule | related | fragment | unmodelled | clause | interval | sanction | gate | subject | dependency | percentage
   deriving DecidableEq, Repr
 
 /-- A little-endian hexadecimal digit for each printed position. The reserved
@@ -26,6 +26,7 @@ def digit (d : Nat) : Option Tag :=
   | 10 => some .gate
   | 11 => some .subject
   | 12 => some .dependency
+  | 13 => some .percentage
   | _ => none
 
 def checkRow (active : Bool) : List (String × Status) → Nat → Bool

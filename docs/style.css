@@ -234,6 +234,7 @@ nav{gap:5px 19px}nav a{font-size:15px}
 .caseFile .miniLinks button:last-child{border:1px solid var(--green);color:var(--green);background:transparent}
 .tone11{--tone:#1c6a96}
 .tone12{--tone:#b55726}
+.tone13{--tone:#447581}
 .powerTest{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));margin:18px 0}
 .powerTest label{display:grid;gap:5px;align-content:end}
 .powerTest select,.powerTest input{padding:10px;max-width:100%;min-width:0;width:100%;font:inherit;background:white;border:1px solid #a6bab3;border-radius:6px;color:#183830}

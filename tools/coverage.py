@@ -131,6 +131,8 @@ def main():
         related={(r['act'],r['article'],int(r['index'])) for r in csv.DictReader(f)}
     with open('results/list_items.csv') as f:
         grouped={(r['act'],r['article'],int(r['index'])) for r in csv.DictReader(f)}
+    with open('results/percentages.csv') as f:
+        percentages={(r['act'],r['article'],int(r['index'])) for r in csv.DictReader(f)}
     modal,bounds=collections.Counter(),collections.Counter()
     for r in csv.DictReader(open('results/fragments.csv')):
         target=bounds if r['unit'] else modal
@@ -159,6 +161,7 @@ def main():
                     elif position in subjects:scope='subject'
                     elif position in dependencies:scope='dependency'
                     elif bounds[position] or modal[position]:scope='fragment'
+                    elif position in percentages:scope='percentage'
                     else:scope='unmodelled'
                     exact=live and counts[p]<=1
                     add([a,n,p,idx,'live' if live else 'excluded',scope,

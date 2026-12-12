@@ -1,0 +1,26 @@
+{
+ "acts": 138,
+ "deferred": {
+  "literal": 731,
+  "unread": 456
+ },
+ "hits": 2516,
+ "ops": {
+  "ge": 591,
+  "gt": 231,
+  "le": 192,
+  "lt": 70,
+  "rate": 245
+ },
+ "pairs": {
+  "operator": 1,
+  "sameNumber": 101,
+  "sameTest": 480,
+  "several": 281,
+  "unpaired": 457,
+  "unread": 3,
+  "value": 6
+ },
+ "positions": 1061,
+ "tests": 1329
+}

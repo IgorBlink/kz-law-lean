@@ -1,0 +1,8 @@
+row,act,article,path,archive,ruAnchor,kkAnchor,ruPhrase,kkPhrase,ruHash,kkHash,observed,status
+9,K030000442_,92,4/3,value,z103,z103,менее тридцати процентов,отыз пайызынан аз,1d7d7e984cd536f5dbca52bfc8841e04c6efbe10d19771a95c26928fae7673fa,adf511eca8ca00747c491f812b26801ab1df087ef0a9f1a30f2d0d5fcd02091c,2026-12-12,same
+217,K1700000125,28,2,value,z796,z460,не менее семидесяти процентов,кемінде жетпіс пайызын,5d605be489df60de6956ea087b428d32f8286785793326f83bebb9f3ba287137,0b024aa69439c628a8482c5ca0e63ca913a389dca16dadf4c0be41522fb300af,2026-12-12,same
+251,K1700000125,160,3,value,z2404,z2068,более семидесяти пяти процентов,жетпіс бес пайыздан астамы,fa9855abd30decf0e029b57e1906a5ec02da662329a5ce2562416e5cbbe485cc,492088728dff8a2aa5607bc7798d82c3d7a02733ca103ce4721111537fd4beda,2026-12-12,same
+253,K1700000125,162,3,value,z2410,z2074,более семидесяти процентов,жетпіс пайыздан астам,0c76816efc82dbf8e26791dddcb416db358e7eaf5e6e9bb6bffdab17f22bdb2e,f3ab9717789c734d5828d3a54342fa4822003085e2992795767f1e7ee3c55c20,2026-12-12,same
+306,K2300000224,58,1,value,z958,z961,"в размере 0,008 процента","0,08 пайызы мөлшерінде",8f0e840088aad5c6ec5bf5c2fccee6b619298c4c27f5a6241d3fc4aa2d070e8b,12ba37fe479892451b1569fb6cbd44cdbd98ff400f86c8fdc875c1dbd47e7555,2026-12-12,value
+707,Z010000266_,5-2,2,value,z293,z780,менее семидесяти пяти процентов,кемінде жетпіс бес пайыз,4a4ffe9e0ebdb16d3bbb1199f27ed6965d8ce62ed18df858bdbd161d7e71f8d2,9c7671d3909f642e83dc068c635b7cd2848b5dcfbdb975cc531583362e033b3b,2026-12-12,operator
+1033,Z1200000532,14,7/4,operator,z213,z210,"менее чем 0,1 процента","кемінде 0,1 пайызына",d0d787bad010a9705ced0406831166b1121dd58f516b5902396f043bb94f7318,a44533d25eb01bbb8911266fa8b1cc1925bcd5d6d32e68be440e7c4f22d3b077,2026-12-12,operator

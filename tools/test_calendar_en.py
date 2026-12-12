@@ -89,7 +89,7 @@ class CalendarEnglish(unittest.TestCase):
         self.assertEqual({r['identifier'] for r in rows},set(self.model['sources']))
         self.assertEqual(sum(bool(r['shortEnglishLabel']) for r in rows),313)
         self.assertEqual(sum(int(r['withoutExclusion'] or 0) for r in rows),143216)
-        self.assertEqual(sum(int(r['unmodelled'] or 0) for r in rows),66214)
+        self.assertEqual(sum(int(r['unmodelled'] or 0) for r in rows),65907)
         for key,n in self.model['summary']['coverage'].items():
             self.assertEqual(sum(int(r[key] or 0) for r in rows),n)
         self.assertEqual(sum(int(r['flaggedReferences'] or 0) for r in rows),75)

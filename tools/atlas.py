@@ -6,7 +6,7 @@ from collections import defaultdict,Counter
 from pathlib import Path
 from rules import save
 
-TAGS=['excluded','ambiguous-path','manual-partial','list-rule','relation','fragment','unmodelled','clause','time-window','sanction','gate','subject','dependency']
+TAGS=['excluded','ambiguous-path','manual-partial','list-rule','relation','fragment','unmodelled','clause','time-window','sanction','gate','subject','dependency','percentage']
 
 def sections():
     codes=defaultdict(list)

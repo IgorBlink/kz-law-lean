@@ -45,6 +45,7 @@ python3 tools/ballot_rules.py "$law"
 python3 tools/meeting_sites.py "$law" "$lex"
 python3 tools/tax_tables.py "$law" "$lex"
 python3 tools/ombudsman.py "$law" "$lex"
+python3 tools/percentages.py "$law"
 python3 tools/coverage.py
 python3 tools/atlas.py
 lake build
@@ -71,6 +72,7 @@ python3 tools/vote_cases.py
 python3 tools/tax_cases.py
 python3 tools/check_amnesty.py
 python3 tools/check_ombudsman.py
+python3 tools/check_percentages.py
 python3 tools/constitution.py "$law" "$lex"
 python3 tools/site.py
 python3 tools/english.py

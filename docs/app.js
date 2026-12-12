@@ -691,7 +691,7 @@ function siblingsDemo(){
 }
 
 function atlasDemo(id){
- const names=['Исключено','Повтор адреса','Ручная модель части нормы','По вводной строке','Роль в перечне','Только фраза','Без модели','Правило из предложения','Интервал от события','Условие и санкция','Условие или исключение','Определение с условием','Зависимость'];
+ const names=['Исключено','Повтор адреса','Ручная модель части нормы','По вводной строке','Роль в перечне','Только фраза','Без модели','Правило из предложения','Интервал от события','Условие и санкция','Условие или исключение','Определение с условием','Зависимость','Процент'];
  const category={constitution:'Конституция',code:'Кодексы','constitutional-law':'Конституционные законы',law:'Законы'};
  const items=Object.keys(report.atlas),detail=Object.hasOwn(report.atlas,id);
  const count=(c,i)=>c[report.tags[i]]||0;
@@ -699,7 +699,7 @@ function atlasDemo(id){
  const fmt=n=>format(n);
  const pct=(v,n)=>n?(100*v/n).toLocaleString('ru-RU',{maximumFractionDigits:1})+' %':'—';
  const c=detail?(direct[id]||{}):S.coverage, n=total(c);
- const order=[2,3,4,7,8,9,10,11,12,5,1,6];
+ const order=[2,3,4,7,8,9,10,11,12,13,5,1,6];
  const strip=(a,num)=>{
    if(!num)return '';
    let x=0;
