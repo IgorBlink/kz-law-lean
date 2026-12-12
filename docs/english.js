@@ -45,6 +45,8 @@ function home(){
  ['percent','Social Code · Article 58','A decimal place worth checking','The Russian text reads 0.008% and the Kazakh text reads 0.08%. See how the common cap changes the result.'],
  ['percent/707','Railway Transport Act · Article 5-2','Below 75% or at least 75%?','Test the shareholding after a disposal against both published versions of the prohibition.'],
  ['percent/1033','Gas Supply Act · Article 14','A threshold that flips direction','At 0.1%, the two printed conditions for an exception give opposite answers.'],
+ ['vat','Tax Code · Articles 99–102','One deal or annual turnover?','Try a ₸1 million deal that crosses the VAT threshold and compare two filing triggers.'],
+ ['scopes','List interpretation · 118 acts','What does this list establish?','Check how explicit negation and uncertain evidence affect a listed condition.'],
  ['care','Children’s Rights Act · Article 28-2','Who counts as a mentor?','Compare a definition with the first exclusion and trace an amendment across two archive copies.'],
  ['restrictions','Definitions · 197 acts','Which alternative does the condition modify?','Test a qualifier against two possible readings. Keep missing evidence and conflicting evidence separate.'],
  ['excise','Tax Code · Article 537','Two texts, two excise rates','The printed rates differ for two products. Compare the amounts for any volume.'],
@@ -90,6 +92,8 @@ function coverage(){
  ({item:a})=>row('act/'+a,a,title(a),R.atlas[a][1].length+' articles · RU '+R.catalog[a][2],num(R.direct[a]?.unmodelled||0)+' open'),
  'Act name or ID',{code:'Codes',law:'Laws','constitutional-law':'Constitutional laws',constitution:'Constitution'});
 }
+const scopeLinks=new Map();
+E.scopeLists.forEach((g,j)=>g.items.forEach((r,k)=>scopeLinks.set([g.act,g.article,r[1]].join(':'),'scope/'+j+'/'+k)));
 function act(a){
  if(!has(R.atlas,a))return catalogue();
  const [mod,arts]=R.atlas[a],labels=new Map((window.articles[a]||[]).map(([n,s])=>[n,s]));
@@ -101,7 +105,7 @@ function act(a){
  const intro=local('coverage','← Coverage')+head(a,title(a))+
  `<p>${official(a)} · ${official(a,'Kazakh source','kaz')} · ${local('source/'+a,'Archive record')} · ${local('browse/intervals/'+a,'Time limits')}</p><details><summary>Source title and coverage by category</summary><p lang="ru">${h(R.catalog[a][0])}</p>${bars(R.direct[a]||{})}<p><code>KzLaw.Coverage.${mod}.ok_${a}</code></p></details><p class="note">The search below covers numbered positions. Article headings are quoted in their source language. The index distinguishes repeated numbers within an article.</p>`;
  list(intro,entries(data,([n,p,t,i,s])=>[[n,p,t,tagName[t],s].join(' '),t]),({item:[n,p,t,i,s]})=>
- `<details><summary>${h(place(n,p))} · ${tagName[t]} · index ${i}</summary><p lang="ru">${h(s)}</p><p>${official(a)} · ${local(t==='percentage'?'percentages/'+a+'/'+n:'browse/'+({dependency:'dependencies','time-window':'intervals',gate:'gates',sanction:'sanctions',subject:'termsView',clause:'clauses','list-rule':'ruleGroups',relation:'relations'}[t]||'clauses')+'/'+a+'/'+n,'Look for rules in this article')}</p></details>`,'Article, path or original heading',tagName);
+ `<details><summary>${h(place(n,p))} · ${tagName[t]} · index ${i}</summary><p lang="ru">${h(s)}</p><p>${official(a)} · ${local(scopeLinks.get([a,n,i].join(':'))||(t==='percentage'?'percentages/'+a+'/'+n:'browse/'+({dependency:'dependencies','time-window':'intervals',gate:'gates',sanction:'sanctions',subject:'termsView',clause:'clauses','list-rule':'ruleGroups',relation:'relations'}[t]||'clauses')+'/'+a+'/'+n),'Look for rules in this article')}</p></details>`,'Article, path or original heading',tagName);
 }
 function refs(){
  list(head('Cross-references','75 citations to review','These 75 references come from 41 articles. An omitted level, a different edition or a parsing mistake can explain a flag.')+
@@ -480,8 +484,97 @@ const lawTax=(lang,anchor)=>official('K2500000214',lang==='rus'?'Adilet in Russi
 function sourceTax(ru,kk,rid,kid){
  return '<h3>Compare the sources</h3><p>'+file('ru/kodeksy/K2500000214.md#L'+ru,'Russian snapshot · Sep 10, 2026')+' · '+file('kk/kodekster/K2500000214.md#L'+kk,'Kazakh snapshot · Aug 27, 2026')+'</p><p>'+lawTax('rus',rid)+' · '+lawTax('kaz',kid)+'</p>';
 }
+function vat(){
+ const code='K2500000214',cap=43250000n;
+ const money=v=>'₸'+v.toLocaleString('en-US');
+ const amount=(id,label,v)=>`<label>${label}<input id="${id}" type="text" inputmode="numeric" maxlength="24" value="${v}"></label>`;
+ main.innerHTML=local('tax','← Tax comparisons')+head('VAT registration · Tax Code 99–102','One deal or annual turnover?',
+ 'The 2026 threshold is ₸43,250,000. Compare a transaction that exceeds it on its own with a smaller one that pushes the running total over it.')+
+ `<div class="line">${amount('priorVat','Prior qualifying turnover · ₸',43000000)}${amount('dealVat','New transaction · ₸',1000000)}</div>
+ <div class="line">${field('vatScope','Registration scenario',{ordinary:'Ordinary taxpayer',excluded:'Article 99(3) exclusion applies',platform:'Covered foreign platform',trustee:'Trustee with a VAT payer as settlor or beneficiary',check:'Scope unresolved'},'ordinary')}</div>
+ <output id="vatOut" aria-live="polite"></output>
+ <details><summary>What counts towards the threshold?</summary>
+ <p>The example assumes all sales and services entered here qualify under Article 99(4). It includes the first two categories in Article 449(1) and excludes the third, stock on deregistration. Confirm the start date under Article 101(2) and the applicable status under Article 447 separately. The inputs are whole tenge.</p>
+ <p>${local('scope/80','Review the five Article 99(3) exclusions')} · ${official(code,'Turnover','rus','#z1667')} · ${official(code,'Payers','rus','#z7519')}</p></details>
+ <h2>How the two readings differ</h2>
+ <p>Article 101(4) refers to a transaction exceeding the threshold. Two revenue departments describe a planned deal that would cause turnover to exceed it. The first refers to filing before turnover under the deal. The guidance refers to filing before the deal itself. Those events need not coincide.</p>
+ <p>${official(code,'Russian text','rus','#z1685')} · ${official(code,'Kazakh text','kaz','#z1685')} · ${link(E.vatNotes.ulytau,'Ulytau guidance')} · ${link(E.vatNotes.kostanay,'Kostanay guidance')}</p>
+ <p>Article 100 describes voluntary registration before reaching the threshold. Article 101(1) uses a strict excess. At equality neither of these numerical tests fires. Other grounds may apply.</p>
+ <p>${official(code,'Article 100','rus','#z1676')} · ${official(code,'Article 101','rus','#z1678')} · ${official('Z2500000239','2026 budget, Article 7')}</p>
+ <h2>Calendar illustration</h2>
+ <p>Count from the following day under Article 64. Select the date when the relevant event takes place. The earlier filing comparison stays separate.</p>
+ <div class="line">${dateField('vatDay','Event date','2026-08-24')}${field('vatWeek','Work schedule',weekLabels,'five')}</div>
+ <output id="vatDates" aria-live="polite"></output>
+ <p>${local('calendar','Calendar assumptions')} · ${official(code,'Article 64','rus','#z1019')}</p>
+ <p class="note">This comparison tests selected premises. It cannot establish anyone’s filing obligation or resolve a contested interpretation.</p>`;
+ function update(){
+  const p=$('#priorVat').value.trim(),d=$('#dealVat').value.trim(),route=$('#vatScope').value;
+  const out=$('#vatOut'),dates=$('#vatDates'),i=C.days.indexOf($('#vatDay').value),w=$('#vatWeek').value;
+  dates.innerHTML='';
+  function message(t){out.innerHTML='<div class="callout">'+h(t)+'</div>'}
+  function calendarDays(event,k){
+   if(i===-1){dates.textContent='Choose a date in 2026.';return}
+   dates.innerHTML='<div class="callout"><b>'+h(event)+'</b><p>'+k+' working days after the event</p>'+
+    ['published','july'].map(v=>'<p>'+(v==='published'?'Published calendar':'With the July amendment')+' · '+h(pretty(dueDay(i,k,C.states[v+'-'+w])))+'</p>').join('')+'</div>';
+  }
+  if(route==='excluded'){message('The supplied exclusion takes this case out of the ordinary registration test.');dates.textContent='No ordinary filing window calculated.';return}
+  if(route==='check'){message('Confirm eligibility and any exclusions before comparing these readings.');dates.textContent='The relevant event is unresolved.';return}
+  if(route==='platform'){
+   message('The first buyer payment starts a separate clock under Article 102. The confirmation letter has a one-month period. A later change to register data has its own ten-working-day period.');
+   calendarDays('Event · change to register data',10);return
+  }
+  if(route==='trustee'){message('This scenario uses the special five-working-day period after the trust agreement or equivalent document under Article 101(5)(1).');calendarDays('Event · trust agreement or equivalent document',5);return}
+  if(![p,d].every(x=>/^[0-9]{1,24}$/.test(x))){message('Enter two nonnegative whole amounts without separators.');dates.textContent='The amounts need review.';return}
+  const prior=BigInt(p),deal=BigInt(d),total=prior+deal;
+  if(prior>cap){message('Prior turnover was already above the threshold. Identify the earlier crossing before calculating a date.');dates.textContent='An earlier event is needed.';return}
+  const gap=total===cap,over=total>cap,alone=deal>cap;
+  const common=gap?'Exactly at the threshold. Neither numerical condition is met.':'Below the threshold. The voluntary numerical condition is met.';
+  const stat=over?(alone?'Before turnover under this deal':'Five working days after crossing'):common;
+  const note=over?'Before the planned deal':common;
+  out.innerHTML=`<div class="callout ${gap||(over&&!alone)?'alert':''}"><div class="label">Running total · ${money(total)}</div>
+    <p><b>Article 101 · transaction alone</b><br>${stat}</p><p><b>Regional guidance · cumulative crossing</b><br>${note}</p></div>`;
+  if(over&&!alone)calendarDays('Event · crossing the threshold under the first reading',5);
+  else dates.textContent=over?'Both readings point to advance filing. No later deadline is calculated.':'There is no crossing event in this example.';
+ }
+ main.oninput=update;update();
+}
+function scopeIndex(){
+ const s=E.scopeStats;
+ const top=local('vat','← VAT example')+head('Listed conditions · '+num(s.acts)+' acts','What does this list establish?',
+  num(s.items)+' items share '+num(s.groups)+' introductory clauses. '+num(s.negative)+' clauses explicitly negate a predicate. Read the full item before selecting a result.')+
+  `<p>${local('scope/80','Article 99(3) · VAT registration exclusions')} · ${num(s.skipped)} other lists remain for review.</p>`;
+ list(top,entries(E.scopeLists,g=>[[g.act,title(g.act),g.article,g.parent,g.lead,...g.items.map(x=>x[3])].join(' '),g.kind,+g.negative?'negative':'positive']),
+  ({item:g,i})=>row('scope/'+i,place(g.article,g.parent),title(g.act),g.lead,(+g.negative?'Negative':'Positive')+' · '+g.items.length),
+  'Act, article or source words',{negative:'Negative clauses',positive:'Positive clauses',subject:'Subject to a rule',application:'Application',member:'Inclusion',status:'Status',charged:'Charges',accounted:'Taken into account',relief:'Exemption or release'});
+}
+function scope(id,which='0'){
+ const g=at(E.scopeLists,id);if(!g)return scopeIndex();
+ const item=at(g.items,which);if(!item)return scopeIndex();
+ const states={missing:'Unknown',yes:'Established',no:'Rejected',both:'Disputed'};
+ main.innerHTML=local('scopes','← Listed conditions')+head(place(g.article,g.parent)+' · '+(+g.negative?'Negative predicate':'Positive predicate'),title(g.act))+
+ `<blockquote lang="ru">${h(g.lead)}</blockquote>
+ <div class="line">${field('scopeItem','Item',Object.fromEntries(g.items.map((r,i)=>[i,place(g.article,r[0])])),which)}</div>
+ <blockquote lang="ru">${h(item[3])}</blockquote>
+ <p>${file(g.file+'#L'+g.line+'-L'+item[2],'Source')} · ${official(g.act)} · <code>KzLaw.ScopeData.${h(g.module)} · ${h(g.offset)}</code></p>
+ <p>Test the predicate “${h(g.verb)}” against this item. An exemption is itself a positive statement about relief. The result concerns this one clause.</p>
+ <div class="line">${field('listConfirmed','Edition, meaning and independent use of this item',{no:'Unconfirmed',yes:'Assume confirmed'},'no')}</div>
+ <div class="line">${field('listScope','Remaining scope',states,'yes')}${field('listEvidence','Item and all its qualifications',states,'missing')}</div>
+ <output class="callout" id="listOut" aria-live="polite"></output>
+ <p>An unmatched item supplies no conclusion about another item. Compare opposite results only for the same subject, target, facts and time.</p>`;
+ $('#scopeItem').onchange=e=>location.hash='scope/'+id+'/'+e.target.value;
+ function update(){
+   const a=$('#listScope').value,b=$('#listEvidence').value;
+   $('#listOut').textContent=$('#listConfirmed').value!=='yes'?'No result until the reading is confirmed.':
+    [a,b].includes('no')?'This item supplies no basis.':
+    [a,b].includes('missing')?([a,b].includes('both')?'This item supplies no settled basis.':'Evidence is missing.'):
+    [a,b].includes('both')?'The premises are disputed.':
+    +g.negative?'This item opposes the corresponding positive predicate.':'This item supports the positive predicate.';
+ }
+ main.oninput=update;update();
+}
 function tax(){
  main.innerHTML=head('Tax Code · 30 articles','What changes across languages?','A comparison of 5,137 cells found two rows with different numbers. A repeated volume limit and an unexpected reference required a separate reading.')+
+ row('vat','Articles 99–102','VAT registration','Compare a transaction with cumulative turnover.','VAT')+
  row('excise','Article 537','Two products, two pairs of rates','Compare both texts at the same volume.','Excise',true)+
  row('oil','Article 778','Where does the last band start?','Try a volume above 10 million tonnes. Compare all 190 rates.','Oil',true)+
  row('profit','Articles 800–808','A reference that leads to gas reserves','Follow net income through seven bands.','Excess profit')+
@@ -783,8 +876,8 @@ function amnesty(){
 function render(){
  main.oninput=null;
  const [k,a,b,c]=(location.hash.slice(1)||'home').split('/');
- const route={home,care,restrictions,restriction,percent,percentage,percentages,ombudsman,ends,openings,amnesty,tax,excise,oil,profit,votes,ballot,commission,deal,company,coverage,act,refs,ref:reference,calendar,labour,lab,budgets,budget,years:()=>fiscal('years'),sums:()=>fiscal('sums'),skips:()=>fiscal('skips'),publications,pub:imprint,browse,entry,catalogue,source,method,land,debt,teachers};
- const current=({care:'home',restrictions:'browse',restriction:'browse',percent:'home',percentage:'coverage',percentages:'coverage',ombudsman:'home',ends:'coverage',openings:'coverage',amnesty:'coverage',excise:'tax',oil:'tax',profit:'tax',commission:'votes',company:'votes',deal:'votes',ballot:'votes',act:'coverage',ref:'refs',lab:'labour',budget:'budgets',years:'budgets',sums:'budgets',skips:'budgets',pub:'publications',entry:'browse',source:'catalogue',land:'home',debt:'home',teachers:'home'})[k]||k;
+ const route={home,vat,scopes:scopeIndex,scope,care,restrictions,restriction,percent,percentage,percentages,ombudsman,ends,openings,amnesty,tax,excise,oil,profit,votes,ballot,commission,deal,company,coverage,act,refs,ref:reference,calendar,labour,lab,budgets,budget,years:()=>fiscal('years'),sums:()=>fiscal('sums'),skips:()=>fiscal('skips'),publications,pub:imprint,browse,entry,catalogue,source,method,land,debt,teachers};
+ const current=({vat:'tax',scope:'browse',scopes:'browse',care:'home',restrictions:'browse',restriction:'browse',percent:'home',percentage:'coverage',percentages:'coverage',ombudsman:'home',ends:'coverage',openings:'coverage',amnesty:'coverage',excise:'tax',oil:'tax',profit:'tax',commission:'votes',company:'votes',deal:'votes',ballot:'votes',act:'coverage',ref:'refs',lab:'labour',budget:'budgets',years:'budgets',sums:'budgets',skips:'budgets',pub:'publications',entry:'browse',source:'catalogue',land:'home',debt:'home',teachers:'home'})[k]||k;
  $('nav').innerHTML=Object.entries(nav).map(([id,text])=>`<a href="#${id}" ${current===id?'aria-current="page"':''}>${text}</a>`).join('');
  (has(route,k)?route[k]:home)(a,b,c);
  window.scrollTo(0,0);$('nav [aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest'});

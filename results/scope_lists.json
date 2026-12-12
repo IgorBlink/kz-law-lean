@@ -1,0 +1,42 @@
+{
+ "acts": 118,
+ "batches": 24,
+ "excluded": 137,
+ "groups": 312,
+ "items": 2094,
+ "kinds": {
+  "accounted": 18,
+  "application": 40,
+  "charged": 8,
+  "member": 95,
+  "relief": 27,
+  "status": 47,
+  "subject": 77
+ },
+ "negative": 103,
+ "reasons": {
+  "ambiguous-child": 83,
+  "ambiguous-parent": 2,
+  "attachment": 129,
+  "clause": 243,
+  "context-end": 3,
+  "excluded": 1,
+  "multiple": 28,
+  "negation": 17,
+  "no-action": 74,
+  "no-target": 1,
+  "open-end": 9,
+  "other": 5946,
+  "out-of-order": 4,
+  "position": 102,
+  "punctuation": 14,
+  "relief-target": 1,
+  "scope": 528,
+  "singular": 41,
+  "source": 6,
+  "unattached": 2,
+  "unfinished": 105
+ },
+ "skipped": 7339,
+ "taxItems": 344
+}

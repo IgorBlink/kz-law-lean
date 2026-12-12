@@ -25,6 +25,8 @@ python3 tools/notice.py "$law"
 python3 tools/amendments.py "$law"
 python3 tools/rules.py "$law"
 python3 tools/conditions.py "$law"
+python3 tools/scope_lists.py "$law"
+python3 tools/vat_sources.py "$law" "$lex"
 python3 tools/clauses.py "$law"
 python3 tools/deadlines.py "$law"
 python3 tools/clock_sources.py "$lex"
@@ -76,6 +78,7 @@ python3 tools/check_amnesty.py
 python3 tools/check_ombudsman.py
 python3 tools/check_percentages.py
 python3 tools/check_care.py
+python3 tools/check_vat.py
 python3 tools/constitution.py "$law" "$lex"
 python3 tools/site.py
 python3 tools/english.py

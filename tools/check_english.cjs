@@ -31,6 +31,32 @@ const {pathToFileURL}=require('node:url');
     await page.selectOption('#filter','sentence');await match('#count',/118 of 280/);
     await page.selectOption('#filter','review');await match('#count',/7 of 280/);
     await page.selectOption('#filter','');await match('#count',/280 of 280/);
+    await go('vat');await match('#vatOut',/44,000,000/);
+    await match('#vatOut',/Five working days after crossing/);await match('#vatOut',/Before the planned deal/);
+    await match('#vatDates',/1 Sept?/);await match('#vatDates',/31 Aug/);
+    if(process.env.SHOTS)await page.screenshot({path:process.env.SHOTS+'/vat-'+width+'.png'});
+    await page.fill('#dealVat','250000');await match('#vatOut',/Exactly at the threshold/);
+    await page.fill('#dealVat','249999');await match('#vatOut',/voluntary/);
+    await page.fill('#dealVat','250001');await match('#vatOut',/Five working days/);
+    await page.fill('#vatDay','2026-12-30');await match('#vatDates',/Outside the 2026 calendar/);
+    await page.fill('#dealVat','43250001');await match('#vatOut',/Before turnover/);
+    await page.fill('#priorVat','43250001');await match('#vatOut',/already above/);
+    await page.fill('#priorVat','-10');await match('#vatOut',/nonnegative/);
+    await page.selectOption('#vatScope','excluded');await match('#vatOut',/exclusion/);
+    await page.selectOption('#vatScope','trustee');await match('#vatDates',/trust agreement/);
+    await page.selectOption('#vatScope','platform');await match('#vatDates',/10 working days/);
+    await page.selectOption('#vatScope','check');await match('#vatOut',/Confirm/);
+    await go('scopes');await page.selectOption('#filter','');await match('#count',/^312 of 312/);
+    await page.selectOption('#filter','negative');await match('#count',/^103 of 312/);
+    await go('scope/80/3');await match('#listOut',/No result/);
+    await page.selectOption('#listConfirmed','yes');await match('#listOut',/missing/);
+    await page.selectOption('#listEvidence','yes');await match('#listOut',/opposes/);
+    await page.selectOption('#listScope','both');await match('#listOut',/disputed/);
+    await page.selectOption('#listScope','no');await match('#listOut',/no basis/);
+    await page.selectOption('#scopeItem','2');await page.waitForFunction(()=>location.hash==='#scope/80/2');
+    await page.waitForFunction(()=>document.querySelector('#listConfirmed')?.value==='no');
+    await go('scope/0');await page.selectOption('#listConfirmed','yes');
+    await page.selectOption('#listEvidence','yes');await match('#listOut',/supports/);
     await go('care');await match('#identityOut',/definition is unmet.*exclusion does not apply/);
     await match('#editionOut',/Amended list · 4, 5, 6, 10, 12\./);
     if(process.env.SHOTS)await page.screenshot({path:process.env.SHOTS+'/care-'+width+'.png'});
@@ -165,6 +191,27 @@ const {pathToFileURL}=require('node:url');
     for(const [id,label] of Object.entries(window.english.titles)){
       if(visit('act/'+id).querySelector('h1').textContent!==label)throw Error('Act '+id);
     }
+    let signed=0;
+    window.english.scopeLists.forEach((group,index)=>{
+      group.items.forEach((item,k)=>{
+        const dom=visit('scope/'+index+'/'+k);
+        if(dom.querySelector('#scopeItem').value!==String(k)||
+          dom.querySelectorAll('blockquote')[1].textContent!==item[3]||
+          dom.querySelector('#listConfirmed').value!=='no')throw Error('Signed item '+index+'/'+k);
+        ++signed;
+      });
+    });
+    if(signed!==2094)throw Error('Signed list total');
+    const dom=visit('vat'),prior=dom.querySelector('#priorVat'),deal=dom.querySelector('#dealVat');
+    const values=[0,1,249999,250000,250001,1000000,43000000,43249999,43250000,43250001,90000000];
+    for(const p of values)for(const d of values){
+      prior.value=String(p);deal.value=String(d);deal.dispatchEvent(new Event('input',{bubbles:true}));
+      const out=dom.querySelector('#vatOut').textContent;
+      const expected=p>43250000?['already above']:p+d<43250000?['voluntary numerical']:
+        p+d===43250000?['Exactly at the threshold']:d>43250000?['Before turnover','Before the planned deal']:
+        ['Five working days after crossing','Before the planned deal'];
+      if(!expected.every(x=>out.includes(x)))throw Error('VAT inputs '+p+' '+d);
+    }
     let votes=0;
     for(const r of window.english.ballots){
       const el=visit('ballot/'+r.id);
@@ -180,7 +227,7 @@ const {pathToFileURL}=require('node:url');
     return [window.english.questions.length,new Set(ids.map(String)).size,Object.keys(window.english.titles).length];
   });
   assert.deepEqual(totals,[340,44,313]);
-  console.log('All 340 questions, 44 comparisons and 313 acts rendered. Checked 300 ballot pages and 247 threshold controls.');
+  console.log('All 340 questions, 44 comparisons and 313 acts rendered. Checked 300 ballot pages, 247 threshold controls, 2,094 signed items and 121 VAT amount pairs.');
   assert.deepEqual(errors,[]);
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

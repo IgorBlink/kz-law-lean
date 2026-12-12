@@ -115,6 +115,14 @@ def main():
     checks.update(('K1100000518','1',p) for p in ('1/5','1/17'))
     checks.update(('Z020000345_','1',p) for p in ('0/1-1','0/8','0/8-1','0/8-2'))
     checks.update(('Z020000345_','28-2',p) for p in ('1','2','3','3/1'))
+    # Only the specified parts of the VAT registration analysis.
+    for art,paths in [('64',['1']),
+                      ('99',['1','1/1','1/2','1/3','3','3/1','3/2','3/3','3/4','3/5','4','4/1','4/2','8']),
+                      ('100',['']),
+                      ('101',['1','2','2/1','2/2','2/3','2/4','3','4','5','5/1','5/2']),
+                      ('102',['2','3','4']),('447',['1','1/1','1/2']),
+                      ('449',['1','1/1','1/2','1/3'])]:
+        checks.update(('K2500000214',art,p) for p in paths)
     # Each threshold has a manually reviewed unit and base. Do not count skipped hits.
     # Keep the occurrence index. An article-level hit cannot cover a numbered child.
     ballots=set()
@@ -137,6 +145,8 @@ def main():
         clauses={(r['act'],r['article'],int(r['index'])) for r in csv.DictReader(f)}
     with open('results/relation_items.csv') as f:
         related={(r['act'],r['article'],int(r['index'])) for r in csv.DictReader(f)}
+    with open('results/scope_items.csv') as f:
+        related.update((r['act'],r['article'],int(r['index'])) for r in csv.DictReader(f))
     with open('results/list_items.csv') as f:
         grouped={(r['act'],r['article'],int(r['index'])) for r in csv.DictReader(f)}
     with open('results/percentages.csv') as f:

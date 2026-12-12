@@ -63,8 +63,16 @@ def main():
         assert all(r[k]==src[k] for k in ['act','article','path','index'])
         src['tests'].append([r[k] for k in ('purpose','base','cut','branch')])
     assert all(len(row['tests'])==int(row['components']) for row in ballots)
+    scope=[{k:r[k] for k in ('act','article','parent','line','lead','kind','negative','file','module','offset','verb')}
+           for r in table('scope_lists')]
+    for g in scope:g['items']=[]
+    for r in table('scope_items'):
+        g=scope[int(r['group'])]
+        assert g['act']==r['act'] and g['article']==r['article']
+        g['items'].append([r['path'],int(r['index']),int(r['line']),r['body']])
+    proofs=json.loads(Path('tools/vat_evidence.json').read_text())
     loadEvidence=json.loads(Path('tools/percentage_evidence.json').read_text())
-    raw=dict(titles=names,labels=labels,tips=tips,calendar=load('work_calendar'),questions=questions,
+    raw=dict(scopeLists=scope,scopeStats=load('scope_lists'),vatNotes={k:proofs[k][0] for k in ('ulytau','kostanay')},titles=names,labels=labels,tips=tips,calendar=load('work_calendar'),questions=questions,
              restrictions=[{k:r[k] for k in ('termId','head','join','alternative','cue','start','parent','alternativeParent')}
                            for r in table('restrictions')],restrictionStats=load('restrictions'),
              carePublication=json.loads(Path('tools/care_evidence.json').read_text())['publication'],

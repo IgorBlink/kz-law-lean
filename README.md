@@ -10,6 +10,8 @@ Start with [the 75 citations flagged for review](results/review_en.csv), [the co
 
 [Compare the mentoring provisions](CARE.md) to see why the definition and the exclusion list give different answers in isolation. The [interactive comparison](docs/index.html#care) also shows an amendment reflected in only one of two archive captures with the same date. Explore [1,249 more conditional definitions](docs/index.html#restrictions) and test how the scope of a phrase changes the result.
 
+[Compare the VAT registration triggers](VAT.md). A transaction for ₸1 million can take annual turnover from ₸43 million to ₸44 million. Does the size of the transaction matter, or the total after it? Try the [VAT example](docs/index.html#vat) and explore [2,094 signed list items](docs/index.html#scopes).
+
 ## Three results you can check
 
 ### Where is subpoint 3?
@@ -69,10 +71,10 @@ The archives have different capture dates. Neither the union of their identifier
 | Articles | 21,177 | Includes articles marked as excluded |
 | Numbered positions | 148,715 | Of these, 5,499 are marked as excluded |
 | Remaining positions | 143,216 | Denominator for direct coverage |
-| Without a direct model | 64,803 | No direct rule in the current model |
+| Without a direct model | 62,882 | No direct rule in the current model |
 | Definitions with conditions | 3,820 | Includes conditional readings of trailing clauses |
-| Percentage expression only | 304 | Additional positions with a comparison or rate |
-| With a manual model of some part | 1,209 | Includes hand-checked fragments of provisions |
+| Percentage expression only | 290 | Additional positions with a comparison or rate |
+| With a manual model of some part | 1,245 | Includes hand-checked fragments of provisions |
 
 **A complete formalisation is still open.** A position may have a model for one condition, reference or amount while most of its meaning remains unresolved. The [coverage categories](results/coverage.json) assign one label per numbered position to avoid double counting. Unnumbered paragraphs have no separate place in this denominator.
 
@@ -101,7 +103,7 @@ python3 tools/test.py
 python3 tools/standalone.py Kazakhstan-Law-in-Lean.html
 ```
 
-The tests that need the source archives are skipped when their inputs are absent. The [audit](tools/audit.sh) checks for proof shortcuts and inspects the axiom dependencies of 1,912 theorems. The accepted standard axioms are `propext`, `Classical.choice` and `Quot.sound`. The language parsers, archive capture and legal interpretation remain outside the Lean kernel.
+The tests that need the source archives are skipped when their inputs are absent. The [audit](tools/audit.sh) checks for proof shortcuts and inspects the axiom dependencies of 1,963 theorems. The accepted standard axioms are `propext`, `Classical.choice` and `Quot.sound`. The language parsers, archive capture and legal interpretation remain outside the Lean kernel.
 
 To regenerate the data in a clean checkout, use the exact source revisions below. The archives stay in the ignored `data/` directory. The optional external captures are documented separately in [CALENDAR.md](CALENDAR.md) and [POWERS.md](POWERS.md).
 
