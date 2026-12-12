@@ -24,7 +24,8 @@ class Powers(unittest.TestCase):
             if r['index']!='-1':positions.add((r['act'],r['article'],r['index']))
         self.assertEqual(len(positions),18551)
         marked={(r['act'],r['article'],r['index']) for r in pub.rows('coverage') if r['reading']=='dependency' and r['index']!='-1'}
-        self.assertEqual(len(marked),12491)
+        self.assertEqual(len(marked),12490)
+        self.assertIn(('Z950002464_','43','0'),positions-marked)
         for i in ('0','1'):
             self.assertIn(('K2500000214','488',i),positions)
             self.assertNotIn(('K2500000214','488',i),marked)

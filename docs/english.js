@@ -41,6 +41,9 @@ const entries=(items,describe)=>items.map((item,i)=>{
 });
 function home(){
  const cards=[
+ ['recount','Election law · Article 43','Where did paragraph 2 go?','Compare the June and July recount clauses. Both cite paragraph 2, which disappeared in July.'],
+ ['ballotCheck','Ballot rules · Articles 42–43','What if a voter marks two names?','Change the contest and see when the exception applies. Test a commission vote or a portable ballot box.'],
+ ['carveouts','3,281 readings · 237 acts','Which cases are left out?','Check one exception at a time and see what follows when the evidence is missing or disputed.'],
  ['signedVAT','Tax Code · 17 amounts','Can the amount be negative?','Compare an adjusted advance payment with a VAT credit and test what happens when there are no sales.'],
  ['rotation','Three limits · Four offices','Does the first election count?','Compare a ban on consecutive elections, a cap of two elections and a cap of two reelections.'],
  ['mutual','Mutual insurance · Articles 17–20','Can a nonmember chair the society?','Compare the two membership tests and see how the chair decides a tied board vote.'],
@@ -2095,11 +2098,117 @@ function mutual(){
  }
  main.oninput=draw;draw();
 }
+const electionData=E.carveouts;
+function electionRefs(section,edition='Z950002464_'){
+ return electionData.evidence.filter(r=>r.section===section&&r.edition===edition).map(r=>{
+  const dated=r.edition!==r.act;
+  return link('https://old.adilet.zan.kz/'+r.language+(dated?'/archive/docs/':'/docs/')+r.act+
+   (dated?'/'+r.edition:'')+(r.anchor?'#'+r.anchor:''),r.language==='rus'?'Russian':'Kazakh');
+ }).join(' · ');
+}
+function recount(){
+ const amendment='Z2600000305',june='11.06.2026',july='01.07.2026';
+ main.innerHTML=head('Election law · Article 43(7-1) · Finding 33','Where did paragraph 2 go?',
+ 'The recount rule refers to two paragraphs for its timing. The July amendment removed the second one. Both language versions kept the reference.')+
+ table(['Edition','Paragraph 1','Paragraph 2','Recount rule'],[
+ ['11 June 2026','Counting at polling stations','Senate procedure','Cites 1 and 2<small>'+electionRefs('before7',june)+'</small>'],
+ ['1 July 2026','Counting at polling stations','Removed<small>'+electionRefs('removed',july)+'</small>','Still cites 1 and 2<small>'+electionRefs('recount',july)+'</small>']])+
+ '<p>Act 305 removed a Senate reference from the recount clause itself. Its instruction left the paragraph numbers intact. This explains the broken reference. The text alone cannot settle its legal effect.</p>'+
+ '<details><summary>Trace the amendment in both languages</summary>'+
+ table(['Act 305','Text'],[['Remove paragraph 2',electionRefs('delete',amendment)],['Edit paragraph 7-1',electionRefs('rewrite',amendment)],['Effective date',electionRefs('effect',amendment)],['Later text of Article 43(7-1)',electionRefs('recount')]])+
+ '<p>Compare the same dates. The local Russian snapshot already includes the amendment. The local Kazakh snapshot predates it.</p></details>'+
+ '<h2>When does counting end?</h2><p>Paragraph 1 sets the ordinary start at 20:00 local time. A lawfully changed schedule uses the actual closing time. The count can last up to twelve hours.</p>'+
+ '<div class="line">'+field('rcSchedule','Schedule',{regular:'Ordinary',changed:'Changed'},'regular')+
+ '<label>Changed closing time<input id="rcTime" type="time" value="18:30"></label></div>'+
+ '<p role="status" id="rcOut"></p><p class="note">This is a limit on the count. A filing deadline for a recount cannot be calculated here. '+electionRefs('duration')+'</p>'+
+ '<h2>Does the request meet the separate conditions?</h2>'+
+ '<div class="line">'+field('rcWho','Applicant',{yes:'Authorized representative',no:'Other person'},'yes')+
+ field('rcPaper','Form',{yes:'Written',no:'Oral'},'yes')+field('rcUsed','Previous recount under this rule',{no:'None',yes:'One or more'},'no')+'</div>'+
+ '<p role="status" id="rcReq"></p><p>'+local('ballotCheck','Try the ballot and portable box rules')+' · '+local('carveouts','Explore all exceptions')+'</p>';
+ function solve(){
+  const changed=$('#rcSchedule').value==='changed',time=$('#rcTime');
+  time.disabled=!changed;
+  const value=changed?time.value:'20:00';
+  const [hh,mm]=value.split(':').map(Number),end=hh*60+mm+720;
+  const pad=n=>String(n).padStart(2,'0');
+  $('#rcOut').textContent=value?'Start at '+value+' · Finish by '+pad(Math.floor(end/60)%24)+':'+pad(end%60)+(end>=1440?' the next day.':' the same day.'):'Enter the closing time.';
+  $('#rcReq').textContent=$('#rcUsed').value==='yes'?'This procedure allows one recount only.':
+    $('#rcWho').value==='no'||$('#rcPaper').value==='no'?'A written request from an authorized representative is required.':
+    'These conditions pass. Timing and the commission’s authority still need review.';
+ }
+ main.oninput=solve;solve();
+}
+function ballotCheck(){
+ const binary={no:'No',yes:'Yes'};
+ main.innerHTML=head('Election law · Articles 42 and 43','What if a voter marks two names?',
+ 'One exception protects multiple candidate marks in elections to other local self-government bodies. The law expressly leaves maslikhats, the local representative councils, outside that exception.')+
+ '<div class="line">'+field('bcRace','Contest',{candidate:'Single candidate choice',party:'Party list',maslikhat:'Maslikhat',other:'Other local body'},'maslikhat')+
+ pctInput('bcN','Names or parties marked',2)+field('bcAll','Against all marked',binary,'no')+'</div>'+
+ '<div class="line">'+field('bcDefect','Other feature of this ballot',{none:'None supplied',form:'Wrong form',signature:'Missing commission signature',pencil:'Pencil mark',forgery:'Erasure or forgery',unclear:'Unclear intent',correction:'Other correction alone'},'none')+'</div>'+
+ '<p id="bcOut" role="status"></p><p class="note">A correction is prohibited. It still takes a separate finding to classify that correction as erasure or forgery. A review result also covers blank or mixed choices. This example never certifies a ballot.</p>'+
+ '<p>'+local('exceptionCase/1544','Inspect the nested exception')+' · '+electionRefs('multiple')+'</p>'+
+ '<h2>Can the commission resolve a disagreement?</h2><p>For a disputed ballot, the decision needs more than half the full membership. '+electionRefs('decision')+'</p>'+
+ '<div class="line">'+pctInput('bcMembers','Full membership',8)+pctInput('bcSupport','Votes for the decision',4)+'</div><p id="bcVote" role="status"></p>'+
+ '<h2>Which papers in the portable box are affected?</h2><p>Supply counts for the comparison required by Article 43(3-1). Establish the comparison set and the relevant election separately.</p>'+
+ '<div class="line">'+pctInput('bcPapers','Standard ballots',11)+pctInput('bcRequests','Written requests',10)+field('bcSame','Paper from the relevant election',binary,'no')+'</div>'+
+ '<div id="bcBox" role="status"></div><p>The amendment also changes the description of the papers in the written record. '+electionRefs('recordChange','Z2600000305')+'</p>'+
+ '<p>'+local('recount','Compare the recount clause')+' · '+local('carveouts','Explore exceptions')+'</p>';
+ function solve(){
+  const n=pctRead('bcN'),multi=n>1n&&$('#bcRace').value!=='other',a=$('#bcAll').value==='yes',feature=$('#bcDefect').value;
+  $('#bcOut').textContent=n===null?'Enter a nonnegative whole number.':multi?'Listed ground for invalidity. More than one choice in this contest.':
+   !['none','correction'].includes(feature)?'Listed ground for invalidity. A separate defect applies.':
+   feature==='correction'?'Review required. Article 42 prohibits corrections.':(a?n!==0n:n===0n)?'Review required. Check voter intent.':
+   'No listed ground found in this example. Other requirements may apply.';
+  const members=pctRead('bcMembers'),support=pctRead('bcSupport');
+  $('#bcVote').textContent=!members||support===null||support>members?'Check membership and vote counts.':
+    (2n*support>members?'Passes. ':'Falls short. ')+(members/2n+1n)+' votes required.';
+  const x=pctRead('bcPapers'),r=pctRead('bcRequests'),same=$('#bcSame').value==='yes';
+  $('#bcBox').innerHTML=x===null||r===null?'<p>Enter nonnegative whole numbers.</p>':table(['Edition','Effect on this paper','Text'],[
+   ['11 June 2026',x>r?'Affected by the excess':'No excess',electionRefs('box','11.06.2026')],
+   ['1 July 2026',x<=r?'No excess':same?'Affected by the excess':'Outside this election',electionRefs('box','01.07.2026')]]);
+ }
+ main.oninput=solve;solve();
+}
+const clauseKinds={bracket:'Parentheses',middle:'Mid-sentence',tail:'Final phrase',expanded:'Extended phrase',nested:'Nested exception'};
+function carveouts(){
+ const top=head('3,281 readings · 237 acts','Which cases are left out?',
+ 'Each entry identifies one possible exception in a numbered provision. Check the source before deciding which rule it narrows.')+
+ '<p>'+local('ballotCheck','What if a voter marks two names?')+' · '+local('exceptionCase/1544','Try the nested example')+'</p>'+
+ '<details><summary>What stays open?</summary><p>Of 6,229 Russian markers, 2,948 remain for review. Some introduce a new thought. Others have several possible boundaries, appear under a repeated number or cannot be located exactly. A parallel Kazakh link identifies a numbered passage. Its date and meaning still need checking.</p></details>';
+ const idx=entries(electionData.rules,(r,i)=>[[i,r.act,title(r.act),r.article,r.path,clauseKinds[r.kind]].join(' '),r.kind,r.kkLine==='0'?'single':'paired']);
+ list(top,idx,({item:r,i})=>row('exceptionCase/'+i,'#'+i,title(r.act),place(r.article,r.path)+' · line '+r.line,clauseKinds[r.kind]),'Act, article or entry number',{...clauseKinds,paired:'Paired numbered lines',single:'No automatic pairing'});
+}
+function exceptionCase(id){
+ const r=at(electionData.rules,id);
+ if(!r)return carveouts();
+ const [ru,kk]=electionData.paths[r.act],nested=r.kind==='nested';
+ const states={yes:'Established',no:'Ruled out',unknown:'Unknown',both:'Conflicting evidence'};
+ main.innerHTML=head('Exception '+id+' · '+place(r.article,r.path),title(r.act),
+ nested?'A voter marked several candidates. Is this a local body, and is it a maslikhat? A maslikhat falls outside the exception, so the original ground can apply again.':
+ 'Use the archive link to identify the underlying condition and the exception. Change the evidence for each separately.')+
+ '<p>'+file(ru+'#L'+r.line,'Russian line '+r.line)+(r.kkLine==='0'?' · No automatic Kazakh pairing':' · '+file(kk+'#L'+r.kkLine,'Kazakh line '+r.kkLine))+'</p>'+
+ '<p class="note">'+h(clauseKinds[r.kind])+' · Normalized Russian text from character '+h(r.start)+' to '+h(r.stop)+(nested?' · Inner phrase '+h(r.inner)+' to '+h(r.until):'')+'. Offsets start at zero and exclude the end.</p>'+
+ '<div class="line">'+field('ceScope','Reading, scope and date',{no:'Unconfirmed',yes:'Confirmed for this example'},'no')+'</div>'+
+ '<div class="line">'+field('ceBase',nested?'Several candidates marked':'Underlying condition',states,nested?'yes':'unknown')+
+ field('ceCut',nested?'Local body':'Exception',states,nested?'yes':'unknown')+
+ (nested?field('ceInner','Maslikhat',states,'no'):'')+'</div>'+
+ '<p role="status" id="ceOut"></p><p>Only this ground is tested. A separate ground could still apply.</p>'+
+ '<p>'+local('carveouts','All exceptions')+(nested?' · '+local('ballotCheck','Check the other grounds'):'')+'</p>';
+ function solve(){
+  const evidence=id=>({yes:[true,false],no:[false,true],unknown:[false,false],both:[true,true]})[$(id).value];
+  const except=([p,n],[x,y])=>[p&&y,n||x];
+  const cut=evidence('#ceCut'),[positive,negative]=except(evidence('#ceBase'),nested?except(cut,evidence('#ceInner')):cut);
+  $('#ceOut').textContent=$('#ceScope').value!=='yes'?'Withheld. Check the source, scope and date first.':
+   positive?(negative?'Conflicting evidence for this ground.':'This ground applies in the example.'):
+   negative?'This ground is ruled out in the example.':'Insufficient evidence for this ground.';
+ }
+ main.oninput=solve;solve();
+}
 function render(){
  main.oninput=null;
  const [k,a,b,c]=(location.hash.slice(1)||'home').split('/');
- const route={home,signedVAT,rotation,mutual,modalities,modalCase,numbering,changes,edit,cargo,insurance,conjunction,paired,pairTest,sharedText,starts,start:startCase,petition,editions,parents:parentList,bound,reporting,indices,plates,mci,mcis:mciIndex,zones,spending,transfers,identity,filings,filing,priority,bank,housing,revision,ages,age,scientist,pensions,duplicates,duplicate,affiliates,vat,scopes:scopeIndex,scope,care,restrictions,restriction,percent,percentage,percentages,ombudsman,ends,openings,amnesty,tax,excise,oil,profit,votes,ballot,commission,deal,company,coverage,act,refs,ref:reference,calendar,labour,lab,budgets,budget,years:()=>fiscal('years'),sums:()=>fiscal('sums'),skips:()=>fiscal('skips'),publications,pub:imprint,browse,entry,catalogue,source,method,land,debt,teachers};
- const current=({signedVAT:'tax',rotation:'home',mutual:'home',modalities:'browse',modalCase:'browse',numbering:'home',changes:'home',edit:'home',cargo:'home',insurance:'home',conjunction:'home',paired:'browse',pairTest:'browse',sharedText:'home',starts:'publications',start:'publications',petition:'publications',editions:'home',reporting:'home',parents:'browse',bound:'browse',indices:'budgets',plates:'tax',mci:'coverage',mcis:'coverage',zones:'home',spending:'budgets',transfers:'budgets',identity:'home',filing:'browse',filings:'browse',priority:'home',bank:'coverage',housing:'refs',revision:'refs',ages:'coverage',age:'coverage',scientist:'home',pensions:'home',affiliates:'home',duplicates:'refs',duplicate:'refs',vat:'tax',scope:'browse',scopes:'browse',care:'home',restrictions:'browse',restriction:'browse',percent:'home',percentage:'coverage',percentages:'coverage',ombudsman:'home',ends:'coverage',openings:'coverage',amnesty:'coverage',excise:'tax',oil:'tax',profit:'tax',commission:'votes',company:'votes',deal:'votes',ballot:'votes',act:'coverage',ref:'refs',lab:'labour',budget:'budgets',years:'budgets',sums:'budgets',skips:'budgets',pub:'publications',entry:'browse',source:'catalogue',land:'home',debt:'home',teachers:'home'})[k]||k;
+ const route={home,recount,ballotCheck,carveouts,exceptionCase,signedVAT,rotation,mutual,modalities,modalCase,numbering,changes,edit,cargo,insurance,conjunction,paired,pairTest,sharedText,starts,start:startCase,petition,editions,parents:parentList,bound,reporting,indices,plates,mci,mcis:mciIndex,zones,spending,transfers,identity,filings,filing,priority,bank,housing,revision,ages,age,scientist,pensions,duplicates,duplicate,affiliates,vat,scopes:scopeIndex,scope,care,restrictions,restriction,percent,percentage,percentages,ombudsman,ends,openings,amnesty,tax,excise,oil,profit,votes,ballot,commission,deal,company,coverage,act,refs,ref:reference,calendar,labour,lab,budgets,budget,years:()=>fiscal('years'),sums:()=>fiscal('sums'),skips:()=>fiscal('skips'),publications,pub:imprint,browse,entry,catalogue,source,method,land,debt,teachers};
+ const current=({recount:'home',ballotCheck:'home',carveouts:'browse',exceptionCase:'browse',signedVAT:'tax',rotation:'home',mutual:'home',modalities:'browse',modalCase:'browse',numbering:'home',changes:'home',edit:'home',cargo:'home',insurance:'home',conjunction:'home',paired:'browse',pairTest:'browse',sharedText:'home',starts:'publications',start:'publications',petition:'publications',editions:'home',reporting:'home',parents:'browse',bound:'browse',indices:'budgets',plates:'tax',mci:'coverage',mcis:'coverage',zones:'home',spending:'budgets',transfers:'budgets',identity:'home',filing:'browse',filings:'browse',priority:'home',bank:'coverage',housing:'refs',revision:'refs',ages:'coverage',age:'coverage',scientist:'home',pensions:'home',affiliates:'home',duplicates:'refs',duplicate:'refs',vat:'tax',scope:'browse',scopes:'browse',care:'home',restrictions:'browse',restriction:'browse',percent:'home',percentage:'coverage',percentages:'coverage',ombudsman:'home',ends:'coverage',openings:'coverage',amnesty:'coverage',excise:'tax',oil:'tax',profit:'tax',commission:'votes',company:'votes',deal:'votes',ballot:'votes',act:'coverage',ref:'refs',lab:'labour',budget:'budgets',years:'budgets',sums:'budgets',skips:'budgets',pub:'publications',entry:'browse',source:'catalogue',land:'home',debt:'home',teachers:'home'})[k]||k;
  $('nav').innerHTML=Object.entries(nav).map(([id,text])=>`<a href="#${id}" ${current===id?'aria-current="page"':''}>${text}</a>`).join('');
  (has(route,k)?route[k]:home)(a,b,c);
  window.scrollTo(0,0);$('nav [aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest'});

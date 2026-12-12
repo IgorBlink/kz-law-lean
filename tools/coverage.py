@@ -85,6 +85,13 @@ def main():
     with open('results/modal_predicates.csv') as f:
         modal_keys={(r['act'],r['article'],int(r['index'])) for r in csv.DictReader(f)}
     checks.update([('K2500000214','350','4'),('K2500000214','488','1'),('K2500000214','488','2')])
+    # Election rules cover the stated grounds, counting fields and recount,
+    # leaving dates outside the two pinned editions to independent review.
+    checks.update(('Z950002464_','42',p) for p in ['2','3','3-1'])
+    checks.update(('Z950002464_','43',p) for p in ('1 3 3-1 4 4/1 4/2 4/3 4-1 4-1/1 4-1/2 '
+        '4-1/2-1 4-1/3 4-1/4 4-1/5 5 5/1 5/2 5/3 5/4 7 7-1').split())
+    with open('results/carveouts.csv') as f:
+        exclusions={(r['act'],r['article'],int(r['index'])) for r in csv.DictReader(f)}
     # Temporal scope, not a claim about the substantive activity regulated.
     for a,n,paths in [('Z2600000297','60',['1','2','2/1','2/2']),('Z2600000298','23',['1','2']),
                       ('K2600000253','148',['1','1/1','1/2','2','2/1','2/2']),
@@ -258,7 +265,7 @@ def main():
                     elif position in mci:scope='fragment'
                     elif position in parent_groups:scope='list-rule'
                     elif position in openings:scope='time-window'
-                    elif position in pair_keys or position in modal_keys:scope='fragment'
+                    elif position in pair_keys or position in modal_keys or position in exclusions:scope='fragment'
                     else:scope='unmodelled'
                     exact=live and counts[p]<=1
                     add([a,n,p,idx,'live' if live else 'excluded',scope,

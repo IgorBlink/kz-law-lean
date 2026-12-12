@@ -137,7 +137,12 @@ def main():
                   held=dict(collections.Counter(r['reason'] for r in table('modal_review'))),
                   rules=[{k:r[k] for k in 'act article path index line force kkLine kkForm word start end'.split()}
                          for r in table('modal_predicates')])
-    raw=dict(modality=modality,edits=edits,parallel=parallel,starts=starts,courtEnds=courtEnds,startInventory=table('start_inventory'),editions=table('edition_groups'),series=table('series'),parents=parents,parentStats=load('parents'),mci=mci,mciStats=load('mci'),mciRates=[r for r in table('mci_rates') if r['language']=='ru'],
+    carveouts=dict(evidence=table('recount_sources'),versions=table('recount_edits'),
+                  paths={r['act']:[r['ru'],r['kk']] for r in table('carveout_files')},
+                  held=dict(collections.Counter(r['reason'] for r in table('carveout_review'))),
+                  rules=[{k:r[k] for k in 'act article path index line kind kkLine start stop inner until'.split()}
+                         for r in table('carveouts')])
+    raw=dict(carveouts=carveouts,modality=modality,edits=edits,parallel=parallel,starts=starts,courtEnds=courtEnds,startInventory=table('start_inventory'),editions=table('edition_groups'),series=table('series'),parents=parents,parentStats=load('parents'),mci=mci,mciStats=load('mci'),mciRates=[r for r in table('mci_rates') if r['language']=='ru'],
              carFees=[r for r in table('plate_fees') if r['language']=='ru'],
              zoneRates={r['row']:r for r in table('zone_rates') if r['language']=='ru'},
              mciSources=table('mci_sources'),transfer=transfer,filings=filings,profiles=profiles,filingStats=load('filings'),priority=priority,citationReview=review,ages=table('ages'),ageStats=load('ages'),ageEdits=table('scientist_edits'),
