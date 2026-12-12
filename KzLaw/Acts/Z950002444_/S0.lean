@@ -12,7 +12,7 @@ noncomputable def «a2» : Art := ⟨"Z950002444_", "2", .inForce, [("0/1", .inF
 /-- Статья 2-1. Аффилированные лица банка -/
 noncomputable def «a2-1» : Art := ⟨"Z950002444_", "2-1", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce)]⟩
 /-- Статья 3. Банковская система Республики Казахстан -/
-noncomputable def «a3» : Art := ⟨"Z950002444_", "3", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("5", .inForce), ("5-1", .inForce), ("6", .inForce), ("7", .inForce)]⟩
+noncomputable def «a3» : Art := ⟨"Z950002444_", "3", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .excluded), ("5", .inForce), ("5-1", .inForce), ("6", .inForce), ("7", .inForce)]⟩
 /-- Статья 4. Банковское законодательство Республики Казахстан -/
 noncomputable def «a4» : Art := ⟨"Z950002444_", "4", .inForce, [("1", .inForce), ("2", .inForce)]⟩
 /-- Статья 4-1. Филиал банка-нерезидента Республики Казахстан -/
@@ -60,7 +60,7 @@ noncomputable def «a16-2» : Art := ⟨"Z950002444_", "16-2", .inForce, [("0/1"
 /-- Статья 16-3. Особенности выпуска и (или) размещения банком эмиссионных ценных бумаг на территории иностранного государства -/
 noncomputable def «a16-3» : Art := ⟨"Z950002444_", "16-3", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("3", .inForce), ("4", .inForce)]⟩
 /-- Статья 17. Учредители и акционеры банка -/
-noncomputable def «a17» : Art := ⟨"Z950002444_", "17", .inForce, [("1", .inForce), ("2", .inForce), ("4", .inForce), ("4/1", .inForce), ("4/2", .inForce), ("5", .inForce), ("5-1", .inForce), ("5-1/1", .inForce), ("5-1/2", .inForce), ("7", .inForce)]⟩
+noncomputable def «a17» : Art := ⟨"Z950002444_", "17", .inForce, [("1", .inForce), ("2", .inForce), ("3", .excluded), ("4", .inForce), ("4/1", .inForce), ("4/2", .inForce), ("5", .inForce), ("5-1", .inForce), ("5-1/1", .inForce), ("5-1/2", .inForce), ("6", .excluded), ("7", .inForce)]⟩
 /-- Статья 17-1. Банковский холдинг и крупный участник банка -/
 noncomputable def «a17-1» : Art := ⟨"Z950002444_", "17-1", .inForce, [("1", .inForce), ("1-1", .inForce), ("1-1/1", .inForce), ("1-1/2", .inForce), ("1-1/3", .inForce), ("1-1/4", .inForce), ("2", .inForce), ("2-1", .inForce), ("2-2", .inForce), ("3", .inForce), ("3-1", .inForce), ("3-1/1", .inForce), ("3-1/2", .inForce), ("4", .inForce), ("4/1", .inForce), ("4/2", .inForce), ("4/3", .inForce), ("4/4", .inForce), ("4/5", .inForce), ("4/6", .inForce), ("4/7", .inForce), ("4-1", .inForce), ("4-1/1", .inForce), ("4-1/2", .inForce), ("4-1/3", .inForce), ("4-1/4", .inForce), ("4-1/5", .inForce), ("5", .inForce), ("5/1", .inForce), ("5/2", .inForce), ("5/3", .inForce), ("5/4", .inForce), ("5/5", .inForce), ("5/6", .inForce), ("5/7", .inForce), ("6", .inForce), ("6/1", .inForce), ("6/2", .inForce), ("6/3", .inForce), ("6/4", .inForce), ("6-1", .inForce), ("6-1/1", .inForce), ("6-1/2", .inForce), ("7", .inForce), ("7-1", .inForce), ("8", .inForce), ("8/1", .inForce), ("8/2", .inForce), ("8/3", .inForce), ("8/4", .inForce), ("8/5", .inForce), ("8/6", .inForce), ("9", .inForce), ("9-1", .inForce), ("10", .inForce), ("11", .inForce), ("12", .inForce), ("12-1", .inForce), ("12-1/1", .inForce), ("12-1/2", .inForce), ("12-1/3", .inForce), ("12-1/4", .inForce), ("13", .inForce), ("13/1", .inForce), ("13/2", .inForce), ("13/3", .inForce), ("13/4", .inForce), ("14", .inForce), ("15", .inForce), ("15/1", .inForce), ("15/2", .inForce), ("16", .inForce), ("17", .inForce), ("18", .inForce), ("19", .inForce), ("20", .inForce), ("21", .excluded), ("22", .inForce)]⟩
 /-- Статья 17-2. Особенности приобретения объявленных акций банка Правительством Республики Казахстан -/
@@ -90,7 +90,7 @@ noncomputable def «a28» : Art := ⟨"Z950002444_", "28", .inForce, [("1", .exc
 /-- Статья 29. Создание, закрытие филиалов и представительств банка -/
 noncomputable def «a29» : Art := ⟨"Z950002444_", "29", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .excluded), ("2/2", .inForce), ("2/3", .excluded), ("2/4", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce), ("7", .inForce), ("8", .inForce), ("8-1", .inForce), ("9", .inForce), ("10", .inForce), ("11", .inForce), ("11/1", .excluded), ("11/2", .inForce), ("11/3", .inForce), ("11/4", .inForce), ("11/5", .inForce), ("12", .inForce), ("13", .inForce), ("14", .inForce), ("15", .inForce), ("16", .inForce)]⟩
 /-- Статья 30. Банковская деятельность -/
-noncomputable def «a30» : Art := ⟨"Z950002444_", "30", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("2/4", .inForce), ("2/5", .inForce), ("2/6", .inForce), ("2/7", .inForce), ("2/8", .inForce), ("2/9", .inForce), ("2/12", .inForce), ("2/13", .inForce), ("2/14", .inForce), ("2/15", .inForce), ("2/16", .inForce), ("2-1", .inForce), ("3", .inForce), ("4", .excluded), ("5", .inForce), ("6", .inForce), ("6/1", .inForce), ("6/2", .inForce), ("6-1", .inForce), ("7", .inForce), ("7-1", .inForce), ("8", .inForce), ("9", .inForce), ("10", .inForce), ("11", .inForce), ("11/1", .inForce), ("11/2", .inForce), ("11/3", .inForce), ("11/4", .inForce), ("11/5", .inForce), ("11/6", .inForce), ("11/7", .inForce), ("11/8", .inForce), ("11/9", .inForce), ("12", .inForce), ("12/1", .inForce), ("12/2", .inForce), ("12/3", .inForce), ("12/4", .inForce), ("12-1", .inForce), ("13", .inForce), ("13-1", .inForce), ("14", .inForce)]⟩
+noncomputable def «a30» : Art := ⟨"Z950002444_", "30", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("2/4", .inForce), ("2/5", .inForce), ("2/6", .inForce), ("2/7", .inForce), ("2/8", .inForce), ("2/9", .inForce), ("2/10", .excluded), ("2/11", .excluded), ("2/12", .inForce), ("2/13", .inForce), ("2/14", .inForce), ("2/15", .inForce), ("2/16", .inForce), ("2-1", .inForce), ("3", .inForce), ("4", .excluded), ("5", .inForce), ("6", .inForce), ("6/1", .inForce), ("6/2", .inForce), ("6-1", .inForce), ("7", .inForce), ("7-1", .inForce), ("8", .inForce), ("9", .inForce), ("10", .inForce), ("11", .inForce), ("11/1", .inForce), ("11/2", .inForce), ("11/3", .inForce), ("11/4", .inForce), ("11/5", .inForce), ("11/6", .inForce), ("11/7", .inForce), ("11/8", .inForce), ("11/9", .inForce), ("12", .inForce), ("12/1", .inForce), ("12/2", .inForce), ("12/3", .inForce), ("12/4", .inForce), ("12-1", .inForce), ("13", .inForce), ("13-1", .inForce), ("14", .inForce)]⟩
 /-- Статья 31. Общие требования к операциям, проводимым банками -/
 noncomputable def «a31» : Art := ⟨"Z950002444_", "31", .inForce, [("1", .inForce), ("1-1", .excluded), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("2/4", .inForce), ("2/5", .inForce), ("2/6", .inForce), ("2/7", .inForce), ("2/8", .inForce), ("2/9", .inForce), ("2/10", .inForce), ("2/11", .inForce), ("2-1", .inForce), ("3", .inForce), ("4", .excluded), ("5", .inForce)]⟩
 /-- Статья 31-1. Уведомление об утверждении финансовых продуктов банком, организацией, осуществляющей отдельные виды банковских операций -/
@@ -208,7 +208,7 @@ noncomputable def «a55» : Art := ⟨"Z950002444_", "55", .inForce, [("1", .inF
 /-- Статья 56. Учет и хранение документов -/
 noncomputable def «a56» : Art := ⟨"Z950002444_", "56", .inForce, [("1", .inForce), ("2", .inForce)]⟩
 /-- Статья 57. Аудит банков и их аффилированных лиц -/
-noncomputable def «a57» : Art := ⟨"Z950002444_", "57", .inForce, [("1", .inForce), ("1-1", .inForce), ("1-2", .excluded), ("1-3", .inForce), ("3", .inForce), ("4", .inForce), ("5", .excluded), ("6", .inForce), ("7", .inForce), ("7-1", .inForce), ("8", .inForce), ("9", .inForce), ("10", .inForce), ("11", .inForce)]⟩
+noncomputable def «a57» : Art := ⟨"Z950002444_", "57", .inForce, [("1", .inForce), ("1-1", .inForce), ("1-2", .excluded), ("1-3", .inForce), ("2", .excluded), ("3", .inForce), ("4", .inForce), ("5", .excluded), ("6", .inForce), ("7", .inForce), ("7-1", .inForce), ("8", .inForce), ("9", .inForce), ("10", .inForce), ("11", .inForce)]⟩
 /-- Статья 58. Лицензирование аудиторской деятельности, связанной с проверкой банковской деятельности -/
 noncomputable def «a58» : Art := ⟨"Z950002444_", "58", .excluded, []⟩
 /-- Статья 59. Признание отчета о проведении аудита банковской деятельности аудиторской организации (аудитора) недействительным. Основа -/
@@ -282,7 +282,7 @@ noncomputable def «a73» : Art := ⟨"Z950002444_", "73", .inForce, [("1", .inF
 /-- Статья 73-1. Операция по одновременной передаче обязательств и имущества банка другому (другим) банку (банкам) -/
 noncomputable def «a73-1» : Art := ⟨"Z950002444_", "73-1", .excluded, []⟩
 /-- Статья 74. Ликвидационная комиссия принудительно ликвидируемого банка -/
-noncomputable def «a74» : Art := ⟨"Z950002444_", "74", .inForce, [("1", .inForce)]⟩
+noncomputable def «a74» : Art := ⟨"Z950002444_", "74", .inForce, [("1", .inForce), ("2", .excluded)]⟩
 /-- Статья 74-1. Особенности формирования ликвидационной, конкурсной массы при ликвидации банков -/
 noncomputable def «a74-1» : Art := ⟨"Z950002444_", "74-1", .inForce, [("1", .inForce), ("1-1", .inForce), ("1-2", .inForce), ("2", .inForce), ("3", .inForce)]⟩
 /-- Статья 74-2. Очередность удовлетворения требований кредиторов принудительно ликвидируемого банка -/
@@ -296,7 +296,7 @@ noncomputable def «a74-5» : Art := ⟨"Z950002444_", "74-5", .inForce, [("1", 
 /-- Статья 75. Сфера применения настоящего Закона -/
 noncomputable def «a75» : Art := ⟨"Z950002444_", "75", .inForce, [("1", .inForce), ("2", .inForce), ("2-1", .inForce), ("3", .excluded), ("4", .inForce)]⟩
 /-- Статья 76. (Статья 76 исключена Законом РК от 29 июня 1998 г. N 236) -/
-noncomputable def «a76» : Art := ⟨"Z950002444_", "76", .inForce, []⟩
+noncomputable def «a76» : Art := ⟨"Z950002444_", "76", .excluded, []⟩
 /-- Статья 76-1. Переходные положения -/
 noncomputable def «a76-1» : Art := ⟨"Z950002444_", "76-1", .inForce, []⟩
 /-- Статья 77. Обжалование действий (бездействия) уполномоченного органа и Национального Банка Республики Казахстан -/

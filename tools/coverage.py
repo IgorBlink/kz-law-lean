@@ -14,6 +14,109 @@ def main():
                     ('603',['2']),('604',['1/1','1/2']),('615',['3']),('830',[''])]:
         checks.update(('K2500000214',n,p) for p in paths)
     checks.update([('Z030000444_','12','3'),('Z030000444_','12','4'),('Z030000444_','16','3')])
+    for a,n,paths in [('K1100000518','1',['1/8','1/17-3']),('Z970000094_','2',['0/16']),
+                      ('Z020000345_','1',['0/2','0/9','0/10']),('Z1500000285','1',['0/2','0/3']),
+                      ('K2300000224','90',['1','2','3','4','8']),('K2300000224','91',['1'])]:
+        checks.update((a,n,p) for p in paths)
+    for n,paths in [('10',['1','2','2/1','2/2','2/3','2/4','2/5','2/6','2/7','2/8','2/9','2/10','3','4','5']),
+                    ('12',['1','2','3']),('42',['2','3/1','3/1-1','3/2','3/3','4','5']),('43',['1','2','3','4'])]:
+        checks.update(('Z1600000480',n,p) for p in paths)
+    checks.update(('K1500000414','204',p) for p in ['2','2/1','2/2','2/3','2/4','2/5'])
+    checks.add(('K1500000414','23','2/26-1'))
+    checks.update(('K1500000414','87',p) for p in
+                  ['1','1/1','1/2','2','3','3/1','3/2','4','5','5/1','5/2','5/3','5/4','5/5','5/6','5/7','6'])
+    checks.update(('K2000000360','87',str(i)) for i in range(1,6))
+    # Constitution: restrictions, changeover and the separate rule on holidays.
+    for art,total in [('41',3),('94',2),('95',6),('96',3)]:
+        checks.update(('K2600000000',art,str(i)) for i in range(1,total+1))
+    checks.add(('Z010000267_','3',''))
+    # Count source clauses, not every date-bound target or automatically extracted phrase.
+    with open('results/boundaries.csv') as f:
+        checks.update((r['act'],r['source_article'],r['source_unit']) for r in csv.DictReader(f))
+    # Manual applications of the general list semantics and the selected rules of ch. 77.
+    for a,n,paths in [('K1500000414','27',['0/1','0/2','0/3']),
+                      ('K1500000375','35',['1','2','2/1','2/2','3','3/1','3/2','3/9','3-1']),
+                      ('K1500000375','143',['3','3/1','3/2','3/3','3/4']),
+                      ('K2500000214','718',['1','2','2/1','2/2','2/3']),
+                      ('K2500000214','719',['1','2','3','4','5']),
+                      ('K2500000214','720',['1','2','3','4']),
+                      ('K2500000214','721',['1','2','2/1','2/2','2/3','2/4','3','4'])]:
+        checks.update((a,n,p) for p in paths)
+    # Domestic passenger provisions. External order 545 is outside this denominator.
+    for a,n,paths in [('Z940007000_','13',['']),('Z010000266_','67',['1','1/3']),
+                      ('Z030000476_','20',['1','1/4','1/6']),('Z020000284_','112',['3','3/1','3/2']),
+                      ('Z040000574_','52',['1','1/2'])]:
+        checks.update((a,n,p) for p in paths)
+    # Temporal scope, not a claim about the substantive activity regulated.
+    for a,n,paths in [('Z2600000297','60',['1','2','2/1','2/2']),('Z2600000298','23',['1','2']),
+                      ('K2600000253','148',['1','1/1','1/2','2','2/1','2/2']),
+                      ('K2600000253','61',['3']),('K2600000253','57',['']),('K2600000253','58',['']),
+                      ('Z010000242_','20',['0/11-1','0/23-19','0/23-20','0/23-22','0/23-25','0/23-26']),
+                      ('Z010000242_','24',['1/17-6']),('Z010000242_','25',['1/18-6']),
+                      ('Z010000242_','32-1',['1'])]:
+        checks.update((a,n,p) for p in paths)
+    for a,n,paths in [('Z100000274_','14',['1','2','3']),
+                      ('Z100000274_','30',['1','1/1','1/2','1/3','1/4','1/5','1/6','1-1']),
+                      ('K990000409_','454',['1','2','3','4']),('K940001000_','173',['']),
+                      ('K940001000_','175',[''])]:
+        checks.update((a,n,p) for p in paths)
+    for a,n,paths in [('Z1600000480','14',['1','2','3']),('K2000000350','64',['3']),
+                      ('K2000000350','65',['1','2','3']),('K2000000350','76',['1','2','3','5']),
+                      ('K1400000231','48',['2','3','4']),('K1400000231','409',['4']),
+                      ('K1400000231','411',['2']),('K2100000400','95',['3']),
+                      ('Z1100000413','112',['3']),('Z1400000176','7',['3']),
+                      ('Z1400000176','118-1',['2/3']),('Z040000588_','1',['0/19','0/20-3']),
+                      ('Z040000588_','19-1',['5','5/15','6'])]:
+        checks.update((a,n,p) for p in paths)
+    for a,n,paths in [('K1400000235','44',['1','2','3']),('K1400000235','65',['1']),('K1400000235','66',['1']),
+                      ('K1400000235','239',['','3','4']),('K1400000235','402',['4']),
+                      ('K1400000235','517',['3','3/1','3/2','3/3','4']),('K1400000235','571',['6','9']),
+                      ('K1400000235','623',['','0/1','0/2','0/3','0/4']),('K1400000226','56',['2','3']),
+                      ('K1400000226','179',['4']),('K1400000226','293',['2'])]:
+        checks.update((a,n,p) for p in paths)
+    for a,n,paths in [('K940001000_','339',['1','2','3','4']),('K940001000_','340',['']),
+                      ('K940001000_','342',['1']),('K940001000_','345',['1','2']),('K940001000_','348',['1']),
+                      ('K2600000000','5',['3']),('Z1600000480','6',['2']),('Z050000054_','20-1',['']),
+                      ('K1500000414','2',['3'])]:
+        checks.update((a,n,p) for p in paths)
+    for a,n,paths in [
+        ('Z1400000228','1',['0/1','0/18','0/47']),('Z030000476_','1',['0/11','0/17-2','0/25']),
+        ('Z070000306_','1',['0/2','0/6','0/8']),('Z100000274_','1',['0/15']),
+        ('Z040000588_','1',['0/25']),('Z1800000204','4',['0/29']),('Z2400000120','1',['0/30']),
+        ('Z010000178_','1-1',['0/6']),('Z060000126_','1',['0/10-2']),('Z1200000056','1',['0/3']),
+        ('Z1200000532','1',['0/30-1','0/39','0/42-1','0/44']),('Z1200000532','8',['4-1']),
+        ('Z970000094_','22',['1','2','3'])]:
+        checks.update((a,n,p) for p in paths)
+    for n,paths in [('1',['0/11']),('3',['1']),('5',['1','1/1','1/2','1/3','1/4','2','3']),
+                    ('6',['1','2','2/1','2/2','2/3','2/4','2/5']),('16',['3','4','5']),('17',['1']),
+                    ('18',['1','1/1','1/1-1','1/2','1/3','1/4','4'])]:
+        checks.update(('Z2200000178',n,p) for p in paths)
+    # Independent tests for the identified portions only.
+    for n,paths in [('7',['2/6','2/7','2/8','2/9']),('11',['1','2','3']),('34',['3']),
+                    ('35-1',['1','2','2/1','2/2','3','3/1','3/2','3/3','3/4','3/4-1','3/4-2','3/5','5']),
+                    ('37',['1','3','6']),('42',['1','2'])]:
+        checks.update(('Z1600000480',n,p) for p in paths)
+    checks.update(('Z1900000293','8',p) for p in ['2','3','3/1','3/2','3/3','3/4','3/5'])
+    for art,paths in [('13',['1','2','3','4','5']),('84',['2','3','4','4-1','5']),
+                      ('61',['1','2','3']),('113',['1','2','3','4'])]:
+        checks.update(('K1500000414',art,p) for p in paths)
+    checks.update(('Z010000267_',n,'') for n in ['2','5'])
+    with open('results/dependencies.csv') as f:
+        dependencies={(r['act'],r['article'],int(r['index'])) for r in csv.DictReader(f)}
+    with open('results/subjects.csv') as f:
+        subjects={(r['act'],r['article'],int(r['index'])) for r in csv.DictReader(f)}
+    with open('results/gates.csv') as f:
+        gates={(r['act'],r['article'],int(r['index'])) for r in csv.DictReader(f)}
+    with open('results/sanctions.csv') as f:
+        sanctions={(r['act'],r['article'],int(r['index'])) for r in csv.DictReader(f)}
+    with open('results/deadlines.csv') as f:
+        deadlines={(r['act'],r['article'],int(r['index'])) for r in csv.DictReader(f)}
+    with open('results/clauses.csv') as f:
+        clauses={(r['act'],r['article'],int(r['index'])) for r in csv.DictReader(f)}
+    with open('results/relation_items.csv') as f:
+        related={(r['act'],r['article'],int(r['index'])) for r in csv.DictReader(f)}
+    with open('results/list_items.csv') as f:
+        grouped={(r['act'],r['article'],int(r['index'])) for r in csv.DictReader(f)}
     modal,bounds=collections.Counter(),collections.Counter()
     for r in csv.DictReader(open('results/fragments.csv')):
         target=bounds if r['unit'] else modal
@@ -33,12 +136,21 @@ def main():
                     if not live:scope='excluded'
                     elif counts[p]>1:scope='ambiguous-path'
                     elif manual[key] or key in checks:scope='manual-partial'
+                    elif position in grouped:scope='list-rule'
+                    elif position in related:scope='relation'
+                    elif position in clauses:scope='clause'
+                    elif position in deadlines:scope='time-window'
+                    elif position in sanctions:scope='sanction'
+                    elif position in gates:scope='gate'
+                    elif position in subjects:scope='subject'
+                    elif position in dependencies:scope='dependency'
                     elif bounds[position] or modal[position]:scope='fragment'
                     else:scope='unmodelled'
                     exact=live and counts[p]<=1
                     add([a,n,p,idx,'live' if live else 'excluded',scope,
                          manual[key] if exact else '',bounds[position] if live else '',modal[position] if live else ''])
                     if idx>=0:totals[scope]+=1
+    Path('results/removed_articles.csv').write_bytes(Path('build/removed_articles.csv').read_bytes())
     Path('results/coverage.json').write_text(json.dumps(dict(sorted(totals.items())),indent=1)+'\n')
     print(totals)
     with open('build/skipped.csv') as f:

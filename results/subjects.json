@@ -1,0 +1,34 @@
+{
+ "total": 2598,
+ "acts": 213,
+ "kinds": {
+  "named": 2312,
+  "person": 91,
+  "corporate": 121,
+  "natural": 74
+ },
+ "matches": {
+  "matched": 2403,
+  "different": 120,
+  "notIndexed": 75
+ },
+ "linked": 213,
+ "lengths": {
+  "1": 2385,
+  "2": 206,
+  "3": 7
+ },
+ "rejected": {
+  "context": 72,
+  "additional": 157,
+  "relative": 1254,
+  "attachment": 639,
+  "compound": 623,
+  "base": 785,
+  "no-cut": 481,
+  "incomplete": 66,
+  "scope": 214,
+  "self": 3,
+  "agreement": 1
+ }
+}

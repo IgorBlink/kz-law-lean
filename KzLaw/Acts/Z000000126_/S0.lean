@@ -14,7 +14,7 @@ noncomputable def «a3» : Art := ⟨"Z000000126_", "3", .inForce, [("0/1", .inF
 /-- Статья 4. Страхование и страховая деятельность -/
 noncomputable def «a4» : Art := ⟨"Z000000126_", "4", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce)]⟩
 /-- Статья 5. Страхование иностранных физических и юридических лиц и лиц без гражданства -/
-noncomputable def «a5» : Art := ⟨"Z000000126_", "5", .inForce, [("1", .inForce)]⟩
+noncomputable def «a5» : Art := ⟨"Z000000126_", "5", .inForce, [("1", .inForce), ("2", .excluded)]⟩
 /-- Статья 5-1. Страхование страховыми организациями – нерезидентами Республики Казахстан и страховыми (перестраховочными) организациями -/
 noncomputable def «a5-1» : Art := ⟨"Z000000126_", "5-1", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("2/4", .inForce), ("3", .inForce), ("4", .inForce)]⟩
 /-- Статья 6. Отрасли, классы и виды страхования -/
@@ -74,7 +74,7 @@ noncomputable def «a19» : Art := ⟨"Z000000126_", "19", .inForce, [("1", .exc
 /-- Статья 20. Аудит -/
 noncomputable def «a20» : Art := ⟨"Z000000126_", "20", .inForce, [("1", .inForce), ("1-1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce), ("7", .inForce), ("8", .inForce), ("9", .inForce), ("10", .inForce), ("11", .inForce), ("11-1", .inForce), ("12", .inForce), ("13", .inForce), ("14", .inForce), ("15", .inForce)]⟩
 /-- Статья 21. Учредители и акционеры страховой (перестраховочной) организации -/
-noncomputable def «a21» : Art := ⟨"Z000000126_", "21", .inForce, [("1", .inForce), ("2", .inForce), ("4", .inForce), ("5", .inForce), ("5/1", .inForce), ("5/2", .inForce)]⟩
+noncomputable def «a21» : Art := ⟨"Z000000126_", "21", .inForce, [("1", .inForce), ("2", .inForce), ("3", .excluded), ("4", .inForce), ("5", .inForce), ("5/1", .inForce), ("5/2", .inForce)]⟩
 /-- Статья 22. Правовой статус страховой (перестраховочной) организации -/
 noncomputable def «a22» : Art := ⟨"Z000000126_", "22", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce)]⟩
 /-- Статья 23. Наименование страховой (перестраховочной) организации -/
@@ -90,9 +90,9 @@ noncomputable def «a26» : Art := ⟨"Z000000126_", "26", .inForce, [("1", .inF
 /-- Статья 26-1. Основания отказа в выдаче уполномоченным органом согласия лицам, желающим стать страховым холдингом или крупным участник -/
 noncomputable def «a26-1» : Art := ⟨"Z000000126_", "26-1", .excluded, []⟩
 /-- Статья 27. Разрешение на создание страховой (перестраховочной) организации -/
-noncomputable def «a27» : Art := ⟨"Z000000126_", "27", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .excluded), ("1/3", .inForce), ("1/4", .inForce), ("1/5", .inForce), ("1/5-1", .inForce), ("1/6", .inForce), ("1/7", .excluded), ("1-1", .excluded), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce), ("7", .inForce), ("8", .excluded)]⟩
+noncomputable def «a27» : Art := ⟨"Z000000126_", "27", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .excluded), ("1/3", .inForce), ("1/4", .inForce), ("1/5", .inForce), ("1/5-1", .inForce), ("1/6", .inForce), ("1/6-1", .excluded), ("1/7", .excluded), ("1-1", .excluded), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce), ("7", .inForce), ("8", .excluded)]⟩
 /-- Статья 28. Основания отказа в выдаче разрешения на создание страховой (перестраховочной) организации -/
-noncomputable def «a28» : Art := ⟨"Z000000126_", "28", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("1/6", .inForce), ("1/6-1", .inForce), ("1/7", .inForce), ("2", .inForce)]⟩
+noncomputable def «a28» : Art := ⟨"Z000000126_", "28", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("1/5", .excluded), ("1/6", .inForce), ("1/6-1", .inForce), ("1/7", .inForce), ("2", .inForce)]⟩
 /-- Статья 29. Основания отзыва разрешения на создание страховой (перестраховочной) организации -/
 noncomputable def «a29» : Art := ⟨"Z000000126_", "29", .excluded, []⟩
 /-- Статья 30. Государственная регистрация страховой (перестраховочной) организации -/
@@ -136,7 +136,7 @@ noncomputable def «a38» : Art := ⟨"Z000000126_", "38", .inForce, [("1", .inF
 /-- Статья 38-1. Изменение отрасли страхования страховой (перестраховочной) организации -/
 noncomputable def «a38-1» : Art := ⟨"Z000000126_", "38-1", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("3", .inForce), ("3/1", .inForce), ("3/2", .inForce), ("3/3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce), ("7", .inForce), ("8", .inForce), ("9", .inForce), ("9/1", .inForce), ("9/2", .inForce), ("9/3", .inForce), ("9/4", .inForce), ("9/5", .inForce), ("9/6", .inForce), ("9/7", .inForce), ("10", .inForce), ("11", .inForce)]⟩
 /-- Статья 39. Лицензирование деятельности уполномоченного аудитора -/
-noncomputable def «a39» : Art := ⟨"Z000000126_", "39", .inForce, []⟩
+noncomputable def «a39» : Art := ⟨"Z000000126_", "39", .excluded, []⟩
 /-- Статья 40. Лицензирование актуарной деятельности на страховом рынке -/
 noncomputable def «a40» : Art := ⟨"Z000000126_", "40", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .excluded), ("2/3", .inForce), ("2/4", .inForce), ("2/5", .inForce), ("2/6", .inForce), ("2/7", .inForce), ("2/8", .inForce), ("2/9", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("5/1", .inForce), ("5/2", .inForce), ("5/3", .inForce), ("6", .inForce)]⟩
 /-- Статья 41. Основные задачи и принципы государственного регулирования в сфере страхования -/
@@ -154,7 +154,7 @@ noncomputable def «a45» : Art := ⟨"Z000000126_", "45", .excluded, []⟩
 /-- Статья 46. Пруденциальные нормативы и иные обязательные к соблюдению нормы и лимиты -/
 noncomputable def «a46» : Art := ⟨"Z000000126_", "46", .inForce, [("1", .inForce), ("2", .inForce), ("3", .excluded), ("3-1", .inForce), ("3-1/1", .inForce), ("3-1/2", .inForce), ("3-1/3", .inForce), ("4", .inForce), ("4-1", .inForce), ("5", .inForce), ("6", .inForce), ("7", .inForce), ("8", .excluded), ("9", .inForce), ("10", .inForce), ("10-1", .inForce), ("10-2", .inForce), ("11", .inForce), ("11-1", .inForce), ("12", .inForce)]⟩
 /-- Статья 46-1. Обязанность крупных участников -/
-noncomputable def «a46-1» : Art := ⟨"Z000000126_", "46-1", .inForce, []⟩
+noncomputable def «a46-1» : Art := ⟨"Z000000126_", "46-1", .excluded, []⟩
 /-- Статья 47. Страховые резервы -/
 noncomputable def «a47» : Art := ⟨"Z000000126_", "47", .inForce, [("1", .inForce), ("2", .excluded), ("3", .inForce), ("4", .inForce)]⟩
 /-- Статья 47-1. Страховые обязательства -/
@@ -190,7 +190,7 @@ noncomputable def «a53-4» : Art := ⟨"Z000000126_", "53-4", .inForce, [("1", 
 /-- Статья 53-5. Санкции -/
 noncomputable def «a53-5» : Art := ⟨"Z000000126_", "53-5", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1-1", .inForce), ("1-1/1", .inForce), ("1-1/2", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("2/4", .inForce), ("2/5", .inForce), ("2/6", .inForce)]⟩
 /-- Статья 54. Приостановление действия лицензии страховой (перестраховочной) организации и страхового брокера -/
-noncomputable def «a54» : Art := ⟨"Z000000126_", "54", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/1-1", .inForce), ("1/2", .inForce), ("1/2-1", .inForce), ("1/2-2", .inForce), ("1/2-3", .excluded), ("1/2-4", .inForce), ("1/2-5", .inForce), ("1/2-6", .inForce), ("1/2-7", .inForce), ("1/3", .excluded), ("1/4", .inForce), ("1/5", .inForce), ("1/7", .inForce), ("1/8", .inForce), ("1/8-1", .excluded), ("1/9", .excluded), ("1/10", .inForce), ("1/10-1", .inForce), ("1/11", .inForce), ("1/12", .inForce), ("1/13", .inForce), ("1/13-1", .inForce), ("1/14", .excluded), ("1/15", .inForce), ("1/16", .inForce), ("1-1", .inForce), ("1-2", .inForce), ("1-2/1", .inForce), ("1-2/2", .inForce), ("1-2/3", .inForce), ("1-2/4", .inForce), ("1-2/5", .inForce), ("1-2/6", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce)]⟩
+noncomputable def «a54» : Art := ⟨"Z000000126_", "54", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/1-1", .inForce), ("1/2", .inForce), ("1/2-1", .inForce), ("1/2-2", .inForce), ("1/2-3", .excluded), ("1/2-4", .inForce), ("1/2-5", .inForce), ("1/2-6", .inForce), ("1/2-7", .inForce), ("1/3", .excluded), ("1/4", .inForce), ("1/5", .inForce), ("1/6", .excluded), ("1/7", .inForce), ("1/8", .inForce), ("1/8-1", .excluded), ("1/9", .excluded), ("1/10", .inForce), ("1/10-1", .inForce), ("1/11", .inForce), ("1/12", .inForce), ("1/13", .inForce), ("1/13-1", .inForce), ("1/14", .excluded), ("1/15", .inForce), ("1/16", .inForce), ("1-1", .inForce), ("1-2", .inForce), ("1-2/1", .inForce), ("1-2/2", .inForce), ("1-2/3", .inForce), ("1-2/4", .inForce), ("1-2/5", .inForce), ("1-2/6", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce)]⟩
 /-- Статья 54-1. Передача страхового портфеля в случае лишения лицензии страховой (перестраховочной) организации -/
 noncomputable def «a54-1» : Art := ⟨"Z000000126_", "54-1", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce), ("7", .inForce)]⟩
 /-- Статья 55. Лишение лицензии страховой (перестраховочной) организации и страхового брокера -/
@@ -210,9 +210,9 @@ noncomputable def «a55-6» : Art := ⟨"Z000000126_", "55-6", .excluded, []⟩
 /-- Статья 56. Последствия лишения лицензии субъектов страховой деятельности и страхового брокера -/
 noncomputable def «a56» : Art := ⟨"Z000000126_", "56", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("3-1", .inForce), ("3-1/1", .inForce), ("3-1/2", .inForce), ("3-1/3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce), ("7", .inForce), ("8", .inForce), ("9", .inForce)]⟩
 /-- Статья 57. Приостановление действия лицензии уполномоченного аудитора -/
-noncomputable def «a57» : Art := ⟨"Z000000126_", "57", .inForce, []⟩
+noncomputable def «a57» : Art := ⟨"Z000000126_", "57", .excluded, []⟩
 /-- Статья 58. Отзыв лицензии уполномоченного аудитора -/
-noncomputable def «a58» : Art := ⟨"Z000000126_", "58", .inForce, []⟩
+noncomputable def «a58» : Art := ⟨"Z000000126_", "58", .excluded, []⟩
 /-- Статья 59. Приостановление действия лицензии актуария -/
 noncomputable def «a59» : Art := ⟨"Z000000126_", "59", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/1-1", .inForce), ("1/1-2", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .excluded), ("1/5", .excluded), ("1/6", .excluded), ("2", .inForce)]⟩
 /-- Статья 60. Лишение лицензии актуария -/
@@ -224,7 +224,7 @@ noncomputable def «a62» : Art := ⟨"Z000000126_", "62", .inForce, [("1", .inF
 /-- Статья 63. Отказ в выдаче разрешения на добровольную реорганизацию -/
 noncomputable def «a63» : Art := ⟨"Z000000126_", "63", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/2-1", .inForce), ("1/2-2", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("2", .inForce)]⟩
 /-- Статья 64. Особенности принудительной реорганизации страховой (перестраховочной) организации -/
-noncomputable def «a64» : Art := ⟨"Z000000126_", "64", .inForce, []⟩
+noncomputable def «a64» : Art := ⟨"Z000000126_", "64", .excluded, []⟩
 /-- Статья 65. Виды и основания ликвидации страховой (перестраховочной) организации -/
 noncomputable def «a65» : Art := ⟨"Z000000126_", "65", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce)]⟩
 /-- Статья 66. Комитет кредиторов принудительно ликвидируемых страховых (перестраховочных) организаций -/
@@ -256,7 +256,7 @@ noncomputable def «a75» : Art := ⟨"Z000000126_", "75", .inForce, [("1", .inF
 /-- Статья 75-1. Коэффициенты, характеризующие убыточность -/
 noncomputable def «a75-1» : Art := ⟨"Z000000126_", "75-1", .inForce, [("1", .inForce), ("2", .inForce)]⟩
 /-- Статья 76. Публикация основных показателей деятельности страховой (перестраховочной) организации, страхового брокера и страхового х -/
-noncomputable def «a76» : Art := ⟨"Z000000126_", "76", .inForce, []⟩
+noncomputable def «a76» : Art := ⟨"Z000000126_", "76", .excluded, []⟩
 /-- Статья 77. Порядок и сроки хранения документов -/
 noncomputable def «a77» : Art := ⟨"Z000000126_", "77", .inForce, [("1", .inForce), ("2", .inForce)]⟩
 /-- Статья 78. Обжалование решения уполномоченного органа -/

@@ -14,7 +14,7 @@ noncomputable def «a4» : Art := ⟨"Z030000474_", "4", .inForce, [("1", .inFor
 /-- Статья 5. Пруденциальные нормативы и иные обязательные к соблюдению нормы и лимиты -/
 noncomputable def «a5» : Art := ⟨"Z030000474_", "5", .inForce, []⟩
 /-- Статья 6. Антимонопольное регулирование финансового рынка -/
-noncomputable def «a6» : Art := ⟨"Z030000474_", "6", .inForce, []⟩
+noncomputable def «a6» : Art := ⟨"Z030000474_", "6", .excluded, []⟩
 /-- Статья 6-1. Статус и правовая основа деятельности уполномоченного органа -/
 noncomputable def «a6-1» : Art := ⟨"Z030000474_", "6-1", .inForce, []⟩
 /-- Статья 6-2. Структура и общая штатная численность уполномоченного органа -/
@@ -36,11 +36,11 @@ noncomputable def «a8» : Art := ⟨"Z030000474_", "8", .excluded, []⟩
 /-- Статья 9. Функции и полномочия уполномоченного органа -/
 noncomputable def «a9» : Art := ⟨"Z030000474_", "9", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/1-1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/3-1", .excluded), ("1/3-2", .inForce), ("1/3-3", .inForce), ("1/3-4", .inForce), ("1/3-5", .excluded), ("1/4", .inForce), ("1/5", .inForce), ("1/5-1", .excluded), ("1/6", .excluded), ("1/6-1", .inForce), ("1/7", .excluded), ("1/7-1", .inForce), ("1/8", .inForce), ("1/8-1", .inForce), ("1/8-2", .inForce), ("1/9", .inForce), ("1/9-1", .inForce), ("1/10", .excluded), ("1/11", .inForce), ("1/12", .inForce), ("1/12-1", .excluded), ("1/12-2", .excluded), ("1/13", .inForce), ("1/14", .inForce), ("1/15", .excluded), ("1/16", .inForce), ("1/17", .inForce), ("1/18", .inForce), ("1/19", .inForce), ("1/19-1", .inForce), ("1/20", .inForce), ("1/20-1", .inForce), ("1/20-2", .inForce), ("1/21", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("2/4", .inForce), ("2/5", .inForce), ("2/6", .inForce), ("2/7", .inForce), ("2-1", .inForce), ("2-2", .inForce), ("2-3", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("5/1", .inForce), ("5/2", .inForce), ("5/3", .inForce), ("5/4", .inForce), ("6", .inForce)]⟩
 /-- Статья 9-1. Задача, функции, права и обязанности представителя -/
-noncomputable def «a9-1» : Art := ⟨"Z030000474_", "9-1", .inForce, []⟩
+noncomputable def «a9-1» : Art := ⟨"Z030000474_", "9-1", .excluded, []⟩
 /-- Статья 9-2. Дистанционный надзор -/
-noncomputable def «a9-2» : Art := ⟨"Z030000474_", "9-2", .inForce, []⟩
+noncomputable def «a9-2» : Art := ⟨"Z030000474_", "9-2", .excluded, []⟩
 /-- Статья 9-3. Риск-ориентированный подход в рамках контроля и надзора -/
-noncomputable def «a9-3» : Art := ⟨"Z030000474_", "9-3", .inForce, []⟩
+noncomputable def «a9-3» : Art := ⟨"Z030000474_", "9-3", .excluded, []⟩
 /-- Статья 9-4. Требования, предъявляемые к руководящим работникам банка, страховой (перестраховочной) организации, страхового брокера,  -/
 noncomputable def «a9-4» : Art := ⟨"Z030000474_", "9-4", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("2/4", .inForce), ("2/5", .inForce), ("2/6", .inForce), ("2/7", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce), ("7", .inForce), ("8", .inForce), ("9", .inForce), ("10", .inForce), ("11", .inForce), ("12", .inForce), ("13", .inForce), ("13/1", .inForce), ("13/2", .inForce), ("14", .inForce), ("14/1", .inForce), ("14/2", .inForce), ("14/3", .inForce), ("14/4", .inForce), ("14/5", .inForce), ("14/6", .inForce), ("14/7", .inForce), ("14/8", .inForce), ("14/9", .inForce), ("15", .inForce), ("15/1", .inForce), ("15/2", .inForce), ("16", .inForce), ("16/1", .inForce), ("16/2", .inForce), ("16/3", .inForce), ("16/4", .inForce), ("16/7", .inForce), ("16/8", .inForce), ("17", .inForce), ("17/1", .inForce), ("17/2", .inForce), ("17/3", .inForce), ("18", .inForce), ("19", .inForce), ("20", .inForce)]⟩
 /-- Статья 9-5. Порядок выдачи согласия на приобретение статуса крупного участника банка, страховой (перестраховочной) организации, упра -/
@@ -50,15 +50,15 @@ noncomputable def «a9-6» : Art := ⟨"Z030000474_", "9-6", .inForce, [("1", .i
 /-- Статья 9-7. Публикация основных показателей деятельности банка, филиала банка – нерезидента, банковского холдинга, страховой (перест -/
 noncomputable def «a9-7» : Art := ⟨"Z030000474_", "9-7", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce)]⟩
 /-- Статья 10. Особенности государственного регулирования, контроля и надзора за банковской деятельностью -/
-noncomputable def «a10» : Art := ⟨"Z030000474_", "10", .inForce, [("0/1", .inForce), ("0/2", .inForce), ("0/3", .inForce), ("0/4", .inForce), ("0/6", .inForce), ("0/7", .excluded), ("0/8", .inForce), ("0/9", .inForce), ("0/9-1", .inForce), ("0/10", .inForce), ("0/10-1", .inForce), ("0/11", .inForce)]⟩
+noncomputable def «a10» : Art := ⟨"Z030000474_", "10", .inForce, [("0/1", .inForce), ("0/2", .inForce), ("0/3", .inForce), ("0/4", .inForce), ("0/5", .excluded), ("0/6", .inForce), ("0/7", .excluded), ("0/8", .inForce), ("0/9", .inForce), ("0/9-1", .inForce), ("0/10", .inForce), ("0/10-1", .inForce), ("0/11", .inForce)]⟩
 /-- Статья 10-1. Задача, функции, права и обязанности представителя уполномоченного органа в банках -/
 noncomputable def «a10-1» : Art := ⟨"Z030000474_", "10-1", .excluded, []⟩
 /-- Статья 11. Особенности государственного регулирования, контроля и надзора за страховой деятельностью -/
 noncomputable def «a11» : Art := ⟨"Z030000474_", "11", .inForce, [("0/1", .inForce), ("0/2", .inForce), ("0/2-1", .inForce), ("0/3", .excluded), ("0/4", .inForce), ("0/5", .inForce), ("0/6", .inForce), ("0/7", .inForce), ("0/8", .inForce), ("0/9", .excluded), ("0/10", .inForce), ("0/10-1", .inForce), ("0/11", .inForce), ("0/12", .inForce)]⟩
 /-- Статья 12. Особенности государственного регулирования, контроля и надзора за деятельностью субъектов рынка ценных бумаг и иных фина -/
-noncomputable def «a12» : Art := ⟨"Z030000474_", "12", .inForce, [("0/1", .inForce), ("0/1-1", .inForce), ("0/2", .inForce), ("0/3", .inForce), ("0/4", .inForce), ("0/8", .inForce), ("0/9", .inForce), ("0/9-1", .inForce), ("0/9-2", .inForce), ("0/9-3", .inForce), ("0/10", .inForce), ("0/11", .inForce), ("0/11-1", .inForce), ("0/11-2", .inForce), ("0/12", .inForce), ("0/13", .inForce), ("0/14", .inForce), ("0/14-1", .excluded), ("0/14-2", .inForce), ("0/14-3", .excluded), ("0/15", .inForce)]⟩
+noncomputable def «a12» : Art := ⟨"Z030000474_", "12", .inForce, [("0/1", .inForce), ("0/1-1", .inForce), ("0/2", .inForce), ("0/3", .inForce), ("0/4", .inForce), ("0/5", .excluded), ("0/8", .inForce), ("0/9", .inForce), ("0/9-1", .inForce), ("0/9-2", .inForce), ("0/9-3", .inForce), ("0/10", .inForce), ("0/11", .inForce), ("0/11-1", .inForce), ("0/11-2", .inForce), ("0/12", .inForce), ("0/13", .inForce), ("0/14", .inForce), ("0/14-1", .excluded), ("0/14-2", .inForce), ("0/14-3", .excluded), ("0/15", .inForce)]⟩
 /-- Статья 12-1. Мониторинг эмитентов негосударственных эмиссионных ценных бумаг -/
-noncomputable def «a12-1» : Art := ⟨"Z030000474_", "12-1", .inForce, []⟩
+noncomputable def «a12-1» : Art := ⟨"Z030000474_", "12-1", .excluded, []⟩
 /-- Статья 12-2. Особенности государственного регулирования, контроля и надзора за микрофинансовой деятельностью -/
 noncomputable def «a12-2» : Art := ⟨"Z030000474_", "12-2", .inForce, [("0/1", .inForce), ("0/2", .inForce), ("0/3", .inForce), ("0/4", .inForce), ("0/5", .inForce), ("0/6", .inForce)]⟩
 /-- Статья 12-3. Государственное регулирование, контроль и надзор за деятельностью саморегулируемых организаций в сфере микрофинансовой д -/

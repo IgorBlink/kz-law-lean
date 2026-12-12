@@ -1,0 +1,38 @@
+{
+ "count": 4155,
+ "lines": 4048,
+ "acts": 239,
+ "articles": 2256,
+ "positions": 3516,
+ "withoutNumber": 99,
+ "skipped": {
+  "pattern": 6601,
+  "duplicate": 69,
+  "ambiguous": 15
+ },
+ "scale": {
+  "months": 714,
+  "work": 1960,
+  "years": 433,
+  "calendar": 585,
+  "days": 178,
+  "hours": 120,
+  "daily": 158,
+  "weeks": 7
+ },
+ "relation": {
+  "upper": 3860,
+  "length": 38,
+  "noticeMin": 136,
+  "lower": 105,
+  "noticeMax": 16
+ },
+ "anchor": {
+  "fromMoment": 504,
+  "after": 465,
+  "fromDay": 2137,
+  "fromDate": 489,
+  "prior": 152,
+  "next": 408
+ }
+}

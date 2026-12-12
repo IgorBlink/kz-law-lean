@@ -8,7 +8,7 @@ noncomputable def «a1» : Art := ⟨"Z990000422_", "1", .inForce, []⟩
 /-- Статья 2. Основные понятия, используемые в настоящем Законе -/
 noncomputable def «a2» : Art := ⟨"Z990000422_", "2", .inForce, [("0/1", .inForce), ("0/2", .excluded), ("0/3", .inForce), ("0/4", .inForce), ("0/5", .inForce), ("0/6", .inForce), ("0/7", .inForce), ("0/8", .inForce), ("0/9", .inForce), ("0/10", .inForce), ("0/11", .inForce), ("0/12", .inForce), ("0/13", .inForce), ("0/14", .inForce), ("0/15", .inForce), ("0/16", .inForce), ("0/17", .inForce), ("0/18", .inForce), ("0/19", .inForce), ("0/20", .inForce), ("0/21", .inForce), ("0/22", .excluded)]⟩
 /-- Статья 3. Правовая охрана селекционного достижения -/
-noncomputable def «a3» : Art := ⟨"Z990000422_", "3", .inForce, [("1", .inForce), ("3", .excluded), ("4", .inForce), ("5", .inForce)]⟩
+noncomputable def «a3» : Art := ⟨"Z990000422_", "3", .inForce, [("1", .inForce), ("2", .excluded), ("3", .excluded), ("4", .inForce), ("5", .inForce)]⟩
 /-- Статья 3-1. Уполномоченный государственный орган в сфере охраны селекционных достижений -/
 noncomputable def «a3-1» : Art := ⟨"Z990000422_", "3-1", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("2/4", .inForce), ("2/5", .excluded), ("2/6", .inForce)]⟩
 /-- Статья 3-2. Экспертная организация -/
@@ -34,7 +34,7 @@ noncomputable def «a12» : Art := ⟨"Z990000422_", "12", .inForce, [("1", .inF
 /-- Статья 13. Патентообладатель селекционного достижения -/
 noncomputable def «a13» : Art := ⟨"Z990000422_", "13", .inForce, [("0/1", .inForce), ("0/2", .inForce), ("0/3", .inForce), ("0/4", .inForce)]⟩
 /-- Статья 14. Права и обязанности патентообладателя -/
-noncomputable def «a14» : Art := ⟨"Z990000422_", "14", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("1/5", .inForce), ("1/6", .inForce), ("1/7", .inForce), ("2", .inForce), ("3", .inForce), ("3/1", .inForce), ("3/2", .inForce), ("3/4", .inForce), ("3/1", .inForce), ("3/2", .inForce), ("5", .inForce), ("5/1", .inForce), ("5/2", .inForce), ("5/3", .inForce)]⟩
+noncomputable def «a14» : Art := ⟨"Z990000422_", "14", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("1/5", .inForce), ("1/6", .inForce), ("1/7", .inForce), ("2", .inForce), ("3", .inForce), ("3/1", .inForce), ("3/2", .inForce), ("3/3", .excluded), ("3/4", .inForce), ("3/1", .inForce), ("3/2", .inForce), ("4", .excluded), ("5", .inForce), ("5/1", .inForce), ("5/2", .inForce), ("5/3", .inForce)]⟩
 /-- Статья 15. Ответственность за нарушение прав патентообладателя -/
 noncomputable def «a15» : Art := ⟨"Z990000422_", "15", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("2/4", .inForce), ("2/5", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce)]⟩
 /-- Статья 16. Наследование права -/

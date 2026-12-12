@@ -10,7 +10,7 @@ noncomputable def «a2» : Art := ⟨"Z030000439_", "2", .inForce, [("1", .inFor
 /-- Статья 3. Государственное регулирование производства и оборота табачных изделий -/
 noncomputable def «a3» : Art := ⟨"Z030000439_", "3", .inForce, [("1", .inForce), ("1-1", .inForce), ("1-1/1", .inForce), ("1-1/2", .inForce), ("1-1/3", .inForce), ("1-2", .inForce), ("1-2/1", .inForce), ("1-2/2", .inForce), ("1-2/3", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("2/4", .inForce), ("3", .inForce)]⟩
 /-- Статья 4. Компетенция Правительства Республики Казахстан -/
-noncomputable def «a4» : Art := ⟨"Z030000439_", "4", .inForce, [("0/1", .inForce), ("0/2", .excluded), ("0/3", .inForce), ("0/4", .excluded), ("0/4-1", .excluded), ("0/4-2", .excluded), ("0/6", .excluded), ("0/7", .excluded), ("0/8", .excluded)]⟩
+noncomputable def «a4» : Art := ⟨"Z030000439_", "4", .inForce, [("0/1", .inForce), ("0/2", .excluded), ("0/3", .inForce), ("0/4", .excluded), ("0/4-1", .excluded), ("0/4-2", .excluded), ("0/5", .excluded), ("0/6", .excluded), ("0/7", .excluded), ("0/8", .excluded)]⟩
 /-- Статья 5. Компетенция уполномоченного органа -/
 noncomputable def «a5» : Art := ⟨"Z030000439_", "5", .inForce, [("0/1", .inForce), ("0/1-1", .inForce), ("0/2", .inForce), ("0/2-1", .inForce), ("0/3", .inForce), ("0/4", .inForce), ("0/5", .excluded), ("0/5-1", .inForce), ("0/5-2", .inForce), ("0/5-3", .inForce), ("0/5-4", .excluded), ("0/5-5", .excluded), ("0/6", .inForce)]⟩
 /-- Статья 6. Особенности условий производства табачных изделий -/

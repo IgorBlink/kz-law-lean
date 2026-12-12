@@ -32,15 +32,15 @@ noncomputable def «a12» : Art := ⟨"Z920002600_", "12", .inForce, [("0/1", .i
 /-- Статья 13. Социальная поддержка населения -/
 noncomputable def «a13» : Art := ⟨"Z920002600_", "13", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("2", .inForce)]⟩
 /-- Статья 14. (Статья 14 исключена - Законом РК от 7 апреля 1999 г. N 374 ) -/
-noncomputable def «a14» : Art := ⟨"Z920002600_", "14", .inForce, []⟩
+noncomputable def «a14» : Art := ⟨"Z920002600_", "14", .excluded, []⟩
 /-- Статья 15. Дополнительные компенсации и льготы к лицам, пострадавшим вследствие экологической катастрофы -/
-noncomputable def «a15» : Art := ⟨"Z920002600_", "15", .inForce, [("0/1", .inForce), ("0/2", .inForce), ("0/3", .inForce), ("0/4", .inForce), ("0/5", .inForce)]⟩
+noncomputable def «a15» : Art := ⟨"Z920002600_", "15", .inForce, [("0/1", .excluded), ("0/2", .excluded), ("0/3", .inForce), ("0/4", .excluded), ("0/5", .excluded)]⟩
 /-- Статья 16. Дополнительные компенсации и льготы лицам, пострадавшим вследствие экологического кризиса -/
-noncomputable def «a16» : Art := ⟨"Z920002600_", "16", .inForce, [("0/1", .inForce), ("0/2", .inForce), ("0/3", .inForce), ("0/4", .inForce), ("0/5", .inForce)]⟩
+noncomputable def «a16» : Art := ⟨"Z920002600_", "16", .inForce, [("0/1", .excluded), ("0/2", .excluded), ("0/3", .inForce), ("0/4", .excluded), ("0/5", .excluded)]⟩
 /-- Статья 17. Компенсации и льготы лицам, выехавшим из зоны экологической катастрофы -/
-noncomputable def «a17» : Art := ⟨"Z920002600_", "17", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("2", .inForce)]⟩
+noncomputable def «a17» : Art := ⟨"Z920002600_", "17", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .excluded), ("1/3", .excluded), ("2", .inForce)]⟩
 /-- Статья 18. Компенсация и льготы лицам, направленным или переехавшим по свободному найму на работу в зону экологического бедствия -/
-noncomputable def «a18» : Art := ⟨"Z920002600_", "18", .inForce, [("0/1", .inForce), ("0/2", .inForce), ("0/3", .inForce)]⟩
+noncomputable def «a18» : Art := ⟨"Z920002600_", "18", .inForce, [("0/1", .excluded), ("0/2", .excluded), ("0/3", .inForce)]⟩
 /-- Статья 19. Социальные гарантии и компенсации безработным в зоне экологического бедствия -/
 noncomputable def «a19» : Art := ⟨"Z920002600_", "19", .inForce, [("0/1", .inForce), ("0/2", .inForce), ("0/4", .inForce)]⟩
 /-- Статья 20. Основания для изменения и прекращения выплаты компенсаций и предоставления льгот -/

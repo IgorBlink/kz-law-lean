@@ -16,7 +16,7 @@ noncomputable def «a5» : Art := ⟨"Z1200000550", "5", .inForce, [("0/1", .inF
 /-- Статья 6. Органы Фонда -/
 noncomputable def «a6» : Art := ⟨"Z1200000550", "6", .inForce, [("0/1", .inForce), ("0/2", .inForce), ("0/3", .inForce), ("0/4", .inForce)]⟩
 /-- Статья 6-1. Совет по управлению Фондом -/
-noncomputable def «a6-1» : Art := ⟨"Z1200000550", "6-1", .inForce, []⟩
+noncomputable def «a6-1» : Art := ⟨"Z1200000550", "6-1", .excluded, []⟩
 /-- Статья 7. Единственный учредитель и акционер Фонда -/
 noncomputable def «a7» : Art := ⟨"Z1200000550", "7", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("2/4", .inForce), ("2/5", .inForce), ("2/6", .inForce), ("2/6-1", .inForce), ("2/7", .inForce), ("2/8", .inForce), ("2/9", .inForce), ("2/10", .inForce), ("2/11", .inForce), ("2/12", .inForce), ("2/13", .inForce), ("2/14", .inForce), ("2/15", .inForce), ("2/15-1", .inForce), ("2/15-2", .inForce), ("2/15-3", .inForce), ("2/16", .inForce), ("3", .inForce), ("3-1", .excluded), ("4", .inForce)]⟩
 /-- Статья 8. Совет директоров Фонда -/

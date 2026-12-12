@@ -1,0 +1,377 @@
+'use strict';
+(()=>{
+const R=window.report,B=window.budgets,E=window.english,C=E.calendar,S=R.summary;
+const $=s=>document.querySelector(s),main=$('#main'),num=n=>Number(n).toLocaleString('en-US');
+const h=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const fold=s=>String(s).toLowerCase().replaceAll('ё','е');
+const has=(o,k)=>Object.hasOwn(o,k),at=(arr,k)=>/^(0|[1-9]\d*)$/.test(k)?arr[Number(k)]:null;
+const link=(href,text)=>`<a target="_blank" rel="noreferrer" href="${h(href)}">${h(text)} ↗</a>`;
+const local=(id,text)=>`<a href="#${h(id)}">${h(text)}</a>`;
+const file=(s,label)=>link('https://github.com/LawCodex/kz/blob/'+B.rev+'/'+s,label);
+const official=(a,text='Adilet',lang='rus',end='')=>link('https://adilet.zan.kz/'+lang+'/docs/'+encodeURIComponent(a)+end,text);
+const title=a=>has(E.titles,a)?E.titles[a]:(R.catalog[a]?.[0]||R.sources[a]?.[1]||a);
+const place=(n,p)=>'Art. '+n+(p?' · '+p:'');
+const head=(tag,heading,sub='')=>`<div class="label">${h(tag)}</div><h1>${h(heading)}</h1><p class="intro">${h(sub)}</p>`;
+const field=(id,label,options,value)=>`<label>${h(label)}<select id="${id}">${Object.entries(options).map(([k,t])=>`<option value="${h(k)}" ${String(value)===k?'selected':''}>${h(t)}</option>`).join('')}</select></label>`;
+const row=(where,id,t,sub,badge,flag=false)=>`<a class="row" href="#${h(where)}"><code>${h(id)}</code><div><b>${h(t)}</b><small>${h(sub)}</small></div><span class="tag ${flag?'alert':''}">${h(badge)} ↗</span></a>`;
+const metrics=arr=>`<div class="metrics">${arr.map(([n,t,k])=>`<a href="#${h(k)}"><b>${num(n)}</b>${h(t)} ↗</a>`).join('')}</div>`;
+const table=(hs,rows)=>`<div class="table"><table><thead><tr>${hs.map(t=>`<th>${h(t)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const nav={home:'Findings',coverage:'Coverage',refs:'Citations',calendar:'Working days',labour:'Labour',budgets:'Budgets',publications:'Publication dates',browse:'Rule index',catalogue:'All sources'};
+const memory=new Map();
+function list(top,entries,draw,placeholder,filters={},key=location.hash,focus=''){
+  const m=memory.get(key)||{text:focus,page:0,filter:''};memory.set(key,m);
+  main.innerHTML=top+`<div class="line"><label>Search<input type="search" id="search" placeholder="${h(placeholder)}" value="${h(m.text)}"></label>${Object.keys(filters).length?field('filter','Filter',{'':'All',...filters},m.filter):''}</div><div class="note" role="status" id="count"></div><div class="rows" id="rows"></div><div class="pager"><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></div>`;
+  const render=reset=>{
+    if(reset)m.page=0;
+    m.text=$('#search').value;m.filter=$('#filter')?.value||'';
+    const terms=fold(m.text.trim()).split(/\s+/),v=entries.filter(e=>(!m.filter||e.filters.includes(m.filter))&&terms.every(t=>e.find.includes(t)));
+    const pages=Math.max(1,Math.ceil(v.length/20));
+    m.page=Math.max(0,Math.min(m.page,pages-1));
+    $('#count').textContent=`${num(v.length)} of ${num(entries.length)}`;
+    $('#page').textContent=`Page ${m.page+1} of ${pages}`;
+    $('#prev').disabled=m.page===0;$('#next').disabled=m.page===pages-1;
+    $('#rows').innerHTML=v.slice(m.page*20,m.page*20+20).map(draw).join('')||'<p>No results. Try a shorter search or clear the filter.</p>';
+  };
+  $('#search').oninput=()=>render(true);if($('#filter'))$('#filter').onchange=()=>render(true);
+  for(const [id,j] of [['#prev',-1],['#next',1]])$(id).onclick=()=>{m.page+=j;render(false);$('#count').scrollIntoView()};
+  render(false);
+}
+const entries=(items,describe)=>items.map((item,i)=>{
+ const [s,...filters]=describe(item,i);return {item,i,find:fold(s),filters};
+});
+function home(){
+ const cards=[
+ ['budget/7578','Budget arithmetic','A 400 billion tenge difference','Two language versions disagree on a 2012 allocation. Add up nine programmes and check the parent total.'],
+ ['ref/24','Tax Code · Article 510','Where is subpoint 3?','The target has paragraphs, but no numbered subpoint 3 in the snapshot. Inspect both ends of the citation.'],
+ ['land','Tax Code · Article 578','A higher score, a lower rate','Change the land quality score from 46 to 47. The listed rate drops by ₸39.57 per hectare.'],
+ ['publications','Publication records','Two dates for one newspaper issue','The same issue is dated eight days apart. One date even precedes the law itself.'],
+ ['lab/329','Labour Code','When two rules disagree','Toggle a seasonal work stoppage and sick leave. See which conditions produce two incompatible answers.'],
+ ['debt','Personal bankruptcy','A 200 tenge difference','Compare the statutory threshold with a figure in a public guidance note.'],
+ ['teachers','Delegated rules','What changes after two months?','Trace teacher pay from the law to a ministerial order and check when the calculation starts over.'],
+ ['coverage','Research limits','What is still missing?','Inspect every numbered position in the core model. A tagged fragment can leave most of a rule open.'],
+ ['browse','Evidence','Follow a clause to its source','Search definitions, conditions, sanctions, time limits and powers by act or article.']];
+ main.innerHTML=`<div class="hero"><div><div class="label">Open legal research · Kazakhstan</div>
+ <h1>Kazakhstan’s<br>laws in Lean 4</h1><p>What happens when you turn legal text into rules a computer can check? Explore the evidence, change the facts and see where the model stops.</p>
+ ${local('method','How to read a finding →')}</div>
+ <aside class="highlight"><div class="label">Case study · Labour Code 113(4)</div><h2>Is the deadline Monday or Tuesday?</h2><p>A contract ends on 26 August 2026. Count three working days on a Monday–Friday schedule using two holiday calendars.</p>
+ <div class="pair"><div>Published plan<b class="number">1 Sep</b></div><div>July amendment<b class="number">31 Aug</b></div></div>
+ <p><a href="#calendar">Change the dates and schedule →</a></p></aside></div>`+
+ metrics([[S.acts_in_force,'Structured acts','coverage'],[S.articles,'Articles indexed','coverage'],[R.hits.length,'Citations to review','refs'],[S.coverage.unmodelled,'Positions without a direct model','coverage']])+
+ `<div class="between"><h2>Explore the findings</h2>${local('catalogue','All '+num(Object.keys(R.sources).length)+' archive IDs →')}</div>
+ <div class="cards">${cards.map(([path,label,t,d],i)=>`<a href="#${path}"><div class="index">0${i+1} · ${label}</div><h3>${t} ↗</h3><p>${d}</p></a>`).join('')}</div>
+ <p>Lean checks statements about the encoded data and assumptions. The model is incomplete. A discrepancy between editions or two incompatible model outputs needs a separate legal review.</p>`;
+}
+const tags=['Excluded in snapshot','Repeated address','Manually modelled in part','List rule','List relationship','Isolated phrase','No direct model','Sentence rule','Time limit','Sanction','Condition or exception','Definition with a condition','Source or authority'];
+const tagName=Object.fromEntries(R.tags.map((t,i)=>[t,tags[i]]));
+function bars(c){
+ const total=R.tags.slice(1).reduce((s,k)=>s+(c[k]||0),0);
+ return `<div class="bars">${R.tags.slice(1).sort((a,b)=>(c[b]||0)-(c[a]||0)).map(k=>`<div class="bar ${k==='unmodelled'?'empty':''}"><span>${tagName[k]}</span><svg viewBox="0 0 ${total||1} 10" preserveAspectRatio="none" aria-hidden="true"><rect width="${c[k]||0}" height="10"/></svg><b>${num(c[k]||0)}</b></div>`).join('')}</div>`;
+}
+function coverage(){
+ const data=Object.keys(R.atlas).sort((a,b)=>(R.direct[b]?.unmodelled||0)-(R.direct[a]?.unmodelled||0));
+ list(head('Core model','What has been formalised?','Of 148,715 numbered positions, 5,494 are marked as excluded. Each of the remaining 143,221 appears in exactly one category below.')+
+ `<div class="columns"><div><h2>${num(S.coverage.unmodelled)} still open</h2><p>Each position gets the first matching label. Even a manual model may cover only part of a provision. Article headings and unnumbered paragraphs are outside this count.</p><p>${local('method','How the checks work →')}</p></div>${bars(S.coverage)}</div><h2 class="split">Browse all 313 acts</h2>`,
+ entries(data,a=>[[a,title(a),R.catalog[a][0]].join(' '),R.catalog[a][4]]),
+ ({item:a})=>row('act/'+a,a,title(a),R.atlas[a][1].length+' articles · RU '+R.catalog[a][2],num(R.direct[a]?.unmodelled||0)+' open'),
+ 'Act name or ID',{code:'Codes',law:'Laws','constitutional-law':'Constitutional laws',constitution:'Constitution'});
+}
+function act(a){
+ if(!has(R.atlas,a))return catalogue();
+ const [mod,arts]=R.atlas[a],labels=new Map((window.articles[a]||[]).map(([n,s])=>[n,s]));
+ const data=[];
+ for(const [n,paths,kinds] of arts){
+   const words=paths.split(' ');
+   for(let i=0;i<kinds.length;i++)data.push([n,words[i],R.tags[parseInt(kinds[i],16)],i,labels.get(n)||'']);
+ }
+ const intro=local('coverage','← Coverage')+head(a,title(a))+
+ `<p>${official(a)} · ${official(a,'Kazakh source','kaz')} · ${local('source/'+a,'Archive record')} · ${local('browse/intervals/'+a,'Time limits')}</p><details><summary>Source title and coverage by category</summary><p lang="ru">${h(R.catalog[a][0])}</p>${bars(R.direct[a]||{})}<p><code>KzLaw.Coverage.${mod}.ok_${a}</code></p></details><p class="note">The search below covers numbered positions. Article headings are quoted in their source language. The index distinguishes repeated numbers within an article.</p>`;
+ list(intro,entries(data,([n,p,t,i,s])=>[[n,p,t,tagName[t],s].join(' '),t]),({item:[n,p,t,i,s]})=>
+ `<details><summary>${h(place(n,p))} · ${tagName[t]} · index ${i}</summary><p lang="ru">${h(s)}</p><p>${official(a)} · ${local('browse/'+({dependency:'dependencies','time-window':'intervals',gate:'gates',sanction:'sanctions',subject:'termsView',clause:'clauses','list-rule':'ruleGroups',relation:'relations'}[t]||'clauses')+'/'+a+'/'+n,'Look for rules in this article')}</p></details>`,'Article, path or original heading',tagName);
+}
+function refs(){
+ list(head('Cross-references','75 citations to review','These 75 references come from 41 articles. An omitted level, a different edition or a parsing mistake can explain a flag.')+
+ `<div class="callout">${local('ref/24','Start with Article 510 of the Tax Code →')}</div>`,
+ entries(R.hits,r=>[[r.index,r.citing_act,title(r.citing_act),r.citing_article,r.cited_act,title(r.cited_act),r.cited_article,r.words].join(' '),r.verdict]),
+ ({item:r})=>row('ref/'+r.index,'#'+r.index,title(r.citing_act),place(r.citing_article,r.citing_unit)+' → '+title(r.cited_act)+' · '+place(r.cited_article,r.cited_unit),E.labels[r.verdict],true),'Act, article or quote',E.labels);
+}
+function reference(id){
+ const f=R.hits.find(v=>v.index===id);if(!f)return refs();
+ const boxes=['citing','cited'].map((k,i)=>{
+  const a=f[k+'_act'];
+  return `<div class="box"><div class="label">${i?'Target':'Source'} · ${h(a)}</div><h2>${h(title(a))}</h2><p>${h(place(f[k+'_article'],f[k+'_unit']))}</p><small>Snapshot · ${h(f[k+'_captured'])}</small><p>${official(a)} · ${local('act/'+a,'Coverage')}</p></div>`;
+ });
+ main.innerHTML=local('refs','← Citation review')+head('Reference '+id,E.labels[f.verdict],E.tips[f.verdict])+
+ `<div class="pair">${boxes.join('')}</div>${id==='24'?'<p class="callout alert">Article 510(3) points to subpoint 3 of Article 439(1). In this edition the target has unnumbered paragraphs. The formal structure contains no numbered subpoint 3 at that address.</p>':''}
+ <h3>Original excerpt</h3><blockquote lang="ru">${h(f.words)}</blockquote><p>Second archive match · source ${h(f.source)} · target ${h(f.target)}</p><p class="note">A matching string in two archives does not settle how a court would read it. The printed numbering and the applicable version still need checking.</p>`;
+}
+const iso=i=>C.days[i];
+const pretty=i=>iso(i)?new Date(iso(i)+'T00:00Z').toLocaleDateString('en-GB',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'}):'Outside the 2026 calendar';
+const dateField=(id,label,value)=>`<label>${label}<input required type="date" min="2026-01-01" max="2026-12-31" id="${id}" value="${value}"></label>`;
+const weekLabels={five:'Monday to Friday',six:'Monday to Saturday'};
+function dueDay(start,n,days){
+ if(start<0||start>=days.length||!Number.isInteger(n)||n<1)return -1;
+ for(let i=start+1;i<days.length;i++)if(days[i]==='work'&&--n===0)return i;
+ return -1;
+}
+function monthGrid(s,day,end){
+ const base=iso(day).slice(0,7);
+ const from=C.days.indexOf(base+'-01'),empty=(new Date(iso(from)+'T00:00Z').getUTCDay()+6)%7;
+ const order=['Mo','Tu','We','Th','Fr','Sa','Su',...Array(empty).fill('')];
+ return `<div class="cal">${order.map(t=>`<b>${t}</b>`).join('')}${C.days.map((d,i)=>d.startsWith(base)?
+ `<span title="${d} · ${s[i]}" class="${s[i]==='work'?'work':s[i]==='weekend'?'off':'off special'} ${i===day?'active':''} ${i===end?'end':''}">${Number(d.slice(8))}</span>`:'').join('')}</div>`;
+}
+function calendar(id){
+ const span=at(R.intervals,id),linked=span&&span[8]==='work'&&span[10]==='upper';
+ const limit=linked?span[9]:3,lab=!linked||id==='546';
+ main.innerHTML=head('2026 · calendar comparison',lab?'Three working days after termination':'Count working days','The published calendar moves the holiday from Sunday 30 August to Monday 31 August. The July amendment removes the August holiday. The new March date had already passed when the change took effect.')+
+ (linked?`<p>${local('entry/intervals/'+id,'Source · '+title(span[0])+' · '+place(span[1],span[2]))} · ${limit} working days. This scenario starts on the next day. Check the specific trigger and schedule before using it.</p>`:'<p>Article 113(4) of the Labour Code sets a three-working-day limit for final payment. Article 61(3) separately dates delivery or dispatch of the copy of the termination act from its issue.</p>')+
+ `<div class="line">${dateField('event',lab?'Contract end date':'Event date','2026-08-26')}${field('week','Standard work schedule',weekLabels,'five')}${lab?dateField('issued','Act issue date','2026-08-27'):''}</div>
+ <output id="dates" aria-live="polite"></output>
+ <details><summary>Why the calendars differ</summary><p>Under the July change, 15 March is the new Constitution Day. The model uses the rule in force on each date. It does not backdate that change. Both calendars include 6 July.</p>
+ <p>${link(C.plan,'Published production calendar')} · ${official('Z2600000306','Act 306, Article 1(26) and Article 2')} · ${official('Z010000267_','Holidays Act')} · ${official('K1500000414','Labour Code')}</p><p>For each holiday on a weekend, the next available working day is taken off. The model also accounts for 7 January and 27 May 2026. It assumes no individual shift schedule or special closures.</p></details>
+ <section><h2>How far does the difference reach?</h2><p>The comparison covers ${num(C.upper)} working-day upper bounds across ${C.acts} acts. Starting each one on the day after each possible event date gives ${num(C.comparisons)} scenarios over the two work schedules. Changing calendars changes ${num(C.changed.five)} five-day results and ${num(C.changed.six)} six-day results within 2026. Many clauses share the same lengths. These are simulated outcomes.</p>
+ <p>${local('browse/intervals','Browse all time limits →')}</p></section>`;
+ function update(){
+  const w=$('#week').value,a=C.days.indexOf($('#event').value),b=lab?C.days.indexOf($('#issued').value):a;
+  if(a<0||b<0){$('#dates').textContent='Choose dates within 2026.';return}
+  $('#dates').innerHTML='<div class="pair">'+['published','july'].map(v=>{
+    const k=v+'-'+w,s=C.states[k],d=dueDay(a,limit,s),copy=dueDay(b,3,s);
+    const counted=s.map((t,i)=>t==='work'&&i>a&&i<=d?pretty(i):null).filter(Boolean);
+    return `<div class="box"><div class="label">${v==='published'?'Published plan':'July amendment'} · ${C.totals[k]} working days</div>
+      <h2 class="due">${pretty(d)}</h2>
+      <p>${lab?'Payment deadline':'End of the example period'} · ${limit} working days</p>
+      ${lab?`<p>Act copy due · <b>${pretty(copy)}</b></p>`:''}
+      <b>${new Date(iso(a)+'T00:00Z').toLocaleDateString('en-GB',{month:'long',year:'numeric',timeZone:'UTC'})}</b>${monthGrid(s,a,d)}
+      <small>Outline · event. Green · working day. Dark green · due day if in this month.</small>
+      ${d>=0?`<details><summary>Counted working days</summary><p>${counted.join(' · ')}</p></details>`:''}</div>`;
+  }).join('')+'</div><p class="note">The weekly schedules are assumptions. If a calculation needs dates beyond this year, the model leaves the answer open. No weekends-only fallback is used.</p>';
+ }
+ main.querySelectorAll('input,select').forEach(e=>e.onchange=update);update();
+}
+function publications(){
+ const groups=new Map();
+ for(const r of R.printConflicts){const k=r.outlet+'-'+r.serial+'-'+r.issue;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(r)}
+ const papers={ru:'Kazakhstanskaya Pravda',kk:'Egemen Qazaqstan'};
+ const detail=Array.from(groups.values()).sort((a,b)=>Number(b[0].serial==='28460')-Number(a[0].serial==='28460')).map(g=>{
+   const r=g[0];return `<details ${r.serial==='28460'?'open':''}><summary>${papers[r.outlet]} · no. ${h(r.issue)} (${h(r.serial)}) · ${r.spread} days apart</summary>`+
+     table(['Publication','Act ID','Dated','Official record'],g.map(x=>[x.day,local('pub/'+x.act,x.act),x.header||'Unknown',official(x.act,'Record','rus','/info')]))+'</details>';
+ }).join('');
+ const intro=head('Metadata review','Two dates for one issue','The record for Act 257 gives 3 December 2014. Act 259 gives 25 November for the very same issue, three days before the date of that law. The original newspaper would help establish which entry is correct.')+
+ detail+'<h2 class="split">Publication records</h2><p>For 802 acts the general rule allows a hypothetical date. In 357 cases the choice of publication changes the result. A newspaper date alone does not establish first official publication.</p>';
+ const filters={before:'Predates the act',change:'Different hypothetical results',different:'Newspaper dates differ',equal:'Newspaper dates match',partial:'Incomplete pair',absent:'No imprint line'};
+ list(intro,entries(R.publication,p=>[p.slice(0,6).join(' ')+' '+title(p[0]),p[6],p[7]?'before':'',new Set(p.slice(11).filter(Boolean)).size>1?'change':'']),
+ ({item:p})=>row('pub/'+p[0],p[0],title(p[0]),'Newspapers · '+(p[3]||'—')+' / '+(p[4]||'—'),filters[p[7]?'before':p[6]],!!p[7]),'Search by act ID, title or date',filters);
+}
+function imprint(a){
+ const p=R.publication.find(v=>v[0]===a);if(!p)return publications();
+ main.innerHTML=local('publications','← All publications')+head(a,title(a),'Act date in the archive heading · '+(p[2]||'unknown'))+
+ table(['Source','Publication','Hypothetical start'],['Kazakhstanskaya Pravda','Egemen Qazaqstan','Electronic register'].map((t,i)=>[t,p[3+i]||'Unknown',p[11+i]||(p[7].split(',').includes(['ru','kk','bank'][i])?'Predates the act':'Open')]))+
+ `<p>${p[10]!==''?'General offset · '+p[10]+' calendar days. ':'No suitable general start rule. '}${p[9]==='1'?'Specific exceptions are present. ':''}Verify the edition, exceptions and first official publication.</p>${a==='Z2500000152'?'<p class="callout alert">The archive gives 110.01.2025. Day 110 is invalid and was left unresolved.</p>':''}<p>${official(a,'Official metadata','rus','/info')} · ${local('source/'+a,'Archive record')}</p>`;
+}
+const fiscalCases=[...B.flags,...[[1999,'income','National revenue'],[2006,'operating','Operating balance']].map(([year,k,label])=>{
+ const r=B.top.find(s=>s.year===year&&s.part===0).rows[k];
+ return {id:year,year,label,other:label,part:0,path:'Article 1',diff:r.ru[0]-r.kk[0],a:r.ru[0],b:r.kk[0],ru:{line:r.ru[1]},kk:{line:r.kk[1]},section:k,proof:'KzLaw.BudgetCases',top:true};
+})];
+function budgets(){
+ const years=Object.keys(B.meta);
+ const top=head('Bilingual comparison','National budgets','The 2012 plan lists one ministry with two amounts, ₸400 billion apart. Both the surrounding expenditure group and the nine programmes below the line can be checked.')+
+ metrics([[years.length,'Budget acts','years'],[B.count.rows,'Detailed rows','years'],[fiscalCases.length,'Language differences','budgets'],[B.sums.length,'Subtotal flags','sums']])+
+ `<p>${local('budget/7578','View the ₸400 billion difference →')} · ${local('years','Browse by year')} · ${local('sums','Subtotal checks')} · ${local('skips','Skipped checks')}</p>`;
+ list(top,entries(fiscalCases,x=>[[x.id,x.year,x.path,x.label,x.other,x.diff,x.section].join(' '),String(x.year)]),({item:x})=>
+ row('budget/'+x.id,x.year+' · '+x.path,'₸'+num(Math.abs(x.diff)*(x.top?1:1000))+' difference',x.label,'Compare'), 'Year, code or original label',Object.fromEntries([...new Set(fiscalCases.map(x=>x.year))].map(y=>[y,y])));
+}
+function budget(i){
+ const r=fiscalCases.find(f=>String(f.id)===i);if(!r)return budgets();
+ const meta=B.meta[r.year];
+ main.innerHTML=local('budgets','← All differences')+head('Budget '+r.year+(r.top?' · Article 1':' · annex '+r.part+' · '+r.path),'₸'+num(Math.abs(r.diff)*(r.top?1:1000))+' difference',
+  i==='7578'?'The 2011–2013 budget includes a plan for 2012. Both versions list nine programmes for the Ministry of Emergency Situations. Their sum agrees with the Russian figure.':'Compare the corresponding printed amounts and recorded checks in both snapshots.')+
+ '<div class="pair">'+['ru','kk'].map((k,j)=>{
+  const t=r[k],eq=t.own;
+  return `<div class="box"><div class="label">${j?'Kazakh':'Russian'} · ${meta[k]}</div><h2>₸${num((r.top?1:1000)*(j?r.b:r.a))}</h2>
+  <p lang="${k}">${h(j?r.other:r.label)}</p>
+  <p>${file(meta[k+'File']+'#L'+t.line,'Line '+t.line)} · ${official(meta.act,'Adilet',j?'kaz':'rus')}</p>
+  ${eq?`<h3>Child rows</h3>${table(['Code','Tenge'],eq.terms.map(x=>[h(x[1]),num(x[2]*1000)]))}<p>Total · <b>₸${num(eq.terms.reduce((a,x)=>a+x[2],0)*1000)}</b></p>`:'<p>No direct child test for this row.</p>'}
+  ${t.parent?`<p>Parent total less children · ₸${num(t.parent.delta*1000)}</p>`:''}</div>`;
+ }).join('')+`</div><p><code>${h(r.proof)}</code></p><p>Amounts use the units recorded in each source. The 2006 operating balance is especially sensitive to a missing thousands multiplier. This is a difference in the published plan. It does not establish how much was spent.</p>`;
+}
+function fiscal(mode){
+ const titles={years:'Budget totals',sums:'Subtotal flags',skips:'Checks left open'};
+ const view=mode==='years'?B.top:mode==='sums'?B.sums:B.skipped;
+ const labels={capitalSale:'Sales of fixed assets',operating:'Operating balance',bank:'Bank operations',debt:'Debt',loans:'Loans',nonTax:'Non-tax revenue',outlays:'Outlays',purchase:'Purchases',receipts:'Receipts',recovery:'Recovery',sale:'Sales',special:'Special revenue',tax:'Tax revenue',transfers:'Transfers',income:'Revenue',costs:'Cost',net:'Net lending',assets:'Financial asset balance',balance:'Budget balance',nonOil:'Non-oil balance',funding:'Financing'};
+ main.innerHTML=local('budgets','← Budget comparison')+head('Fiscal checks',titles[mode],'Amounts are shown in tenge. A blank means the check is unavailable.')+view.map(r=>{
+  const m=B.meta[r.year];
+  let body;
+  if(r.rows)body=table(['Item','Russian','Kazakh'],Object.entries(r.rows).map(([name,v])=>[h(labels[name]||name),...['ru','kk'].map(k=>v[k]?file(m[k+'File']+'#L'+v[k][1],num(v[k][0])):'—')]));
+  else body=`<p>${h(r.why||r.label)} · ${file(m[r.lang+'File']+'#L'+(r.line||r.eq.line),'Archive')} · ${h(r.proof||'')}</p>`+(r.eq?table(['Code','Amount'],r.eq.terms.map(x=>[h(x[1]),num(1000*x[2])])):'');
+  return `<details><summary>${r.year} · ${r.part?'Annex '+r.part:'Article 1'} ${h(r.lang||'')} ${r.diff!==undefined?' · ₸'+num(1000*r.diff):''}</summary>${body}</details>`;
+ }).join('');
+}
+const status={contradiction:'Model conflict',gap:'Model gap',special:'Special rule',dominated:'Stricter general rule','ordered-by-text':'Express ordering',consistent:'Compatible in model'};
+const examples={79:[13],109:[0,0,1,1],251:[1,50],329:[1,15,1,0],330:[1,25,8,1,0,1,0]};
+const notices={
+ 79:'The two reduced-hours bands begin at age 14. Employment of a younger child can depend on a separate provision. This model does not infer a weekly limit from that provision.',
+ 109:'Test precisely seven days of survival in the preterm birth branch. An uncovered combination in this model does not establish an absence of maternity rights.',
+ 251:'Compare 49, 50 and 51 workers. The two encoded thresholds leave the exact value 50 uncovered.',
+ 329:'A production stoppage lasting at least 15 days can activate the seasonal dismissal rule. A worker on leave or sick leave can also fall within the general ban. Check the statutory exceptions separately.',
+ 330:'For an eligible rotational worker, one clause requires aggregated time accounting. Another bars it for a pregnant worker on a shift exceeding eight hours. This example tests the overlap before week 12.'};
+function labour(){
+ const order=R.questions.map((q,i)=>i).sort((a,b)=>Object.keys(status).indexOf(R.questions[a].status)-Object.keys(status).indexOf(R.questions[b].status));
+ list(head('Labour Code','340 questions, 770 rules','Two model conflicts and three uncovered cases warrant a closer look. Choose a question and change its inputs to test how the encoded rules interact.')+
+ `<p>${local('lab/251','Exactly 50 employees')} · ${local('lab/329','Seasonal dismissal')} · ${local('lab/330','Rotational shifts')} · ${local('calendar','Final pay')}</p>`,
+ entries(order,i=>[[E.questions[i][0],R.questions[i].id,R.questions[i].about,R.questions[i].provs.map(p=>p[0])].join(' '),R.questions[i].status]),
+ ({item:i})=>row('lab/'+i,R.questions[i].id,E.questions[i][0],R.questions[i].provs.length+' rules · '+[...new Set(R.questions[i].provs.map(p=>place(p[0],p[1])))].join(', '),status[R.questions[i].status],['contradiction','gap'].includes(R.questions[i].status)),
+ 'Topic, question ID or article number',status);
+}
+function predicate(code,x){
+ let i=0;
+ function read(){
+   const op=code[i++];
+   if(op===0)return true;
+   if(op===1||op===2){const v=x[code[i++]],k=code[i++];return op===1?v<k:v>=k}
+   if(op===5)return !read();
+   if(op!==3&&op!==4)throw Error('Unknown operator');
+   const left=read(),right=read();return op===3?left&&right:left||right;
+ }
+ const answer=read();if(i!==code.length)throw Error('Incomplete condition');return answer;
+}
+function lab(id){
+ const q=at(R.questions,id);if(!q)return labour();
+ const [name,labels]=E.questions[id],init=examples[id]||labels.map(()=>0);
+ const ops={must:'Required',mustNot:'Prohibited',may:'Permitted',mayNot:'May refrain',value:'Value',min:'Minimum',max:'Maximum',floor:'Lower bound',ceiling:'Upper bound'};
+ const show=p=>`<div class="box"><b>${h(ops[p[4]]||p[4])}${['value','min','max'].includes(p[4])?' · '+p[5]:''}</b> · ${h(place(p[0],p[1]))}<p lang="ru">${h(p[2])}</p></div>`;
+ main.innerHTML=local('labour','← Labour Code')+head(q.id+' · '+status[q.status],name,notices[id]||'')+
+ `<p>${labels.length?'For yes or no conditions enter 1 or 0. Other fields accept non-negative integers. The model does not check whether every combination is possible in a real case.':'There are no input facts for this question.'}</p><div class="line">${labels.map((t,i)=>`<label>${h(t)}<input id="fact${i}" type="number" required min="0" max="999999999" step="1" value="${init[i]}"></label>`).join('')}</div>
+ <output id="answer" aria-live="polite"></output><details><summary>Original model wording and all ${q.provs.length} rules</summary><p lang="ru">${h(q.about)}</p>${q.provs.map(show).join('')}</details><p>${official('K1500000414','Labour Code')} · ${local('method','Proof limits')}</p>`;
+ const inputs=[...main.querySelectorAll('input')];
+ const update=()=>{
+  if(inputs.some(x=>!x.validity.valid)){$('#answer').textContent='Check each input.';return}
+  const f=inputs.map(x=>x.valueAsNumber),matches=q.provs.filter(r=>predicate(r[3],f)),op=s=>matches.some(p=>p[4]===s);
+  const lower=Math.max(0,...matches.filter(r=>['min','value'].includes(r[4])).map(r=>r[5]));
+  const upper=Math.min(Infinity,...matches.filter(r=>['max','value'].includes(r[4])).map(r=>r[5]));
+  const clash=lower>upper||op('mustNot')&&(op('may')||op('must'))||op('must')&&op('mayNot');
+  $('#answer').innerHTML=`<h2>${clash?'Incompatible outputs':matches.length?'Matching rules':'No matching rule'}</h2>${matches.map(show).join('')}<p class="note">These results apply to the encoded predicates only. A missing answer implies neither permission nor prohibition.</p>`;
+ };
+ inputs.forEach(x=>x.oninput=update);update();
+}
+function land(){
+ const rates=R.schedules.industry;
+ main.innerHTML=head('Tax Code · Article 578','A higher score, a lower rate','The industrial land table outside populated areas shows a drop between adjacent quality scores. Test the original rates in tenge per hectare.')+
+ `<label>First quality score<input type="range" min="0" max="${rates.length-2}" value="46" id="score"></label>
+ <output id="rates"></output><p>${official('K2500000214','Tax Code')} · ${official('K2500000214','Kazakh version','kaz')}</p>
+ <p>The comparison only tests the listed rates. The reason for the decrease is unknown. Classification, exemptions and other adjustments require additional evidence.</p>`;
+ const update=()=>{
+  const i=+$('#score').value,fmt=x=>(x/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  $('#rates').innerHTML=`<div class="pair split">${[i,i+1].map(n=>`<div class="box">Score ${n}<b class="number">₸${fmt(rates[n])}</b></div>`).join('')}</div><div class="callout">Change per hectare · ₸${fmt(rates[i+1]-rates[i])}</div>`;
+ };
+ $('#score').oninput=update;update();
+}
+function debt(){
+ main.innerHTML=head('Personal bankruptcy · 2026','Which amounts fall between the thresholds?','Article 5 sets the ordinary ceiling at 1,600 monthly calculation indices. The 2026 budget fixes the index at ₸4,325. The product is ₸6,920,000. A public guidance note gives ₸6,920,200.')+
+ `<label>Debt in whole tenge<input id="debt" type="number" min="0" max="9999999999999" required step="1" value="6920001"></label>
+ <output id="debtResult"></output><p>${official('Z2200000178','Personal bankruptcy law')} · ${official('Z2500000239','Budget, Article 7')} · ${link('https://www.gov.kz/org/kgd/press/article/details/236736?lang=ru','Revenue Committee guidance')}</p>
+ <p>The answers differ for every whole-tenge amount from 6,920,001 through 6,920,200 inclusive. This checks only the ordinary amount condition. Other grounds, exceptions and eligibility criteria are separate.</p>`;
+ const update=()=>{
+  const x=$('#debt');
+  $('#debtResult').innerHTML=x.validity.valid?table(['Source','Upper bound','Within amount limit'],[6920000,6920200].map((k,i)=>[i?'Guidance':'Statute','₸'+num(k),x.valueAsNumber<=k?'Yes':'No'])):'Enter a whole amount.';
+ };
+ $('#debt').oninput=update;update();
+}
+function teachers(){
+ const yes={missing:'Unknown',yes:'Yes',no:'No'};
+ main.innerHTML=head('Teachers · Article 8 and Order 191','When does substitution pay change?','For a temporary replacement in the main job, the two-month boundary changes which hours are recalculated.')+
+ `<div class="line">${field('duration','Consecutive months',{short:'Two months or less',long:'Over two months',unknown:'Unknown'},'long')}
+ ${field('school','Separate monthly example',{secondary:'Ordinary secondary school teacher',additional:'Eligible supplementary education teacher',technical:'Technical education teacher'},'secondary')}</div>
+ <output id="teacherPay"></output><h2>Who adopts the rules?</h2><div class="line">${field('education','Education authority approval',yes,'yes')}${field('consent','Labour authority consent',yes,'missing')}</div><output id="teacherGates"></output>
+ <p>${official('Z1900000293','Status of teachers')} · ${official('V2000020622','Order 191, paragraphs 9, 13 and 35')}</p>`;
+ const update=()=>{
+  const [norm,pay]=R.powerCases.role[$('#school').value];
+  $('#teacherPay').innerHTML=`<div class="callout">${{short:'Pay by actual teaching hours. Divide the qualification-adjusted amount for the standard load by the average monthly hours for the position. A holiday period without classes has no teaching hours.',long:'Apply the general rule in paragraph 13 from the first day of replacement, covering the full actual load.',unknown:'The duration in consecutive calendar months is required. No fixed 60-day threshold is assumed.'}[$('#duration').value]}</div>
+  <p>Separate example with a monthly rate of ₸240,000 and 18 teaching hours per week. Standard load · ${norm} hours.</p>
+  <p>${pay==='-'?'The model leaves the formula open for this role.':`₸240,000 × 18 / ${norm} = <b>₸${num(pay)}</b> before other adjustments. Eligibility is assumed.`}</p>`;
+  $('#teacherGates').innerHTML='<p class="callout">'+{yes:'Both actions confirmed by the inputs.',no:'A required action is absent.',missing:'The evidence supplied does not establish both actions.'}[R.powerCases.teachers[$('#education').value+','+$('#consent').value]]+'</p>';
+ };
+ main.querySelectorAll('select').forEach(x=>x.onchange=update);update();
+}
+const views={intervals:'Time limits',dependencies:'Sources and powers',termsView:'Defined terms',clauses:'Sentence rules',gates:'Conditions',sanctions:'Sanctions',ruleGroups:'List rules',relations:'List relationships',edges:'Cross-act references'};
+const rel={upper:'At most',lower:'At least',length:'Duration',noticeMin:'Minimum notice',noticeMax:'Maximum notice'};
+const scale={work:'working days',calendar:'calendar days',days:'days',daily:'days (24-hour units)',hours:'hours',months:'months',years:'years',weeks:'weeks'};
+const mode={accord:'Conformity',basis:'Legal basis',procedure:'Procedure',terms:'Conditions',agree:'Consent',joint:'Joint action',request:'Proposal',approve:'Approval',setBy:'Determination'};
+function record(t,x){
+ if(t==='intervals')return [x[0],x[1],x[2],x[12],R.windowFiles[x[0]],x[4],rel[x[10]]+' · '+x[9]+' '+scale[x[8]],x[13]+'['+x[14]+']'];
+ if(t==='dependencies')return [x[0],x[1],x[2],x[7],R.depPaths[x[0]],x[4],mode[x[5]],x[8]+'['+x[9]+']'];
+ if(t==='termsView')return [x[0],x[1],x[2],x[5]+' — '+x[6],x[7],x[8],x[4],''];
+ if(t==='clauses')return [x[0],x[1],x[2],x[13],R.clauseFiles[x[0]],x[4],x[5],x[14]+'['+x[15]+']'];
+ if(t==='edges')return [x[0],x[1],x[2],title(x[4])+' · '+place(x[5],x[6]),'',0,x[7],x[8]];
+ return [x.act,x.article,x.path??x.parent,x.body||x.lead,x.file||R.depPaths[x.act],x.line,x.kind||x.primary,x.module+'['+x.offset+']'];
+}
+function browse(v,a,n){
+ const t=has(views,v)?v:'intervals';
+ const data=[];
+ R[t].forEach((x,i)=>{
+   const r=record(t,x);
+   if(a&&r[0]!==a||n&&r[1]!==n)return;
+   data.push({r,i,find:fold([r[0],title(r[0]),r[1],r[2],r[3],r[6]].join(' ')),filters:[r[0],t==='intervals'&&x[8]==='work'&&x[10]==='upper'?'work':'']});
+ });
+ const intro=head('Source material','Rule index','Search by English act label, article, ID or original text. The quoted text preserves the language of the source snapshot.')+
+ `<div class="line">${field('which','Collection',Object.fromEntries(Object.entries(views).map(([k,name])=>[k,name+' · '+num(R[k].length)])),t)}</div>`+
+ (a?`<p>${h(title(a))} ${n?'· Article '+h(n):''} · ${local('browse/'+t,'Clear act and article')}</p>`:'');
+ list(intro,data,({r,i})=>row('entry/'+t+'/'+i,place(r[1],r[2]),title(r[0]),String(r[3]).slice(0,128),r[6]),'Search this collection',t==='intervals'?{work:'Working-day upper bounds'}:{});
+ $('#which').onchange=e=>location.hash='browse/'+e.target.value+(a?'/'+a+(n?'/'+n:''):'');
+}
+function entry(t,id){
+ if(!has(views,t)||!at(R[t],id))return browse();
+ const x=R[t][id],[a,n,p,text,path,line,type,proof]=record(t,x);
+ let extra='';
+ if(t==='intervals'&&x[8]==='work'&&x[10]==='upper')extra=`<p><a class="button" href="#calendar/${id}">Count working days →</a></p>`;
+ if(t==='intervals')extra+=`<p>Trigger in the model · ${h(x[11])}. Check the event, unit, exceptions and governing edition before using this limit.</p>`;
+ if(t==='dependencies')extra=`<p>The quotation stops at the recognised head of the reference. Confirm each premise separately.</p>
+ <div class="line">${['In scope','Correct target identified','Valid source or competent authority','Requested action supported'].map((label,i)=>field('premise'+i,label,{missing:'Unknown',yes:'Yes',no:'No'},'missing')).join('')}</div><output id="result" class="callout"></output>`;
+ if(t==='edges')extra=official(x[4],'Target on Adilet');
+ if(x.items&&Array.isArray(x.items))extra+=x.items.map(y=>`<p lang="ru">${h(y[3])}</p>`).join('');
+ main.innerHTML=local('browse/'+t,'← '+views[t])+head(place(n,p)+' · '+type,title(a))+
+ `<blockquote>${h(text)}</blockquote><p>${official(a)} · ${local('act/'+a,'Coverage')} ${path&&line?'· '+file(path+'#L'+line,'Source line '+line):''}</p>
+ <code>${h(proof)}</code>${extra}`;
+ if(t==='dependencies'){
+  const labels={outside:'Outside the scope provided.',checkScope:'Applicability is unknown.',checkTarget:'Confirm the authority or source.',checkSource:'Check the edition or authority’s competence.',needEvidence:'More evidence is needed.',unmet:'One requirement is unmet.',supported:'This condition is supported. Check the other requirements separately.'};
+  const update=()=>{$('#result').textContent=labels[R.powerCases.ask[[x[5],...[0,1,2,3].map(i=>$('#premise'+i).value)].join(',')]]};
+  main.querySelectorAll('select').forEach(s=>s.onchange=update);update();
+ }
+}
+const scopes={shared:'In both archives',primaryOnly:'Primary only',secondaryOnly:'Secondary only',checkStatus:'Review status'};
+function catalogue(){
+ const acts=Object.keys(R.sources).sort((a,b)=>Number(has(R.atlas,b))-Number(has(R.atlas,a))||title(a).localeCompare(title(b),'en'));
+ list(head('Two pinned archives','3,778 source identifiers','313 acts have article structures in Lean. For additional instruments the index records available metadata or selected provisions. Source titles outside the core are shown in their original form.'),
+ entries(acts,a=>[[a,title(a),R.sources[a][1],R.catalog[a]?.[0]].join(' '),R.sources[a][0],has(R.atlas,a)?'core':'']),
+ ({item:a})=>row('source/'+a,a,title(a),scopes[R.sources[a][0]],has(R.atlas,a)?'Lean structure':'Archive record'),
+ 'Act name or identifier',{core:'Lean core',...scopes});
+}
+function source(a){
+ if(!has(R.sources,a))return catalogue();
+ const [state,second,,path]=R.sources[a],c=R.catalog[a]||[];
+ main.innerHTML=local('catalogue','← All records')+head(a,title(a),scopes[state])+
+ `<p>${official(a)} · ${official(a,'Kazakh source','kaz')} ${has(R.atlas,a)?'· '+local('act/'+a,'Coverage'):''}</p>
+ <h3>Primary archive</h3><p lang="ru">${h(c[0]||'No matching record')}</p><p>RU · ${h(c[2]||'—')} &nbsp; KK · ${h(c[3]||'—')}</p>
+ <h3>Second archive</h3><p lang="ru">${h(second||'No matching record')}</p>
+ ${path?link('https://github.com/lexifina/kazakhstan-law/blob/2c50249bf73b75efd94902e7e641f8d0b2831c7b/'+path,'Source file')+' · '+local('pub/'+a,'Publication dates'):''}
+ <p class="note">A shared identifier does not establish that the archives show the same edition or that this text applies today.</p>`;
+}
+function method(){
+ main.innerHTML=head('Research notes','What Lean verifies','Lean checks proofs about definitions, numbers and propositions entered into the model. Matching those definitions to the correct legal text is a separate task.')+
+ `<h2>What the counts mean</h2><p>The core contains 313 structured acts, including 21,176 articles. The archive index is broader. It includes amendments, other versions and secondary-only entries. The snapshots span different dates.</p>
+ <p>For citations the checker tests the target article, the numbering path and the status assigned by the parser. For budgets it checks sums and differences. For the Labour Code it compares the outputs of rules with explicit input conditions. No result automatically decides a legal case.</p>
+ <h2>How to verify a result</h2><ol><li>Identify the act and the version relevant to the event.</li><li>Read the linked Russian and Kazakh source passages, including exceptions and transitional provisions.</li><li>Check the Lean definition and its inputs. Report the identifier, provision, edition and a small example if something is wrong.</li></ol>
+ <p>English short titles and input labels are editorial aids. The model retains source-language passages for verification.</p>
+ <h2>Data and code</h2><p>${file('','LawCodex archive')} · ${link('https://github.com/lexifina/kazakhstan-law/tree/2c50249bf73b75efd94902e7e641f8d0b2831c7b','Lexifina archive')} · ${link('https://github.com/IgorBlink/kz-law-lean','Project')}</p>
+ <p>To check a matching checkout, run <code>lake build</code>, <code>bash tools/audit.sh</code> and <code>python3 tools/test.py</code>. The browser reproduces selected calculations from exported data. It does not run the Lean kernel.</p>`;
+}
+function render(){
+ const [k,a,b,c]=(location.hash.slice(1)||'home').split('/');
+ const route={home,coverage,act,refs,ref:reference,calendar,labour,lab,budgets,budget,years:()=>fiscal('years'),sums:()=>fiscal('sums'),skips:()=>fiscal('skips'),publications,pub:imprint,browse,entry,catalogue,source,method,land,debt,teachers};
+ const current=({act:'coverage',ref:'refs',lab:'labour',budget:'budgets',years:'budgets',sums:'budgets',skips:'budgets',pub:'publications',entry:'browse',source:'catalogue',land:'home',debt:'home',teachers:'home'})[k]||k;
+ $('nav').innerHTML=Object.entries(nav).map(([id,text])=>`<a href="#${id}" ${current===id?'aria-current="page"':''}>${text}</a>`).join('');
+ (has(route,k)?route[k]:home)(a,b,c);
+ window.scrollTo(0,0);$('nav [aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest'});
+ document.title=(main.querySelector('h1')?.innerText||'Kazakhstan law')+' · kz-law-lean';
+}
+window.addEventListener('hashchange',render);render();
+})();

@@ -242,11 +242,11 @@ noncomputable def «a809» : Art := ⟨"K990000409_", "809", .inForce, [("1", .i
 /-- Статья 809-1. Накопительное страхование -/
 noncomputable def «a809-1» : Art := ⟨"K990000409_", "809-1", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce)]⟩
 /-- Статья 810. Страхование предпринимательского риска -/
-noncomputable def «a810» : Art := ⟨"K990000409_", "810", .inForce, []⟩
+noncomputable def «a810» : Art := ⟨"K990000409_", "810", .excluded, []⟩
 /-- Статья 811. Страхование гражданско-правовой ответственности за причинение вреда -/
-noncomputable def «a811» : Art := ⟨"K990000409_", "811", .inForce, []⟩
+noncomputable def «a811» : Art := ⟨"K990000409_", "811", .excluded, []⟩
 /-- Статья 812. Страхование гражданско-правовой ответственности по договору -/
-noncomputable def «a812» : Art := ⟨"K990000409_", "812", .inForce, []⟩
+noncomputable def «a812» : Art := ⟨"K990000409_", "812", .excluded, []⟩
 /-- Статья 813. Страхователь -/
 noncomputable def «a813» : Art := ⟨"K990000409_", "813", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce)]⟩
 /-- Статья 814. Страховщик -/
@@ -254,13 +254,13 @@ noncomputable def «a814» : Art := ⟨"K990000409_", "814", .inForce, []⟩
 /-- Статья 815. Застрахованный -/
 noncomputable def «a815» : Art := ⟨"K990000409_", "815", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce), ("7", .inForce), ("8", .inForce), ("9", .inForce)]⟩
 /-- Статья 816. Выгодоприобретатель -/
-noncomputable def «a816» : Art := ⟨"K990000409_", "816", .inForce, [("1", .inForce), ("2", .inForce), ("5", .inForce), ("6", .inForce), ("7", .inForce), ("8", .inForce), ("9", .inForce)]⟩
+noncomputable def «a816» : Art := ⟨"K990000409_", "816", .inForce, [("1", .inForce), ("2", .inForce), ("3", .excluded), ("4", .excluded), ("5", .inForce), ("6", .inForce), ("7", .inForce), ("8", .inForce), ("9", .inForce)]⟩
 /-- Статья 817. Страховой интерес и страховой случай -/
 noncomputable def «a817» : Art := ⟨"K990000409_", "817", .inForce, [("1", .inForce), ("1-1", .inForce), ("1-2", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce)]⟩
 /-- Статья 818. Страховые премии -/
 noncomputable def «a818» : Art := ⟨"K990000409_", "818", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce)]⟩
 /-- Статья 819. Страховая сумма -/
-noncomputable def «a819» : Art := ⟨"K990000409_", "819", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce)]⟩
+noncomputable def «a819» : Art := ⟨"K990000409_", "819", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .excluded)]⟩
 /-- Статья 820. Страховая выплата -/
 noncomputable def «a820» : Art := ⟨"K990000409_", "820", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce), ("7", .inForce), ("8", .inForce)]⟩
 /-- Статья 821. Двойное страхование -/
@@ -280,7 +280,7 @@ noncomputable def «a826» : Art := ⟨"K990000409_", "826", .inForce, [("1", .i
 /-- Статья 826-1. Отсрочка уплаты страховой премии по договору накопительного страхования -/
 noncomputable def «a826-1» : Art := ⟨"K990000409_", "826-1", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce)]⟩
 /-- Статья 826-2. Восстановление действия договора накопительного страхования -/
-noncomputable def «a826-2» : Art := ⟨"K990000409_", "826-2", .inForce, [("1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce)]⟩
+noncomputable def «a826-2» : Art := ⟨"K990000409_", "826-2", .inForce, [("1", .inForce), ("1/1", .excluded), ("1/2", .inForce), ("1/3", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce)]⟩
 /-- Статья 826-3. Страхование по договору путем оформления генерального полиса -/
 noncomputable def «a826-3» : Art := ⟨"K990000409_", "826-3", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce)]⟩
 /-- Статья 827. Действие договора страхования -/
@@ -320,7 +320,7 @@ noncomputable def «a843» : Art := ⟨"K990000409_", "843", .inForce, [("1", .i
 /-- Статья 844. Последствия признания договора страхования недействительным -/
 noncomputable def «a844» : Art := ⟨"K990000409_", "844", .inForce, [("1", .inForce), ("2", .inForce)]⟩
 /-- Статья 845. Взаимное страхование -/
-noncomputable def «a845» : Art := ⟨"K990000409_", "845", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce)]⟩
+noncomputable def «a845» : Art := ⟨"K990000409_", "845", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .excluded)]⟩
 /-- Статья 845-1. Исламское страхование -/
 noncomputable def «a845-1» : Art := ⟨"K990000409_", "845-1", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce)]⟩
 /-- Статья 846. Договор поручения -/

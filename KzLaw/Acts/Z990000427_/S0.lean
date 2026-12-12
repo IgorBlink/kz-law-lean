@@ -44,17 +44,17 @@ noncomputable def «a15» : Art := ⟨"Z990000427_", "15", .inForce, [("1", .inF
 /-- Статья 16. Подача заявки на выдачу охранного документа -/
 noncomputable def «a16» : Art := ⟨"Z990000427_", "16", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce)]⟩
 /-- Статья 17. Заявка на выдачу охранного документа на изобретение -/
-noncomputable def «a17» : Art := ⟨"Z990000427_", "17", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("2/4", .inForce), ("2/5", .inForce), ("2/6", .inForce), ("3", .inForce), ("4", .excluded)]⟩
+noncomputable def «a17» : Art := ⟨"Z990000427_", "17", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("2/4", .inForce), ("2/5", .inForce), ("2/6", .inForce), ("2/7", .excluded), ("3", .inForce), ("4", .excluded)]⟩
 /-- Статья 18. Заявка на выдачу патента на полезную модель -/
 noncomputable def «a18» : Art := ⟨"Z990000427_", "18", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("2/4", .inForce), ("2/5", .inForce), ("2/6", .inForce), ("3", .inForce), ("4", .excluded)]⟩
 /-- Статья 19. Заявка на выдачу патента на промышленный образец -/
-noncomputable def «a19» : Art := ⟨"Z990000427_", "19", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/4", .inForce), ("2/5", .inForce), ("3", .inForce), ("4", .excluded)]⟩
+noncomputable def «a19» : Art := ⟨"Z990000427_", "19", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .excluded), ("2/4", .inForce), ("2/5", .inForce), ("3", .inForce), ("4", .excluded)]⟩
 /-- Статья 20. Приоритет объекта промышленной собственности -/
 noncomputable def «a20» : Art := ⟨"Z990000427_", "20", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce), ("7", .inForce)]⟩
 /-- Статья 21. Исправление документов заявки по инициативе заявителя -/
 noncomputable def «a21» : Art := ⟨"Z990000427_", "21", .inForce, [("1", .inForce), ("2", .inForce)]⟩
 /-- Статья 22. Экспертиза заявки на выдачу патента на изобретение -/
-noncomputable def «a22» : Art := ⟨"Z990000427_", "22", .inForce, [("1", .inForce), ("1-1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("7", .inForce), ("8", .inForce), ("9", .inForce), ("10", .inForce), ("10/1", .inForce), ("10/2", .inForce), ("11", .inForce), ("12", .inForce), ("13", .inForce), ("13-1", .inForce), ("13-1/1", .inForce), ("13-1/2", .inForce), ("13-1/3", .inForce), ("14", .inForce)]⟩
+noncomputable def «a22» : Art := ⟨"Z990000427_", "22", .inForce, [("1", .inForce), ("1-1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .excluded), ("7", .inForce), ("8", .inForce), ("9", .inForce), ("10", .inForce), ("10/1", .inForce), ("10/2", .inForce), ("11", .inForce), ("12", .inForce), ("13", .inForce), ("13-1", .inForce), ("13-1/1", .inForce), ("13-1/2", .inForce), ("13-1/3", .inForce), ("14", .inForce)]⟩
 /-- Статья 22-1. Экспертиза заявки на выдачу инновационного патента на изобретение -/
 noncomputable def «a22-1» : Art := ⟨"Z990000427_", "22-1", .excluded, []⟩
 /-- Статья 23. Экспертиза заявки на выдачу патента на полезную модель -/
@@ -64,7 +64,7 @@ noncomputable def «a24» : Art := ⟨"Z990000427_", "24", .inForce, [("1", .inF
 /-- Статья 25. Регистрация объекта промышленной собственности и выдача охранного документа -/
 noncomputable def «a25» : Art := ⟨"Z990000427_", "25", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("2", .inForce), ("3", .inForce)]⟩
 /-- Статья 26. Публикация сведений о выдаче охранного документа -/
-noncomputable def «a26» : Art := ⟨"Z990000427_", "26", .inForce, [("1", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce)]⟩
+noncomputable def «a26» : Art := ⟨"Z990000427_", "26", .inForce, [("1", .inForce), ("2", .excluded), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce)]⟩
 /-- Статья 27. Отзыв заявки -/
 noncomputable def «a27» : Art := ⟨"Z990000427_", "27", .inForce, []⟩
 /-- Статья 28. Преобразование заявок -/

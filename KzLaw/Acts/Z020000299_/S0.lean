@@ -24,7 +24,7 @@ noncomputable def «a7» : Art := ⟨"Z020000299_", "7", .inForce, [("1", .inFor
 /-- Статья 7-1. Дипломатическая почта -/
 noncomputable def «a7-1» : Art := ⟨"Z020000299_", "7-1", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce), ("7", .inForce), ("8", .inForce), ("8/1", .inForce), ("8/2", .excluded), ("8/3", .excluded), ("8/4", .excluded), ("8/5", .inForce), ("9", .inForce), ("9/1", .inForce), ("9/2", .inForce), ("9/3", .inForce), ("9/4", .excluded), ("9/5", .excluded)]⟩
 /-- Статья 8. Персонал дипломатической службы -/
-noncomputable def «a8» : Art := ⟨"Z020000299_", "8", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce)]⟩
+noncomputable def «a8» : Art := ⟨"Z020000299_", "8", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("2", .excluded)]⟩
 /-- Статья 9. Поступление на службу в органы дипломатической службы -/
 noncomputable def «a9» : Art := ⟨"Z020000299_", "9", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("4-1", .inForce), ("5", .excluded), ("6", .inForce)]⟩
 /-- Статья 9-1. Кадровый резерв Министерства иностранных дел -/

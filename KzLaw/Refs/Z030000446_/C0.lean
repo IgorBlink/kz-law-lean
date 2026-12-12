@@ -8,7 +8,7 @@ namespace KzLaw.Refs.Z030000446_.C0
 open KzLaw
 
 noncomputable def r0 : List Ref := [
-  ⟨⟨KzLaw.Acts.Z030000446_.«a17», "2/4", some 10⟩, ⟨KzLaw.Acts.Z030000446_.«a20», "", none⟩⟩]
+  ⟨⟨KzLaw.Acts.Z030000446_.«a17», "2/4", some 11⟩, ⟨KzLaw.Acts.Z030000446_.«a20», "", none⟩⟩]
 theorem r0_ok : r0.all Ref.ok = true := by decide +kernel
 
 end KzLaw.Refs.Z030000446_.C0

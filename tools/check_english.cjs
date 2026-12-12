@@ -1,0 +1,76 @@
+'use strict';
+const {chromium}=require('playwright'),assert=require('node:assert/strict');
+const {pathToFileURL}=require('node:url');
+(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});
+ try{
+  const page=await browser.newPage(),errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  page.on('request',r=>{if(!r.url().startsWith('file:'))errors.push(r.url())});
+  page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
+  page.setDefaultTimeout(5000);
+  const url=pathToFileURL(process.env.PAGE||'docs/index.html').href;
+  const go=async frag=>{
+   await page.evaluate(f=>{location.hash=f||'home'},frag);
+   await page.waitForFunction(t=>location.hash==='#'+t,frag||'home');
+   await page.waitForTimeout(65);
+   assert.deepEqual(errors,[],frag+' '+errors.join(', '));
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),frag);
+   assert(await page.locator('h1').count()===1,frag);
+  };
+  const match=async (sel,re)=>assert.match(await page.innerText(sel),re);
+  await page.goto(url);await page.waitForSelector('h1');
+  for(const width of [1360,390]){
+    await page.setViewportSize({width,height:975});
+    await go('home');await match('h1',/Kazakhstan/);
+    assert.equal(await page.getAttribute('html','lang'),'en');
+    assert(!/[А-Яа-яЁё]/.test(await page.innerText('body')));
+    if(process.env.SHOTS)await page.screenshot({path:process.env.SHOTS+'/english-'+width+'.png'});
+    await go('calendar');await match('#dates',/1 Sep/);await match('#dates',/31 Aug/);
+    if(process.env.SHOTS)await page.screenshot({path:process.env.SHOTS+'/calendar-'+width+'.png'});
+    await page.selectOption('#week','six');assert.equal((await page.locator('.due').allTextContents()).filter(t=>t.includes('29 Aug')).length,2);
+    await page.fill('#event','2026-12-31');await match('#dates',/Outside/);
+    await go('lab/329');await match('#answer',/Incompatible outputs/);
+    await page.fill('#fact1','14');await match('#answer',/Matching rules/);
+    await go('lab/330');await match('#answer',/Incompatible outputs/);
+    await go('lab/251');await match('#answer',/No matching/);await page.fill('#fact1','51');await match('#answer',/Matching/);
+    for(const t of ['refs','ref/24','coverage','act/K1500000414','labour','years','sums','skips','budgets','budget/7578','budget/1999','budget/2006','publications','pub/Z1400000259','catalogue','source/K1500000414','browse/intervals','calendar/546','method'])await go(t);
+    await go('land');await match('#rates',/39.57/);
+    await go('debt');await match('#debtResult',/Yes/);await match('#debtResult',/No/);
+    await go('teachers');await match('#teacherPay',/270,000/);
+    await page.selectOption('#school','additional');await match('#teacherPay',/240,000/);
+    for(const t of ['dependencies','intervals','termsView','sanctions','ruleGroups','relations','clauses','gates','edges']){
+      await go('browse/'+t);await page.locator('#rows a').first().click();await page.waitForSelector('blockquote');
+      assert(!/undefined/.test(await page.innerText('main')),t);
+    }
+    await go('coverage');await page.fill('#search','Labour Code');await match('#count',/1 of 313/);await page.fill('#search','');
+    console.log('English page checks passed at',width);
+  }
+  const totals=await page.evaluate(()=>{
+    function visit(name){
+      history.replaceState(null,'','#'+name);
+      dispatchEvent(new Event('hashchange'));
+      const body=document.querySelector('main');
+      if(!body.querySelector('h1')||/\b(undefined|NaN)\b/.test(body.textContent))
+        throw Error('Invalid page '+name);
+      return body;
+    }
+    window.english.questions.forEach(([label,fields],i)=>{
+      const el=visit('lab/'+i);
+      if(el.querySelector('h1').textContent!==label||el.querySelectorAll('input').length!==fields.length||
+         !el.querySelector('#answer h2'))throw Error('Question '+i);
+    });
+    const ids=[...window.budgets.flags.map(f=>f.id),1999,2006];
+    for(const id of ids){
+      if(visit('budget/'+id).querySelectorAll('.pair h2').length!==2)throw Error('Comparison '+id);
+    }
+    for(const [id,label] of Object.entries(window.english.titles)){
+      if(visit('act/'+id).querySelector('h1').textContent!==label)throw Error('Act '+id);
+    }
+    return [window.english.questions.length,new Set(ids.map(String)).size,Object.keys(window.english.titles).length];
+  });
+  assert.deepEqual(totals,[340,44,313]);
+  console.log('All 340 questions, 44 comparisons and 313 acts rendered');
+  assert.deepEqual(errors,[]);
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

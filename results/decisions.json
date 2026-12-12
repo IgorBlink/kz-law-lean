@@ -1,0 +1,3364 @@
+{
+ "test": {
+  "onlyIf/missing/missing": "missing",
+  "unless/missing/missing": "missing",
+  "onlyIf/missing/no": "no",
+  "unless/missing/no": "missing",
+  "onlyIf/missing/yes": "missing",
+  "unless/missing/yes": "no",
+  "onlyIf/no/missing": "no",
+  "unless/no/missing": "no",
+  "onlyIf/no/no": "no",
+  "unless/no/no": "no",
+  "onlyIf/no/yes": "no",
+  "unless/no/yes": "no",
+  "onlyIf/yes/missing": "missing",
+  "unless/yes/missing": "missing",
+  "onlyIf/yes/no": "no",
+  "unless/yes/no": "yes",
+  "onlyIf/yes/yes": "yes",
+  "unless/yes/yes": "no"
+ },
+ "related": {
+  "functionOf/missing/missing": "pending",
+  "ground/missing/missing": "pending",
+  "caseOf/missing/missing": "pending",
+  "field/missing/missing": "pending",
+  "attachment/missing/missing": "pending",
+  "category/missing/missing": "pending",
+  "purpose/missing/missing": "pending",
+  "principle/missing/missing": "pending",
+  "carveout/missing/missing": "pending",
+  "oneChoice/missing/missing": "pending",
+  "oneOrMore/missing/missing": "pending",
+  "designation/missing/missing": "pending",
+  "partOf/missing/missing": "pending",
+  "means/missing/missing": "pending",
+  "power/missing/missing": "pending",
+  "evidence/missing/missing": "pending",
+  "functionOf/missing/no": "pending",
+  "ground/missing/no": "pending",
+  "caseOf/missing/no": "pending",
+  "field/missing/no": "pending",
+  "attachment/missing/no": "pending",
+  "category/missing/no": "pending",
+  "purpose/missing/no": "pending",
+  "principle/missing/no": "pending",
+  "carveout/missing/no": "pending",
+  "oneChoice/missing/no": "pending",
+  "oneOrMore/missing/no": "pending",
+  "designation/missing/no": "pending",
+  "partOf/missing/no": "pending",
+  "means/missing/no": "pending",
+  "power/missing/no": "pending",
+  "evidence/missing/no": "pending",
+  "functionOf/missing/yes": "pending",
+  "ground/missing/yes": "pending",
+  "caseOf/missing/yes": "pending",
+  "field/missing/yes": "pending",
+  "attachment/missing/yes": "pending",
+  "category/missing/yes": "pending",
+  "purpose/missing/yes": "pending",
+  "principle/missing/yes": "pending",
+  "carveout/missing/yes": "pending",
+  "oneChoice/missing/yes": "pending",
+  "oneOrMore/missing/yes": "pending",
+  "designation/missing/yes": "pending",
+  "partOf/missing/yes": "pending",
+  "means/missing/yes": "pending",
+  "power/missing/yes": "pending",
+  "evidence/missing/yes": "pending",
+  "functionOf/no/missing": "outside",
+  "ground/no/missing": "outside",
+  "caseOf/no/missing": "outside",
+  "field/no/missing": "outside",
+  "attachment/no/missing": "outside",
+  "category/no/missing": "outside",
+  "purpose/no/missing": "outside",
+  "principle/no/missing": "outside",
+  "carveout/no/missing": "outside",
+  "oneChoice/no/missing": "outside",
+  "oneOrMore/no/missing": "outside",
+  "designation/no/missing": "outside",
+  "partOf/no/missing": "outside",
+  "means/no/missing": "outside",
+  "power/no/missing": "outside",
+  "evidence/no/missing": "outside",
+  "functionOf/no/no": "outside",
+  "ground/no/no": "outside",
+  "caseOf/no/no": "outside",
+  "field/no/no": "outside",
+  "attachment/no/no": "outside",
+  "category/no/no": "outside",
+  "purpose/no/no": "outside",
+  "principle/no/no": "outside",
+  "carveout/no/no": "outside",
+  "oneChoice/no/no": "outside",
+  "oneOrMore/no/no": "outside",
+  "designation/no/no": "outside",
+  "partOf/no/no": "outside",
+  "means/no/no": "outside",
+  "power/no/no": "outside",
+  "evidence/no/no": "outside",
+  "functionOf/no/yes": "outside",
+  "ground/no/yes": "outside",
+  "caseOf/no/yes": "outside",
+  "field/no/yes": "outside",
+  "attachment/no/yes": "outside",
+  "category/no/yes": "outside",
+  "purpose/no/yes": "outside",
+  "principle/no/yes": "outside",
+  "carveout/no/yes": "outside",
+  "oneChoice/no/yes": "outside",
+  "oneOrMore/no/yes": "outside",
+  "designation/no/yes": "outside",
+  "partOf/no/yes": "outside",
+  "means/no/yes": "outside",
+  "power/no/yes": "outside",
+  "evidence/no/yes": "outside",
+  "functionOf/yes/missing": "attributed",
+  "ground/yes/missing": "citedGround",
+  "caseOf/yes/missing": "listedCase",
+  "field/yes/missing": "checkContent",
+  "attachment/yes/missing": "checkContent",
+  "category/yes/missing": "included",
+  "purpose/yes/missing": "listedGoal",
+  "principle/yes/missing": "listedPrinciple",
+  "carveout/yes/missing": "listedException",
+  "oneChoice/yes/missing": "optionEntry",
+  "oneOrMore/yes/missing": "alternativeEntry",
+  "designation/yes/missing": "named",
+  "partOf/yes/missing": "component",
+  "means/yes/missing": "methodEntry",
+  "power/yes/missing": "powerEntry",
+  "evidence/yes/missing": "dataEntry",
+  "functionOf/yes/no": "attributed",
+  "ground/yes/no": "citedGround",
+  "caseOf/yes/no": "listedCase",
+  "field/yes/no": "absent",
+  "attachment/yes/no": "absent",
+  "category/yes/no": "included",
+  "purpose/yes/no": "listedGoal",
+  "principle/yes/no": "listedPrinciple",
+  "carveout/yes/no": "listedException",
+  "oneChoice/yes/no": "optionEntry",
+  "oneOrMore/yes/no": "alternativeEntry",
+  "designation/yes/no": "named",
+  "partOf/yes/no": "component",
+  "means/yes/no": "methodEntry",
+  "power/yes/no": "powerEntry",
+  "evidence/yes/no": "dataEntry",
+  "functionOf/yes/yes": "attributed",
+  "ground/yes/yes": "citedGround",
+  "caseOf/yes/yes": "listedCase",
+  "field/yes/yes": "present",
+  "attachment/yes/yes": "present",
+  "category/yes/yes": "included",
+  "purpose/yes/yes": "listedGoal",
+  "principle/yes/yes": "listedPrinciple",
+  "carveout/yes/yes": "listedException",
+  "oneChoice/yes/yes": "optionEntry",
+  "oneOrMore/yes/yes": "alternativeEntry",
+  "designation/yes/yes": "named",
+  "partOf/yes/yes": "component",
+  "means/yes/yes": "methodEntry",
+  "power/yes/yes": "powerEntry",
+  "evidence/yes/yes": "dataEntry"
+ },
+ "travel": {
+  "train/0/true/true": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "bus/0/true/true": [
+   false,
+   false,
+   false,
+   true
+  ],
+  "plane/0/true/true": [
+   false,
+   false,
+   null,
+   null
+  ],
+  "ship/0/true/true": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "river/0/true/true": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "train/0/true/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "bus/0/true/false": [
+   false,
+   false,
+   false,
+   true
+  ],
+  "plane/0/true/false": [
+   false,
+   false,
+   null,
+   null
+  ],
+  "ship/0/true/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "river/0/true/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "train/0/false/true": [
+   true,
+   false,
+   true,
+   false
+  ],
+  "bus/0/false/true": [
+   true,
+   false,
+   true,
+   false
+  ],
+  "plane/0/false/true": [
+   true,
+   false,
+   null,
+   null
+  ],
+  "ship/0/false/true": [
+   true,
+   false,
+   true,
+   false
+  ],
+  "river/0/false/true": [
+   true,
+   false,
+   true,
+   false
+  ],
+  "train/0/false/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "bus/0/false/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "plane/0/false/false": [
+   false,
+   false,
+   null,
+   null
+  ],
+  "ship/0/false/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "river/0/false/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "train/1/true/true": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "bus/1/true/true": [
+   false,
+   false,
+   false,
+   true
+  ],
+  "plane/1/true/true": [
+   false,
+   false,
+   null,
+   null
+  ],
+  "ship/1/true/true": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "river/1/true/true": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "train/1/true/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "bus/1/true/false": [
+   false,
+   false,
+   false,
+   true
+  ],
+  "plane/1/true/false": [
+   false,
+   false,
+   null,
+   null
+  ],
+  "ship/1/true/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "river/1/true/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "train/1/false/true": [
+   true,
+   false,
+   true,
+   false
+  ],
+  "bus/1/false/true": [
+   true,
+   false,
+   true,
+   false
+  ],
+  "plane/1/false/true": [
+   true,
+   false,
+   null,
+   null
+  ],
+  "ship/1/false/true": [
+   true,
+   false,
+   true,
+   false
+  ],
+  "river/1/false/true": [
+   true,
+   false,
+   true,
+   false
+  ],
+  "train/1/false/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "bus/1/false/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "plane/1/false/false": [
+   false,
+   false,
+   null,
+   null
+  ],
+  "ship/1/false/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "river/1/false/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "train/2/true/true": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "bus/2/true/true": [
+   false,
+   false,
+   false,
+   true
+  ],
+  "plane/2/true/true": [
+   false,
+   true,
+   null,
+   null
+  ],
+  "ship/2/true/true": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "river/2/true/true": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "train/2/true/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "bus/2/true/false": [
+   false,
+   false,
+   false,
+   true
+  ],
+  "plane/2/true/false": [
+   false,
+   true,
+   null,
+   null
+  ],
+  "ship/2/true/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "river/2/true/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "train/2/false/true": [
+   true,
+   false,
+   true,
+   false
+  ],
+  "bus/2/false/true": [
+   true,
+   false,
+   true,
+   false
+  ],
+  "plane/2/false/true": [
+   false,
+   true,
+   null,
+   null
+  ],
+  "ship/2/false/true": [
+   true,
+   false,
+   true,
+   false
+  ],
+  "river/2/false/true": [
+   true,
+   false,
+   true,
+   false
+  ],
+  "train/2/false/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "bus/2/false/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "plane/2/false/false": [
+   false,
+   true,
+   null,
+   null
+  ],
+  "ship/2/false/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "river/2/false/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "train/3/true/true": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "bus/3/true/true": [
+   false,
+   false,
+   false,
+   true
+  ],
+  "plane/3/true/true": [
+   false,
+   true,
+   null,
+   null
+  ],
+  "ship/3/true/true": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "river/3/true/true": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "train/3/true/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "bus/3/true/false": [
+   false,
+   false,
+   false,
+   true
+  ],
+  "plane/3/true/false": [
+   false,
+   true,
+   null,
+   null
+  ],
+  "ship/3/true/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "river/3/true/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "train/3/false/true": [
+   true,
+   false,
+   true,
+   false
+  ],
+  "bus/3/false/true": [
+   true,
+   false,
+   true,
+   false
+  ],
+  "plane/3/false/true": [
+   false,
+   true,
+   null,
+   null
+  ],
+  "ship/3/false/true": [
+   true,
+   false,
+   true,
+   false
+  ],
+  "river/3/false/true": [
+   true,
+   false,
+   true,
+   false
+  ],
+  "train/3/false/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "bus/3/false/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "plane/3/false/false": [
+   false,
+   true,
+   null,
+   null
+  ],
+  "ship/3/false/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "river/3/false/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "train/4/true/true": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "bus/4/true/true": [
+   false,
+   false,
+   false,
+   true
+  ],
+  "plane/4/true/true": [
+   false,
+   true,
+   null,
+   null
+  ],
+  "ship/4/true/true": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "river/4/true/true": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "train/4/true/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "bus/4/true/false": [
+   false,
+   false,
+   false,
+   true
+  ],
+  "plane/4/true/false": [
+   false,
+   true,
+   null,
+   null
+  ],
+  "ship/4/true/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "river/4/true/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "train/4/false/true": [
+   true,
+   false,
+   true,
+   false
+  ],
+  "bus/4/false/true": [
+   true,
+   false,
+   true,
+   false
+  ],
+  "plane/4/false/true": [
+   false,
+   true,
+   null,
+   null
+  ],
+  "ship/4/false/true": [
+   true,
+   false,
+   true,
+   false
+  ],
+  "river/4/false/true": [
+   true,
+   false,
+   true,
+   false
+  ],
+  "train/4/false/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "bus/4/false/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "plane/4/false/false": [
+   false,
+   true,
+   null,
+   null
+  ],
+  "ship/4/false/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "river/4/false/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "train/5/true/true": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "bus/5/true/true": [
+   false,
+   false,
+   false,
+   true
+  ],
+  "plane/5/true/true": [
+   false,
+   true,
+   null,
+   null
+  ],
+  "ship/5/true/true": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "river/5/true/true": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "train/5/true/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "bus/5/true/false": [
+   false,
+   false,
+   false,
+   true
+  ],
+  "plane/5/true/false": [
+   false,
+   true,
+   null,
+   null
+  ],
+  "ship/5/true/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "river/5/true/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "train/5/false/true": [
+   true,
+   false,
+   true,
+   false
+  ],
+  "bus/5/false/true": [
+   true,
+   false,
+   true,
+   false
+  ],
+  "plane/5/false/true": [
+   false,
+   true,
+   null,
+   null
+  ],
+  "ship/5/false/true": [
+   true,
+   false,
+   true,
+   false
+  ],
+  "river/5/false/true": [
+   true,
+   false,
+   true,
+   false
+  ],
+  "train/5/false/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "bus/5/false/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "plane/5/false/false": [
+   false,
+   true,
+   null,
+   null
+  ],
+  "ship/5/false/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "river/5/false/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "train/6/true/true": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "bus/6/true/true": [
+   false,
+   false,
+   false,
+   true
+  ],
+  "plane/6/true/true": [
+   false,
+   true,
+   null,
+   null
+  ],
+  "ship/6/true/true": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "river/6/true/true": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "train/6/true/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "bus/6/true/false": [
+   false,
+   false,
+   false,
+   true
+  ],
+  "plane/6/true/false": [
+   false,
+   true,
+   null,
+   null
+  ],
+  "ship/6/true/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "river/6/true/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "train/6/false/true": [
+   true,
+   false,
+   true,
+   false
+  ],
+  "bus/6/false/true": [
+   true,
+   false,
+   true,
+   false
+  ],
+  "plane/6/false/true": [
+   false,
+   true,
+   null,
+   null
+  ],
+  "ship/6/false/true": [
+   true,
+   false,
+   true,
+   false
+  ],
+  "river/6/false/true": [
+   true,
+   false,
+   true,
+   false
+  ],
+  "train/6/false/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "bus/6/false/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "plane/6/false/false": [
+   false,
+   true,
+   null,
+   null
+  ],
+  "ship/6/false/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "river/6/false/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "train/7/true/true": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "bus/7/true/true": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "plane/7/true/true": [
+   false,
+   true,
+   null,
+   null
+  ],
+  "ship/7/true/true": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "river/7/true/true": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "train/7/true/false": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "bus/7/true/false": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "plane/7/true/false": [
+   false,
+   true,
+   null,
+   null
+  ],
+  "ship/7/true/false": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "river/7/true/false": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "train/7/false/true": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "bus/7/false/true": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "plane/7/false/true": [
+   false,
+   true,
+   null,
+   null
+  ],
+  "ship/7/false/true": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "river/7/false/true": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "train/7/false/false": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "bus/7/false/false": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "plane/7/false/false": [
+   false,
+   true,
+   null,
+   null
+  ],
+  "ship/7/false/false": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "river/7/false/false": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "train/8/true/true": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "bus/8/true/true": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "plane/8/true/true": [
+   false,
+   true,
+   null,
+   null
+  ],
+  "ship/8/true/true": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "river/8/true/true": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "train/8/true/false": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "bus/8/true/false": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "plane/8/true/false": [
+   false,
+   true,
+   null,
+   null
+  ],
+  "ship/8/true/false": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "river/8/true/false": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "train/8/false/true": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "bus/8/false/true": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "plane/8/false/true": [
+   false,
+   true,
+   null,
+   null
+  ],
+  "ship/8/false/true": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "river/8/false/true": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "train/8/false/false": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "bus/8/false/false": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "plane/8/false/false": [
+   false,
+   true,
+   null,
+   null
+  ],
+  "ship/8/false/false": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "river/8/false/false": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "train/9/true/true": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "bus/9/true/true": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "plane/9/true/true": [
+   false,
+   true,
+   null,
+   null
+  ],
+  "ship/9/true/true": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "river/9/true/true": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "train/9/true/false": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "bus/9/true/false": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "plane/9/true/false": [
+   false,
+   true,
+   null,
+   null
+  ],
+  "ship/9/true/false": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "river/9/true/false": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "train/9/false/true": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "bus/9/false/true": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "plane/9/false/true": [
+   false,
+   true,
+   null,
+   null
+  ],
+  "ship/9/false/true": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "river/9/false/true": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "train/9/false/false": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "bus/9/false/false": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "plane/9/false/false": [
+   false,
+   true,
+   null,
+   null
+  ],
+  "ship/9/false/false": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "river/9/false/false": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "train/10/true/true": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "bus/10/true/true": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "plane/10/true/true": [
+   false,
+   true,
+   null,
+   null
+  ],
+  "ship/10/true/true": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "river/10/true/true": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "train/10/true/false": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "bus/10/true/false": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "plane/10/true/false": [
+   false,
+   true,
+   null,
+   null
+  ],
+  "ship/10/true/false": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "river/10/true/false": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "train/10/false/true": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "bus/10/false/true": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "plane/10/false/true": [
+   false,
+   true,
+   null,
+   null
+  ],
+  "ship/10/false/true": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "river/10/false/true": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "train/10/false/false": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "bus/10/false/false": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "plane/10/false/false": [
+   false,
+   true,
+   null,
+   null
+  ],
+  "ship/10/false/false": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "river/10/false/false": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "train/11/true/true": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "bus/11/true/true": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "plane/11/true/true": [
+   false,
+   true,
+   null,
+   null
+  ],
+  "ship/11/true/true": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "river/11/true/true": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "train/11/true/false": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "bus/11/true/false": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "plane/11/true/false": [
+   false,
+   true,
+   null,
+   null
+  ],
+  "ship/11/true/false": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "river/11/true/false": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "train/11/false/true": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "bus/11/false/true": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "plane/11/false/true": [
+   false,
+   true,
+   null,
+   null
+  ],
+  "ship/11/false/true": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "river/11/false/true": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "train/11/false/false": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "bus/11/false/false": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "plane/11/false/false": [
+   false,
+   true,
+   null,
+   null
+  ],
+  "ship/11/false/false": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "river/11/false/false": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "train/12/true/true": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "bus/12/true/true": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "plane/12/true/true": [
+   false,
+   true,
+   null,
+   null
+  ],
+  "ship/12/true/true": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "river/12/true/true": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "train/12/true/false": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "bus/12/true/false": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "plane/12/true/false": [
+   false,
+   true,
+   null,
+   null
+  ],
+  "ship/12/true/false": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "river/12/true/false": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "train/12/false/true": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "bus/12/false/true": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "plane/12/false/true": [
+   false,
+   true,
+   null,
+   null
+  ],
+  "ship/12/false/true": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "river/12/false/true": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "train/12/false/false": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "bus/12/false/false": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "plane/12/false/false": [
+   false,
+   true,
+   null,
+   null
+  ],
+  "ship/12/false/false": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "river/12/false/false": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "train/13/true/true": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "bus/13/true/true": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "plane/13/true/true": [
+   false,
+   true,
+   null,
+   null
+  ],
+  "ship/13/true/true": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "river/13/true/true": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "train/13/true/false": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "bus/13/true/false": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "plane/13/true/false": [
+   false,
+   true,
+   null,
+   null
+  ],
+  "ship/13/true/false": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "river/13/true/false": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "train/13/false/true": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "bus/13/false/true": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "plane/13/false/true": [
+   false,
+   true,
+   null,
+   null
+  ],
+  "ship/13/false/true": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "river/13/false/true": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "train/13/false/false": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "bus/13/false/false": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "plane/13/false/false": [
+   false,
+   true,
+   null,
+   null
+  ],
+  "ship/13/false/false": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "river/13/false/false": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "train/14/true/true": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "bus/14/true/true": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "plane/14/true/true": [
+   false,
+   true,
+   null,
+   null
+  ],
+  "ship/14/true/true": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "river/14/true/true": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "train/14/true/false": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "bus/14/true/false": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "plane/14/true/false": [
+   false,
+   true,
+   null,
+   null
+  ],
+  "ship/14/true/false": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "river/14/true/false": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "train/14/false/true": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "bus/14/false/true": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "plane/14/false/true": [
+   false,
+   true,
+   null,
+   null
+  ],
+  "ship/14/false/true": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "river/14/false/true": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "train/14/false/false": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "bus/14/false/false": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "plane/14/false/false": [
+   false,
+   true,
+   null,
+   null
+  ],
+  "ship/14/false/false": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "river/14/false/false": [
+   false,
+   true,
+   false,
+   true
+  ],
+  "train/15/true/true": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "bus/15/true/true": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "plane/15/true/true": [
+   false,
+   false,
+   null,
+   null
+  ],
+  "ship/15/true/true": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "river/15/true/true": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "train/15/true/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "bus/15/true/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "plane/15/true/false": [
+   false,
+   false,
+   null,
+   null
+  ],
+  "ship/15/true/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "river/15/true/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "train/15/false/true": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "bus/15/false/true": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "plane/15/false/true": [
+   false,
+   false,
+   null,
+   null
+  ],
+  "ship/15/false/true": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "river/15/false/true": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "train/15/false/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "bus/15/false/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "plane/15/false/false": [
+   false,
+   false,
+   null,
+   null
+  ],
+  "ship/15/false/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "river/15/false/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "train/16/true/true": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "bus/16/true/true": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "plane/16/true/true": [
+   false,
+   false,
+   null,
+   null
+  ],
+  "ship/16/true/true": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "river/16/true/true": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "train/16/true/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "bus/16/true/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "plane/16/true/false": [
+   false,
+   false,
+   null,
+   null
+  ],
+  "ship/16/true/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "river/16/true/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "train/16/false/true": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "bus/16/false/true": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "plane/16/false/true": [
+   false,
+   false,
+   null,
+   null
+  ],
+  "ship/16/false/true": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "river/16/false/true": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "train/16/false/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "bus/16/false/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "plane/16/false/false": [
+   false,
+   false,
+   null,
+   null
+  ],
+  "ship/16/false/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "river/16/false/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "train/17/true/true": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "bus/17/true/true": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "plane/17/true/true": [
+   false,
+   false,
+   null,
+   null
+  ],
+  "ship/17/true/true": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "river/17/true/true": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "train/17/true/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "bus/17/true/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "plane/17/true/false": [
+   false,
+   false,
+   null,
+   null
+  ],
+  "ship/17/true/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "river/17/true/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "train/17/false/true": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "bus/17/false/true": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "plane/17/false/true": [
+   false,
+   false,
+   null,
+   null
+  ],
+  "ship/17/false/true": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "river/17/false/true": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "train/17/false/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "bus/17/false/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "plane/17/false/false": [
+   false,
+   false,
+   null,
+   null
+  ],
+  "ship/17/false/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "river/17/false/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "train/18/true/true": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "bus/18/true/true": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "plane/18/true/true": [
+   false,
+   false,
+   null,
+   null
+  ],
+  "ship/18/true/true": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "river/18/true/true": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "train/18/true/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "bus/18/true/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "plane/18/true/false": [
+   false,
+   false,
+   null,
+   null
+  ],
+  "ship/18/true/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "river/18/true/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "train/18/false/true": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "bus/18/false/true": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "plane/18/false/true": [
+   false,
+   false,
+   null,
+   null
+  ],
+  "ship/18/false/true": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "river/18/false/true": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "train/18/false/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "bus/18/false/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "plane/18/false/false": [
+   false,
+   false,
+   null,
+   null
+  ],
+  "ship/18/false/false": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "river/18/false/false": [
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ "rule": {
+  "throughSeven/0/true/true": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "underSeven/0/true/true": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "throughSeven/0/true/false": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "underSeven/0/true/false": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "throughSeven/0/false/true": [
+   true,
+   false,
+   false,
+   false
+  ],
+  "underSeven/0/false/true": [
+   true,
+   false,
+   false,
+   false
+  ],
+  "throughSeven/0/false/false": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "underSeven/0/false/false": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "throughSeven/1/true/true": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "underSeven/1/true/true": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "throughSeven/1/true/false": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "underSeven/1/true/false": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "throughSeven/1/false/true": [
+   true,
+   false,
+   false,
+   false
+  ],
+  "underSeven/1/false/true": [
+   true,
+   false,
+   false,
+   false
+  ],
+  "throughSeven/1/false/false": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "underSeven/1/false/false": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "throughSeven/2/true/true": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "underSeven/2/true/true": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "throughSeven/2/true/false": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "underSeven/2/true/false": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "throughSeven/2/false/true": [
+   true,
+   false,
+   false,
+   false
+  ],
+  "underSeven/2/false/true": [
+   true,
+   false,
+   false,
+   false
+  ],
+  "throughSeven/2/false/false": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "underSeven/2/false/false": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "throughSeven/3/true/true": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "underSeven/3/true/true": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "throughSeven/3/true/false": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "underSeven/3/true/false": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "throughSeven/3/false/true": [
+   true,
+   false,
+   false,
+   false
+  ],
+  "underSeven/3/false/true": [
+   true,
+   false,
+   false,
+   false
+  ],
+  "throughSeven/3/false/false": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "underSeven/3/false/false": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "throughSeven/4/true/true": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "underSeven/4/true/true": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "throughSeven/4/true/false": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "underSeven/4/true/false": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "throughSeven/4/false/true": [
+   true,
+   false,
+   false,
+   false
+  ],
+  "underSeven/4/false/true": [
+   true,
+   false,
+   false,
+   false
+  ],
+  "throughSeven/4/false/false": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "underSeven/4/false/false": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "throughSeven/5/true/true": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "underSeven/5/true/true": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "throughSeven/5/true/false": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "underSeven/5/true/false": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "throughSeven/5/false/true": [
+   true,
+   false,
+   false,
+   false
+  ],
+  "underSeven/5/false/true": [
+   true,
+   false,
+   false,
+   false
+  ],
+  "throughSeven/5/false/false": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "underSeven/5/false/false": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "throughSeven/6/true/true": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "underSeven/6/true/true": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "throughSeven/6/true/false": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "underSeven/6/true/false": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "throughSeven/6/false/true": [
+   true,
+   false,
+   false,
+   false
+  ],
+  "underSeven/6/false/true": [
+   true,
+   false,
+   false,
+   false
+  ],
+  "throughSeven/6/false/false": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "underSeven/6/false/false": [
+   false,
+   true,
+   false,
+   false
+  ],
+  "throughSeven/7/true/true": [
+   false,
+   true,
+   true,
+   false
+  ],
+  "underSeven/7/true/true": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "throughSeven/7/true/false": [
+   false,
+   true,
+   true,
+   false
+  ],
+  "underSeven/7/true/false": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "throughSeven/7/false/true": [
+   true,
+   false,
+   true,
+   false
+  ],
+  "underSeven/7/false/true": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "throughSeven/7/false/false": [
+   false,
+   true,
+   true,
+   false
+  ],
+  "underSeven/7/false/false": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "throughSeven/8/true/true": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "underSeven/8/true/true": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "throughSeven/8/true/false": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "underSeven/8/true/false": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "throughSeven/8/false/true": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "underSeven/8/false/true": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "throughSeven/8/false/false": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "underSeven/8/false/false": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "throughSeven/9/true/true": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "underSeven/9/true/true": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "throughSeven/9/true/false": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "underSeven/9/true/false": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "throughSeven/9/false/true": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "underSeven/9/false/true": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "throughSeven/9/false/false": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "underSeven/9/false/false": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "throughSeven/10/true/true": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "underSeven/10/true/true": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "throughSeven/10/true/false": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "underSeven/10/true/false": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "throughSeven/10/false/true": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "underSeven/10/false/true": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "throughSeven/10/false/false": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "underSeven/10/false/false": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "throughSeven/11/true/true": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "underSeven/11/true/true": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "throughSeven/11/true/false": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "underSeven/11/true/false": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "throughSeven/11/false/true": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "underSeven/11/false/true": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "throughSeven/11/false/false": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "underSeven/11/false/false": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "throughSeven/12/true/true": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "underSeven/12/true/true": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "throughSeven/12/true/false": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "underSeven/12/true/false": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "throughSeven/12/false/true": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "underSeven/12/false/true": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "throughSeven/12/false/false": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "underSeven/12/false/false": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "throughSeven/13/true/true": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "underSeven/13/true/true": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "throughSeven/13/true/false": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "underSeven/13/true/false": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "throughSeven/13/false/true": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "underSeven/13/false/true": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "throughSeven/13/false/false": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "underSeven/13/false/false": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "throughSeven/14/true/true": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "underSeven/14/true/true": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "throughSeven/14/true/false": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "underSeven/14/true/false": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "throughSeven/14/false/true": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "underSeven/14/false/true": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "throughSeven/14/false/false": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "underSeven/14/false/false": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "throughSeven/15/true/true": [
+   false,
+   false,
+   false,
+   true
+  ],
+  "underSeven/15/true/true": [
+   false,
+   false,
+   false,
+   true
+  ],
+  "throughSeven/15/true/false": [
+   false,
+   false,
+   false,
+   true
+  ],
+  "underSeven/15/true/false": [
+   false,
+   false,
+   false,
+   true
+  ],
+  "throughSeven/15/false/true": [
+   false,
+   false,
+   false,
+   true
+  ],
+  "underSeven/15/false/true": [
+   false,
+   false,
+   false,
+   true
+  ],
+  "throughSeven/15/false/false": [
+   false,
+   false,
+   false,
+   true
+  ],
+  "underSeven/15/false/false": [
+   false,
+   false,
+   false,
+   true
+  ],
+  "throughSeven/16/true/true": [
+   false,
+   false,
+   false,
+   true
+  ],
+  "underSeven/16/true/true": [
+   false,
+   false,
+   false,
+   true
+  ],
+  "throughSeven/16/true/false": [
+   false,
+   false,
+   false,
+   true
+  ],
+  "underSeven/16/true/false": [
+   false,
+   false,
+   false,
+   true
+  ],
+  "throughSeven/16/false/true": [
+   false,
+   false,
+   false,
+   true
+  ],
+  "underSeven/16/false/true": [
+   false,
+   false,
+   false,
+   true
+  ],
+  "throughSeven/16/false/false": [
+   false,
+   false,
+   false,
+   true
+  ],
+  "underSeven/16/false/false": [
+   false,
+   false,
+   false,
+   true
+  ],
+  "throughSeven/17/true/true": [
+   false,
+   false,
+   false,
+   true
+  ],
+  "underSeven/17/true/true": [
+   false,
+   false,
+   false,
+   true
+  ],
+  "throughSeven/17/true/false": [
+   false,
+   false,
+   false,
+   true
+  ],
+  "underSeven/17/true/false": [
+   false,
+   false,
+   false,
+   true
+  ],
+  "throughSeven/17/false/true": [
+   false,
+   false,
+   false,
+   true
+  ],
+  "underSeven/17/false/true": [
+   false,
+   false,
+   false,
+   true
+  ],
+  "throughSeven/17/false/false": [
+   false,
+   false,
+   false,
+   true
+  ],
+  "underSeven/17/false/false": [
+   false,
+   false,
+   false,
+   true
+  ],
+  "throughSeven/18/true/true": [
+   false,
+   false,
+   false,
+   true
+  ],
+  "underSeven/18/true/true": [
+   false,
+   false,
+   false,
+   true
+  ],
+  "throughSeven/18/true/false": [
+   false,
+   false,
+   false,
+   true
+  ],
+  "underSeven/18/true/false": [
+   false,
+   false,
+   false,
+   true
+  ],
+  "throughSeven/18/false/true": [
+   false,
+   false,
+   false,
+   true
+  ],
+  "underSeven/18/false/true": [
+   false,
+   false,
+   false,
+   true
+  ],
+  "throughSeven/18/false/false": [
+   false,
+   false,
+   false,
+   true
+  ],
+  "underSeven/18/false/false": [
+   false,
+   false,
+   false,
+   true
+  ]
+ }
+}

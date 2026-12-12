@@ -1,0 +1,28 @@
+{
+ "metrics": [
+  3041,
+  6839,
+  3102,
+  209,
+  17
+ ],
+ "alternatives": {
+  "custody": 903,
+  "restriction": 428,
+  "fine": 4485,
+  "correction": 482,
+  "service": 403,
+  "arrest": 138
+ },
+ "articleCount": 1043,
+ "byCode": {
+  "K1400000226": 1053,
+  "K1400000235": 1988
+ },
+ "matching": {
+  "both": 1053,
+  "notIndexed": 1988
+ },
+ "numbered": 2778,
+ "numeric": 2797
+}

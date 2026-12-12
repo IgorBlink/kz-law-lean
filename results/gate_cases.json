@@ -1,0 +1,35 @@
+{
+ "matches": {
+  "matched": 3599,
+  "different": 69,
+  "notIndexed": 68
+ },
+ "treaties": {
+  "matched": 231,
+  "notIndexed": 2,
+  "different": 5
+ },
+ "scenarios": {
+  "given": 64,
+  "absent": 64,
+  "present": 64,
+  "excepted": 64,
+  "fallback": 64,
+  "either": 64,
+  "differ": 1024,
+  "priority": 1024,
+  "direct": 1024,
+  "both": 1024,
+  "selectDirect": 1024,
+  "selectExcept": 1024,
+  "prioritySelect": 1024,
+  "combined": 1024,
+  "assignment": 16384,
+  "notice": 256,
+  "debt": 16
+ },
+ "wording": [
+  "2. Для перехода к другому лицу прав кредитора не требуется согласия должника, если иное не предусмотрено законодательными актами или договором.",
+  "2. Для перехода к другому лицу прав кредитора не требуется согласия должника, если иное не предусмотрено законами или договором."
+ ]
+}

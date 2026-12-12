@@ -10,13 +10,57 @@ python3 tools/refs.py build
 python3 tools/gen_lean.py build .
 python3 tools/fragments.py
 python3 tools/schedules.py
+python3 tools/definitions.py
 python3 tools/catalog.py "$law" "$lex"
+python3 tools/sources.py "$lex" "$law"
+python3 tools/addresses.py "$lex"
+python3 tools/powers.py "$law"
 python3 tools/bilingual.py "$law"
 python3 tools/instruments.py "$law"
-lake build
-bash tools/audit.sh
+python3 tools/effects.py "$law"
+python3 tools/publications.py "$lex"
+python3 tools/notice.py "$law"
+python3 tools/amendments.py "$law"
+python3 tools/rules.py "$law"
+python3 tools/conditions.py "$law"
+python3 tools/clauses.py "$law"
+python3 tools/deadlines.py "$law"
+python3 tools/clock_sources.py "$lex"
+python3 tools/revised_times.py "$law" "$lex"
+python3 tools/siblings.py "$law" "$lex"
+python3 tools/sanctions.py "$law" "$lex"
+python3 tools/exceptions.py "$law"
+python3 tools/moves.py "$law" "$lex"
+python3 tools/subjects.py "$law" "$lex"
+python3 tools/budgets.py "$law"
+python3 tools/periods.py
+python3 tools/period_audit.py "$law"
+export LEAN_NUM_THREADS=${LEAN_NUM_THREADS:-4}
+lake build KzLaw.Labour
 python3 tools/labour_results.py
 python3 tools/coverage.py
+python3 tools/atlas.py
+lake build
+bash tools/audit.sh
+lake env lean --run tools/ExportBudgets.lean >results/budget_totals.csv
+python3 tools/budget_site.py
+python3 tools/business.py "$law"
+python3 tools/passenger.py "$law"
+python3 tools/exchange.py "$law" "$lex"
+python3 tools/time_cases.py "$law" "$lex"
+lake env lean --run tools/CheckHousing.lean "$law" "$lex"
+python3 tools/terms.py "$law" "$lex"
+python3 tools/sanction_cases.py "$law"
+python3 tools/subject_cases.py "$law" "$lex"
+python3 tools/gate_cases.py "$law" "$lex"
+python3 tools/gate_edits.py "$law" "$lex"
 python3 tools/review.py
+python3 tools/insolvency.py "$law" "$lex"
+python3 tools/verify_addresses.py
+python3 tools/publications.py --check
+python3 tools/power_cases.py "$law"
+python3 tools/work_days.py "$law"
+python3 tools/constitution.py "$law" "$lex"
 python3 tools/site.py
+python3 tools/english.py
 python3 tools/test.py

@@ -20,7 +20,7 @@ Lines inside a quotation (text a provision quotes, such as the words of an amend
 nor the article's own words: a quotation opens on a line that begins with '"', has an odd number of '"' marks and
 follows words announcing quoted text ("в следующей редакции:"), and closes on the next line with an odd number of marks.
 """
-import json, re, sys
+import csv, hashlib, json, re, sys
 from pathlib import Path
 
 def unquote(value):
@@ -50,10 +50,7 @@ DOTTED = re.compile(r"^(\d+(?:\.\d+)+)\.\s+(.+)$")
 CHAPTER = re.compile(r"^#+\s*Глава\s+(\d+(?:-\d+)*)")
 POINT = re.compile(r"^(\d+(?:-\d+)*)\\?\.\s*(.*)$")
 SUBPOINT = re.compile(r"^(\d+(?:-\d+)*)\\?\)\s*(.*)$")
-GONE = re.compile(r"^\s*(?:и\w{0,4}ключен[аоы]?\b|утратил[аио]?\s+силу|действовал)", re.I)
-# editorial notes that stand for a unit: "> 2. Исключен Законом РК от ...", "> 5) действовал до ...",
-# "> Статья 18. Исключена Законом РК ..."
-FOOT_UNIT = re.compile(r"^\d+(?:-\d+)*[.)]\s*(?:и\w{0,4}ключен[аоы]?\b|утратил[аио]?\s+силу|действовал)", re.I)
+from status_words import GONE,FOOT_UNIT,removal
 FOOT_ART = re.compile(r"^>\s*Статья\s+(\d+(?:-\d+)*)\s*\.\s*((?:И\w{0,4}ключена\b|Утратила\s+силу).*)$")
 REPEALED = re.compile(r"^(?:> )?.{0,40}(?:Утратил[аио]?\s+силу|утрачивает\s+силу|Утративший\s+силу).*$", re.M)
 NOTE = re.compile(r"^Примечани[ея]")
@@ -118,6 +115,8 @@ def parse_articles(body):
                 continue
             # an editorial note: only a note that a unit was excluded or expired stands for that unit
             t = unescape(line.lstrip("> ").strip())
+            if removal(t,cur["num"]):
+                cur.setdefault("review",[]).append(t)
             if FOOT_UNIT.match(t):
                 cur["raw"].append(t)
             continue
@@ -125,7 +124,16 @@ def parse_articles(body):
     for a in arts:
         raw = a.pop("raw")
         units, lines, point, run, last_top = [], [], None, 0, None
-        a["status"] = "excluded" if GONE.match(a["heading"]) or (a.pop("noted_gone", False) and not raw) else "in-force"
+        note=a.pop("noted_gone",False)
+        review=a.pop("review",[])
+        a["status"] = "excluded" if GONE.match(a["heading"]) or (note and not raw) else "in-force"
+        if a["status"]=="in-force" and (not raw or (len(raw)==1 and raw[0].startswith("Сноска."))):
+            for t in [a["heading"],*review,*raw]:
+                reason=removal(t,a["num"])
+                if reason:
+                    a["status"]="excluded"
+                    a["evidence"]=(reason,t)
+                    break
         inq, prev = False, ""
         section = ""
         def local(path):
@@ -163,6 +171,13 @@ def parse_articles(body):
                     units.append([local(point), "excluded" if GONE.match(m[2]) else "in-force",run])
                     record(local(point),l)
                     continue
+            # Some unquoted editorial alerts occur between the definitions
+            # in art. 1 of Z030000476_. Unlike a statutory note, this line
+            # interrupts the run without changing the parent of later items.
+            if l == "Примечание ИЗПИ!":
+                run += 1
+                record("",l)
+                continue
             if NOTE.match(l):
                 point, run = "n", run + 1
                 record("",l)
@@ -200,7 +215,7 @@ def parse_articles(body):
     return arts
 
 
-acts, n_lines, indices = [], 0, []
+acts, n_lines, indices, changes = [], 0, [], []
 with open(OUT / "lines.jsonl", "w", encoding="utf-8") as fl:
     for f in sorted(SRC.glob("**/*.md")):
         text = f.read_text(encoding="utf-8")
@@ -237,6 +252,16 @@ with open(OUT / "lines.jsonl", "w", encoding="utf-8") as fl:
         if len({a["num"] for a in parsed}) != len(parsed):
             raise ValueError("Duplicate article or appendix in "+act["id"])
         for a in parsed:
+            if "evidence" in a:
+                why,phrase=a.pop("evidence")
+                physical=text.splitlines()
+                hits=[j for j,v in enumerate(physical,1) if phrase in unescape(v)]
+                if len(hits)!=1:
+                    heads=[j for j,v in enumerate(physical,1) if (m:=ART.match(v) or PLAIN_ART.match(v)) and m[1]==a["num"]]
+                    hits=[j for j in hits if len(heads)==1 and 0<=j-heads[0]<6]
+                assert len(hits)==1,(act["id"],a["num"],why,hits,phrase[:44])
+                changes.append([act["id"],a["num"],why,f.relative_to(SRC.parent).as_posix(),hits[0],
+                                hashlib.sha256(physical[hits[0]-1].encode()).hexdigest(),phrase])
             for path, words, index in a.pop("lines"):
                 indices.append(index)
                 fl.write(json.dumps([act["id"], a["num"], path, words], ensure_ascii=False) + "\n")
@@ -251,3 +276,8 @@ print("acts", len(acts), "in force", len(live), "repealed", len(acts) - len(live
 print("articles", sum(1 for a in live for x in a["arts"] if x["num"]!="body" and not x["num"].startswith("annex")), "excluded", sum(1 for a in live for x in a["arts"] if x["status"] != "in-force"))
 print("units", sum(len(x["units"]) for a in live for x in a["arts"]), "lines", n_lines)
 print("acts with no articles", [a["id"] for a in live if not a["arts"]])
+
+with (OUT / "removed_articles.csv").open("w",newline="") as fh:
+    w=csv.writer(fh,lineterminator="\n")
+    w.writerow(["act","article","reason","file","line","sha256","note"])
+    w.writerows(changes)

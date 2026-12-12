@@ -1,0 +1,30 @@
+{
+ "acts": 672,
+ "files": 28019,
+ "numbers": 101099,
+ "distinct": 25233,
+ "duplicate": 747,
+ "duplicateActs": 19,
+ "extraSuffix": 2788,
+ "duplicateFiles": 3533,
+ "excludedHeadings": 64,
+ "languages": {
+  "ru": 27903,
+  "kk": 116
+ },
+ "byStatus": {
+  "found": 85738,
+  "manyMarkers": 4273,
+  "parentUnclear": 2864,
+  "marked": 296,
+  "emptyLine": 365,
+  "articleMarked": 110,
+  "manyHeadings": 7453
+ },
+ "kinds": {
+  "text": 99283,
+  "removed": 492,
+  "blank": 1324
+ },
+ "modules": 132
+}

@@ -18,7 +18,7 @@ noncomputable def «a6» : Art := ⟨"Z1600000442", "6", .inForce, [("0/1", .inF
 /-- Статья 7. Государственный контроль и надзор в области использования атомной энергии -/
 noncomputable def «a7» : Art := ⟨"Z1600000442", "7", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("3/1", .inForce), ("3/2", .inForce), ("3/3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce), ("6/1", .inForce), ("6/2", .inForce), ("6/3", .inForce), ("7", .inForce), ("8", .inForce), ("9", .inForce), ("10", .inForce)]⟩
 /-- Статья 7-1. Порядок осуществления проверки субъектов, осуществляющих деятельность с ядерными установками и объектами I и II категори -/
-noncomputable def «a7-1» : Art := ⟨"Z1600000442", "7-1", .inForce, []⟩
+noncomputable def «a7-1» : Art := ⟨"Z1600000442", "7-1", .excluded, []⟩
 /-- Статья 7-2. Меры оперативного реагирования и порядок их применения в области использования атомной энергии -/
 noncomputable def «a7-2» : Art := ⟨"Z1600000442", "7-2", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("3/1", .inForce), ("3/2", .inForce), ("3/3", .inForce), ("3/4", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce), ("7", .inForce), ("8", .inForce), ("9", .inForce), ("10", .inForce), ("11", .inForce), ("12", .inForce), ("13", .inForce), ("14", .inForce), ("14/1", .inForce), ("14/2", .inForce), ("14/3", .inForce), ("15", .inForce)]⟩
 /-- Статья 7-3. Расследование в области использования атомной энергии -/

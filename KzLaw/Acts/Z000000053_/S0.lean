@@ -60,7 +60,7 @@ noncomputable def «a21» : Art := ⟨"Z000000053_", "21", .inForce, []⟩
 /-- Статья 22. Объекты государственного метрологического контроля -/
 noncomputable def «a22» : Art := ⟨"Z000000053_", "22", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("1/5", .inForce), ("1/6", .inForce), ("1/7", .inForce), ("2", .inForce), ("3", .excluded)]⟩
 /-- Статья 23. Сфера государственного метрологического контроля -/
-noncomputable def «a23» : Art := ⟨"Z000000053_", "23", .inForce, []⟩
+noncomputable def «a23» : Art := ⟨"Z000000053_", "23", .excluded, []⟩
 /-- Статья 24. Государственный метрологический контроль -/
 noncomputable def «a24» : Art := ⟨"Z000000053_", "24", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("3", .inForce), ("3/1", .inForce), ("3/2", .inForce), ("3/3", .inForce)]⟩
 /-- Статья 25. Государственный метрологический контроль за выпуском, вводом в эксплуатацию, состоянием и применением средств измерений, -/

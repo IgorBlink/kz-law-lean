@@ -1,0 +1,13 @@
+{
+ "candidates": 6893,
+ "acts": 217,
+ "terms": 6245,
+ "shared": 400,
+ "different": 324,
+ "scopes": {
+  "act": 6679,
+  "chapter": 60,
+  "unspecified": 149,
+  "paragraph": 5
+ }
+}

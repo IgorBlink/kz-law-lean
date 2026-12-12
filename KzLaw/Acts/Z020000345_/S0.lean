@@ -18,7 +18,7 @@ noncomputable def «a5» : Art := ⟨"Z020000345_", "5", .inForce, []⟩
 /-- Статья 6. Цели государственной политики в интересах детей -/
 noncomputable def «a6» : Art := ⟨"Z020000345_", "6", .excluded, []⟩
 /-- Статья 7. Полномочия уполномоченного органа в области защиты прав детей Республики Казахстан, центральных и местных исполнительных -/
-noncomputable def «a7» : Art := ⟨"Z020000345_", "7", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("1/5", .inForce), ("1/6", .inForce), ("1/7", .inForce), ("1/8", .inForce), ("1-1", .inForce), ("1-1/1", .inForce), ("1-1/2", .inForce), ("1-1/3", .inForce), ("3", .inForce), ("3/1", .excluded), ("3/1-1", .inForce), ("3/2", .inForce), ("3/3", .inForce), ("3/4", .inForce), ("3/4-1", .inForce), ("3/5", .inForce)]⟩
+noncomputable def «a7» : Art := ⟨"Z020000345_", "7", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("1/5", .inForce), ("1/6", .inForce), ("1/7", .inForce), ("1/8", .inForce), ("1-1", .inForce), ("1-1/1", .inForce), ("1-1/2", .inForce), ("1-1/3", .inForce), ("2", .excluded), ("3", .inForce), ("3/1", .excluded), ("3/1-1", .inForce), ("3/2", .inForce), ("3/3", .inForce), ("3/4", .inForce), ("3/4-1", .inForce), ("3/5", .inForce)]⟩
 /-- Статья 7-1. Институт Уполномоченного по правам ребенка -/
 noncomputable def «a7-1» : Art := ⟨"Z020000345_", "7-1", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("2/4", .inForce), ("2/5", .inForce), ("2/6", .inForce), ("3", .inForce)]⟩
 /-- Статья 7-2. Уполномоченный по правам ребенка -/

@@ -46,7 +46,7 @@ noncomputable def «a12» : Art := ⟨"Z1500000418", "12", .inForce, [("0/1", .i
 /-- Статья 13. Оператор -/
 noncomputable def «a13» : Art := ⟨"Z1500000418", "13", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("1/5", .inForce), ("1/6", .inForce), ("1/7", .inForce), ("1/8", .excluded), ("1/8-1", .inForce), ("1/8-2", .inForce), ("1/9", .inForce), ("1/10", .inForce), ("1/11", .inForce), ("1/12", .inForce), ("1/12-1", .inForce), ("1/13", .inForce), ("1/13-1", .inForce), ("1/14", .inForce), ("1/15", .inForce), ("1/16", .inForce), ("1/17", .inForce), ("1/18", .inForce), ("1/19", .excluded), ("2", .inForce)]⟩
 /-- Статья 13-1. Международный технологический парк "Астана Хаб" -/
-noncomputable def «a13-1» : Art := ⟨"Z1500000418", "13-1", .inForce, []⟩
+noncomputable def «a13-1» : Art := ⟨"Z1500000418", "13-1", .excluded, []⟩
 /-- Статья 13-2. Компетенция оператора национальной платформы искусственного интеллекта -/
 noncomputable def «a13-2» : Art := ⟨"Z1500000418", "13-2", .inForce, [("0/1", .inForce), ("0/2", .inForce), ("0/3", .inForce), ("0/4", .inForce), ("0/5", .inForce)]⟩
 /-- Статья 13-3. Центр обработки данных -/
@@ -68,7 +68,7 @@ noncomputable def «a18» : Art := ⟨"Z1500000418", "18", .inForce, [("1", .inF
 /-- Статья 18-1. Права и обязанности собственника и владельца интеллектуального робота -/
 noncomputable def «a18-1» : Art := ⟨"Z1500000418", "18-1", .inForce, []⟩
 /-- Статья 18-2. Деятельность иностранной онлайн-платформы и сервиса обмена мгновенными сообщениями на территории Республики Казахстан -/
-noncomputable def «a18-2» : Art := ⟨"Z1500000418", "18-2", .inForce, []⟩
+noncomputable def «a18-2» : Art := ⟨"Z1500000418", "18-2", .excluded, []⟩
 /-- Статья 19. Виды услуг, оказываемых в электронной форме -/
 noncomputable def «a19» : Art := ⟨"Z1500000418", "19", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("2/4", .inForce), ("2/5", .inForce), ("3", .inForce), ("3/1", .inForce), ("3/2", .inForce)]⟩
 /-- Статья 20. Представление сведений при оказании услуг в электронной форме -/
@@ -104,7 +104,7 @@ noncomputable def «a32» : Art := ⟨"Z1500000418", "32", .inForce, [("1", .inF
 /-- Статья 33. Правовой режим электронных информационных ресурсов -/
 noncomputable def «a33» : Art := ⟨"Z1500000418", "33", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce), ("7", .inForce)]⟩
 /-- Статья 33-1. Правовой режим оборота цифровых активов -/
-noncomputable def «a33-1» : Art := ⟨"Z1500000418", "33-1", .inForce, []⟩
+noncomputable def «a33-1» : Art := ⟨"Z1500000418", "33-1", .excluded, []⟩
 /-- Статья 34. Формирование и использование электронных информационных ресурсов -/
 noncomputable def «a34» : Art := ⟨"Z1500000418", "34", .inForce, [("1", .inForce), ("1-1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .excluded), ("6", .inForce), ("7", .inForce), ("8", .inForce)]⟩
 /-- Статья 35. Доступ к электронным информационным ресурсам -/

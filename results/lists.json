@@ -1,0 +1,43 @@
+{
+ "groups": 2237,
+ "items": 14451,
+ "addresses": 1648,
+ "acts": 248,
+ "kinds": {
+  "competence": 2123,
+  "contents": 1741,
+  "require": 3878,
+  "member": 1387,
+  "right": 2077,
+  "forbid": 797,
+  "permit": 1587,
+  "someOf": 639,
+  "exemption": 3,
+  "every": 219
+ },
+ "groupsByKind": {
+  "competence": 175,
+  "contents": 259,
+  "require": 631,
+  "member": 218,
+  "right": 309,
+  "forbid": 153,
+  "permit": 297,
+  "someOf": 129,
+  "exemption": 1,
+  "every": 65
+ },
+ "guarded": 7281,
+ "deferred": {
+  "syntax": 10824,
+  "out-of-order": 2,
+  "position": 33,
+  "open-end": 4,
+  "unfinished": 38,
+  "ambiguous-child": 31,
+  "punctuation": 7,
+  "unattached": 1,
+  "source": 2
+ },
+ "excluded": 686
+}

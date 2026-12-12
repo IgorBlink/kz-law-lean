@@ -44,7 +44,7 @@ noncomputable def «a16» : Art := ⟨"Z050000093_", "16", .inForce, [("1", .inF
 /-- Статья 17. Страховой случай -/
 noncomputable def «a17» : Art := ⟨"Z050000093_", "17", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce)]⟩
 /-- Статья 18. Проведение экологического аудита -/
-noncomputable def «a18» : Art := ⟨"Z050000093_", "18", .inForce, []⟩
+noncomputable def «a18» : Art := ⟨"Z050000093_", "18", .excluded, []⟩
 /-- Статья 19. Общие условия осуществления страховой выплаты -/
 noncomputable def «a19» : Art := ⟨"Z050000093_", "19", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .excluded), ("2/2", .inForce), ("2/3", .excluded), ("2/4", .excluded), ("2/5", .inForce), ("2/6", .inForce), ("2-2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .excluded), ("6", .inForce), ("7", .inForce)]⟩
 /-- Статья 20. Порядок осуществления страховой выплаты -/

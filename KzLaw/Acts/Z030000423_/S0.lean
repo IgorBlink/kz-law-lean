@@ -14,7 +14,7 @@ noncomputable def «a3» : Art := ⟨"Z030000423_", "3", .inForce, [("1", .inFor
 /-- Статья 3-1. Меры надзорного реагирования -/
 noncomputable def «a3-1» : Art := ⟨"Z030000423_", "3-1", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("2/4", .inForce), ("2/5", .inForce), ("2/6", .inForce)]⟩
 /-- Статья 3-2. Санкции -/
-noncomputable def «a3-2» : Art := ⟨"Z030000423_", "3-2", .inForce, []⟩
+noncomputable def «a3-2» : Art := ⟨"Z030000423_", "3-2", .excluded, []⟩
 /-- Статья 4. Компетенция уполномоченного органа и Национального Банка Республики Казахстан -/
 noncomputable def «a4» : Art := ⟨"Z030000423_", "4", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .excluded), ("1/5", .excluded), ("1/6", .excluded), ("1/6-1", .inForce), ("1/6-2", .inForce), ("1/7", .inForce), ("1/8", .inForce), ("1/9", .inForce), ("1/10-1", .inForce), ("1/10-2", .inForce), ("1/10-3", .inForce), ("1/10-4", .inForce), ("1/10-5", .inForce), ("1/10-6", .inForce), ("1/11", .inForce), ("1-1", .excluded), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("2/4", .inForce), ("2/5", .inForce), ("2-1", .inForce), ("3", .inForce), ("4", .inForce)]⟩
 /-- Статья 4-1. Требования, предъявляемые к руководящим работникам Фонда -/

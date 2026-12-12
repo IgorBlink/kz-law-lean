@@ -1,0 +1,61 @@
+"""Create English navigation labels and review exports. Preserve quotations and source IDs."""
+from pathlib import Path
+import json,csv,collections
+
+def table(name):
+    with Path('results',name+'.csv').open() as f:return list(csv.DictReader(f))
+def load(name):return json.loads(Path('results',name+'.json').read_text())
+def write(name,rows):
+    keys=list(rows[0])
+    with Path('results',name+'.csv').open('w',newline='',encoding='utf-8-sig') as f:
+        w=csv.DictWriter(f,keys,lineterminator='\n');w.writeheader()
+        for row in rows:
+            assert list(row)==keys
+            w.writerow({k:"'"+v if isinstance(v,str) and v.lstrip().startswith(('=','+','-','@')) else v for k,v in row.items()})
+def main():
+    data=json.loads(Path('docs/report.js').read_text().split('=',1)[1].strip()[:-1])
+    names=json.loads(Path('tools/english_titles.json').read_text())
+    assert names.keys()==data['atlas'].keys()
+    atlas={r['act']:r for r in table('atlas')}
+    faults=collections.Counter(h['citing_act'] for h in data['hits'])
+    works=collections.Counter(r['act'] for r in table('work_windows'))
+    labels={'missing-unit':'No matching numbered unit','missing-article':'No matching article','unit-in-gap':'Numbering gap','excluded':'Target marked as excluded','level-slip':'Possible hierarchy mismatch'}
+    tips={'missing-unit':'Check whether the reference means an unnumbered paragraph or a different edition.',
+          'missing-article':'Check the edition, target act and commencement provisions.',
+          'unit-in-gap':'Check the numbering before and after the missing item and any exclusions.',
+          'excluded':'Check the dates of the reference and exclusion and any transitional provisions.',
+          'level-slip':'Check whether an intermediate level may be omitted in this citation.'}
+    checks=[]
+    for r in data['hits']:
+        a,b=r['citing_act'],r['cited_act']
+        checks.append(dict(number=r['index'],finding=labels[r['verdict']],source=a,sourceTitle=names.get(a,''),
+          article=r['citing_article'],unit=r['citing_unit'],target=b,targetTitle=names.get(b,''),
+          targetArticle=r['cited_article'],targetUnit=r['cited_unit'],checked=r['checked_unit'],
+          originalExcerpt=r['words'],review=tips[r['verdict']],sourceSnapshot=r['citing_captured'],
+          targetSnapshot=r['cited_captured'],sourceComparison=r['source'],targetComparison=r['target'],
+          url=r['citing_source'],targetURL='https://adilet.zan.kz/rus/docs/'+b))
+    write('review_en',checks)
+    coverage=[]
+    for a,src in data['sources'].items():
+        c=data['catalog'].get(a,['','','',''])
+        r=atlas.get(a,{})
+        coverage.append(dict(identifier=a,shortEnglishLabel=names.get(a,''),sourceTitle=c[0] or src[1],
+            primaryScope=c[1],archiveMatch=src[0],snapshotRU=c[2],snapshotKK=c[3],
+            articles=r.get('articles',''),numbered=r.get('positions',''),
+            withoutExclusion=int(r['positions'])-int(r['excluded']) if r else '',
+            **{k:r.get(k,'') for k in data['tags']},flaggedReferences=faults[a] if r else '',
+            workdayUpperBounds=works[a] if r else '',officialPage='https://adilet.zan.kz/rus/docs/'+a))
+    write('coverage_en',coverage)
+    titles=json.loads(Path('tools/english_questions.json').read_text())
+    inputs=json.loads(Path('tools/english_measures.json').read_text())
+    assert set(titles)=={r['id'] for r in data['questions']}
+    assert set(inputs)=={k for r in data['questions'] for k in r['measures']}
+    questions=[[titles[r['id']],[inputs[k] for k in r['measures']]] for r in data['questions']]
+    write('labour_en',[dict(question=r['id'],label=name,status=r['status'],rules=len(r['provs']),
+          inputs=' | '.join(fields),citations=' | '.join((p[0]+' '+p[1]).strip() for p in r['provs']))
+          for r,(name,fields) in zip(data['questions'],questions,strict=True)])
+    raw=dict(titles=names,labels=labels,tips=tips,calendar=load('work_calendar'),questions=questions)
+    out=json.dumps(raw,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
+    Path('docs/english-data.js').write_text('window.english='+out+';\n')
+    print('English act labels',len(names),'archive IDs',len(coverage),'citation review rows',len(checks))
+if __name__=='__main__':main()

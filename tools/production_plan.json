@@ -1,0 +1,81 @@
+{
+ "url": "https://www.gov.kz/org/enbek/documents/details/932608?lang=ru",
+ "source": "Ministry of Labour, production calendar for 2026",
+ "paragraphs": [
+  {
+   "first": 19,
+   "last": 33,
+   "sha256": "55c0343b165e706ddbf094f8e77fd02b3549027c6f40e53a92eea3242abfe7b8"
+  },
+  {
+   "first": 34,
+   "last": 46,
+   "sha256": "c32f4a12eafbfc68caeaf1bb17494ed05a66147f7415c4b73545f4d5323ce7d8"
+  },
+  {
+   "first": 47,
+   "last": 50,
+   "sha256": "1cb0232ffdd04302da50a73574ee601edaf15aca89744af306d4cf98b1ef4948"
+  },
+  {
+   "first": 54,
+   "last": 58,
+   "sha256": "27a23f139864c4696ce39a863180b558f4d14e04b082421b5bfc34f7ef3feac5"
+  }
+ ],
+ "rest": [
+  107,
+  527
+ ],
+ "constitution": 830,
+ "transfers": {
+  "five": [
+   [
+    308,
+    309
+   ],
+   [
+    321,
+    324
+   ],
+   [
+    322,
+    325
+   ],
+   [
+    509,
+    511
+   ],
+   [
+    830,
+    831
+   ],
+   [
+    1025,
+    1026
+   ]
+  ],
+  "six": [
+   [
+    308,
+    309
+   ],
+   [
+    322,
+    324
+   ],
+   [
+    830,
+    831
+   ],
+   [
+    1025,
+    1026
+   ]
+  ]
+ },
+ "totals": {
+  "five": 246,
+  "six": 298
+ }
+}

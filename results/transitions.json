@@ -1,0 +1,435 @@
+{
+ "item": {
+  "require/missing/missing": "pending",
+  "require/missing/no": "pending",
+  "require/missing/yes": "pending",
+  "require/no/missing": "outside",
+  "require/no/no": "outside",
+  "require/no/yes": "outside",
+  "require/yes/missing": "duty",
+  "require/yes/no": "breach",
+  "require/yes/yes": "met",
+  "forbid/missing/missing": "pending",
+  "forbid/missing/no": "pending",
+  "forbid/missing/yes": "pending",
+  "forbid/no/missing": "outside",
+  "forbid/no/no": "outside",
+  "forbid/no/yes": "outside",
+  "forbid/yes/missing": "ban",
+  "forbid/yes/no": "met",
+  "forbid/yes/yes": "breach",
+  "permit/missing/missing": "pending",
+  "permit/missing/no": "pending",
+  "permit/missing/yes": "pending",
+  "permit/no/missing": "outside",
+  "permit/no/no": "outside",
+  "permit/no/yes": "outside",
+  "permit/yes/missing": "permitted",
+  "permit/yes/no": "permitted",
+  "permit/yes/yes": "permitted",
+  "right/missing/missing": "pending",
+  "right/missing/no": "pending",
+  "right/missing/yes": "pending",
+  "right/no/missing": "outside",
+  "right/no/no": "outside",
+  "right/no/yes": "outside",
+  "right/yes/missing": "claim",
+  "right/yes/no": "claim",
+  "right/yes/yes": "claim",
+  "contents/missing/missing": "pending",
+  "contents/missing/no": "pending",
+  "contents/missing/yes": "pending",
+  "contents/no/missing": "outside",
+  "contents/no/no": "outside",
+  "contents/no/yes": "outside",
+  "contents/yes/missing": "needField",
+  "contents/yes/no": "missingField",
+  "contents/yes/yes": "met",
+  "competence/missing/missing": "pending",
+  "competence/missing/no": "pending",
+  "competence/missing/yes": "pending",
+  "competence/no/missing": "outside",
+  "competence/no/no": "outside",
+  "competence/no/yes": "outside",
+  "competence/yes/missing": "authority",
+  "competence/yes/no": "authority",
+  "competence/yes/yes": "authority",
+  "member/missing/missing": "pending",
+  "member/missing/no": "pending",
+  "member/missing/yes": "pending",
+  "member/no/missing": "outside",
+  "member/no/no": "outside",
+  "member/no/yes": "outside",
+  "member/yes/missing": "included",
+  "member/yes/no": "included",
+  "member/yes/yes": "included",
+  "someOf/missing/missing": "pending",
+  "someOf/missing/no": "pending",
+  "someOf/missing/yes": "pending",
+  "someOf/no/missing": "outside",
+  "someOf/no/no": "outside",
+  "someOf/no/yes": "outside",
+  "someOf/yes/missing": "predicate",
+  "someOf/yes/no": "predicate",
+  "someOf/yes/yes": "predicate",
+  "every/missing/missing": "pending",
+  "every/missing/no": "pending",
+  "every/missing/yes": "pending",
+  "every/no/missing": "outside",
+  "every/no/no": "outside",
+  "every/no/yes": "outside",
+  "every/yes/missing": "predicate",
+  "every/yes/no": "predicate",
+  "every/yes/yes": "predicate",
+  "exemption/missing/missing": "pending",
+  "exemption/missing/no": "pending",
+  "exemption/missing/yes": "pending",
+  "exemption/no/missing": "outside",
+  "exemption/no/no": "outside",
+  "exemption/no/yes": "outside",
+  "exemption/yes/missing": "exempt",
+  "exemption/yes/no": "exempt",
+  "exemption/yes/yes": "exempt"
+ },
+ "fold": {
+  "every/missing/missing": "missing",
+  "someOf/missing/missing": "missing",
+  "every/missing/no": "no",
+  "someOf/missing/no": "missing",
+  "every/missing/yes": "missing",
+  "someOf/missing/yes": "yes",
+  "every/no/missing": "no",
+  "someOf/no/missing": "missing",
+  "every/no/no": "no",
+  "someOf/no/no": "no",
+  "every/no/yes": "no",
+  "someOf/no/yes": "yes",
+  "every/yes/missing": "missing",
+  "someOf/yes/missing": "yes",
+  "every/yes/no": "no",
+  "someOf/yes/no": "yes",
+  "every/yes/yes": "yes",
+  "someOf/yes/yes": "yes"
+ },
+ "annual": {
+  "none/sourceTaxed/false/false": [
+   "false",
+   "yes",
+   "exceptionOnly"
+  ],
+  "none/sourceTaxed/false/true": [
+   "true",
+   "yes",
+   "overlap"
+  ],
+  "none/sourceTaxed/true/false": [
+   "false",
+   "yes",
+   "exceptionOnly"
+  ],
+  "none/sourceTaxed/true/true": [
+   "true",
+   "yes",
+   "overlap"
+  ],
+  "none/assessedByIndividual/false/false": [
+   "false",
+   "yes",
+   "exceptionOnly"
+  ],
+  "none/assessedByIndividual/false/true": [
+   "true",
+   "yes",
+   "overlap"
+  ],
+  "none/assessedByIndividual/true/false": [
+   "false",
+   "yes",
+   "exceptionOnly"
+  ],
+  "none/assessedByIndividual/true/true": [
+   "true",
+   "yes",
+   "overlap"
+  ],
+  "none/confirmedSpecial/false/false": [
+   "false",
+   "yes",
+   "exceptionOnly"
+  ],
+  "none/confirmedSpecial/false/true": [
+   "true",
+   "yes",
+   "overlap"
+  ],
+  "none/confirmedSpecial/true/false": [
+   "false",
+   "yes",
+   "exceptionOnly"
+  ],
+  "none/confirmedSpecial/true/true": [
+   "true",
+   "yes",
+   "overlap"
+  ],
+  "none/other/false/false": [
+   "false",
+   "no",
+   "belowTrigger"
+  ],
+  "none/other/false/true": [
+   "true",
+   "no",
+   "requiredByTwo"
+  ],
+  "none/other/true/false": [
+   "false",
+   "yes",
+   "exceptionOnly"
+  ],
+  "none/other/true/true": [
+   "true",
+   "yes",
+   "overlap"
+  ],
+  "none/uncertain/false/false": [
+   "false",
+   "missing",
+   "belowTrigger"
+  ],
+  "none/uncertain/false/true": [
+   "true",
+   "missing",
+   "needsReview"
+  ],
+  "none/uncertain/true/false": [
+   "false",
+   "yes",
+   "exceptionOnly"
+  ],
+  "none/uncertain/true/true": [
+   "true",
+   "yes",
+   "overlap"
+  ],
+  "temporary/sourceTaxed/false/false": [
+   "false",
+   "yes",
+   "exceptionOnly"
+  ],
+  "temporary/sourceTaxed/false/true": [
+   "true",
+   "yes",
+   "overlap"
+  ],
+  "temporary/sourceTaxed/true/false": [
+   "false",
+   "yes",
+   "exceptionOnly"
+  ],
+  "temporary/sourceTaxed/true/true": [
+   "true",
+   "yes",
+   "overlap"
+  ],
+  "temporary/assessedByIndividual/false/false": [
+   "false",
+   "yes",
+   "exceptionOnly"
+  ],
+  "temporary/assessedByIndividual/false/true": [
+   "true",
+   "yes",
+   "overlap"
+  ],
+  "temporary/assessedByIndividual/true/false": [
+   "false",
+   "yes",
+   "exceptionOnly"
+  ],
+  "temporary/assessedByIndividual/true/true": [
+   "true",
+   "yes",
+   "overlap"
+  ],
+  "temporary/confirmedSpecial/false/false": [
+   "false",
+   "yes",
+   "exceptionOnly"
+  ],
+  "temporary/confirmedSpecial/false/true": [
+   "true",
+   "yes",
+   "overlap"
+  ],
+  "temporary/confirmedSpecial/true/false": [
+   "false",
+   "yes",
+   "exceptionOnly"
+  ],
+  "temporary/confirmedSpecial/true/true": [
+   "true",
+   "yes",
+   "overlap"
+  ],
+  "temporary/other/false/false": [
+   "false",
+   "no",
+   "belowTrigger"
+  ],
+  "temporary/other/false/true": [
+   "true",
+   "no",
+   "requiredByTwo"
+  ],
+  "temporary/other/true/false": [
+   "false",
+   "yes",
+   "exceptionOnly"
+  ],
+  "temporary/other/true/true": [
+   "true",
+   "yes",
+   "overlap"
+  ],
+  "temporary/uncertain/false/false": [
+   "false",
+   "missing",
+   "belowTrigger"
+  ],
+  "temporary/uncertain/false/true": [
+   "true",
+   "missing",
+   "needsReview"
+  ],
+  "temporary/uncertain/true/false": [
+   "false",
+   "yes",
+   "exceptionOnly"
+  ],
+  "temporary/uncertain/true/true": [
+   "true",
+   "yes",
+   "overlap"
+  ],
+  "permanent/sourceTaxed/false/false": [
+   "true",
+   "no",
+   "requiredByTwo"
+  ],
+  "permanent/sourceTaxed/false/true": [
+   "true",
+   "no",
+   "requiredByTwo"
+  ],
+  "permanent/sourceTaxed/true/false": [
+   "true",
+   "yes",
+   "overlap"
+  ],
+  "permanent/sourceTaxed/true/true": [
+   "true",
+   "yes",
+   "overlap"
+  ],
+  "permanent/assessedByIndividual/false/false": [
+   "true",
+   "no",
+   "requiredByTwo"
+  ],
+  "permanent/assessedByIndividual/false/true": [
+   "true",
+   "no",
+   "requiredByTwo"
+  ],
+  "permanent/assessedByIndividual/true/false": [
+   "true",
+   "yes",
+   "overlap"
+  ],
+  "permanent/assessedByIndividual/true/true": [
+   "true",
+   "yes",
+   "overlap"
+  ],
+  "permanent/confirmedSpecial/false/false": [
+   "true",
+   "no",
+   "requiredByTwo"
+  ],
+  "permanent/confirmedSpecial/false/true": [
+   "true",
+   "no",
+   "requiredByTwo"
+  ],
+  "permanent/confirmedSpecial/true/false": [
+   "true",
+   "yes",
+   "overlap"
+  ],
+  "permanent/confirmedSpecial/true/true": [
+   "true",
+   "yes",
+   "overlap"
+  ],
+  "permanent/other/false/false": [
+   "true",
+   "no",
+   "requiredByTwo"
+  ],
+  "permanent/other/false/true": [
+   "true",
+   "no",
+   "requiredByTwo"
+  ],
+  "permanent/other/true/false": [
+   "true",
+   "yes",
+   "overlap"
+  ],
+  "permanent/other/true/true": [
+   "true",
+   "yes",
+   "overlap"
+  ],
+  "permanent/uncertain/false/false": [
+   "true",
+   "no",
+   "requiredByTwo"
+  ],
+  "permanent/uncertain/false/true": [
+   "true",
+   "no",
+   "requiredByTwo"
+  ],
+  "permanent/uncertain/true/false": [
+   "true",
+   "yes",
+   "overlap"
+  ],
+  "permanent/uncertain/true/true": [
+   "true",
+   "yes",
+   "overlap"
+  ]
+ },
+ "month": {
+  "none/false/false": "false",
+  "none/false/true": "false",
+  "none/true/false": "true",
+  "none/true/true": "false",
+  "temporary/false/false": "false",
+  "temporary/false/true": "false",
+  "temporary/true/false": "false",
+  "temporary/true/true": "false",
+  "permanent/false/false": "false",
+  "permanent/false/true": "false",
+  "permanent/true/false": "false",
+  "permanent/true/true": "false"
+ },
+ "limits": [
+  4325,
+  1557000,
+  1297500
+ ]
+}

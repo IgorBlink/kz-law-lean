@@ -24,9 +24,9 @@ namespace KzLaw.Faults.F1
 open KzLaw
 
 noncomputable def faults : List Fault := [
-  { id := "Z030000461_/45/2->Z030000461_/45/1/7", kind := .danglingRef, site := ⟨KzLaw.Acts.Z030000461_.«a45», "2", some 10⟩,
+  { id := "Z030000461_/45/2->Z030000461_/45/1/7", kind := .refToInactive, site := ⟨KzLaw.Acts.Z030000461_.«a45», "2", some 11⟩,
     words := "2. Деятельность, указанная в подпунктах 1), 1-1), 2), 3), 4), 5), 6), 6-1), 7) и 8) пункта 1 настоящей статьи, а также депозитарная деятельность, дея",
-    evidence := .gap KzLaw.Acts.Z030000461_.«a45» "1/6" "1/7" "1/8", captured := "2026-09-09 / 2026-09-09" },
+    evidence := .inactive KzLaw.Acts.Z030000461_.«a45» "1/7", captured := "2026-09-09 / 2026-09-09" },
   { id := "Z030000474_/6-5/->Z030000474_/6-5/2/17", kind := .refToInactive, site := ⟨KzLaw.Acts.Z030000474_.«a6-5», "", none⟩,
     words := "Требования подпунктов 2), 3), 14), 15) и 17) части второй настоящей статьи распространяются на филиалы банков-нере",
     evidence := .inactive KzLaw.Acts.Z030000474_.«a6-5» "0/17", captured := "2026-09-09 / 2026-09-09" },

@@ -62,9 +62,9 @@ noncomputable def «a19-2» : Art := ⟨"Z020000331_", "19-2", .inForce, [("1", 
 /-- Статья 19-3. Контроль за обезвреживанием пестицидов и состоянием специальных хранилищ (могильников) -/
 noncomputable def «a19-3» : Art := ⟨"Z020000331_", "19-3", .inForce, [("1", .inForce), ("2", .excluded), ("3", .inForce)]⟩
 /-- Статья 19-4. Контроль за соблюдением лицензионных правил -/
-noncomputable def «a19-4» : Art := ⟨"Z020000331_", "19-4", .inForce, []⟩
+noncomputable def «a19-4» : Art := ⟨"Z020000331_", "19-4", .excluded, []⟩
 /-- Статья 19-5. Форма завершения государственного фитосанитарного контроля -/
-noncomputable def «a19-5» : Art := ⟨"Z020000331_", "19-5", .inForce, []⟩
+noncomputable def «a19-5» : Art := ⟨"Z020000331_", "19-5", .excluded, []⟩
 /-- Статья 19-6. Требования к безопасности пестицидов -/
 noncomputable def «a19-6» : Art := ⟨"Z020000331_", "19-6", .inForce, []⟩
 /-- Статья 19-7. Требования безопасности при применении пестицидов -/
@@ -76,7 +76,7 @@ noncomputable def «a19-9» : Art := ⟨"Z020000331_", "19-9", .excluded, []⟩
 /-- Статья 19-10. Требования безопасности при транспортировке пестицидов -/
 noncomputable def «a19-10» : Art := ⟨"Z020000331_", "19-10", .excluded, []⟩
 /-- Статья 20. Источники финансирования мероприятий по защите растений -/
-noncomputable def «a20» : Art := ⟨"Z020000331_", "20", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("1/5", .inForce), ("1/6", .inForce), ("1/7", .inForce), ("1/8", .inForce), ("3", .inForce), ("3/1", .inForce), ("3/2", .inForce), ("3/3", .inForce), ("4", .inForce)]⟩
+noncomputable def «a20» : Art := ⟨"Z020000331_", "20", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("1/5", .inForce), ("1/6", .inForce), ("1/7", .inForce), ("1/8", .inForce), ("2", .excluded), ("3", .inForce), ("3/1", .inForce), ("3/2", .inForce), ("3/3", .inForce), ("4", .inForce)]⟩
 /-- Статья 21. Ответственность за нарушение законодательства Республики Казахстан о защите растений -/
 noncomputable def «a21» : Art := ⟨"Z020000331_", "21", .inForce, []⟩
 

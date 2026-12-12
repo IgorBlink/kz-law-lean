@@ -158,9 +158,9 @@ noncomputable def «a72» : Art := ⟨"K1400000235", "72", .inForce, []⟩
 /-- Статья 73. Противоправные действия в сфере семейно-бытовых отношений -/
 noncomputable def «a73» : Art := ⟨"K1400000235", "73", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce)]⟩
 /-- Статья 73-1. Умышленное причинение легкого вреда здоровью -/
-noncomputable def «a73-1» : Art := ⟨"K1400000235", "73-1", .inForce, []⟩
+noncomputable def «a73-1» : Art := ⟨"K1400000235", "73-1", .excluded, []⟩
 /-- Статья 73-2. Побои -/
-noncomputable def «a73-2» : Art := ⟨"K1400000235", "73-2", .inForce, []⟩
+noncomputable def «a73-2» : Art := ⟨"K1400000235", "73-2", .excluded, []⟩
 /-- Статья 73-3. Клевета -/
 noncomputable def «a73-3» : Art := ⟨"K1400000235", "73-3", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce)]⟩
 /-- Статья 74. Воспрепятствование получению гражданства Республики Казахстан -/

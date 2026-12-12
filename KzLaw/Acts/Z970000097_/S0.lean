@@ -174,11 +174,11 @@ noncomputable def «a83-1» : Art := ⟨"Z970000097_", "83-1", .inForce, []⟩
 /-- Статья 84.  -/
 noncomputable def «a84» : Art := ⟨"Z970000097_", "84", .inForce, []⟩
 /-- Статья 85.  -/
-noncomputable def «a85» : Art := ⟨"Z970000097_", "85", .inForce, []⟩
+noncomputable def «a85» : Art := ⟨"Z970000097_", "85", .excluded, []⟩
 /-- Статья 86.  -/
 noncomputable def «a86» : Art := ⟨"Z970000097_", "86", .inForce, []⟩
 /-- Статья 87.  -/
-noncomputable def «a87» : Art := ⟨"Z970000097_", "87", .inForce, []⟩
+noncomputable def «a87» : Art := ⟨"Z970000097_", "87", .excluded, []⟩
 /-- Статья 88.  -/
 noncomputable def «a88» : Art := ⟨"Z970000097_", "88", .inForce, []⟩
 /-- Статья 89.  -/

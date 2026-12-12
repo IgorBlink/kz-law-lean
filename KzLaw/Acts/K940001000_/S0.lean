@@ -84,7 +84,7 @@ noncomputable def «a36» : Art := ⟨"K940001000_", "36", .inForce, [("1", .inF
 /-- Статья 37. Органы юридического лица -/
 noncomputable def «a37» : Art := ⟨"K940001000_", "37", .inForce, [("1", .inForce), ("2", .inForce)]⟩
 /-- Статья 38. Наименование юридического лица -/
-noncomputable def «a38» : Art := ⟨"K940001000_", "38", .inForce, [("1", .inForce), ("2", .inForce), ("4", .inForce)]⟩
+noncomputable def «a38» : Art := ⟨"K940001000_", "38", .inForce, [("1", .inForce), ("2", .inForce), ("3", .excluded), ("4", .inForce)]⟩
 /-- Статья 39. Место нахождения юридического лица -/
 noncomputable def «a39» : Art := ⟨"K940001000_", "39", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce)]⟩
 /-- Статья 40. Учредители юридического лица -/
@@ -194,7 +194,7 @@ noncomputable def «a90» : Art := ⟨"K940001000_", "90", .excluded, []⟩
 /-- Статья 91. Выпуск и размещение ценных бумаг -/
 noncomputable def «a91» : Art := ⟨"K940001000_", "91", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("5/1", .inForce), ("5/2", .inForce), ("6", .inForce)]⟩
 /-- Статья 92. Управление акционерным обществом -/
-noncomputable def «a92» : Art := ⟨"K940001000_", "92", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce), ("6-1", .inForce), ("7", .inForce)]⟩
+noncomputable def «a92» : Art := ⟨"K940001000_", "92", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce), ("6-1", .inForce), ("7", .inForce), ("8", .excluded)]⟩
 /-- Статья 93. Реорганизация и ликвидация акционерного общества -/
 noncomputable def «a93» : Art := ⟨"K940001000_", "93", .inForce, [("1", .inForce), ("2", .inForce)]⟩
 /-- Статья 94. Дочерняя организация -/
@@ -214,7 +214,7 @@ noncomputable def «a100» : Art := ⟨"K940001000_", "100", .inForce, [("1", .i
 /-- Статья 101. Реорганизация и ликвидация производственного кооператива -/
 noncomputable def «a101» : Art := ⟨"K940001000_", "101", .inForce, [("1", .inForce), ("2", .inForce)]⟩
 /-- Статья 102. Основные положения о государственном предприятии -/
-noncomputable def «a102» : Art := ⟨"K940001000_", "102", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("5-1", .inForce), ("7", .inForce)]⟩
+noncomputable def «a102» : Art := ⟨"K940001000_", "102", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("5-1", .inForce), ("6", .excluded), ("7", .inForce)]⟩
 /-- Статья 103. Предприятие, основанное на праве хозяйственного ведения -/
 noncomputable def «a103» : Art := ⟨"K940001000_", "103", .inForce, [("1", .inForce), ("2", .inForce)]⟩
 /-- Статья 104. Казенное предприятие -/
@@ -222,13 +222,13 @@ noncomputable def «a104» : Art := ⟨"K940001000_", "104", .inForce, [("1", .i
 /-- Статья 105. Учреждение -/
 noncomputable def «a105» : Art := ⟨"K940001000_", "105", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce)]⟩
 /-- Статья 106. Общественное объединение -/
-noncomputable def «a106» : Art := ⟨"K940001000_", "106", .inForce, [("1", .inForce), ("2", .inForce), ("7", .inForce), ("8", .inForce)]⟩
+noncomputable def «a106» : Art := ⟨"K940001000_", "106", .inForce, [("1", .inForce), ("2", .excluded), ("7", .inForce), ("8", .inForce)]⟩
 /-- Статья 107. Фонд -/
 noncomputable def «a107» : Art := ⟨"K940001000_", "107", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce), ("7", .inForce), ("7/1", .inForce), ("7/2", .inForce), ("7/3", .inForce), ("7/4", .inForce), ("8", .inForce)]⟩
 /-- Статья 108. Потребительский кооператив -/
 noncomputable def «a108» : Art := ⟨"K940001000_", "108", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce), ("7", .excluded), ("8", .inForce)]⟩
 /-- Статья 109. Религиозное объединение -/
-noncomputable def «a109» : Art := ⟨"K940001000_", "109", .inForce, [("1", .inForce), ("3", .inForce), ("9", .inForce), ("10", .inForce), ("11", .inForce)]⟩
+noncomputable def «a109» : Art := ⟨"K940001000_", "109", .inForce, [("1", .inForce), ("2", .excluded), ("3", .inForce), ("9", .inForce), ("10", .inForce), ("11", .inForce)]⟩
 /-- Статья 110. Объединение индивидуальных предпринимателей и (или) юридических лиц в форме ассоциации (союза) -/
 noncomputable def «a110» : Art := ⟨"K940001000_", "110", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce)]⟩
 /-- Статья 111. Участие Республики Казахстан в гражданских правоотношениях -/
@@ -292,7 +292,7 @@ noncomputable def «a133» : Art := ⟨"K940001000_", "133", .inForce, [("1", .i
 /-- Статья 134. Восстановление ценной бумаги -/
 noncomputable def «a134» : Art := ⟨"K940001000_", "134", .inForce, []⟩
 /-- Статья 135. Бездокументарные ценные бумаги -/
-noncomputable def «a135» : Art := ⟨"K940001000_", "135", .inForce, []⟩
+noncomputable def «a135» : Art := ⟨"K940001000_", "135", .excluded, []⟩
 /-- Статья 136. Облигация -/
 noncomputable def «a136» : Art := ⟨"K940001000_", "136", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce)]⟩
 /-- Статья 137. Чек -/
@@ -334,7 +334,7 @@ noncomputable def «a154» : Art := ⟨"K940001000_", "154", .inForce, [("1", .i
 /-- Статья 155. Регистрация сделок -/
 noncomputable def «a155» : Art := ⟨"K940001000_", "155", .inForce, [("1", .inForce), ("2", .inForce)]⟩
 /-- Статья 156. Биржевые сделки -/
-noncomputable def «a156» : Art := ⟨"K940001000_", "156", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce)]⟩
+noncomputable def «a156» : Art := ⟨"K940001000_", "156", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .excluded)]⟩
 /-- Статья 157. Оспоримые и ничтожные сделки -/
 noncomputable def «a157» : Art := ⟨"K940001000_", "157", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce)]⟩
 /-- Статья 157-1. Общие положения о последствиях недействительности сделки -/
@@ -348,7 +348,7 @@ noncomputable def «a160» : Art := ⟨"K940001000_", "160", .inForce, [("1", .i
 /-- Статья 161. Последствия недействительности части сделки -/
 noncomputable def «a161» : Art := ⟨"K940001000_", "161", .inForce, []⟩
 /-- Статья 162. Сроки исковой давности по недействительным сделкам -/
-noncomputable def «a162» : Art := ⟨"K940001000_", "162", .inForce, [("2", .inForce)]⟩
+noncomputable def «a162» : Art := ⟨"K940001000_", "162", .inForce, [("1", .excluded), ("2", .inForce)]⟩
 /-- Статья 163. Представительство -/
 noncomputable def «a163» : Art := ⟨"K940001000_", "163", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce)]⟩
 /-- Статья 164. Представительство за недееспособных лиц -/
@@ -486,7 +486,7 @@ noncomputable def «a228» : Art := ⟨"K940001000_", "228", .inForce, [("1", .i
 /-- Статья 229. Ведение общих дел участников договора -/
 noncomputable def «a229» : Art := ⟨"K940001000_", "229", .inForce, []⟩
 /-- Статья 230. Общее имущество участников договора -/
-noncomputable def «a230» : Art := ⟨"K940001000_", "230", .inForce, [("1", .inForce), ("2", .inForce), ("4", .inForce)]⟩
+noncomputable def «a230» : Art := ⟨"K940001000_", "230", .inForce, [("1", .inForce), ("2", .inForce), ("3", .excluded), ("4", .inForce)]⟩
 /-- Статья 231. Общие расходы и убытки участников договора -/
 noncomputable def «a231» : Art := ⟨"K940001000_", "231", .inForce, []⟩
 /-- Статья 232. Передача права и отказ от участия в совместной деятельности -/
@@ -550,7 +550,7 @@ noncomputable def «a260» : Art := ⟨"K940001000_", "260", .inForce, []⟩
 /-- Статья 261. Истребование имущества у добросовестного приобретателя -/
 noncomputable def «a261» : Art := ⟨"K940001000_", "261", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce)]⟩
 /-- Статья 262. Ограничение истребования денег и ценных бумаг -/
-noncomputable def «a262» : Art := ⟨"K940001000_", "262", .inForce, []⟩
+noncomputable def «a262» : Art := ⟨"K940001000_", "262", .excluded, []⟩
 /-- Статья 263. Расчеты при возврате вещей из незаконного владения -/
 noncomputable def «a263» : Art := ⟨"K940001000_", "263", .inForce, [("1", .inForce), ("2", .inForce)]⟩
 /-- Статья 264. Защита прав собственника от нарушений, не соединенных с лишением владения -/
@@ -564,7 +564,7 @@ noncomputable def «a267» : Art := ⟨"K940001000_", "267", .inForce, [("1", .i
 /-- Статья 268. Обязательство -/
 noncomputable def «a268» : Art := ⟨"K940001000_", "268", .inForce, []⟩
 /-- Статья 269. Стороны обязательства -/
-noncomputable def «a269» : Art := ⟨"K940001000_", "269", .inForce, [("2", .inForce), ("3", .inForce)]⟩
+noncomputable def «a269» : Art := ⟨"K940001000_", "269", .inForce, [("1", .excluded), ("2", .inForce), ("3", .inForce)]⟩
 /-- Статья 270. Участники обязательства -/
 noncomputable def «a270» : Art := ⟨"K940001000_", "270", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce)]⟩
 /-- Статья 271. Основания возникновения обязательства -/

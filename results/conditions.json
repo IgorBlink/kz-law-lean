@@ -1,0 +1,49 @@
+{
+ "groups": 3290,
+ "items": 20403,
+ "acts": 272,
+ "kinds": {
+  "category": 318,
+  "principle": 896,
+  "caseOf": 3783,
+  "carveout": 457,
+  "ground": 1369,
+  "designation": 1901,
+  "purpose": 1024,
+  "functionOf": 7036,
+  "field": 1000,
+  "partOf": 1018,
+  "means": 436,
+  "evidence": 434,
+  "oneChoice": 169,
+  "power": 287,
+  "attachment": 239,
+  "oneOrMore": 36
+ },
+ "skipped": 7652,
+ "reasons": {
+  "syntax": 7272,
+  "out-of-order": 4,
+  "position": 96,
+  "open-end": 8,
+  "no-action": 74,
+  "unfinished": 96,
+  "ambiguous-child": 76,
+  "source": 6,
+  "ambiguous-parent": 2,
+  "context-end": 2,
+  "punctuation": 13,
+  "excluded": 1,
+  "unattached": 2
+ },
+ "excluded": 1740,
+ "tests": 322,
+ "signs": {
+  "unless": 110,
+  "onlyIf": 212
+ },
+ "origins": {
+  "lists": 171,
+  "relations": 151
+ }
+}

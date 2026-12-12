@@ -20,9 +20,9 @@ noncomputable def «a6» : Art := ⟨"Z980000220_", "6", .inForce, [("1", .inFor
 /-- Статья 7. Филиалы и представительства товарищества с ограниченной ответственностью -/
 noncomputable def «a7» : Art := ⟨"Z980000220_", "7", .inForce, [("1", .inForce), ("2", .inForce)]⟩
 /-- Статья 8. Участники товарищества с ограниченной ответственностью -/
-noncomputable def «a8» : Art := ⟨"Z980000220_", "8", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce)]⟩
+noncomputable def «a8» : Art := ⟨"Z980000220_", "8", .inForce, [("1", .inForce), ("2", .excluded), ("3", .excluded), ("4", .inForce)]⟩
 /-- Статья 9. Число участников товарищества с ограниченной ответственностью -/
-noncomputable def «a9» : Art := ⟨"Z980000220_", "9", .inForce, []⟩
+noncomputable def «a9» : Art := ⟨"Z980000220_", "9", .excluded, []⟩
 /-- Статья 10. Особенности правового положения товарищества с ограниченной ответственностью, состоящего из одного участника -/
 noncomputable def «a10» : Art := ⟨"Z980000220_", "10", .inForce, [("1", .inForce), ("2", .inForce)]⟩
 /-- Статья 11. Права участников товарищества с ограниченной ответственностью -/
@@ -62,7 +62,7 @@ noncomputable def «a24» : Art := ⟨"Z980000220_", "24", .inForce, [("1", .exc
 /-- Статья 25. Проверка уставного капитала товарищества с ограниченной ответственностью -/
 noncomputable def «a25» : Art := ⟨"Z980000220_", "25", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("3", .inForce)]⟩
 /-- Статья 26. Увеличение уставного капитала товарищества с ограниченной ответственностью -/
-noncomputable def «a26» : Art := ⟨"Z980000220_", "26", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("2/4", .inForce), ("2/5", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce)]⟩
+noncomputable def «a26» : Art := ⟨"Z980000220_", "26", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .excluded), ("2/4", .inForce), ("2/5", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce)]⟩
 /-- Статья 27. Уменьшение уставного капитала товарищества с ограниченной ответственностью -/
 noncomputable def «a27» : Art := ⟨"Z980000220_", "27", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce), ("7", .inForce), ("8", .inForce), ("9", .inForce)]⟩
 /-- Статья 28. Доли участников товарищества с ограниченной ответственностью -/
@@ -148,10 +148,10 @@ noncomputable def «a65» : Art := ⟨"Z980000220_", "65", .inForce, [("1", .inF
 /-- Статья 66. Выкуп долей у участников, не голосовавших за реорганизацию товарищества с ограниченной ответственностью -/
 noncomputable def «a66» : Art := ⟨"Z980000220_", "66", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce)]⟩
 /-- Статья 67. Государственная регистрация товарищества, возникающего в результате реорганизации -/
-noncomputable def «a67» : Art := ⟨"Z980000220_", "67", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .excluded)]⟩
+noncomputable def «a67» : Art := ⟨"Z980000220_", "67", .inForce, [("1", .inForce), ("2", .excluded), ("3", .inForce), ("4", .inForce), ("5", .excluded), ("6", .excluded)]⟩
 /-- Статья 68. Ликвидация товарищества с ограниченной ответственностью -/
 noncomputable def «a68» : Art := ⟨"Z980000220_", "68", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("2/4", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce)]⟩
 /-- Статья 69. Прекращение деятельности товарищества с ограниченной ответственностью -/
-noncomputable def «a69» : Art := ⟨"Z980000220_", "69", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("2", .inForce), ("3", .inForce)]⟩
+noncomputable def «a69» : Art := ⟨"Z980000220_", "69", .inForce, [("1", .inForce), ("1/1", .excluded), ("1/2", .inForce), ("1/3", .inForce), ("2", .excluded), ("3", .inForce)]⟩
 
 end KzLaw.Acts.Z980000220_

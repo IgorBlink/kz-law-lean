@@ -22,7 +22,7 @@ noncomputable def «a7» : Art := ⟨"Z1100000477", "7", .inForce, []⟩
 /-- Статья 8. Компетенция Правительства Республики Казахстан -/
 noncomputable def «a8» : Art := ⟨"Z1100000477", "8", .inForce, [("0/1", .inForce), ("0/2", .inForce)]⟩
 /-- Статья 8-1. Компетенция уполномоченного органа по вопросам формирования государственной политики в области миграции населения -/
-noncomputable def «a8-1» : Art := ⟨"Z1100000477", "8-1", .inForce, []⟩
+noncomputable def «a8-1» : Art := ⟨"Z1100000477", "8-1", .excluded, []⟩
 /-- Статья 9. Компетенция органов внутренних дел -/
 noncomputable def «a9» : Art := ⟨"Z1100000477", "9", .inForce, [("0/1", .inForce), ("0/2", .excluded), ("0/2-1", .excluded), ("0/3", .inForce), ("0/4", .inForce), ("0/4-1", .inForce), ("0/5", .inForce), ("0/5-1", .excluded), ("0/5-2", .inForce), ("0/5-3", .excluded), ("0/6", .inForce), ("0/6-1", .inForce), ("0/6-2", .excluded), ("0/6-3", .inForce), ("0/6-4", .inForce), ("0/7", .inForce), ("0/7-1", .inForce), ("0/8", .inForce), ("0/9", .excluded), ("0/10", .inForce), ("0/11", .excluded), ("0/11-1", .inForce), ("0/12", .inForce), ("0/13", .inForce), ("0/13-1", .inForce), ("0/14", .inForce), ("0/15", .inForce), ("0/16", .inForce), ("0/16-1", .excluded), ("0/16-2", .inForce), ("0/17", .inForce)]⟩
 /-- Статья 10. Компетенция Министерства иностранных дел Республики Казахстан и загранучреждений Республики Казахстан -/
@@ -38,11 +38,11 @@ noncomputable def «a14» : Art := ⟨"Z1100000477", "14", .inForce, [("1", .inF
 /-- Статья 15. Компетенция местных исполнительных органов -/
 noncomputable def «a15» : Art := ⟨"Z1100000477", "15", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/3-1", .inForce), ("1/4", .inForce), ("1/5", .inForce), ("1/6", .excluded), ("1/6-1", .inForce), ("1/6-2", .inForce), ("1/6-3", .inForce), ("1/6-4", .inForce), ("1/6-5", .excluded), ("1/6-6", .inForce), ("1/6-7", .inForce), ("1/6-8", .inForce), ("1/6-9", .inForce), ("1/6-10", .inForce), ("1/6-11", .inForce), ("1/7", .excluded), ("1/8", .inForce), ("1/9", .inForce), ("1/10", .inForce), ("1/11", .inForce), ("1/11-1", .inForce), ("1/12", .excluded), ("1/13", .inForce), ("1/13-1", .inForce), ("1/14", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("2/4", .inForce), ("2/4-1", .inForce), ("2/4-2", .inForce), ("2/4-3", .inForce), ("2/5", .inForce), ("3", .excluded)]⟩
 /-- Статья 16. Квота иммиграции оралманов -/
-noncomputable def «a16» : Art := ⟨"Z1100000477", "16", .inForce, []⟩
+noncomputable def «a16» : Art := ⟨"Z1100000477", "16", .excluded, []⟩
 /-- Статья 17. Категории оралманов -/
-noncomputable def «a17» : Art := ⟨"Z1100000477", "17", .inForce, []⟩
+noncomputable def «a17» : Art := ⟨"Z1100000477", "17", .excluded, []⟩
 /-- Статья 17-1. Категории кандасов -/
-noncomputable def «a17-1» : Art := ⟨"Z1100000477", "17-1", .inForce, []⟩
+noncomputable def «a17-1» : Art := ⟨"Z1100000477", "17-1", .excluded, []⟩
 /-- Статья 18. Порядок подачи заявления на присвоение или продление статуса кандаса и (или) включение в региональную квоту приема канда -/
 noncomputable def «a18» : Art := ⟨"Z1100000477", "18", .excluded, []⟩
 /-- Статья 19. Комиссия по включению в квоту иммиграции оралманов -/

@@ -50,9 +50,9 @@ noncomputable def «a16» : Art := ⟨"Z070000219_", "16", .inForce, []⟩
 /-- Статья 16-1. Государственный контроль за соблюдением законодательства Республики Казахстан об игорном бизнесе -/
 noncomputable def «a16-1» : Art := ⟨"Z070000219_", "16-1", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce), ("7", .inForce), ("8", .inForce), ("8/1", .inForce), ("8/2", .inForce), ("8/3", .inForce), ("9", .inForce), ("10", .inForce), ("11", .inForce), ("12", .inForce)]⟩
 /-- Статья 16-2. Организация проведения проверки -/
-noncomputable def «a16-2» : Art := ⟨"Z070000219_", "16-2", .inForce, []⟩
+noncomputable def «a16-2» : Art := ⟨"Z070000219_", "16-2", .excluded, []⟩
 /-- Статья 16-3. Порядок проведения проверок -/
-noncomputable def «a16-3» : Art := ⟨"Z070000219_", "16-3", .inForce, []⟩
+noncomputable def «a16-3» : Art := ⟨"Z070000219_", "16-3", .excluded, []⟩
 /-- Статья 17. Переходные и заключительные положения -/
 noncomputable def «a17» : Art := ⟨"Z070000219_", "17", .inForce, [("1", .inForce), ("2", .inForce)]⟩
 

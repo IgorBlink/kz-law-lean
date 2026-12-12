@@ -70,7 +70,7 @@ noncomputable def «a29» : Art := ⟨"Z040000573_", "29", .inForce, [("1", .inF
 /-- Статья 30. Оплата услуг по предоставлению информации и кредитных отчетов -/
 noncomputable def «a30» : Art := ⟨"Z040000573_", "30", .inForce, []⟩
 /-- Статья 30-1. Предоставление информации по банковским гарантиям и поручительствам в кредитное бюро -/
-noncomputable def «a30-1» : Art := ⟨"Z040000573_", "30-1", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("3/1", .inForce), ("3/4-1", .inForce), ("3/4-2", .inForce), ("3/4-3", .inForce), ("3/4-4", .inForce), ("3/5", .inForce), ("3/6", .inForce), ("3/7", .inForce), ("3/8", .inForce), ("3/9", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce)]⟩
+noncomputable def «a30-1» : Art := ⟨"Z040000573_", "30-1", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("3/1", .excluded), ("3/4-1", .inForce), ("3/4-2", .inForce), ("3/4-3", .inForce), ("3/4-4", .inForce), ("3/5", .inForce), ("3/6", .inForce), ("3/7", .inForce), ("3/8", .inForce), ("3/9", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce)]⟩
 /-- Статья 30-2. Формирование кредитного отчета о банковской гарантии и поручительстве -/
 noncomputable def «a30-2» : Art := ⟨"Z040000573_", "30-2", .inForce, [("1", .inForce), ("2", .inForce)]⟩
 /-- Статья 30-3. Порядок представления кредитного отчета о банковской гарантии и поручительстве -/

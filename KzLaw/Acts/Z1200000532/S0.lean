@@ -38,7 +38,7 @@ noncomputable def «a16» : Art := ⟨"Z1200000532", "16", .inForce, [("1", .inF
 /-- Статья 17. Общие условия реализации товарного, сжиженного нефтяного и сжиженного природного газа -/
 noncomputable def «a17» : Art := ⟨"Z1200000532", "17", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("2/4", .inForce), ("2/5", .inForce), ("2/6", .inForce), ("2/7", .inForce), ("3", .inForce), ("4", .inForce), ("4/1", .inForce), ("4/2", .inForce), ("4/3", .inForce), ("4/4", .excluded), ("4/5", .inForce), ("4/6", .inForce), ("5", .inForce), ("6", .inForce), ("6/1", .inForce), ("6/2", .inForce), ("6/3", .inForce), ("6/4", .inForce), ("6-1", .inForce), ("7", .inForce), ("8", .inForce), ("9", .inForce), ("9/1", .inForce), ("9/2", .inForce), ("9/3", .inForce), ("9/4", .inForce), ("9/5", .inForce), ("9/6", .inForce)]⟩
 /-- Статья 18. Аккредитация газосетевых организаций -/
-noncomputable def «a18» : Art := ⟨"Z1200000532", "18", .inForce, []⟩
+noncomputable def «a18» : Art := ⟨"Z1200000532", "18", .excluded, []⟩
 /-- Статья 19. Эксплуатация газопотребляющих систем и газового оборудования потребителей -/
 noncomputable def «a19» : Art := ⟨"Z1200000532", "19", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce)]⟩
 /-- Статья 20. Ценообразование на товарный и сжиженный нефтяной газ -/

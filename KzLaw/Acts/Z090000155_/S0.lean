@@ -14,9 +14,9 @@ noncomputable def «a3» : Art := ⟨"Z090000155_", "3", .inForce, [("0/1", .inF
 /-- Статья 4. Компетенция уполномоченного органа -/
 noncomputable def «a4» : Art := ⟨"Z090000155_", "4", .inForce, [("0/1", .excluded), ("0/1-1", .inForce), ("0/2", .inForce), ("0/2-1", .inForce), ("0/2-2", .inForce), ("0/2-3", .inForce), ("0/3", .excluded), ("0/3-1", .excluded), ("0/3-2", .inForce), ("0/3-3", .excluded), ("0/3-4", .excluded), ("0/3-5", .inForce), ("0/3-6", .inForce), ("0/3-7", .inForce), ("0/4", .excluded), ("0/4-1", .excluded), ("0/5", .excluded), ("0/5-1", .inForce), ("0/6", .inForce), ("0/6-1", .excluded), ("0/7", .inForce), ("0/7-1", .inForce), ("0/8", .excluded), ("0/9", .excluded), ("0/10", .excluded), ("0/10-1", .excluded), ("0/10-2", .inForce), ("0/10-3", .excluded), ("0/10-4", .excluded), ("0/10-5", .inForce), ("0/10-6", .inForce), ("0/11", .inForce)]⟩
 /-- Статья 4-1. Полномочия по получению информации -/
-noncomputable def «a4-1» : Art := ⟨"Z090000155_", "4-1", .inForce, []⟩
+noncomputable def «a4-1» : Art := ⟨"Z090000155_", "4-1", .excluded, []⟩
 /-- Статья 4-2. Реализация товаров, вошедших в перечень биржевых товаров -/
-noncomputable def «a4-2» : Art := ⟨"Z090000155_", "4-2", .inForce, []⟩
+noncomputable def «a4-2» : Art := ⟨"Z090000155_", "4-2", .excluded, []⟩
 /-- Статья 4-3. Компетенция антимонопольного органа в сфере товарных бирж -/
 noncomputable def «a4-3» : Art := ⟨"Z090000155_", "4-3", .inForce, [("0/1", .inForce), ("0/2", .inForce), ("0/3", .inForce), ("0/4", .inForce), ("0/5", .inForce), ("0/6", .inForce), ("0/7", .inForce), ("0/8", .inForce)]⟩
 /-- Статья 5. Лицензирование деятельности в сфере товарных бирж -/
@@ -44,7 +44,7 @@ noncomputable def «a13-1» : Art := ⟨"Z090000155_", "13-1", .excluded, []⟩
 /-- Статья 13-2. Права и обязанности товарной биржи -/
 noncomputable def «a13-2» : Art := ⟨"Z090000155_", "13-2", .inForce, [("1", .inForce), ("1/1", .excluded), ("1/2", .inForce), ("1/3", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/1-1", .inForce), ("2/2", .inForce), ("2/2-1", .inForce), ("2/3", .inForce), ("2/3-1", .inForce), ("2/4", .inForce), ("2/5", .excluded)]⟩
 /-- Статья 13-3. Товарная биржа, осуществляющая торговлю углеродными единицами -/
-noncomputable def «a13-3» : Art := ⟨"Z090000155_", "13-3", .inForce, []⟩
+noncomputable def «a13-3» : Art := ⟨"Z090000155_", "13-3", .excluded, []⟩
 /-- Статья 14. Доходы товарной биржи -/
 noncomputable def «a14» : Art := ⟨"Z090000155_", "14", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/2-1", .excluded), ("2/3", .inForce), ("3", .inForce), ("4", .inForce)]⟩
 /-- Статья 15. Биржевая сделка -/
@@ -70,7 +70,7 @@ noncomputable def «a20» : Art := ⟨"Z090000155_", "20", .inForce, [("1", .inF
 /-- Статья 21. Взаимодействие брокера и дилера на товарной бирже -/
 noncomputable def «a21» : Art := ⟨"Z090000155_", "21", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("3/1", .inForce), ("3/2", .inForce), ("3/3", .inForce), ("3/4", .inForce), ("3/5", .inForce)]⟩
 /-- Статья 21-1. Деятельность маркет-мейкеров -/
-noncomputable def «a21-1» : Art := ⟨"Z090000155_", "21-1", .inForce, []⟩
+noncomputable def «a21-1» : Art := ⟨"Z090000155_", "21-1", .excluded, []⟩
 /-- Статья 22. Требования к внутренним документам брокеров и дилеров и ведению учета совершаемых биржевых сделок -/
 noncomputable def «a22» : Art := ⟨"Z090000155_", "22", .inForce, [("1", .inForce), ("2", .inForce)]⟩
 /-- Статья 23. Коммерческая тайна на товарной бирже -/

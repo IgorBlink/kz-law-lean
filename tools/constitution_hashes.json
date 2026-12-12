@@ -1,0 +1,345 @@
+[
+ {
+  "archive": "lex",
+  "file": "конституция/1995/README.md",
+  "first": 3,
+  "last": 3,
+  "sha256": "50ec2faf748c2db3ccc086da840968a56f326054a59c3c39fa10611ae42ec323"
+ },
+ {
+  "archive": "lex",
+  "file": "конституция/1995/статья-039.md",
+  "first": 1,
+  "last": 4,
+  "sha256": "c4fae3f933badef6f25dd7b6124f75e21f81a96c7d070a35e435e4e002a40eac"
+ },
+ {
+  "archive": "lex",
+  "file": "конституция/1995/статья-011.md",
+  "first": 1,
+  "last": 3,
+  "sha256": "b2982016acf04a15204bc5cc65022a9b8415319f6401f722ae51deca548ddf4b"
+ },
+ {
+  "archive": "ru",
+  "file": "ru/konstitutsiya/K2600000000.md",
+  "first": 172,
+  "last": 176,
+  "sha256": "816e734bf1fa05ba6c4793307ffd2b6144869f3638055262f6fe7b700aefd8ad"
+ },
+ {
+  "archive": "kk",
+  "file": "kk/konstitutsiya/K2600000000.md",
+  "first": 171,
+  "last": 175,
+  "sha256": "a3d54d7cc948c6c1de1c4ae865f4c4640b56d390033d5e528854c6ab6f632ebc"
+ },
+ {
+  "archive": "lex",
+  "file": "конституция/1995/статья-013.md",
+  "first": 1,
+  "last": 4,
+  "sha256": "ce9a219abd06087f83a18bcba881f5df2e9b8d4f111e1f014553cc8d6ec29b11"
+ },
+ {
+  "archive": "ru",
+  "file": "ru/konstitutsiya/K2600000000.md",
+  "first": 154,
+  "last": 162,
+  "sha256": "1c5c5b1f775517b2382f588f8c6fdb513ef03accd715ab197ddd0eaa86abaad7"
+ },
+ {
+  "archive": "kk",
+  "file": "kk/konstitutsiya/K2600000000.md",
+  "first": 153,
+  "last": 161,
+  "sha256": "98595ea9cea87c290fa75f7e91b73325e4fed9ee2e409393119dcbb2903b25ae"
+ },
+ {
+  "archive": "lex",
+  "file": "конституция/1995/статья-014.md",
+  "first": 1,
+  "last": 3,
+  "sha256": "270eaf7b64c3ec9e82cc90163b60f0fc227c211e5e735a89a295848f2587e15e"
+ },
+ {
+  "archive": "ru",
+  "file": "ru/konstitutsiya/K2600000000.md",
+  "first": 192,
+  "last": 196,
+  "sha256": "07eff3e4d3e20737870bc1e65fbb66a60a5e8ece2f46c0150faf8cb8e2872586"
+ },
+ {
+  "archive": "kk",
+  "file": "kk/konstitutsiya/K2600000000.md",
+  "first": 191,
+  "last": 195,
+  "sha256": "63866e92f79caa6b803081f4531a4ed1955afda671ccb82a2546bef9ee74514d"
+ },
+ {
+  "archive": "lex",
+  "file": "конституция/1995/статья-015.md",
+  "first": 1,
+  "last": 3,
+  "sha256": "f89d06a93013b7fac9bf009ed0b211d0472ed3138acc68572452fdcf4f6ff8cf"
+ },
+ {
+  "archive": "ru",
+  "file": "ru/konstitutsiya/K2600000000.md",
+  "first": 198,
+  "last": 204,
+  "sha256": "8c9007f813e97124b7e3682af443f0c7a2d07b61c8a412268571bf8273d19e0a"
+ },
+ {
+  "archive": "kk",
+  "file": "kk/konstitutsiya/K2600000000.md",
+  "first": 197,
+  "last": 203,
+  "sha256": "dd1d485760d550601c5ef1126ffa712241fca1f9c0a4abe5585984ceddb18ef7"
+ },
+ {
+  "archive": "lex",
+  "file": "конституция/1995/статья-016.md",
+  "first": 1,
+  "last": 4,
+  "sha256": "4545d1931625cc3895536fc18a27df5de751c3b5876a7a6039f2e9e4c782e94a"
+ },
+ {
+  "archive": "ru",
+  "file": "ru/konstitutsiya/K2600000000.md",
+  "first": 206,
+  "last": 216,
+  "sha256": "dacddba74dc76419381c01b906d61fdb98b9a55a7155448ee44a625c2a37fdbc"
+ },
+ {
+  "archive": "kk",
+  "file": "kk/konstitutsiya/K2600000000.md",
+  "first": 205,
+  "last": 215,
+  "sha256": "a1299f5554c091c0b32b9778d18314bc1ca047d563db32a4e6d9691dc23784e1"
+ },
+ {
+  "archive": "lex",
+  "file": "конституция/1995/статья-017.md",
+  "first": 1,
+  "last": 3,
+  "sha256": "e5ee4e6a640e8b3250bba9c1d52ba8fbdd7ef60393f94ae9dc374d5a64a84d6e"
+ },
+ {
+  "archive": "ru",
+  "file": "ru/konstitutsiya/K2600000000.md",
+  "first": 228,
+  "last": 232,
+  "sha256": "68dae2803bcdacfc230169a5f906ad0fe4ee0646cf5bda237ef70e83c2035b00"
+ },
+ {
+  "archive": "kk",
+  "file": "kk/konstitutsiya/K2600000000.md",
+  "first": 227,
+  "last": 231,
+  "sha256": "9a57b4f085c9dc972181aef20d37c58b3bc2a8ac630992bf57c6361978ea79e9"
+ },
+ {
+  "archive": "lex",
+  "file": "конституция/1995/статья-019.md",
+  "first": 1,
+  "last": 3,
+  "sha256": "3f39a0107c68fe02f6c3ccd27d63eff6c3c4ab7013bfd7b044ea0f25c0187d8e"
+ },
+ {
+  "archive": "ru",
+  "file": "ru/konstitutsiya/K2600000000.md",
+  "first": 242,
+  "last": 246,
+  "sha256": "8aa2b1779ed6f6a36fd526a3b389c458a05a33b715c32f5a6dfec072ae3aa1dc"
+ },
+ {
+  "archive": "kk",
+  "file": "kk/konstitutsiya/K2600000000.md",
+  "first": 241,
+  "last": 245,
+  "sha256": "b560700eb26425bd4134bf848f4a343e74fd10aa529d60b95f632183e9e06b01"
+ },
+ {
+  "archive": "lex",
+  "file": "конституция/1995/статья-022.md",
+  "first": 1,
+  "last": 3,
+  "sha256": "c7900ea9658b78d0c45edbf45b06987d62c40b9933c62fe4c4991b613251895c"
+ },
+ {
+  "archive": "ru",
+  "file": "ru/konstitutsiya/K2600000000.md",
+  "first": 268,
+  "last": 272,
+  "sha256": "e322baffbfcbd32f151c29fd5b9e4a4ea8aba0c6627d40159b236157e30147e0"
+ },
+ {
+  "archive": "kk",
+  "file": "kk/konstitutsiya/K2600000000.md",
+  "first": 267,
+  "last": 271,
+  "sha256": "75e48892c944ef7a5f0d404cb348b1eb750f9d8431d865deef9ea81ce440c1c6"
+ },
+ {
+  "archive": "lex",
+  "file": "конституция/1995/статья-026.md",
+  "first": 1,
+  "last": 5,
+  "sha256": "07ec35273989f7cbf3614cdfa8aba96f9336c0877f5fc8aa12f1f7f63a0d370c"
+ },
+ {
+  "archive": "ru",
+  "file": "ru/konstitutsiya/K2600000000.md",
+  "first": 296,
+  "last": 304,
+  "sha256": "3c640ef51eb8dd506860091a6ae47cf7bb6d6fd3b3be71cedbdbab415bf8a9a2"
+ },
+ {
+  "archive": "kk",
+  "file": "kk/konstitutsiya/K2600000000.md",
+  "first": 295,
+  "last": 303,
+  "sha256": "6f6d0b390ebf0aaeca8aff305546d19bf9ab6ec1eefa543e82514aca3d987c19"
+ },
+ {
+  "archive": "ru",
+  "file": "ru/konstitutsiya/K2600000000.md",
+  "first": 386,
+  "last": 392,
+  "sha256": "30fa08ba78cf82bb3e61ae842e4c94581049148909c5b48abc8557beeaeadec4"
+ },
+ {
+  "archive": "kk",
+  "file": "kk/konstitutsiya/K2600000000.md",
+  "first": 385,
+  "last": 391,
+  "sha256": "7bf202f1cb08021bbb49b1c5643a8c0ba219f8a4ca5905756b5e3d98fbd01623"
+ },
+ {
+  "archive": "lex",
+  "file": "конституция/2026/статья-041.md",
+  "first": 1,
+  "last": 4,
+  "sha256": "3a21575514ac5e13fa2117cca8227c1a56ce78e7f7d585ebd8504bd3d846eed7"
+ },
+ {
+  "archive": "ru",
+  "file": "ru/konstitutsiya/K2600000000.md",
+  "first": 1180,
+  "last": 1184,
+  "sha256": "c072af32349add4695127d920dea8e9f2d369389ed64e1aee091b458c38d1b6a"
+ },
+ {
+  "archive": "kk",
+  "file": "kk/konstitutsiya/K2600000000.md",
+  "first": 1181,
+  "last": 1185,
+  "sha256": "42146adc196525a40d032981516e71ab7e683181f19f59a684157935f1ea6c43"
+ },
+ {
+  "archive": "lex",
+  "file": "конституция/2026/статья-094.md",
+  "first": 1,
+  "last": 3,
+  "sha256": "77a19df1f8ff2d8ec9f17bccf181110dc29e0c7919d18c44c186192afc179dd8"
+ },
+ {
+  "archive": "ru",
+  "file": "ru/konstitutsiya/K2600000000.md",
+  "first": 1186,
+  "last": 1204,
+  "sha256": "9b096f06af2c2ee8cada6682949205bc7527775c96b3405b12a7bc2ff4ab0ae3"
+ },
+ {
+  "archive": "kk",
+  "file": "kk/konstitutsiya/K2600000000.md",
+  "first": 1187,
+  "last": 1205,
+  "sha256": "aa5121e93ef0759b8dba925f676da926251f2d064a586beb354c32e8616fc387"
+ },
+ {
+  "archive": "lex",
+  "file": "конституция/2026/статья-095.md",
+  "first": 1,
+  "last": 10,
+  "sha256": "c4d123a4b9d23ad8f066b4a14bc8a5cdff90fa8be54e3e970c00b5e3835d1dda"
+ },
+ {
+  "archive": "ru",
+  "file": "ru/konstitutsiya/K2600000000.md",
+  "first": 1206,
+  "last": 1212,
+  "sha256": "c050870555a24afc58603a79397b9ddbb62f0f9a5792876504dbfb02e04b223e"
+ },
+ {
+  "archive": "kk",
+  "file": "kk/konstitutsiya/K2600000000.md",
+  "first": 1207,
+  "last": 1213,
+  "sha256": "51c2c745db348c6d58fe83fdffbf01a80f853e29dc5a697fbac8cff1d6198c79"
+ },
+ {
+  "archive": "lex",
+  "file": "конституция/2026/статья-096.md",
+  "first": 1,
+  "last": 4,
+  "sha256": "d9a871440171e9faf7d55f8f5ce4555b2312e8f1638bd28de15bd1d419eef064"
+ },
+ {
+  "archive": "ru",
+  "file": "ru/konstitutsiya/K2600000000.md",
+  "first": 11,
+  "last": 11,
+  "sha256": "e475a51711a384a84abe516c15968f4c632a1c32021f25f71f1f1de23e2728ce"
+ },
+ {
+  "archive": "ru",
+  "file": "ru/zakony/2001/Z010000267_.md",
+  "first": 42,
+  "last": 70,
+  "sha256": "3cf823fd4f79c447e0d7ca1ebdcff9d60bc3c1ce7b897e483ca42241e717f48d"
+ },
+ {
+  "archive": "kk",
+  "file": "kk/zandar/2001/Z010000267_.md",
+  "first": 38,
+  "last": 58,
+  "sha256": "f6d1d601a1080b1c3d8c84730a147efd8c9dfcca290cf1adb1c03dd5475525d2"
+ },
+ {
+  "archive": "lex",
+  "file": "законы/2001/267II-о-праздниках-в-республике-казахстан/статья-003.md",
+  "first": 1,
+  "last": 11,
+  "sha256": "12859133932b017cbadcb9c558939e2a5ee112d8dc56375114b2277e88f2cce6"
+ },
+ {
+  "archive": "ru",
+  "file": "ru/zakony/2026/Z2600000306.md",
+  "first": 1585,
+  "last": 1595,
+  "sha256": "315e52dde46440c8be1c3becaa8bd46c045c02e178e61e048875742a6286d50f"
+ },
+ {
+  "archive": "kk",
+  "file": "kk/zandar/2026/Z2600000306.md",
+  "first": 1589,
+  "last": 1599,
+  "sha256": "49d733345b104ba7f36ae896f6b3840c568bbef6f6f47aea934e7cb791c35b6e"
+ },
+ {
+  "archive": "ru",
+  "file": "ru/zakony/2026/Z2600000306.md",
+  "first": 3379,
+  "last": 3389,
+  "sha256": "799660d4b32789184fe40a3a2f70269e314c97f528acb0cfe1f3eab8dc04ffcd"
+ },
+ {
+  "archive": "kk",
+  "file": "kk/zandar/2026/Z2600000306.md",
+  "first": 3385,
+  "last": 3395,
+  "sha256": "1b5b2a85ba18d846f6d60ed8086fb87faba992aba0a35396ec02a1ebdbe17af9"
+ }
+]

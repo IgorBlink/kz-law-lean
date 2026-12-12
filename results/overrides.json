@@ -1,0 +1,21 @@
+{
+ "notes": 4565,
+ "owners": 258,
+ "exceptions": 662,
+ "parsed": 612,
+ "labels": {
+  "article": 2545,
+  "unresolved": 434,
+  "trigger": 588,
+  "instrument": 811,
+  "partial": 187
+ },
+ "pairs": {
+  "disjoint": 294,
+  "overlap": 2,
+  "unknown": 1
+ },
+ "addresses": 4661,
+ "multi": 238,
+ "articles": 1738
+}

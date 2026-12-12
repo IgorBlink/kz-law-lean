@@ -1,8 +1,14 @@
-# Казахстанское законодательство в Lean 4
+# Kazakhstan’s laws in Lean 4
 
-В [Налоговом кодексе Казахстана на gov.kz](https://www.gov.kz/org/kgd-akmola/documents/details/1084149?lang=ru) откройте пункт 3 статьи 510. Последняя ссылка в нём ведёт к подпункту 3 пункта 1 статьи 439. Перейдите к статье 439. В первом пункте идёт формула, затем начинается пункт 2. Подпункта с номером 3 в этом тексте нет.
+**Can a computer tell when a law points to a provision that isn’t there?** This project checks citations, dates, amounts and selected legal rules against two archives of Kazakhstan’s legislation.
 
-[Проверка в Lean](KzLaw/Checks.lean) для архивной копии от 10 сентября 2026 года занимает четыре строки.
+Start with [the 75 citations flagged for review](results/review_en.csv), [the coverage map](results/coverage_en.csv) or [the Labour Code questions](results/labour_en.csv). To use the interactive report, clone the repository and open [docs/index.html](docs/index.html) in a browser. No server or network connection is needed. English is the default. Source passages retain their original language.
+
+## Three results you can check
+
+### Where is subpoint 3?
+
+Article 510(3) of the [Tax Code](https://www.gov.kz/org/kgd-akmola/documents/details/1084149?lang=ru) points to subpoint 3 of Article 439(1). In the September 10, 2026 snapshot the target contains unnumbered paragraphs. Both articles are present. The numbered path is missing.
 
 ```lean
 theorem tax510 :
@@ -11,114 +17,69 @@ theorem tax510 :
     K2500000214.«a439».has "1/3" = false := by decide +kernel
 ```
 
-Нашлось 75 подозрительных ссылок в 41 статье. В репозитории можно посмотреть источник каждой, изменить условия в 340 вопросах по Трудовому кодексу и повторить проверки Lean. Это неофициальное исследование архивных редакций. Полного перевода законодательства в логику здесь пока нет.
+[Read the proof](KzLaw/Checks.lean) and [check the archived text](https://github.com/LawCodex/kz/blob/9f09e0847651bbee25e5ffb88db2cc112ab3c5d4/ru/kodeksy/K2500000214.md). That theorem establishes a fact about the parsed structure. A reader still needs to check the printed numbering and the applicable edition.
 
-[Разбор 75 ссылок](results/review.csv) · [Граф ссылок](results/edges.csv) · [Ставки](KzLaw/Tables.lean) · [Выводы по ТК](results/labour_findings.csv) · [Проверки разных актов](KzLaw/Checks.lean) · [Покрытие](results/coverage.json)
+### Two budget figures differ by ₸400 billion
 
-## Как посмотреть
+In the 2012 plan for the Ministry of Emergency Situations, the [Russian table](https://github.com/LawCodex/kz/blob/9f09e0847651bbee25e5ffb88db2cc112ab3c5d4/ru/zakony/2010/Z1000000357.md#L1264) gives ₸49,165,673,000. The [Kazakh table](https://github.com/LawCodex/kz/blob/9f09e0847651bbee25e5ffb88db2cc112ab3c5d4/kk/zandar/2010/Z1000000357.md#L1282) gives ₸449,165,673,000. Nine programmes in each table sum to the lower amount. The group total gives the same answer when the other two ministries are subtracted.
 
-Скопируйте репозиторий и откройте [docs/index.html](docs/index.html) в браузере. На GitHub этот файл отображается как код. Локально просмотрщик работает без сервера, интернета, ключей и внешних библиотек. Оставьте остальные файлы из `docs/` рядом с ним.
+This is a discrepancy between archived budget tables. Actual expenditure cannot be inferred from it. [Reproduce the calculation](BUDGETS.md).
 
-- В «Ссылках» выберите № 24 и сравните статьи 510 и 439. Фильтр «Оба текста совпали» оставит 25 случаев, в которых и цитата, и текст целевой статьи найдены во второй копии.
-- На вкладке «Ставки НК» сравните баллы 46 и 47, измените стоимость двух объектов или год регистрации тягача. Все суммы до округления. Браузер пересчитывает их на JavaScript, примеры в Lean проверяются отдельно.
-- В «Связях» видны 1 034 ссылки из одного акта в другой. На странице акта можно выбрать входящие или исходящие связи.
-- В «Трудовом кодексе» найдите статью 202. При включённом признаке производственной деятельности попробуйте 49, 50 и 51 работника. Модель читает «до пятидесяти» как строго меньше 50. При включении границы этот пробел исчезает.
-- В «Каталоге» ищите акт по названию или коду «Әділет». У 313 актов есть оглавление. У остальных указаны статус разбора, даты и ссылки на оригинал.
-- В «Фрагментах» можно найти формулировки вроде «не менее трех лет». Оператор сравнения полезен только после того, как установлены предмет, единицы и область действия нормы.
+### Does the deadline fall on Monday or Tuesday?
 
-## Что показал снимок
+Suppose an employment contract ends on Wednesday, August 26, 2026. Article 113(4) allows three working days for final settlement. The [published work calendar](https://www.gov.kz/org/enbek/documents/details/932608?lang=ru) treats August 31 as a day off. Applying [Act 306](https://adilet.zan.kz/rus/docs/Z2600000306) from July 1 changes the result.
 
-| Проверка | Результат | Что это означает |
-| --- | ---: | --- |
-| Русскоязычные документы | 2 934 | У 2 662 есть и казахская копия. Сравнивались числа отдельных таблиц |
-| Основная структура | 313 актов | 23 кодекса, 273 закона, 16 конституционных законов, Конституция |
-| Статьи | 21 176 | Включая 521 исключённую. Ещё 4 текста без нумерации статей учтены отдельно, как и 103 приложения |
-| Пункты и подпункты | 148 503 | Из них 5 206 исключены |
-| Проверенные ссылки | 20 521 + 73 | Точная цель либо только статья, когда подуровень не определён |
-| Подозрительные ссылки | 75 | 31 расхождение уровня, 30 исключённых целей, 10 отсутствующих пунктов, 2 разрыва нумерации и 2 отсутствующие статьи |
-| Дополнительные акты | 2 616 | Для 2 445 сопоставлен вводный глагол с типом акта. Для 171 он неизвестен. Правки, приложения и договоры не исполняются |
-| Помечены утратившими силу | 5 | Хранятся как цели ссылок на старые редакции |
-
-[Реестр документов](results/catalog.csv) содержит даты захвата и SHA-256 исходных файлов. Снимки основной структуры датированы с апреля 2019 по сентябрь 2026 года. Статус `in-force` означает, что фильтр этой редакции не обнаружил отмены. Даты захвата не равны датам вступления в силу. Фильтр по названию и вводным строкам может ошибиться. Подзаконные акты, все предыдущие редакции и полная судебная практика в проверку не входят.
-
-### Ссылки и сверка
-
-Утверждение Lean касается разобранной структуры. Переход по ссылке в законе может требовать другой редакции, понимания исторической отсылки или исправления разметки. Например, № 59 ведёт к статье 322 ТК. Это повод проверить, какой Трудовой кодекс имелся в виду на дату составления нормы.
-
-В [сверке](results/crosscheck.csv) номер соответствует строке данных в [таблице ссылок](results/faults.csv), начиная с 1. Сравнение ищет цитату и последовательность слов целевой статьи в другой выгрузке того же первоисточника после нормализации регистра, ё, пунктуации и пробелов. Статус `different` означает, что последовательность не найдена. Статус `not-indexed` говорит только об отсутствии номера в индексе. Оба архива могут воспроизводить одну и ту же ошибку.
-
-Доказательства относятся к распознанным ссылкам. Парсер оставил 1 129 упоминаний без явно названного акта. Диапазоны и ссылки на другие редакции имеют отдельные статусы. Число прочитанных упоминаний отличается от количества уникальных пар источник–цель после удаления повторов. [Сводка](results/summary.json).
-
-В [графе](results/edges.csv) 20 594 уникальных проверенных перехода, включая внутренние. Для каждой строки даны имя теоремы и позиция в списке с нуля. Поля `index` и `offset` относятся к разным спискам. Первое указывает позицию в исходной статье, второе указывает номер ссылки внутри доказанного списка. 13 неоднозначных целей отложены. [Отложенные случаи](results/deferred.csv) включают также другие редакции, переходные положения, разный возраст снимков и диапазоны. [Пропущенные совпадения](results/skipped.csv) содержат номер строки в build/lines.jsonl с единицы и полуинтервал символов с нуля. Одна фраза может называть несколько норм.
-
-### Что показала проверка ставок
-
-[Налоговый кодекс на gov.kz](https://www.gov.kz/org/kgd-akmola/documents/details/1084149?lang=ru) · [Модель](KzLaw/Tables.lean) · [Входные строки](results/schedules.csv) · [Арифметика](KzLaw/Kernel/Schedule.lean)
-
-| Статьи | Проверка в Lean | Результат на снимке |
+| Assumed schedule | Published calendar | Applying the July change |
 | --- | --- | --- |
-| 576, 578 | 304 земельные ставки, 301 соседняя пара | Единственное снижение у земель промышленности вне населённых пунктов. При переходе от 46 к 47 баллам ставка падает с 2 379,79 до 2 340,22 ₸/га. Так же напечатано на gov.kz. Причина неизвестна |
-| 602 п. 1 | Для всех целых неотрицательных стоимостей | Сумма по одной шкале не убывает. Все 15 стыков между 16 строками сходятся |
-| 600 п. 12, 602–604 | Два объекта по 225 млн ₸. К стоимости второго прибавляем 1 ₸ | Вместо 2 643 200 получается 2 946 600,02 ₸. Выше 450 млн меняется способ определения базы. Для одного объекта та же прибавка на границе даёт 0,02 ₸ |
-| 615 п. 3, 830 | 14 ставок первичной регистрации и одно временное исключение | У тягача N3 в возрасте 6 лет с нужным удостоверением ставка не применяется в 2027 году. При тех же условиях в 2028 году модель возвращает 350 МРП. Отсылка № 29 прочитана как строка таблицы |
+| Monday to Friday | September 1 | August 31 |
+| Monday to Saturday | August 29 | August 29 |
 
-Расчёт имущества предполагает одного собственника, стоимость в целых тенге на 31 декабря, владение весь год, отсутствие льгот, округления и поправок. Распределение совокупной суммы моделируется дробями с общим знаменателем. Сумма долей сохраняется. Для регистрации возраст задан с учётом года выпуска, слово «до» исключает границу. Не учитываются прочие сборы. Это проверки последствий конкретного прочтения. Они не устанавливают сумму к уплате или наличие юридического дефекта.
+[Lean checks](KzLaw/Kernel/WorkCalendar.lean) the two calendars over the whole year. [The wage model](KzLaw/Wages.lean) connects the example to the payment rule. A shift roster or special rule needs its own facts. [Inspect the assumptions and results](CALENDAR.md).
 
-В таблице ставок нижний предел стоимости открыт, нулевая стоимость включена в первую строку. Верхний предел включён. Возрастные интервалы включают левый конец, баллы указаны как точные значения до 100, затем идёт общий диапазон от 101. Ставки хранятся в сотых долях тенге, базисных пунктах и сотых долях МРП. Суммы налога в Lean выражены в десятитысячных долях тенге.
+## How much is formalised?
 
-### Сверка таблиц на двух языках
+The archives have different capture dates. Neither the union of their identifiers nor the core set is a census of all law in force.
 
-[Числа по ячейкам](results/bilingual.csv) сопоставлены по коду акта, статье, пункту, номеру таблицы и строки. В 956 строках совпали наборы цифровых записей по ячейкам, ещё в 31 нет цифр после номера строки. Порядок чисел внутри ячейки не учитывается. Числа прописью, единицы, знак, перевод, возможные пропуски с двух сторон и применимость редакции требуют отдельной проверки. В нескольких строках одно поле содержит два номера или порога. Счёт строк этой сверки отличается от числа ставок.
-
-Для НК из [казахского текста](https://github.com/LawCodex/kz/blob/9f09e0847651bbee25e5ffb88db2cc112ab3c5d4/kk/kodekster/K2500000214.md) от 27 августа 2026 года получены [334 ставки](results/kk_rates.csv). [Lean проверяет](KzLaw/Bilingual.lean) совпадение значений с русским снимком от 10 сентября 2026 года. Сопоставление исходных текстов выполняет Python.
-
-В [законе о страховании ответственности перевозчика](https://old.adilet.zan.kz/rus/docs/Z030000444_) таблицы статей 12 и 16 содержат одинаковые ставки по 12 интервалам в обеих копиях. В [модели](KzLaw/Insurance.lean) разделены удержание при прекращении договора и премия для краткосрочного договора. На границе ровно одного месяца при включении обеих границ получаются 20% и 30%. Для десяти целых границ возникает пересечение. Если считать нижнюю границу следующего интервала открытой, пересечение исчезает. Календарные правила и толкование границ остаются за пределами доказательства.
-
-### Трудовой кодекс
-
-В [реестре](results/labour.json) 340 вопросов, 770 записей с условиями и результатами. [Теорема covered](KzLaw/Labour.lean) проверяет, что каждая из 224 действующих в снимке статей встречается хотя бы в одной записи. Прямые ссылки есть на 572 из 1 562 пунктов и подпунктов. В реестр входят также определения, принадлежность к перечням и отсылки. [По статьям](results/labour_coverage.csv).
-
-| Статус вопроса | Число | Как читать |
+| Scope | Count | What the number means |
 | --- | ---: | --- |
-| Совместимо | 324 | Внутри вопроса нет несовместимых ответов. У 184 вопросов реестра всего одно правило |
-| Конфликт | 2 | При заданных фактах буквальные правила дают несовместимые ответы |
-| Пробел | 3 | В выбранной области есть набор условий без ответа |
-| Частное правило | 7 | Конфликт устраняется при явно указанном приоритете |
-| Более строгая общая норма | 3 | При совместном применении более слабое ограничение не меняет результат |
-| Явное исключение | 1 | Оговорка в тексте меняет результат |
+| Archive identifiers | 3,778 | Includes amendments, other versions and secondary-only records |
+| Acts with Lean structures | 313 | Parsed article and provision addresses |
+| Articles | 21,176 | Includes articles marked as excluded |
+| Numbered positions | 148,715 | Of these, 5,494 are marked as excluded |
+| Remaining positions | 143,221 | Denominator for direct coverage |
+| Without a direct model | 66,344 | No category below applies |
+| With a manual model of some part | 932 | Includes hand-checked fragments of provisions |
 
-Два конфликта касаются увольнения сезонного работника во время болезни или отпуска при остановке работ и суммированного учёта времени при работе беременной на вахте. Пробелы относятся к сокращённой неделе для детей младше 14 лет, границе семи суток в статье 99 и ровно 50 работникам в статье 202. Находки зависят от модели. Совместимость норм внутри одного вопроса не доказывает согласованность кодекса целиком. Пересечение обязанностей иногда означает, что само расписание недопустимо.
+**A complete formalisation is still open.** A position may have a model for one condition, reference or amount while most of its meaning remains unresolved. The [coverage categories](results/coverage.json) assign one label per numbered position to avoid double counting. Unnumbered paragraphs have no separate place in this denominator.
 
-[Ядро](Logic/Kernel/Grid.lean) сводит проверку к конечной сетке порогов. Входы — натуральные числа, признаки кодируются нулём и единицей. Браузер исполняет экспортированные условия на выбранном примере. Юридическую допустимость набора фактов и правильность ручного чтения Lean не устанавливает.
+## Explore the evidence
 
-### Границы автоматизации
+| Question | Evidence |
+| --- | --- |
+| What happens when two employment rules apply together? | [340 questions and 770 rules](results/labour_en.csv), [Lean models](KzLaw/Labour) |
+| Can the same newspaper issue have two publication dates? | [Eight conflicting groups](results/print_conflicts.csv), [how dates are checked](POWERS.md) |
+| Which authority adopts a rule and whose consent is needed? | [22,621 dependencies](results/dependencies.csv), [teacher pay](KzLaw/Teachers.lean) |
+| How do two versions of the Constitution affect an amendment? | [Transition and numbering](CONSTITUTION.md) |
+| What happens at the personal bankruptcy threshold? | [A ₸200 discrepancy](GROUNDS.md) |
+| Where are the rule conditions and exceptions? | [Conditions](results/gates.csv), [sanctions](results/sanctions.csv), [time limits](results/deadlines.csv) |
+| Can an act be located in the second archive? | [Source index](results/source_index.csv), [address checks](KzLaw/Kernel/Addresses.lean) |
 
-[Покрытие](results/coverage.csv) различает статьи (`index = -1`) и нумерованные позиции. У каждой позиции есть свой индекс даже при повторяющихся обозначениях. Путь `1/3` означает подпункт 3 пункта 1, `0/3` — подпункт статьи без номера родительского пункта.
+The 75 citation flags cover 41 articles. They include 31 possible hierarchy mismatches, 31 targets marked as excluded, 10 missing units, two missing articles and one numbering gap. A flag is a review request. In the Labour Code models, two combinations give conflicting outputs and three give gaps. Applicability, exceptions, edition choice and the translation of prose into predicates all matter.
 
-| Прямое покрытие 143 297 не исключённых позиций | Число |
-| --- | ---: |
-| Есть ручная привязка хотя бы к части нормы | 594 |
-| Только автоматические фрагменты | 16 605 |
-| Несколько позиций с одним путём | 1 281 |
-| Нет прямой формализации | 124 817 |
+## Reproduce
 
-В [таблице фрагментов](results/fragments.csv) 19 847 маркеров обязанностей, запретов и разрешений, а также 1 383 числовых границы. Проверяется существование позиции в снимке. Выделение выражения по шаблону, субъект, исключения, соответствие перевода и связь двух высказываний об одном действии требуют проверки. Пустой ответ не даёт разрешения и не устанавливает запрет.
-
-[Примеры разных актов](KzLaw/Checks.lean) связывают статьи 9 и 103 ТК, закон о минимальных социальных стандартах, [статью 7 бюджета](https://old.adilet.zan.kz/rus/docs/Z2500000239) и отдельные параметры ИПН. В частности, для шкал статьи 363 доказаны монотонность и граница прироста до округления и льгот. Для расчёта к уплате этих формул недостаточно.
-
-## Как воспроизвести
-
-Нужны Lean 4.35.0 через elan, Bash, Git и Python 3.11 или новее. Внешних пакетов Python нет.
+Use the Lean version in [lean-toolchain](lean-toolchain) and Python 3.10 or newer. The first command may download the pinned compiler through elan.
 
 ```sh
 lake build
 bash tools/audit.sh
 python3 tools/test.py
+python3 tools/standalone.py Kazakhstan-Law-in-Lean.html
 ```
 
-Аудит ищет запрещённые конструкции во всех файлах основных каталогов и печатает зависимости от аксиом у 29 выбранных теорем. В проверке допускаются стандартные `propext`, `Classical.choice` и `Quot.sound`. Для повторного экспорта реестра после сборки используйте `python3 tools/labour_results.py`. Экспорт проверяет порядок вопросов на равенство реестру в Lean, затем читает сокращённые термы.
+The tests that need the source archives are skipped when their inputs are absent. The [audit](tools/audit.sh) checks for proof shortcuts and inspects the axiom dependencies of 1,701 theorems. The accepted standard axioms are `propext`, `Classical.choice` and `Quot.sound`. The language parsers, archive capture and legal interpretation remain outside the Lean kernel.
 
-Для повторной генерации в чистой копии проекта подготовьте два чистых исходных репозитория. Скрипт перезаписывает генерируемые файлы, проверяет версии данных и не обращается к сайту «Әділет».
+To regenerate the data in a clean checkout, use the exact source revisions below. The archives stay in the ignored `data/` directory. The optional external captures are documented separately in [CALENDAR.md](CALENDAR.md) and [POWERS.md](POWERS.md).
 
 ```sh
 git clone https://github.com/LawCodex/kz data/law
@@ -126,13 +87,17 @@ git -C data/law checkout --detach 9f09e0847651bbee25e5ffb88db2cc112ab3c5d4
 git clone https://github.com/lexifina/kazakhstan-law data/lex
 git -C data/lex checkout --detach 2c50249bf73b75efd94902e7e641f8d0b2831c7b
 bash tools/rebuild.sh data/law data/lex
-git status --short
+git diff --exit-code
 ```
 
-Если заметили ошибку, укажите идентификатор акта, статью, пункт, дату редакции и воспроизводимый пример. Не прикладывайте личные данные.
+For browser checks, use Node with Playwright and Chromium. Run `node tools/check_english.cjs`. Set `CHROMIUM_PATH` if using a local Chrome executable. The original [Russian research notes](README.ru.md) and [Russian viewer](docs/ru.html) remain available, including additional specialist screens.
 
-## Источники и права
+## Sources and use
 
-Источник правовых текстов — [ИПС «Әділет»](https://adilet.zan.kz/rus), Институт законодательства и правовой информации Республики Казахстан. Снимки взяты из [LawCodex/kz](https://github.com/LawCodex/kz/tree/9f09e0847651bbee25e5ffb88db2cc112ab3c5d4). Дополнительная сверка использует [lexifina/kazakhstan-law](https://github.com/lexifina/kazakhstan-law/tree/2c50249bf73b75efd94902e7e641f8d0b2831c7b). Сведения об официальных документах и составных произведениях см. в [статьях 7 и 8 закона об авторском праве](https://www.gov.kz/org/adilet-bko/documents/details/477104?lang=ru).
+This is independent research. Verify the official text, effective date and facts before relying on a result. [Adilet](https://adilet.zan.kz/eng) is the official legal information system. The two source snapshots are [LawCodex/kz](https://github.com/LawCodex/kz/tree/9f09e0847651bbee25e5ffb88db2cc112ab3c5d4) and [lexifina/kazakhstan-law](https://github.com/lexifina/kazakhstan-law/tree/2c50249bf73b75efd94902e7e641f8d0b2831c7b). English labels are editorial aids. This project is neither an official publication nor legal advice.
 
-Ядро `Logic/Kernel`, части `KzLaw/Kernel/Basic.lean` и `tools/audit.sh` основаны на [lexifina/lean-us-law](https://github.com/lexifina/lean-us-law) под [CC0 1.0](https://github.com/lexifina/lean-us-law/blob/main/LICENSE). Новая лицензия на оригинальный код этой работы не выбрана. Эта публикация не является официальным источником права или юридической консультацией.
+Kazakhstan’s [Copyright Act, Article 8](https://www.gov.kz/org/adilet-bko/documents/details/477104?lang=ru) excludes official documents and their official translations from copyright protection. [Article 37 of the Law on Legal Acts](https://www.gov.kz/org/maslihat-karaganda-shahtinsk/documents/details/1066824?lang=ru) allows unofficial publication after official publication. Separate editorial materials and software can have their own rights.
+
+`Logic/Kernel`, parts of `KzLaw/Kernel/Basic.lean` and `tools/audit.sh` are based on [lexifina/lean-us-law](https://github.com/lexifina/lean-us-law) under [CC0 1.0](https://github.com/lexifina/lean-us-law/blob/main/LICENSE). No new licence has been selected for original contributions.
+
+To report an issue, include the act ID, article, paragraph, edition date and a reproducible example. Keep private information out of reports.

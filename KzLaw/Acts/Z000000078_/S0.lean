@@ -22,7 +22,7 @@ noncomputable def «a7» : Art := ⟨"Z000000078_", "7", .inForce, []⟩
 /-- Статья 8. Переход предмета лизинга в собственность лизингополучателя -/
 noncomputable def «a8» : Art := ⟨"Z000000078_", "8", .inForce, []⟩
 /-- Статья 9. (Статья 9 исключена - Законом РК от 10 марта 2004 г. N 532) -/
-noncomputable def «a9» : Art := ⟨"Z000000078_", "9", .inForce, []⟩
+noncomputable def «a9» : Art := ⟨"Z000000078_", "9", .excluded, []⟩
 /-- Статья 10. Лицензирование лизинговой деятельности -/
 noncomputable def «a10» : Art := ⟨"Z000000078_", "10", .inForce, []⟩
 /-- Статья 11. Права и обязанности лизингодателя -/
@@ -34,7 +34,7 @@ noncomputable def «a13» : Art := ⟨"Z000000078_", "13", .inForce, []⟩
 /-- Статья 14. Ответственность участников лизинга -/
 noncomputable def «a14» : Art := ⟨"Z000000078_", "14", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce)]⟩
 /-- Статья 15. Договор лизинга -/
-noncomputable def «a15» : Art := ⟨"Z000000078_", "15", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("2/4", .inForce), ("2/5", .inForce), ("2/6", .inForce), ("2/7", .inForce), ("2/8", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce)]⟩
+noncomputable def «a15» : Art := ⟨"Z000000078_", "15", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("2/4", .inForce), ("2/5", .inForce), ("2/6", .inForce), ("2/7", .inForce), ("2/8", .inForce), ("2/9", .excluded), ("3", .inForce), ("4", .inForce), ("5", .inForce)]⟩
 /-- Статья 16. Действие договора лизинга -/
 noncomputable def «a16» : Art := ⟨"Z000000078_", "16", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce)]⟩
 /-- Статья 17. Изменение и расторжение договора лизинга -/

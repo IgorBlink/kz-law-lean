@@ -16,9 +16,9 @@ noncomputable def «a4» : Art := ⟨"Z990000456_", "4", .inForce, [("1", .inFor
 /-- Статья 5. Обозначения, регистрируемые в качестве товарного знака -/
 noncomputable def «a5» : Art := ⟨"Z990000456_", "5", .inForce, [("1", .inForce), ("2", .inForce)]⟩
 /-- Статья 6. Абсолютные основания, исключающие регистрацию товарного знака -/
-noncomputable def «a6» : Art := ⟨"Z990000456_", "6", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/3-1", .inForce), ("1/4", .excluded), ("1/5", .excluded), ("1/6", .inForce), ("1/7", .inForce), ("2", .inForce), ("3", .inForce), ("3/1", .inForce), ("3/2", .inForce), ("3/3", .inForce), ("3/4", .inForce)]⟩
+noncomputable def «a6» : Art := ⟨"Z990000456_", "6", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/3-1", .inForce), ("1/4", .excluded), ("1/5", .excluded), ("1/6", .inForce), ("1/7", .excluded), ("2", .inForce), ("3", .inForce), ("3/1", .inForce), ("3/2", .inForce), ("3/3", .inForce), ("3/4", .inForce)]⟩
 /-- Статья 7. Иные основания для отказа в регистрации товарного знака -/
-noncomputable def «a7» : Art := ⟨"Z990000456_", "7", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .excluded), ("1/5", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/3", .inForce), ("2/4", .inForce), ("3", .inForce), ("4", .inForce)]⟩
+noncomputable def «a7» : Art := ⟨"Z990000456_", "7", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .excluded), ("1/5", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .excluded), ("2/3", .inForce), ("2/4", .inForce), ("3", .inForce), ("4", .inForce)]⟩
 /-- Статья 8. Подача заявки -/
 noncomputable def «a8» : Art := ⟨"Z990000456_", "8", .inForce, [("1", .inForce), ("2", .inForce), ("3", .excluded)]⟩
 /-- Статья 9. Требования к заявке на регистрацию товарного знака -/

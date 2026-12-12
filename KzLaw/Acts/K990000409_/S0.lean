@@ -410,7 +410,7 @@ noncomputable def «a597» : Art := ⟨"K990000409_", "597", .inForce, []⟩
 /-- Статья 598. Устранение недостатков сданного внаем имущества -/
 noncomputable def «a598» : Art := ⟨"K990000409_", "598", .inForce, []⟩
 /-- Статья 599. Плата за пользование имуществом -/
-noncomputable def «a599» : Art := ⟨"K990000409_", "599", .inForce, [("1", .inForce), ("2", .inForce)]⟩
+noncomputable def «a599» : Art := ⟨"K990000409_", "599", .inForce, [("1", .inForce), ("2", .inForce), ("3", .excluded)]⟩
 /-- Статья 600. Пользование нанятым имуществом -/
 noncomputable def «a600» : Art := ⟨"K990000409_", "600", .inForce, [("1", .inForce), ("2", .inForce)]⟩
 /-- Статья 601. Договор найма жилища -/

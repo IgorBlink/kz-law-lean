@@ -16,9 +16,9 @@ noncomputable def «a5» : Art := ⟨"Z000000132_", "5", .inForce, []⟩
 /-- Статья 6. Образование районных и приравненных к ним судов -/
 noncomputable def «a6» : Art := ⟨"Z000000132_", "6", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce)]⟩
 /-- Статья 7. Состав районного суда -/
-noncomputable def «a7» : Art := ⟨"Z000000132_", "7", .inForce, [("1", .inForce), ("2", .inForce)]⟩
+noncomputable def «a7» : Art := ⟨"Z000000132_", "7", .inForce, [("1", .inForce), ("2", .excluded)]⟩
 /-- Статья 8. Полномочия районного суда -/
-noncomputable def «a8» : Art := ⟨"Z000000132_", "8", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/3", .inForce)]⟩
+noncomputable def «a8» : Art := ⟨"Z000000132_", "8", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .excluded), ("2/3", .inForce)]⟩
 /-- Статья 9. Председатель районного суда -/
 noncomputable def «a9» : Art := ⟨"Z000000132_", "9", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .excluded), ("1/3", .inForce), ("1/3-1", .inForce), ("1/4", .inForce), ("1/5", .inForce), ("1/6", .inForce), ("1/7", .inForce), ("2", .inForce)]⟩
 /-- Статья 10. Образование областных и приравненных к ним судов -/
@@ -26,7 +26,7 @@ noncomputable def «a10» : Art := ⟨"Z000000132_", "10", .inForce, [("1", .inF
 /-- Статья 11. Структура и состав областного суда -/
 noncomputable def «a11» : Art := ⟨"Z000000132_", "11", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("3/1", .inForce), ("3/2", .excluded), ("3/3", .inForce), ("3/4", .inForce), ("3/5", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce)]⟩
 /-- Статья 12. Полномочия областного суда -/
-noncomputable def «a12» : Art := ⟨"Z000000132_", "12", .inForce, [("0/1", .inForce), ("0/3", .inForce), ("0/4", .excluded), ("0/5", .inForce)]⟩
+noncomputable def «a12» : Art := ⟨"Z000000132_", "12", .inForce, [("0/1", .inForce), ("0/2", .excluded), ("0/3", .inForce), ("0/4", .excluded), ("0/5", .inForce)]⟩
 /-- Статья 13. Коллегии областного суда -/
 noncomputable def «a13» : Art := ⟨"Z000000132_", "13", .excluded, []⟩
 /-- Статья 14. Председатель областного суда -/
@@ -34,9 +34,9 @@ noncomputable def «a14» : Art := ⟨"Z000000132_", "14", .inForce, [("1", .inF
 /-- Статья 15. Председатель судебной коллегии областного суда -/
 noncomputable def «a15» : Art := ⟨"Z000000132_", "15", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("1/5", .inForce), ("2", .inForce), ("3", .inForce)]⟩
 /-- Статья 16. Пленарное и расширенное пленарное заседания областного суда -/
-noncomputable def «a16» : Art := ⟨"Z000000132_", "16", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("1/5", .excluded), ("1/6", .inForce), ("1/7", .inForce), ("1/7-1", .inForce), ("1/8", .excluded), ("1/9", .inForce), ("1/9-1", .excluded), ("1/9-2", .excluded), ("1/9-3", .inForce), ("1/9-4", .inForce), ("1/10", .inForce), ("2", .inForce), ("2-1", .inForce), ("2-1/1", .inForce), ("2-1/2", .inForce), ("2-1/3", .inForce), ("3", .inForce), ("4", .inForce)]⟩
+noncomputable def «a16» : Art := ⟨"Z000000132_", "16", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .excluded), ("1/3", .inForce), ("1/4", .inForce), ("1/5", .excluded), ("1/6", .inForce), ("1/7", .inForce), ("1/7-1", .inForce), ("1/8", .excluded), ("1/9", .inForce), ("1/9-1", .excluded), ("1/9-2", .excluded), ("1/9-3", .inForce), ("1/9-4", .inForce), ("1/10", .inForce), ("2", .inForce), ("2-1", .inForce), ("2-1/1", .inForce), ("2-1/2", .inForce), ("2-1/3", .inForce), ("3", .inForce), ("4", .inForce)]⟩
 /-- Статья 16-1. Президиум пленарного заседания областного суда -/
-noncomputable def «a16-1» : Art := ⟨"Z000000132_", "16-1", .inForce, []⟩
+noncomputable def «a16-1» : Art := ⟨"Z000000132_", "16-1", .excluded, []⟩
 /-- Статья 16-2. Образование кассационных судов -/
 noncomputable def «a16-2» : Art := ⟨"Z000000132_", "16-2", .inForce, [("1", .inForce), ("2", .inForce)]⟩
 /-- Статья 16-3. Структура и состав кассационного суда -/
@@ -60,7 +60,7 @@ noncomputable def «a21» : Art := ⟨"Z000000132_", "21", .inForce, [("1", .inF
 /-- Статья 22. Пленарное и расширенное пленарное заседания Верховного Суда -/
 noncomputable def «a22» : Art := ⟨"Z000000132_", "22", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/3-1", .excluded), ("1/4", .inForce), ("1/5", .inForce), ("1/6", .inForce), ("1/6-1", .excluded), ("1/6-2", .excluded), ("1/7", .inForce), ("1/7-1", .excluded), ("1/7-2", .inForce), ("1/7-3", .excluded), ("1/7-4", .inForce), ("1/7-5", .inForce), ("1/7-6", .inForce), ("1/7-7", .inForce), ("1/7-8", .inForce), ("1/7-9", .inForce), ("1/8", .inForce), ("2", .inForce), ("2-1", .inForce), ("2-1/1", .inForce), ("2-1/1-1", .inForce), ("2-1/2", .inForce), ("3", .inForce)]⟩
 /-- Статья 22-1. Президиум пленарного заседания Верховного Суда -/
-noncomputable def «a22-1» : Art := ⟨"Z000000132_", "22-1", .inForce, []⟩
+noncomputable def «a22-1» : Art := ⟨"Z000000132_", "22-1", .excluded, []⟩
 /-- Статья 23. Статус судьи -/
 noncomputable def «a23» : Art := ⟨"Z000000132_", "23", .inForce, [("1", .inForce), ("2", .inForce)]⟩
 /-- Статья 23-1. Статус судей международных судов, делегированных от Республики Казахстан -/
@@ -84,9 +84,9 @@ noncomputable def «a30» : Art := ⟨"Z000000132_", "30", .inForce, [("1", .inF
 /-- Статья 30-1. Оценка профессиональной деятельности судьи -/
 noncomputable def «a30-1» : Art := ⟨"Z000000132_", "30-1", .inForce, [("1", .inForce), ("2", .excluded), ("3", .inForce)]⟩
 /-- Статья 31. Порядок наделения судьи полномочиями -/
-noncomputable def «a31» : Art := ⟨"Z000000132_", "31", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("3-1", .inForce), ("4", .inForce), ("5", .inForce), ("7", .inForce), ("8", .inForce), ("8-1", .inForce), ("9", .inForce), ("10", .inForce)]⟩
+noncomputable def «a31» : Art := ⟨"Z000000132_", "31", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("3-1", .inForce), ("4", .inForce), ("5", .inForce), ("6", .excluded), ("7", .inForce), ("8", .inForce), ("8-1", .inForce), ("9", .inForce), ("10", .inForce)]⟩
 /-- Статья 32. Присяга судьи -/
-noncomputable def «a32» : Art := ⟨"Z000000132_", "32", .inForce, [("1", .inForce), ("2", .inForce), ("4", .inForce)]⟩
+noncomputable def «a32» : Art := ⟨"Z000000132_", "32", .inForce, [("1", .inForce), ("2", .inForce), ("3", .excluded), ("4", .inForce)]⟩
 /-- Статья 33. Приостановление полномочий судьи -/
 noncomputable def «a33» : Art := ⟨"Z000000132_", "33", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/1-1", .inForce), ("1/1-2", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/3-1", .inForce), ("1/3-2", .excluded), ("1/4", .inForce), ("1/5", .inForce), ("2", .inForce), ("2-1", .inForce), ("2-2", .inForce), ("2-3", .inForce), ("3", .inForce)]⟩
 /-- Статья 34. Освобождение от должности и прекращение полномочий председателя суда, председателя судебной коллегии и судьи -/

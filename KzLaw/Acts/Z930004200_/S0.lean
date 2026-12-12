@@ -22,11 +22,11 @@ noncomputable def «a8» : Art := ⟨"Z930004200_", "8", .inForce, []⟩
 /-- Статья 9. Полномочия Президента Республики Казахстан -/
 noncomputable def «a9» : Art := ⟨"Z930004200_", "9", .inForce, [("0/1", .inForce), ("0/2", .excluded), ("0/3", .inForce), ("0/4", .inForce), ("0/4-1", .inForce), ("0/5", .inForce)]⟩
 /-- Статья 10. Компетенция Правительства Республики Казахстан -/
-noncomputable def «a10» : Art := ⟨"Z930004200_", "10", .inForce, [("0/1", .inForce), ("0/1-1", .inForce), ("0/2", .inForce), ("0/2-1", .inForce), ("0/3", .inForce), ("0/4", .inForce), ("0/4-1", .inForce), ("0/6", .inForce)]⟩
+noncomputable def «a10» : Art := ⟨"Z930004200_", "10", .inForce, [("0/1", .inForce), ("0/1-1", .inForce), ("0/2", .inForce), ("0/2-1", .inForce), ("0/3", .inForce), ("0/4", .inForce), ("0/4-1", .inForce), ("0/5", .excluded), ("0/6", .inForce)]⟩
 /-- Статья 11. Полномочия областных представительных и исполнительных органов -/
 noncomputable def «a11» : Art := ⟨"Z930004200_", "11", .inForce, [("0/1", .inForce), ("0/2", .inForce), ("0/3", .inForce), ("0/3-1", .inForce), ("0/4", .inForce), ("0/4-1", .inForce), ("0/4-2", .inForce), ("0/5", .inForce)]⟩
 /-- Статья 12. Полномочия районных представительных и исполнительных органов -/
-noncomputable def «a12» : Art := ⟨"Z930004200_", "12", .inForce, [("0/1", .inForce), ("0/2", .inForce), ("0/3", .inForce), ("0/4", .inForce), ("0/5", .inForce), ("0/5-1", .inForce), ("0/7", .inForce)]⟩
+noncomputable def «a12» : Art := ⟨"Z930004200_", "12", .inForce, [("0/1", .inForce), ("0/2", .inForce), ("0/3", .inForce), ("0/4", .inForce), ("0/5", .inForce), ("0/5-1", .inForce), ("0/6", .excluded), ("0/7", .inForce)]⟩
 /-- Статья 13. Полномочия городских представительных и исполнительных органов -/
 noncomputable def «a13» : Art := ⟨"Z930004200_", "13", .inForce, [("0/1", .inForce), ("0/2", .inForce), ("0/3", .inForce), ("0/4", .inForce), ("0/4-1", .inForce), ("0/5", .inForce), ("0/6", .inForce)]⟩
 /-- Статья 14. Полномочия акима города районного значения, поселка, села, сельского округа -/

@@ -1,0 +1,29 @@
+{
+ "boundaries": 107,
+ "whole": 82,
+ "groups": 106,
+ "different_dates": 1,
+ "traced": 97,
+ "examples": {
+  "2026-12-12": {
+   "bounds": 35,
+   "already_excluded": 11,
+   "edges": 33
+  },
+  "2027-01-01": {
+   "bounds": 17,
+   "already_excluded": 11,
+   "edges": 3
+  },
+  "2028-01-01": {
+   "bounds": 17,
+   "already_excluded": 11,
+   "edges": 3
+  },
+  "2029-01-01": {
+   "bounds": 41,
+   "already_excluded": 11,
+   "edges": 29
+  }
+ }
+}

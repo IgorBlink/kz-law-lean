@@ -14,7 +14,7 @@ noncomputable def «a4» : Art := ⟨"Z030000508_", "4", .inForce, [("1", .inFor
 /-- Статья 5. Авторское право и смежные права на рекламу -/
 noncomputable def «a5» : Art := ⟨"Z030000508_", "5", .inForce, []⟩
 /-- Статья 6. Общие требования к рекламе -/
-noncomputable def «a6» : Art := ⟨"Z030000508_", "6", .inForce, [("1", .inForce), ("2", .inForce), ("2-1", .excluded), ("4", .inForce), ("4-1", .inForce), ("5", .inForce), ("5-1", .inForce), ("5-2", .inForce), ("6", .inForce), ("7", .inForce), ("8", .excluded), ("9", .inForce), ("10", .inForce)]⟩
+noncomputable def «a6» : Art := ⟨"Z030000508_", "6", .inForce, [("1", .inForce), ("2", .inForce), ("2-1", .excluded), ("3", .excluded), ("4", .inForce), ("4-1", .inForce), ("5", .inForce), ("5-1", .inForce), ("5-2", .inForce), ("6", .inForce), ("7", .inForce), ("8", .excluded), ("9", .inForce), ("10", .inForce)]⟩
 /-- Статья 7. Виды ненадлежащей рекламы -/
 noncomputable def «a7» : Art := ⟨"Z030000508_", "7", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("1/5", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("2/4", .inForce), ("2/5", .inForce), ("2/6", .inForce), ("2/7", .inForce), ("2/8", .inForce), ("2/9", .inForce), ("2/10", .inForce), ("2/11", .inForce), ("2/12", .inForce), ("2/13", .inForce), ("2/14", .inForce), ("3", .inForce), ("3/1", .inForce), ("3/2", .inForce), ("3/3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce)]⟩
 /-- Статья 8. Реклама на теле-, радиоканалах -/
@@ -28,7 +28,7 @@ noncomputable def «a11» : Art := ⟨"Z030000508_", "11", .inForce, [("1", .inF
 /-- Статья 12. Реклама на транспортных средствах -/
 noncomputable def «a12» : Art := ⟨"Z030000508_", "12", .inForce, []⟩
 /-- Статья 13. Особенности рекламы отдельных видов продукции (работ и услуг) -/
-noncomputable def «a13» : Art := ⟨"Z030000508_", "13", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("1/5", .inForce), ("1/5-1", .inForce), ("1/5-2", .inForce), ("1/6", .inForce), ("1-1", .inForce), ("1-2", .inForce), ("1-3", .inForce), ("1-4", .inForce), ("1-4/1", .inForce), ("1-4/1-1", .inForce), ("1-4/2", .inForce), ("1-4/3", .inForce), ("1-4/4", .inForce), ("1-5", .inForce), ("3", .inForce), ("4", .excluded), ("5", .inForce), ("5-1", .inForce), ("6", .inForce)]⟩
+noncomputable def «a13» : Art := ⟨"Z030000508_", "13", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("1/5", .inForce), ("1/5-1", .inForce), ("1/5-2", .inForce), ("1/6", .inForce), ("1-1", .inForce), ("1-2", .inForce), ("1-3", .inForce), ("1-4", .inForce), ("1-4/1", .inForce), ("1-4/1-1", .inForce), ("1-4/2", .inForce), ("1-4/3", .inForce), ("1-4/4", .inForce), ("1-5", .inForce), ("2", .excluded), ("3", .inForce), ("4", .excluded), ("5", .inForce), ("5-1", .inForce), ("6", .inForce)]⟩
 /-- Статья 14. Особенности рекламы финансовых, страховых, инвестиционных услуг, ценных бумаг и цифровых активов -/
 noncomputable def «a14» : Art := ⟨"Z030000508_", "14", .inForce, [("0/1", .inForce), ("0/2", .inForce), ("0/3", .inForce), ("0/4", .inForce), ("0/5", .inForce), ("0/6", .inForce), ("0/7", .inForce)]⟩
 /-- Статья 14-1. Особенности рекламы товарных знаков и товаров, обозначенных этими знаками -/

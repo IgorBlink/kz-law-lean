@@ -12,7 +12,7 @@ noncomputable def «a3» : Art := ⟨"Z980000279_", "3", .inForce, [("1", .inFor
 /-- Статья 4. Основные цели, задачи и принципы настоящего Закона -/
 noncomputable def «a4» : Art := ⟨"Z980000279_", "4", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("2/4", .inForce), ("2/5", .inForce), ("2/6", .inForce), ("2/7", .inForce), ("2/8", .inForce), ("3", .inForce), ("3/1", .inForce), ("3/2", .inForce), ("3/3", .inForce), ("3/4", .inForce)]⟩
 /-- Статья 5. Государственное регулирование оборота наркотических средств, психотропных веществ, их аналогов, прекурсоров и меры проти -/
-noncomputable def «a5» : Art := ⟨"Z980000279_", "5", .inForce, [("1", .inForce), ("1-1", .inForce), ("3", .inForce), ("3/1", .excluded), ("3/2", .excluded), ("3/3", .inForce), ("3/4", .inForce), ("3/5", .inForce), ("3/6", .excluded), ("3/7", .inForce), ("3/8", .inForce), ("3/9", .inForce), ("3/10", .excluded), ("3/11", .excluded), ("3/12", .inForce), ("3/13", .inForce), ("3/14", .inForce), ("3/15", .excluded), ("3/16", .inForce), ("3/17", .excluded), ("3/18", .inForce), ("3/19", .excluded), ("3/20", .inForce), ("3/21", .inForce), ("3/22", .excluded), ("3/23", .inForce), ("3/23-1", .inForce), ("3/24", .inForce)]⟩
+noncomputable def «a5» : Art := ⟨"Z980000279_", "5", .inForce, [("1", .inForce), ("1-1", .inForce), ("2", .excluded), ("3", .inForce), ("3/1", .excluded), ("3/2", .excluded), ("3/3", .inForce), ("3/4", .inForce), ("3/5", .inForce), ("3/6", .excluded), ("3/7", .inForce), ("3/8", .inForce), ("3/9", .inForce), ("3/10", .excluded), ("3/11", .excluded), ("3/12", .inForce), ("3/13", .inForce), ("3/14", .inForce), ("3/15", .excluded), ("3/16", .inForce), ("3/17", .excluded), ("3/18", .inForce), ("3/19", .excluded), ("3/20", .inForce), ("3/21", .inForce), ("3/22", .excluded), ("3/23", .inForce), ("3/23-1", .inForce), ("3/24", .inForce)]⟩
 /-- Статья 6. Государственный контроль за оборотом наркотических средств, психотропных веществ, прекурсоров и меры противодействия их  -/
 noncomputable def «a6» : Art := ⟨"Z980000279_", "6", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("2/4", .inForce), ("2/5", .inForce), ("2/6", .inForce), ("2/8", .inForce)]⟩
 /-- Статья 6-1. Порядок проведения проверки с посещением субъекта (объекта) контроля -/
@@ -26,7 +26,7 @@ noncomputable def «a9» : Art := ⟨"Z980000279_", "9", .inForce, [("1", .inFor
 /-- Статья 10. Производство, изготовление, переработка наркотических средств, психотропных веществ и прекурсоров -/
 noncomputable def «a10» : Art := ⟨"Z980000279_", "10", .inForce, [("1", .inForce), ("2", .inForce)]⟩
 /-- Статья 11. Упаковка изготовленных наркотических средств и психотропных веществ -/
-noncomputable def «a11» : Art := ⟨"Z980000279_", "11", .inForce, [("1", .inForce), ("2", .inForce), ("4", .inForce)]⟩
+noncomputable def «a11» : Art := ⟨"Z980000279_", "11", .inForce, [("1", .inForce), ("2", .inForce), ("3", .excluded), ("4", .inForce)]⟩
 /-- Статья 12. Ввоз на территорию Республики Казахстан, вывоз с территории Республики Казахстан и транзит через территорию Республики К -/
 noncomputable def «a12» : Art := ⟨"Z980000279_", "12", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce), ("7", .inForce), ("8", .inForce)]⟩
 /-- Статья 13. Перевозка, пересылка наркотических средств, психотропных веществ и прекурсоров -/

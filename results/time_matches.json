@@ -1,0 +1,19 @@
+{
+ "keys": 109,
+ "headers": 8175,
+ "single": 5364,
+ "scopes": {
+  "additional": 2970,
+  "in-force": 2729,
+  "repealed": 801,
+  "catalogue": 1675
+ },
+ "cases": {
+  "article": 3162,
+  "noHeading": 137,
+  "preamble": 578,
+  "noKey": 129,
+  "noExactLine": 148,
+  "ambiguous": 1
+ }
+}

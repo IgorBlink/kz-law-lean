@@ -34,7 +34,7 @@ noncomputable def «a12» : Art := ⟨"Z010000178_", "12", .inForce, [("1", .inF
 /-- Статья 12-1. Осуществление Банком Развития проектного финансирования -/
 noncomputable def «a12-1» : Art := ⟨"Z010000178_", "12-1", .inForce, []⟩
 /-- Статья 13. Привлечение займов Банком Развития -/
-noncomputable def «a13» : Art := ⟨"Z010000178_", "13", .inForce, [("1", .inForce), ("1-1", .inForce), ("3", .inForce)]⟩
+noncomputable def «a13» : Art := ⟨"Z010000178_", "13", .inForce, [("1", .inForce), ("1-1", .inForce), ("2", .excluded), ("3", .inForce)]⟩
 /-- Статья 14. Участие Банка Развития в уставных капиталах юридических лиц -/
 noncomputable def «a14» : Art := ⟨"Z010000178_", "14", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("2", .inForce)]⟩
 /-- Статья 14-1. Генеральное финансовое соглашение с участием Банка Развития -/
@@ -54,7 +54,7 @@ noncomputable def «a20» : Art := ⟨"Z010000178_", "20", .inForce, [("0/1", .i
 /-- Статья 21. Аудит Банка Развития -/
 noncomputable def «a21» : Art := ⟨"Z010000178_", "21", .inForce, [("1", .inForce), ("2", .excluded), ("3", .inForce)]⟩
 /-- Статья 22. Акционеры Банка Развития -/
-noncomputable def «a22» : Art := ⟨"Z010000178_", "22", .inForce, []⟩
+noncomputable def «a22» : Art := ⟨"Z010000178_", "22", .excluded, []⟩
 /-- Статья 23. Органы Банка Развития -/
 noncomputable def «a23» : Art := ⟨"Z010000178_", "23", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("2", .inForce)]⟩
 /-- Статья 24. Совет директоров -/
@@ -62,7 +62,7 @@ noncomputable def «a24» : Art := ⟨"Z010000178_", "24", .inForce, [("1", .inF
 /-- Статья 25. Правление -/
 noncomputable def «a25» : Art := ⟨"Z010000178_", "25", .inForce, [("1", .inForce), ("2", .inForce)]⟩
 /-- Статья 26. (Исключена - Законом РК от 13 декабря 2004 г. N 11 (вводится в действие с 1 января 2005 г.). -/
-noncomputable def «a26» : Art := ⟨"Z010000178_", "26", .inForce, []⟩
+noncomputable def «a26» : Art := ⟨"Z010000178_", "26", .excluded, []⟩
 /-- Статья 27. Ответственность Банка Развития и порядок разрешения споров -/
 noncomputable def «a27» : Art := ⟨"Z010000178_", "27", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce)]⟩
 /-- Статья 28. Меры надзорного реагирования -/

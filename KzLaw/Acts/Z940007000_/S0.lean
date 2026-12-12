@@ -76,7 +76,7 @@ noncomputable def «a23» : Art := ⟨"Z940007000_", "23", .inForce, []⟩
 /-- Статья 23-1. Техническое прикрытие путей сообщений -/
 noncomputable def «a23-1» : Art := ⟨"Z940007000_", "23-1", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("n/1", .inForce), ("n/2", .inForce), ("n/3", .inForce)]⟩
 /-- Статья 24.  -/
-noncomputable def «a24» : Art := ⟨"Z940007000_", "24", .inForce, []⟩
+noncomputable def «a24» : Art := ⟨"Z940007000_", "24", .excluded, []⟩
 /-- Статья 24-1. Досмотр -/
 noncomputable def «a24-1» : Art := ⟨"Z940007000_", "24-1", .inForce, [("1", .inForce), ("1-1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce), ("7", .inForce), ("8", .inForce), ("9", .excluded), ("10", .inForce)]⟩
 /-- Статья 24-2. Информационное обеспечение -/

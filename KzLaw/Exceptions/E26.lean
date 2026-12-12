@@ -1,0 +1,110 @@
+import KzLaw.Kernel.Exceptions
+import KzLaw.Acts.Z010000142_.S0
+import KzLaw.Acts.Z010000143_.S0
+import KzLaw.Acts.Z010000148_.S0
+import KzLaw.Acts.Z010000178_.S0
+import KzLaw.Acts.Z010000197_.S0
+import KzLaw.Acts.Z010000211_.S0
+import KzLaw.Acts.Z010000217_.S0
+import KzLaw.Acts.Z010000242_.S0
+import KzLaw.Acts.Z010000245_.S0
+import KzLaw.Acts.Z010000266_.S0
+import KzLaw.Acts.Z020000284_.S0
+
+namespace KzLaw.Exceptions.E26
+set_option maxHeartbeats 6000000
+noncomputable def entries : List Occurrence := [
+  ⟨⟨KzLaw.Acts.Z010000142_.«a18», "5", some 4⟩, 269, 0xf6e79ff4e1724795395455a7d0b08fedf57c3a4bda44a6bda283b5c906847c62, .given, 370, 0, 115, 119, 120, 168, 3, 113⟩,
+  ⟨⟨KzLaw.Acts.Z010000142_.«a18», "5", some 4⟩, 271, 0x60b7caaa1ce754ad8f5648ebf9fc2e2ee0ec508ba4c0e089c19f4da3326f4ba2, .fallback, 356, 0, 170, 174, 175, 224, 0, 168⟩,
+  ⟨⟨KzLaw.Acts.Z010000142_.«a20», "1", some 0⟩, 307, 0x2270f11f1201acc67b96b00c931f2a448dcea8944872f8e3e218e565a543ab3e, .fallback, 238, 0, 141, 145, 146, 237, 3, 139⟩,
+  ⟨⟨KzLaw.Acts.Z010000142_.«a22», "3", some 12⟩, 361, 0x5c3c4a2b5df71b87a50d8bbc7081d11e15ed59c36124210a69b14b1b63297245, .given, 146, 0, 3, 7, 8, 56, 61, 145⟩,
+  ⟨⟨KzLaw.Acts.Z010000142_.«a22», "8", some 20⟩, 377, 0x514f68cdf5c5dfd4c6e407d0f41e3fff518dc002ad4c72680bbd09873e0a3d27, .given, 264, 0, 221, 225, 226, 263, 149, 219⟩,
+  ⟨⟨KzLaw.Acts.Z010000142_.«a23», "1", some 0⟩, 385, 0xf1e9185a87a07ccafa3670add4b683c12f26221209cf7a5f23d8e2d156671f35, .fallback, 497, 0, 400, 404, 405, 496, 267, 398⟩,
+  ⟨⟨KzLaw.Acts.Z010000142_.«a23», "3", some 2⟩, 391, 0x642d12b6532e12f1057c7fad06168f85131e52bfbba150a815e546e659887a92, .given, 170, 0, 3, 16, 17, 128, 133, 169⟩,
+  ⟨⟨KzLaw.Acts.Z010000142_.«a28», "1", some 0⟩, 471, 0xdda2e7089538b242c5b92e17cb2834acde2ed8986fa3f7b52a4496489964cc24, .given, 227, 0, 169, 173, 174, 226, 3, 167⟩,
+  ⟨⟨KzLaw.Acts.Z010000142_.«a37», "", none⟩, 573, 0x320c8754958519ee11828d4de669d71bcbb031c6caf78e6b155e610773428e10, .given, 154, 0, 0, 4, 5, 74, 76, 153⟩,
+  ⟨⟨KzLaw.Acts.Z010000142_.«a42», "2", some 1⟩, 655, 0xf0e348b33b8694b8034b697b6fa77da6b608f5bd7f46ecb5e1f2db6ea16dd80e, .given, 396, 0, 0, 4, 5, 167, 172, 262⟩,
+  ⟨⟨KzLaw.Acts.Z010000143_.«a2», "2", some 1⟩, 146, 0x1d1e657e8d2a42a5aa18a4787ad9245b80cd24d122ad0f03fad856f4ced0cd67, .differ, 193, 0, 3, 3, 3, 3, 3, 193⟩,
+  ⟨⟨KzLaw.Acts.Z010000143_.«a41-1», "3", some 2⟩, 1180, 0xc2d037a7706d6fc70c4c1ace19f7c3b49cdee8d879b20fbfd40324aa96c0945c, .given, 369, 0, 3, 7, 8, 276, 281, 368⟩,
+  ⟨⟨KzLaw.Acts.Z010000148_.«a4», "4", some 7⟩, 161, 0xbbade574203a8858cdda33df52682e7fd39b719b4783752cb4d7c2b21458820b, .given, 239, 0, 0, 14, 15, 142, 144, 238⟩,
+  ⟨⟨KzLaw.Acts.Z010000148_.«a10», "1", some 0⟩, 401, 0xf5683a25b3bc33a393d4c8a36c85710fbe1d9131c3b8cefe6e3f1d65e51bcc96, .present, 294, 0, 202, 213, 214, 293, 3, 200⟩,
+  ⟨⟨KzLaw.Acts.Z010000148_.«a11», "6", some 5⟩, 423, 0x33fb4e33933f3ddc360b628cd83ce9603c3a9226cd42837c9ced00ab130979ce, .given, 322, 0, 243, 247, 248, 321, 59, 241⟩,
+  ⟨⟨KzLaw.Acts.Z010000148_.«a24», "5", some 6⟩, 839, 0xcdfcb0a2baa745e911453e10d9adbbc6cc3ef3431f45a2e16cbc2852ffedf88f, .given, 231, 0, 57, 61, 62, 138, 0, 55⟩,
+  ⟨⟨KzLaw.Acts.Z010000148_.«a24», "8", some 9⟩, 845, 0xb29a63a89adbbc90fb7e7aad861cb9ced2956c783ba82ea37d04de97547dd653, .given, 441, 0, 3, 16, 17, 101, 103, 341⟩,
+  ⟨⟨KzLaw.Acts.Z010000148_.«a39-1», "", none⟩, 2113, 0xbaa9b4e5a38611778eb0889877feb0e2f3d1e7cedbd5d185440f3c9b539a2f2b, .excepted, 173, 0, 121, 126, 127, 172, 0, 119⟩,
+  ⟨⟨KzLaw.Acts.Z010000148_.«a39-3», "11", some 38⟩, 2315, 0xcffff3b935395eedc4093a60a6dc53509844598d7852ea8586ed26e26289b4ef, .given, 452, 0, 91, 95, 96, 202, 4, 89⟩,
+  ⟨⟨KzLaw.Acts.Z010000178_.«a6», "2", some 1⟩, 162, 0xccef1bae947e00baf87856c8aca5bc035b96135fc9e684b664d08c40149ab008, .excepted, 204, 0, 119, 133, 134, 203, 3, 117⟩,
+  ⟨⟨KzLaw.Acts.Z010000197_.«a8», "1", some 0⟩, 142, 0xd33b8003b5137fb23da5db11397b8996d869c969acba4ab54c0df408261960c6, .excepted, 211, 0, 126, 140, 141, 210, 3, 124⟩,
+  ⟨⟨KzLaw.Acts.Z010000197_.«a11», "2", some 13⟩, 208, 0xddacb04692977d1c5f70da32c8d271904c279e5cda8fd68b0c193b256a3df29e, .given, 350, 0, 283, 287, 288, 349, 3, 281⟩,
+  ⟨⟨KzLaw.Acts.Z010000197_.«a16», "3", some 8⟩, 308, 0x10e000a5f8c157ebba1b6d6ed8ee39b74abcf34e18869bcfdb5b15fa538c1dd1, .given, 293, 0, 229, 233, 234, 292, 201, 227⟩,
+  ⟨⟨KzLaw.Acts.Z010000197_.«a18», "1", some 0⟩, 356, 0x10214f17befef3dbaa0e9ee92b98a7138d03066247878b08765bba464f1cf919, .given, 623, 0, 241, 245, 246, 321, 137, 239⟩,
+  ⟨⟨KzLaw.Acts.Z010000197_.«a18», "3", some 2⟩, 366, 0x6b839c3f6dd244f4e80f0d626b107a5d62721d029dc8461ac6a5b18008f7fad3, .given, 324, 0, 0, 4, 5, 160, 162, 323⟩,
+  ⟨⟨KzLaw.Acts.Z010000197_.«a21», "1", some 0⟩, 440, 0xc8df9508d2a7d99294b852444c9688e6723b37aa8a903df0f5d668f43bbbefe3, .given, 296, 0, 72, 76, 77, 239, 3, 70⟩,
+  ⟨⟨KzLaw.Acts.Z010000197_.«a22», "1", some 0⟩, 448, 0xf16c2136e7676456d66af75fab322d6aff771bfcd0320eb839c6d82dc8b47422, .fallback, 235, 0, 200, 204, 205, 234, 3, 198⟩,
+  ⟨⟨KzLaw.Acts.Z010000197_.«a30», "3", some 2⟩, 554, 0x11063364b3a482a36725831bb82cf3c1ebb62bae8a40b49ff24c8655d3316e31, .given, 363, 0, 259, 263, 264, 362, 201, 257⟩,
+  ⟨⟨KzLaw.Acts.Z010000197_.«a32», "2", some 1⟩, 584, 0x68c1f613275ab6c566df4def946fa2e39ed9e3d49fc924e296524dac841b1db4, .given, 199, 0, 3, 18, 19, 99, 101, 198⟩,
+  ⟨⟨KzLaw.Acts.Z010000211_.«a2», "2", some 1⟩, 132, 0x319050cef449e4fdc53e7e15d393381e58b847a7e61f2f0f49b4eef239ab24fc, .priority, 297, 0, 3, 3, 3, 3, 3, 297⟩,
+  ⟨⟨KzLaw.Acts.Z010000211_.«a7-1», "2", some 1⟩, 238, 0xb52548c02a7ddf2e72dcc95257a8811fe5c9bb6357c5a3a881ad22f0b7a9e2c5, .excepted, 194, 0, 110, 124, 125, 193, 3, 108⟩,
+  ⟨⟨KzLaw.Acts.Z010000217_.«a3», "2", some 1⟩, 56, 0x1d1e657e8d2a42a5aa18a4787ad9245b80cd24d122ad0f03fad856f4ced0cd67, .differ, 193, 0, 3, 3, 3, 3, 3, 193⟩,
+  ⟨⟨KzLaw.Acts.Z010000217_.«a5», "3", some 2⟩, 122, 0x79639f80885998eee1b08b9928d436406f3f89057aeeda6b3aa0c6b1916fa0d1, .given, 288, 0, 194, 198, 199, 287, 0, 192⟩,
+  ⟨⟨KzLaw.Acts.Z010000217_.«a6», "2", some 1⟩, 130, 0x931935af8d5cae55f4957f13af34abfc0a8bbdcde8f31a4c74cf5f6c4b515c75, .given, 202, 0, 3, 7, 8, 65, 67, 109⟩,
+  ⟨⟨KzLaw.Acts.Z010000217_.«a7», "2", some 1⟩, 140, 0xb07e6b953992f2e883b0cfdbca1f21ebedb29d1f3dc1a5cc51e9c060dc826870, .excepted, 350, 0, 281, 295, 296, 349, 3, 279⟩,
+  ⟨⟨KzLaw.Acts.Z010000217_.«a8», "4", some 6⟩, 170, 0x6e5dddc66a2f2e5e6a785d9870124f4beed6e481d25474dfd05649a0ccc17467, .given, 127, 0, 77, 81, 82, 126, 0, 75⟩,
+  ⟨⟨KzLaw.Acts.Z010000217_.«a11», "2", some 1⟩, 214, 0x99062fbbbd9c189a128697aa545d7805b5da74218af47c0a99e5af46d888c28b, .given, 149, 0, 128, 132, 133, 148, 3, 126⟩,
+  ⟨⟨KzLaw.Acts.Z010000217_.«a14», "2", some 10⟩, 280, 0x345d6ea6c5f19f8cdcfe6f85110cdb342b4a9449917fb1443fd8ce42afd0e201, .given, 134, 0, 88, 92, 93, 133, 3, 86⟩,
+  ⟨⟨KzLaw.Acts.Z010000217_.«a15-1», "3", some 8⟩, 350, 0x256485a97215385efa82d7088476a860b5685f8273d1c6e901ce1967865217a9, .given, 241, 0, 3, 7, 8, 52, 57, 240⟩,
+  ⟨⟨KzLaw.Acts.Z010000242_.«a2», "2", some 1⟩, 349, 0xb8ba9b6aaa77a13c3d76cdf62b50a73c065410489c1fa0af9f311e0ace6381f0, .differ, 280, 0, 3, 3, 3, 3, 3, 280⟩,
+  ⟨⟨KzLaw.Acts.Z010000242_.«a4», "", none⟩, 393, 0xd61f59ce9268e4061b4b1273e6778a246b027be45726be961ca3daa86d3a6e2e, .fallback, 348, 0, 276, 280, 281, 347, 0, 274⟩,
+  ⟨⟨KzLaw.Acts.Z010000242_.«a13», "1", some 0⟩, 653, 0x056751d0fd9f4d49af9bfe5db87ddc13d8a1246341342004182033d3bb5f4e20, .excepted, 384, 0, 267, 281, 282, 383, 3, 265⟩,
+  ⟨⟨KzLaw.Acts.Z010000242_.«a15», "4", some 6⟩, 715, 0x44ac8693f61b903689424d77734db704375ba35a6f095e5b37298aa8f2102ec5, .fallback, 213, 0, 176, 180, 181, 212, 3, 174⟩,
+  ⟨⟨KzLaw.Acts.Z010000242_.«a28», "6", some 16⟩, 1695, 0x890d41b24bb46b832686540667e0a61c234173b1f372f29a8e2d85d532fd4cf3, .fallback, 420, 0, 354, 358, 359, 419, 3, 352⟩,
+  ⟨⟨KzLaw.Acts.Z010000242_.«a30», "1", some 0⟩, 1749, 0x58a37129db81ce9c8cb0439aeeec537a547952e5f67bd29b8406c6199305fc2c, .excepted, 264, 0, 224, 238, 239, 263, 3, 222⟩,
+  ⟨⟨KzLaw.Acts.Z010000242_.«a34», "1", some 0⟩, 2097, 0xbd7519f207a152223bb3402347ec59534baacca9bcb1831066b7dba57ba4dbf2, .excepted, 209, 0, 124, 138, 139, 208, 3, 122⟩,
+  ⟨⟨KzLaw.Acts.Z010000242_.«a34-1», "1", some 0⟩, 2145, 0x0625f37fd8d55cbdee5aa0888b5b5de949ddcb0f6406bbe336c1e3536f2d6cfe, .excepted, 187, 0, 92, 106, 107, 186, 3, 90⟩,
+  ⟨⟨KzLaw.Acts.Z010000242_.«a35», "4", some 12⟩, 2357, 0x1ae8656cadb5921f15e9354679b4f158eb836b9efa03574cb27c2c13f1abb7f8, .fallback, 261, 0, 195, 199, 200, 260, 3, 193⟩,
+  ⟨⟨KzLaw.Acts.Z010000242_.«a45», "2", some 1⟩, 2615, 0x0fdf56b15028b3158d8c50610dc3ca33ce1a4e9ea7f89354fdb7ec82997c07fb, .fallback, 207, 0, 135, 139, 140, 206, 3, 133⟩,
+  ⟨⟨KzLaw.Acts.Z010000242_.«a49-1», "2", some 1⟩, 2781, 0xabbbeeedb5e74cf3cca90581a9243065b6cd209f971825ffdb02e6c40e28036d, .given, 263, 0, 3, 16, 17, 143, 148, 262⟩,
+  ⟨⟨KzLaw.Acts.Z010000242_.«a54», "3", some 2⟩, 2827, 0xc3bbdfe210f5005941636921a1d7b7b3e99b0f92fd51a7b21e8c49dc3b9ff14e, .fallback, 214, 0, 148, 152, 153, 213, 3, 146⟩,
+  ⟨⟨KzLaw.Acts.Z010000242_.«a55», "3", some 2⟩, 2837, 0xdb8dd268e858bc5e2bdf13412e8782496037ee9a1d8bb137b10bae0928cb3430, .fallback, 185, 0, 119, 123, 124, 184, 3, 117⟩,
+  ⟨⟨KzLaw.Acts.Z010000242_.«a56», "2", some 1⟩, 2847, 0xaa350bf201214d14d1ba81809e047f2ac7dc39e7d63ee8ce41c49371bfa70ec7, .fallback, 251, 0, 179, 183, 184, 250, 3, 177⟩,
+  ⟨⟨KzLaw.Acts.Z010000242_.«a59», "4", some 3⟩, 2875, 0x533cc2e2bce1bcc5ba9f32e85347c4400c0e1b8983e4a0377a7217ac5d784bab, .given, 253, 0, 122, 126, 127, 252, 3, 120⟩,
+  ⟨⟨KzLaw.Acts.Z010000242_.«a60», "7-2", some 32⟩, 2961, 0x2e92147a1eadac787a516861872e9addd7d7352ecce16cd86e092b14f2268771, .given, 274, 0, 5, 18, 19, 201, 206, 273⟩,
+  ⟨⟨KzLaw.Acts.Z010000242_.«a62», "3", some 6⟩, 3061, 0x069668c4d1ab3ac798997ef45324a693b0be1983eb39e16f92e820e2e51c38eb, .given, 243, 0, 107, 111, 112, 191, 196, 242⟩,
+  ⟨⟨KzLaw.Acts.Z010000242_.«a64-1», "11", some 15⟩, 3163, 0x45a843a199ea0d8d04d6bcc511404492a731aa66a236717e85b5b0ddf173f0c4, .fallback, 242, 0, 185, 189, 190, 241, 0, 183⟩,
+  ⟨⟨KzLaw.Acts.Z010000242_.«a64-9», "2", some 1⟩, 3357, 0x99c9d0419b67cdf44ddd233c40fcd892c0a0620b2a54bb69f3fd07daaa866a34, .fallback, 254, 0, 197, 201, 202, 253, 3, 195⟩,
+  ⟨⟨KzLaw.Acts.Z010000242_.«a66», "4", some 11⟩, 3453, 0x06f012e8b77fd43f53b41c3744c07ccb67ec4ebde729eb816f92b5fbe2151bba, .given, 461, 0, 3, 7, 8, 194, 199, 460⟩,
+  ⟨⟨KzLaw.Acts.Z010000242_.«a66», "5", some 12⟩, 3455, 0xea58052009d983081e9f2f773b84a3b860e2aa5124fe119f92a3353b4f7b25e4, .fallback, 220, 0, 127, 131, 132, 219, 3, 125⟩,
+  ⟨⟨KzLaw.Acts.Z010000242_.«a66», "6", some 13⟩, 3457, 0x014726857888867a39ad789ff38fb0ddb62f6b70ac6b94d5f7ac245c6799158e, .fallback, 195, 0, 123, 127, 128, 194, 3, 121⟩,
+  ⟨⟨KzLaw.Acts.Z010000242_.«a66», "12", some 23⟩, 3481, 0xd93f83793a5cfaefeef047f665db56b95482711d0a3082bbb7d3d0fa96518b02, .fallback, 193, 0, 127, 131, 132, 192, 4, 125⟩,
+  ⟨⟨KzLaw.Acts.Z010000242_.«a67», "3", some 2⟩, 3495, 0xe8fa68bebe1b5c25a7545027480c029f439f779b09167e709bf18324659cf712, .fallback, 158, 0, 92, 96, 97, 157, 3, 90⟩,
+  ⟨⟨KzLaw.Acts.Z010000242_.«a69», "3", some 3⟩, 3593, 0xf8525e840f6c9e6d818a8d0d601fbb89c0b9bfbdbcccee0a13b3e468e588852d, .given, 394, 0, 3, 7, 8, 281, 286, 393⟩,
+  ⟨⟨KzLaw.Acts.Z010000242_.«a69», "4", some 4⟩, 3595, 0x30e09375f4b8827a911d3f4053836cbb0c5767d5e34ea91d07b9a259cd8e343d, .given, 271, 0, 3, 7, 8, 223, 228, 270⟩,
+  ⟨⟨KzLaw.Acts.Z010000242_.«a75», "3", some 2⟩, 3749, 0x825d87ae35588ba9662c7fe554bdbf2d36dd9cfef67b88738d9a37789a1c6b32, .given, 342, 0, 287, 291, 292, 341, 0, 285⟩,
+  ⟨⟨KzLaw.Acts.Z010000245_.«a2», "2", some 1⟩, 120, 0xd6cb40bd0a8fa40d7349323f79bc0b536eb17e3daee4c38309bc184f08f9b486, .differ, 200, 0, 3, 3, 3, 3, 3, 200⟩,
+  ⟨⟨KzLaw.Acts.Z010000245_.«a8», "3", some 2⟩, 384, 0xcdf214204ee73f829e817c8fa68e2b09e57a520fdc6fee28ba46072ed1b9a06d, .excepted, 277, 0, 111, 125, 126, 173, 3, 109⟩,
+  ⟨⟨KzLaw.Acts.Z010000245_.«a20», "1", some 0⟩, 846, 0x55d28b8292018cd0df7389581197255967105f53e84559cb2b70235b96c9f8d1, .fallback, 158, 0, 101, 105, 106, 157, 3, 99⟩,
+  ⟨⟨KzLaw.Acts.Z010000266_.«a4», "2", some 1⟩, 292, 0x90bee7ac9ecee5cd1ab83c291ef63a564259970041473cdba6786219df8ca2ed, .differ, 191, 0, 3, 3, 3, 3, 3, 191⟩,
+  ⟨⟨KzLaw.Acts.Z010000266_.«a37», "3", some 2⟩, 1036, 0x534a2f25c93f7f6e37f31fa9f6828b05d28f20fb84b7ab7a637ee80fc51baeba, .given, 194, 0, 3, 19, 20, 91, 93, 193⟩,
+  ⟨⟨KzLaw.Acts.Z010000266_.«a41», "4", some 6⟩, 1168, 0xd3696765750157f5791271b12c5371b6496eeb56f5ae17af8508b35e2175a34e, .fallback, 282, 0, 222, 226, 227, 281, 3, 220⟩,
+  ⟨⟨KzLaw.Acts.Z010000266_.«a41», "5", some 7⟩, 1170, 0x92096807ef3b50f40be8739507da390b649efa145b3675c42cdc81d80094f97b, .given, 165, 0, 123, 127, 128, 164, 3, 121⟩,
+  ⟨⟨KzLaw.Acts.Z010000266_.«a47», "1", some 0⟩, 1250, 0xdf63579afc2d91921bfc56289f441c651126167225ceeee52543ad6f60ab5804, .fallback, 177, 0, 140, 144, 145, 176, 3, 138⟩,
+  ⟨⟨KzLaw.Acts.Z010000266_.«a48», "2", some 1⟩, 1270, 0xfad64f151a50860763ccb334bd856c32c7170bb3040426a98a5fd1040879e6f4, .given, 176, 0, 39, 43, 44, 175, 3, 37⟩,
+  ⟨⟨KzLaw.Acts.Z010000266_.«a51», "1", some 0⟩, 1318, 0x0ad8e04bca1c3f9ce0053b75ced53c7c9aea378d5b494b3f39cdffdd864b9c6e, .given, 146, 0, 3, 11, 12, 30, 32, 145⟩,
+  ⟨⟨KzLaw.Acts.Z010000266_.«a69», "1", some 0⟩, 1726, 0x4fdb48a31346306a6b09172d41815cfce063dde82c42dd1078969670e12408b5, .given, 144, 0, 0, 4, 5, 81, 86, 143⟩,
+  ⟨⟨KzLaw.Acts.Z010000266_.«a76», "5", some 6⟩, 1804, 0x340a14e1249cf4417b3e14e3e6934ffadd4beaba094368286fbde1040cad4ea1, .given, 273, 0, 227, 231, 232, 272, 3, 225⟩,
+  ⟨⟨KzLaw.Acts.Z010000266_.«a76», "9", some 10⟩, 1814, 0xf1388e82f0dfd14dd878a7712a886c1d21b9754721debb3decdf2cefe447ad22, .given, 329, 0, 291, 299, 300, 328, 3, 289⟩,
+  ⟨⟨KzLaw.Acts.Z010000266_.«a78», "1", some 0⟩, 1846, 0x4671af6355f8ea289ce5723228654ebd4610eaca88a9dfabd5ec5488581c9198, .given, 292, 0, 238, 242, 243, 291, 3, 236⟩,
+  ⟨⟨KzLaw.Acts.Z010000266_.«a87», "2", some 15⟩, 1964, 0xc752371a53cb4237f91e7b049cb318258fed51a307b35c9399c6aa88328aeee0, .excepted, 165, 0, 118, 123, 124, 164, 3, 116⟩,
+  ⟨⟨KzLaw.Acts.Z010000266_.«a89-1», "2", some 5⟩, 2222, 0x2e5be7ecd3dc492483a9c7d27dc076820f49cfd56bfd73967fbd4a297182117c, .given, 124, 0, 0, 14, 15, 79, 81, 123⟩,
+  ⟨⟨KzLaw.Acts.Z010000266_.«a90», "1-1", some 6⟩, 2248, 0x4b5365107be2ed545f70de2e2587a91e3b2b18d986f567e2b633415a1b5f7208, .given, 151, 0, 0, 4, 5, 71, 73, 150⟩,
+  ⟨⟨KzLaw.Acts.Z010000266_.«a90», "2", some 7⟩, 2250, 0x6140bb774fe5d5eb4c8a18272a0036e46bdffdc95c2ea0be650cc71b89e9baee, .given, 162, 0, 97, 101, 102, 161, 3, 95⟩,
+  ⟨⟨KzLaw.Acts.Z010000266_.«a91», "4", some 7⟩, 2274, 0xb9216daa7e816203026364da88bbaa18212da99ba0cff0606817b1978d82a2a5, .given, 301, 0, 3, 7, 8, 80, 85, 231⟩,
+  ⟨⟨KzLaw.Acts.Z010000266_.«a91», "5", some 8⟩, 2278, 0x9eecae509de2f312ec3c4a738fa50e5f2b5f5dcf8d6f69cb8b3a2765de783397, .given, 202, 0, 156, 160, 161, 201, 0, 154⟩,
+  ⟨⟨KzLaw.Acts.Z020000284_.«a2», "2", some 1⟩, 189, 0x818d3c33dba146498157b85787affdec75d3d43d5c8249d4bcbf69465bf51dc4, .differ, 190, 0, 3, 3, 3, 3, 3, 190⟩,
+  ⟨⟨KzLaw.Acts.Z020000284_.«a8-2», "3", some 2⟩, 701, 0xb7607c06b26474f21b79ab2d0481162303a95b99647017f43d03653746dac44b, .given, 230, 0, 3, 7, 8, 130, 135, 229⟩,
+  ⟨⟨KzLaw.Acts.Z020000284_.«a8-4», "7", some 22⟩, 805, 0xda8a9c6476ab219b9867a8029b3a471c44de77f8bc06f7a975307dfbe829d56c, .given, 156, 0, 128, 132, 133, 155, 3, 126⟩,
+  ⟨⟨KzLaw.Acts.Z020000284_.«a8-4», "8", some 23⟩, 807, 0x7680790b0493d75084c98e61b41ff9e9312ea4b7f9b45096e3e33b221edc561d, .given, 242, 0, 145, 149, 150, 201, 203, 241⟩]
+theorem checked : entries.all Occurrence.valid = true := by decide +kernel
+theorem size : entries.length = 90 := by decide +kernel
+theorem count : (entries.filter (·.kind.treaty)).length = 7 := by decide +kernel
+end KzLaw.Exceptions.E26

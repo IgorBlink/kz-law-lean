@@ -1,0 +1,17 @@
+{
+ "total": 3778,
+ "primary": 2934,
+ "second": 3771,
+ "common": 2927,
+ "states": {
+  "secondaryOnly": 844,
+  "shared": 2918,
+  "primaryOnly": 7,
+  "checkStatus": 9
+ },
+ "additional": 844,
+ "historical": 351,
+ "articleFiles": 28019,
+ "noArticles": 172,
+ "transitions": 5
+}

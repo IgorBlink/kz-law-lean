@@ -1,0 +1,17 @@
+{
+ "status": {
+  "not-found": 1653,
+  "candidate": 1217,
+  "unparsed": 49,
+  "incomplete": 6,
+  "multiple": 7,
+  "quoted": 2
+ },
+ "trigger": {
+  "publication": 199,
+  "afterDays": 656,
+  "fixed": 308,
+  "afterMonths": 51,
+  "signing": 3
+ }
+}

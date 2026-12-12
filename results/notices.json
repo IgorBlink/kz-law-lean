@@ -1,0 +1,17 @@
+{
+ "count": 37527,
+ "clusters": 1230,
+ "lookup": {
+  "unique": 35235,
+  "absent": 2037,
+  "no-key": 255
+ },
+ "labels": {
+  "agrees": 29055,
+  "unparsed": 708,
+  "no-clause": 3152,
+  "qualification": 4565,
+  "different": 5,
+  "needs-anchor": 42
+ }
+}

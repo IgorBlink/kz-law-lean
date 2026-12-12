@@ -10,9 +10,9 @@ noncomputable def «a2» : Art := ⟨"Z010000143_", "2", .inForce, [("1", .inFor
 /-- Статья 3. Цели государственного управления на рынке зерна -/
 noncomputable def «a3» : Art := ⟨"Z010000143_", "3", .inForce, [("0/1", .inForce), ("0/2", .excluded), ("0/3", .inForce), ("0/4", .inForce), ("0/5", .inForce), ("0/6", .inForce), ("0/7", .excluded), ("0/8", .inForce), ("0/9", .inForce), ("0/10", .inForce), ("0/11", .inForce)]⟩
 /-- Статья 4. Формы государственного регулирования зернового рынка -/
-noncomputable def «a4» : Art := ⟨"Z010000143_", "4", .inForce, [("0/1", .inForce), ("0/1-1", .excluded), ("0/2", .inForce), ("0/2-1", .excluded), ("0/3", .inForce), ("0/4", .inForce), ("0/4-1", .inForce), ("0/4-2", .excluded), ("0/4-3", .inForce), ("0/4-4", .inForce), ("0/5", .excluded), ("0/6", .inForce), ("0/7", .inForce), ("0/8", .inForce), ("0/10", .inForce)]⟩
+noncomputable def «a4» : Art := ⟨"Z010000143_", "4", .inForce, [("0/1", .inForce), ("0/1-1", .excluded), ("0/2", .inForce), ("0/2-1", .excluded), ("0/3", .inForce), ("0/4", .inForce), ("0/4-1", .inForce), ("0/4-2", .excluded), ("0/4-3", .inForce), ("0/4-4", .inForce), ("0/5", .excluded), ("0/6", .excluded), ("0/7", .excluded), ("0/8", .excluded), ("0/9", .excluded), ("0/10", .inForce)]⟩
 /-- Статья 5. Компетенция Правительства Республики Казахстан -/
-noncomputable def «a5» : Art := ⟨"Z010000143_", "5", .inForce, [("0/1", .excluded), ("0/1-1", .excluded), ("0/2", .excluded), ("0/2-1", .excluded), ("0/3", .excluded), ("0/4", .inForce), ("0/4-1", .excluded), ("0/5", .excluded), ("0/6", .excluded), ("0/6-1", .excluded), ("0/7", .excluded), ("0/7-1", .excluded), ("0/9", .excluded), ("0/10", .excluded), ("0/11", .excluded), ("0/12", .excluded), ("0/13", .excluded), ("0/14", .excluded), ("0/15", .excluded)]⟩
+noncomputable def «a5» : Art := ⟨"Z010000143_", "5", .inForce, [("0/1", .excluded), ("0/1-1", .excluded), ("0/2", .excluded), ("0/2-1", .excluded), ("0/3", .excluded), ("0/4", .inForce), ("0/4-1", .excluded), ("0/5", .excluded), ("0/6", .excluded), ("0/6-1", .excluded), ("0/7", .excluded), ("0/7-1", .excluded), ("0/8", .excluded), ("0/9", .excluded), ("0/10", .excluded), ("0/11", .excluded), ("0/12", .excluded), ("0/13", .excluded), ("0/14", .excluded), ("0/15", .excluded)]⟩
 /-- Статья 6. Компетенция уполномоченного органа -/
 noncomputable def «a6» : Art := ⟨"Z010000143_", "6", .inForce, [("0/1", .inForce), ("0/1-1", .inForce), ("0/1-2", .inForce), ("0/1-3", .inForce), ("0/2", .inForce), ("0/2-1", .excluded), ("0/2-2", .excluded), ("0/3", .excluded), ("0/3-1", .excluded), ("0/3-2", .inForce), ("0/4", .inForce), ("0/5", .inForce), ("0/6", .excluded), ("0/7", .excluded), ("0/8", .excluded), ("0/9", .excluded), ("0/10", .inForce), ("0/11", .inForce), ("0/11-1", .inForce), ("0/12", .inForce), ("0/12-1", .inForce), ("0/12-2", .inForce), ("0/13", .excluded), ("0/14", .excluded), ("0/15", .excluded), ("0/16", .excluded), ("0/17", .excluded), ("0/18", .excluded), ("0/19", .excluded), ("0/20", .excluded), ("0/20-1", .excluded), ("0/21", .inForce), ("0/22", .excluded), ("0/23", .excluded), ("0/24", .excluded), ("0/25", .excluded), ("0/26", .excluded), ("0/27", .excluded), ("0/28", .excluded), ("0/29", .excluded), ("0/30", .excluded), ("0/31", .inForce), ("0/32", .inForce), ("0/32-1", .excluded), ("0/32-2", .excluded), ("0/32-3", .excluded), ("0/32-4", .inForce), ("0/32-5", .inForce), ("0/32-6", .inForce), ("0/32-7", .inForce), ("0/32-8", .inForce), ("0/32-9", .inForce), ("0/33", .inForce)]⟩
 /-- Статья 6-1. Компетенция местного исполнительного органа области, города республиканского значения и столицы -/
@@ -70,7 +70,7 @@ noncomputable def «a16» : Art := ⟨"Z010000143_", "16", .inForce, [("1", .inF
 /-- Статья 16-1. Токовые хозяйства и сервисно-заготовительные центры -/
 noncomputable def «a16-1» : Art := ⟨"Z010000143_", "16-1", .inForce, []⟩
 /-- Статья 17. Способы регулирования деятельности хлебоприемных предприятий -/
-noncomputable def «a17» : Art := ⟨"Z010000143_", "17", .inForce, [("0/1", .inForce), ("0/2", .inForce), ("0/3", .inForce)]⟩
+noncomputable def «a17» : Art := ⟨"Z010000143_", "17", .inForce, [("0/1", .inForce), ("0/2", .inForce), ("0/3", .inForce), ("0/4", .excluded)]⟩
 /-- Статья 18. Государственное регулирование цен (тарифов) на услуги, оказываемые хлебоприемными предприятиями, занимающими доминирующе -/
 noncomputable def «a18» : Art := ⟨"Z010000143_", "18", .excluded, []⟩
 /-- Статья 19. Ограничение деятельности хлебоприемных предприятий -/
@@ -84,15 +84,15 @@ noncomputable def «a22» : Art := ⟨"Z010000143_", "22", .inForce, []⟩
 /-- Статья 23. Учет и хранение документов -/
 noncomputable def «a23» : Art := ⟨"Z010000143_", "23", .inForce, [("1", .inForce), ("2", .inForce)]⟩
 /-- Статья 24. Инспектирование (проверка) деятельности хлебоприемных предприятий -/
-noncomputable def «a24» : Art := ⟨"Z010000143_", "24", .inForce, []⟩
+noncomputable def «a24» : Art := ⟨"Z010000143_", "24", .excluded, []⟩
 /-- Статья 24-1. Государственный зерновой инспектор и его полномочия -/
-noncomputable def «a24-1» : Art := ⟨"Z010000143_", "24-1", .inForce, []⟩
+noncomputable def «a24-1» : Art := ⟨"Z010000143_", "24-1", .excluded, []⟩
 /-- Статья 25. Ответственность хлебоприемных предприятий -/
-noncomputable def «a25» : Art := ⟨"Z010000143_", "25", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/3", .inForce), ("2", .inForce), ("3", .inForce)]⟩
+noncomputable def «a25» : Art := ⟨"Z010000143_", "25", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .excluded), ("1/3", .inForce), ("2", .inForce), ("3", .inForce)]⟩
 /-- Статья 26. Приостановление действия, лишение лицензии на право осуществления деятельности по оказанию услуг по складской деятельнос -/
 noncomputable def «a26» : Art := ⟨"Z010000143_", "26", .inForce, []⟩
 /-- Статья 27. Лишение лицензии на право осуществления деятельности по хранению зерна -/
-noncomputable def «a27» : Art := ⟨"Z010000143_", "27", .inForce, []⟩
+noncomputable def «a27» : Art := ⟨"Z010000143_", "27", .excluded, []⟩
 /-- Статья 28. Временное управление хлебоприемным предприятием -/
 noncomputable def «a28» : Art := ⟨"Z010000143_", "28", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce)]⟩
 /-- Статья 29. Введение временного управления хлебоприемным предприятием -/
@@ -100,7 +100,7 @@ noncomputable def «a29» : Art := ⟨"Z010000143_", "29", .excluded, []⟩
 /-- Статья 30. Комиссия по временному управлению -/
 noncomputable def «a30» : Art := ⟨"Z010000143_", "30", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("3/1", .inForce), ("3/2", .inForce), ("3/3", .inForce), ("4", .inForce), ("4/1", .inForce), ("4/2", .inForce), ("4/3", .inForce), ("5", .inForce), ("5/1", .inForce), ("5/2", .inForce), ("5/3", .inForce), ("5/4", .inForce), ("6", .inForce), ("7", .inForce)]⟩
 /-- Статья 31. Временная администрация -/
-noncomputable def «a31» : Art := ⟨"Z010000143_", "31", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("2/4", .inForce), ("3", .inForce), ("3/1", .inForce), ("3/2", .inForce), ("3/3", .inForce), ("3/4", .inForce), ("3/5", .inForce), ("3/6", .inForce), ("3/7", .inForce)]⟩
+noncomputable def «a31» : Art := ⟨"Z010000143_", "31", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("2/4", .inForce), ("3", .inForce), ("3/1", .inForce), ("3/2", .inForce), ("3/3", .inForce), ("3/4", .inForce), ("3/5", .inForce), ("3/6", .inForce), ("3/7", .inForce), ("4", .excluded)]⟩
 /-- Статья 32. Контроль за деятельностью временной администрации -/
 noncomputable def «a32» : Art := ⟨"Z010000143_", "32", .excluded, []⟩
 /-- Статья 33. Прекращение временного управления хлебоприемным предприятием -/
@@ -126,7 +126,7 @@ noncomputable def «a39-1» : Art := ⟨"Z010000143_", "39-1", .inForce, [("1", 
 /-- Статья 40. Права держателей зерновой расписки и ее частей -/
 noncomputable def «a40» : Art := ⟨"Z010000143_", "40", .excluded, []⟩
 /-- Статья 40-1. Передача прав по зерновой расписке и ее частям -/
-noncomputable def «a40-1» : Art := ⟨"Z010000143_", "40-1", .inForce, []⟩
+noncomputable def «a40-1» : Art := ⟨"Z010000143_", "40-1", .excluded, []⟩
 /-- Статья 41. Выдача зерна по зерновой расписке -/
 noncomputable def «a41» : Art := ⟨"Z010000143_", "41", .inForce, [("1", .inForce), ("2", .inForce)]⟩
 /-- Статья 41-1. Порядок осуществления прав при залоге зерна -/
@@ -134,7 +134,7 @@ noncomputable def «a41-1» : Art := ⟨"Z010000143_", "41-1", .inForce, [("1", 
 /-- Статья 41-2. Реализация заложенного зерна -/
 noncomputable def «a41-2» : Art := ⟨"Z010000143_", "41-2", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("2/4", .inForce), ("3", .inForce)]⟩
 /-- Статья 41-3. Утрата или повреждение зерновой расписки -/
-noncomputable def «a41-3» : Art := ⟨"Z010000143_", "41-3", .inForce, []⟩
+noncomputable def «a41-3» : Art := ⟨"Z010000143_", "41-3", .excluded, []⟩
 /-- Статья 41-4. Ответственность за нарушение законодательства Республики Казахстан о зерне -/
 noncomputable def «a41-4» : Art := ⟨"Z010000143_", "41-4", .inForce, []⟩
 /-- Статья 42. Порядок введения в действие настоящего Закона -/

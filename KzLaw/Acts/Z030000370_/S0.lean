@@ -58,7 +58,7 @@ noncomputable def «a20-1» : Art := ⟨"Z030000370_", "20-1", .excluded, []⟩
 /-- Статья 20-2. Аккредитация удостоверяющих центров -/
 noncomputable def «a20-2» : Art := ⟨"Z030000370_", "20-2", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce)]⟩
 /-- Статья 21. Функции удостоверяющего центра -/
-noncomputable def «a21» : Art := ⟨"Z030000370_", "21", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/2-1", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("1/5", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce)]⟩
+noncomputable def «a21» : Art := ⟨"Z030000370_", "21", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/2-1", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("1/5", .excluded), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce)]⟩
 /-- Статья 22. Прекращение деятельности удостоверяющего центра -/
 noncomputable def «a22» : Art := ⟨"Z030000370_", "22", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce)]⟩
 /-- Статья 23. Защита сведений о владельцах регистрационных свидетельств, закрытых и открытых ключах электронной цифровой подписи -/

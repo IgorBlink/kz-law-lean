@@ -10,7 +10,7 @@ noncomputable def «a2» : Art := ⟨"Z030000461_", "2", .inForce, [("1", .inFor
 /-- Статья 2-1. Основные цель, задачи и принципы государственного регулирования рынка ценных бумаг и его субъектов -/
 noncomputable def «a2-1» : Art := ⟨"Z030000461_", "2-1", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("2/4", .inForce), ("3", .inForce), ("3/1", .inForce), ("3/2", .inForce), ("3/3", .inForce)]⟩
 /-- Статья 3. Государственное регулирование рынка ценных бумаг -/
-noncomputable def «a3» : Art := ⟨"Z030000461_", "3", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("2/4", .inForce), ("2/5", .excluded), ("2/6", .inForce), ("2/7", .inForce), ("2/7-1", .inForce), ("2/7-2", .inForce), ("2/8", .inForce), ("2/9", .inForce), ("2/10", .inForce), ("2/11", .inForce), ("2/12", .inForce), ("2/14", .inForce), ("2/15", .excluded), ("2/19", .inForce), ("2/19-1", .inForce), ("2/19-2", .inForce), ("2/19-3", .inForce), ("2/19-4", .inForce), ("2/21", .inForce), ("2/22", .inForce), ("2/22-1", .inForce), ("2/22-2", .inForce), ("2/22-3", .inForce), ("2/23", .inForce), ("3", .excluded)]⟩
+noncomputable def «a3» : Art := ⟨"Z030000461_", "3", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("2/4", .inForce), ("2/5", .excluded), ("2/6", .inForce), ("2/7", .inForce), ("2/7-1", .inForce), ("2/7-2", .inForce), ("2/8", .inForce), ("2/9", .inForce), ("2/10", .inForce), ("2/11", .inForce), ("2/12", .inForce), ("2/13", .excluded), ("2/14", .inForce), ("2/15", .excluded), ("2/16", .excluded), ("2/17", .excluded), ("2/18", .excluded), ("2/19", .inForce), ("2/19-1", .inForce), ("2/19-2", .inForce), ("2/19-3", .inForce), ("2/19-4", .inForce), ("2/20", .excluded), ("2/21", .inForce), ("2/22", .inForce), ("2/22-1", .inForce), ("2/22-2", .inForce), ("2/22-3", .inForce), ("2/23", .inForce), ("3", .excluded)]⟩
 /-- Статья 3-1. Ограниченные меры воздействия и санкции, применяемые уполномоченным органом к субъектам рынка ценных бумаг (за исключени -/
 noncomputable def «a3-1» : Art := ⟨"Z030000461_", "3-1", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .excluded), ("2", .excluded), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce), ("7", .inForce), ("8", .inForce), ("9", .inForce), ("10", .inForce)]⟩
 /-- Статья 3-2. Меры раннего реагирования -/
@@ -26,7 +26,7 @@ noncomputable def «a3-6» : Art := ⟨"Z030000461_", "3-6", .inForce, [("1", .i
 /-- Статья 4. Объекты рынка ценных бумаг -/
 noncomputable def «a4» : Art := ⟨"Z030000461_", "4", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("1/5", .inForce), ("1/5-1", .inForce), ("1/5-2", .inForce), ("1/6", .inForce), ("2", .inForce)]⟩
 /-- Статья 5. Субъекты рынка ценных бумаг -/
-noncomputable def «a5» : Art := ⟨"Z030000461_", "5", .inForce, [("1", .inForce), ("1-1", .inForce), ("2", .inForce), ("3", .inForce)]⟩
+noncomputable def «a5» : Art := ⟨"Z030000461_", "5", .inForce, [("1", .inForce), ("1-1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .excluded)]⟩
 /-- Статья 5-1. Квалифицированные инвесторы -/
 noncomputable def «a5-1» : Art := ⟨"Z030000461_", "5-1", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1-1", .inForce), ("2", .excluded), ("3", .excluded), ("4", .inForce), ("5", .inForce), ("6", .inForce), ("7", .inForce), ("7/1", .inForce), ("7/2", .inForce), ("7/3", .inForce), ("8", .inForce)]⟩
 /-- Статья 6. Государственный реестр эмиссионных ценных бумаг -/
@@ -102,7 +102,7 @@ noncomputable def «a30-1» : Art := ⟨"Z030000461_", "30-1", .inForce, [("1", 
 /-- Статья 31. Выплата дохода по ценным бумагам. Платежный агент. Погашение облигаций -/
 noncomputable def «a31» : Art := ⟨"Z030000461_", "31", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("3-1", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce), ("6/1", .inForce), ("6/2", .inForce), ("7", .excluded), ("8", .inForce), ("9", .inForce)]⟩
 /-- Статья 31-1. Уведомление об утверждении финансовых продуктов лицензиатом -/
-noncomputable def «a31-1» : Art := ⟨"Z030000461_", "31-1", .inForce, []⟩
+noncomputable def «a31-1» : Art := ⟨"Z030000461_", "31-1", .excluded, []⟩
 /-- Статья 32. Уведомление об итогах погашения негосударственных облигаций -/
 noncomputable def «a32» : Art := ⟨"Z030000461_", "32", .inForce, []⟩
 /-- Статья 32-1. Основные принципы исламского финансирования -/
@@ -136,7 +136,7 @@ noncomputable def «a38» : Art := ⟨"Z030000461_", "38", .inForce, [("1", .inF
 /-- Статья 38-1. Особенности учета и подтверждения прав на эмиссионные ценные бумаги, находящиеся на лицевом счете иностранной учетной ор -/
 noncomputable def «a38-1» : Art := ⟨"Z030000461_", "38-1", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce)]⟩
 /-- Статья 39. Приказ о регистрации сделки с эмиссионными ценными бумагами -/
-noncomputable def «a39» : Art := ⟨"Z030000461_", "39", .inForce, []⟩
+noncomputable def «a39» : Art := ⟨"Z030000461_", "39", .excluded, []⟩
 /-- Статья 40. Приостановление операций по лицевым счетам держателей ценных бумаг. Конфискация эмиссионных ценных бумаг -/
 noncomputable def «a40» : Art := ⟨"Z030000461_", "40", .inForce, [("1", .inForce), ("2", .inForce)]⟩
 /-- Статья 40-1. Выпуск цифровых финансовых активов -/
@@ -152,7 +152,7 @@ noncomputable def «a43» : Art := ⟨"Z030000461_", "43", .inForce, [("1", .inF
 /-- Статья 44. Требования к профессиональным участникам рынка ценных бумаг -/
 noncomputable def «a44» : Art := ⟨"Z030000461_", "44", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce)]⟩
 /-- Статья 45. Инфраструктура рынка ценных бумаг -/
-noncomputable def «a45» : Art := ⟨"Z030000461_", "45", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/1-1", .inForce), ("1/2", .excluded), ("1/3", .inForce), ("1/4", .excluded), ("1/5", .inForce), ("1/6", .inForce), ("1/6-1", .inForce), ("1/8", .inForce), ("2", .inForce), ("2-1", .inForce), ("2-1/1", .inForce), ("2-1/2", .inForce), ("2-1/2-1", .inForce), ("2-1/3", .inForce), ("2-1/4", .inForce), ("2-2", .inForce), ("3", .inForce), ("4", .inForce), ("4-1", .inForce), ("5", .inForce), ("6", .inForce), ("8", .inForce), ("9", .inForce), ("10", .inForce), ("11", .inForce)]⟩
+noncomputable def «a45» : Art := ⟨"Z030000461_", "45", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/1-1", .inForce), ("1/2", .excluded), ("1/3", .inForce), ("1/4", .excluded), ("1/5", .inForce), ("1/6", .inForce), ("1/6-1", .inForce), ("1/7", .excluded), ("1/8", .inForce), ("2", .inForce), ("2-1", .inForce), ("2-1/1", .inForce), ("2-1/2", .inForce), ("2-1/2-1", .inForce), ("2-1/3", .inForce), ("2-1/4", .inForce), ("2-2", .inForce), ("3", .inForce), ("4", .inForce), ("4-1", .inForce), ("5", .inForce), ("6", .inForce), ("7", .excluded), ("8", .inForce), ("9", .inForce), ("10", .inForce), ("11", .inForce)]⟩
 /-- Статья 46. Формирование уставного капитала заявителя (лицензиата) -/
 noncomputable def «a46» : Art := ⟨"Z030000461_", "46", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce)]⟩
 /-- Статья 47. Учредители и акционеры заявителя (лицензиата) -/
@@ -160,7 +160,7 @@ noncomputable def «a47» : Art := ⟨"Z030000461_", "47", .inForce, [("1", .inF
 /-- Статья 47-1. Организационно-правовая форма и органы лицензиата -/
 noncomputable def «a47-1» : Art := ⟨"Z030000461_", "47-1", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2-1", .inForce), ("3", .inForce)]⟩
 /-- Статья 48. Квалификационные требования, предъявляемые к заявителю -/
-noncomputable def «a48» : Art := ⟨"Z030000461_", "48", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/5", .inForce), ("1/7", .excluded), ("4", .inForce)]⟩
+noncomputable def «a48» : Art := ⟨"Z030000461_", "48", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .excluded), ("1/4", .excluded), ("1/5", .inForce), ("1/6", .excluded), ("1/7", .excluded), ("2", .excluded), ("3", .excluded), ("4", .inForce)]⟩
 /-- Статья 49. Пруденциальные нормативы, иные показатели и критерии (нормативы) финансовой устойчивости, обязательные к соблюдению лице -/
 noncomputable def «a49» : Art := ⟨"Z030000461_", "49", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("3-1", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce)]⟩
 /-- Статья 49-1. Система управления рисками и внутреннего контроля -/
@@ -168,7 +168,7 @@ noncomputable def «a49-1» : Art := ⟨"Z030000461_", "49-1", .inForce, [("0/1"
 /-- Статья 50. Лицензирование деятельности на рынке ценных бумаг -/
 noncomputable def «a50» : Art := ⟨"Z030000461_", "50", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce)]⟩
 /-- Статья 51. Приостановление действия лицензии. Лишение и прекращение действия лицензии -/
-noncomputable def «a51» : Art := ⟨"Z030000461_", "51", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("1/5", .inForce), ("1/5-1", .excluded), ("1/5-2", .excluded), ("1/6", .inForce), ("1/7", .inForce), ("1/8", .inForce), ("1/9", .inForce), ("1/10", .inForce), ("1/11", .inForce), ("1/12", .inForce), ("1/13", .inForce), ("1/14", .inForce), ("1-1", .inForce), ("2", .inForce), ("4", .inForce), ("4/1", .inForce), ("4/2", .inForce), ("4/3", .inForce), ("4/3-1", .inForce), ("4/3-2", .inForce), ("4/3-3", .inForce), ("4/3-4", .inForce), ("4/4", .inForce), ("4-1", .inForce), ("4-1/1", .inForce), ("4-1/2", .inForce), ("4-1/3", .inForce), ("4-1/4", .inForce), ("4-1/5", .inForce), ("4-1/6", .inForce), ("5", .inForce), ("6", .inForce)]⟩
+noncomputable def «a51» : Art := ⟨"Z030000461_", "51", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("1/5", .inForce), ("1/5-1", .excluded), ("1/5-2", .excluded), ("1/6", .inForce), ("1/7", .inForce), ("1/8", .inForce), ("1/9", .inForce), ("1/10", .inForce), ("1/11", .inForce), ("1/12", .inForce), ("1/13", .inForce), ("1/14", .inForce), ("1-1", .inForce), ("2", .inForce), ("3", .excluded), ("4", .inForce), ("4/1", .inForce), ("4/2", .inForce), ("4/3", .inForce), ("4/3-1", .inForce), ("4/3-2", .inForce), ("4/3-3", .inForce), ("4/3-4", .inForce), ("4/4", .inForce), ("4-1", .inForce), ("4-1/1", .inForce), ("4-1/2", .inForce), ("4-1/3", .inForce), ("4-1/4", .inForce), ("4-1/5", .inForce), ("4-1/6", .inForce), ("5", .inForce), ("6", .inForce)]⟩
 /-- Статья 52. Отчеты о деятельности на рынке ценных бумаг -/
 noncomputable def «a52» : Art := ⟨"Z030000461_", "52", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce)]⟩
 /-- Статья 53. Ограничения и запреты на осуществление деятельности на рынке ценных бумаг -/
@@ -194,13 +194,13 @@ noncomputable def «a58» : Art := ⟨"Z030000461_", "58", .inForce, [("0/1", .i
 /-- Статья 59. Функции номинального держателя. Запреты, связанные с осуществлением функций номинального держателя -/
 noncomputable def «a59» : Art := ⟨"Z030000461_", "59", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("1/4-1", .inForce), ("1/5", .inForce), ("1/6", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/1-1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("3", .inForce), ("3/1", .inForce), ("3/2", .inForce), ("3/3", .inForce), ("4", .inForce)]⟩
 /-- Статья 60. Договор о номинальном держании -/
-noncomputable def «a60» : Art := ⟨"Z030000461_", "60", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("3/1", .inForce), ("3/2", .inForce), ("3/2-1", .inForce), ("3/4", .inForce), ("3/5", .inForce), ("3/6", .inForce), ("3/7", .inForce), ("3/8", .inForce)]⟩
+noncomputable def «a60» : Art := ⟨"Z030000461_", "60", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("3/1", .inForce), ("3/2", .inForce), ("3/2-1", .inForce), ("3/3", .excluded), ("3/4", .inForce), ("3/5", .inForce), ("3/6", .inForce), ("3/7", .inForce), ("3/8", .inForce)]⟩
 /-- Статья 61. Регистрация сделки с ценными бумагами, находящимися в номинальном держании -/
-noncomputable def «a61» : Art := ⟨"Z030000461_", "61", .inForce, [("1", .inForce), ("2", .inForce), ("4", .inForce)]⟩
+noncomputable def «a61» : Art := ⟨"Z030000461_", "61", .inForce, [("1", .inForce), ("2", .inForce), ("3", .excluded), ("4", .inForce)]⟩
 /-- Статья 62. Раскрытие информации номинальным держателем -/
-noncomputable def «a62» : Art := ⟨"Z030000461_", "62", .inForce, [("1", .inForce)]⟩
+noncomputable def «a62» : Art := ⟨"Z030000461_", "62", .inForce, [("1", .inForce), ("2", .excluded)]⟩
 /-- Статья 63. Порядок осуществления брокерской и (или) дилерской деятельности -/
-noncomputable def «a63» : Art := ⟨"Z030000461_", "63", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("1/5", .inForce), ("2", .inForce), ("3", .inForce), ("3-1", .inForce), ("3-2", .inForce), ("4", .inForce), ("4/1", .inForce), ("4/2", .inForce), ("4/3", .inForce), ("5", .inForce)]⟩
+noncomputable def «a63» : Art := ⟨"Z030000461_", "63", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("1/5", .inForce), ("2", .inForce), ("3", .inForce), ("3-1", .inForce), ("3-2", .inForce), ("4", .inForce), ("4/1", .inForce), ("4/2", .inForce), ("4/3", .inForce), ("5", .inForce), ("6", .excluded)]⟩
 /-- Статья 64. Совершение сделок брокером и (или) дилером -/
 noncomputable def «a64» : Art := ⟨"Z030000461_", "64", .inForce, [("1", .inForce), ("2", .inForce), ("2-1", .excluded), ("2-2", .inForce), ("3", .inForce), ("3/1", .inForce), ("3/2", .inForce), ("3/3", .inForce), ("4", .inForce), ("4/1", .inForce), ("4/2", .inForce), ("4/3", .inForce), ("5", .inForce), ("6", .inForce), ("6/1", .inForce), ("6/2", .inForce), ("6/3", .inForce)]⟩
 /-- Статья 64-1. Рассмотрение обращений заявителей -/
@@ -210,7 +210,7 @@ noncomputable def «a69» : Art := ⟨"Z030000461_", "69", .inForce, [("1", .inF
 /-- Статья 70. Функции управляющих инвестиционным портфелем -/
 noncomputable def «a70» : Art := ⟨"Z030000461_", "70", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("2", .inForce), ("3", .inForce)]⟩
 /-- Статья 71. Запреты, связанные с осуществлением деятельности по управлению инвестиционным портфелем или деятельности по инвестиционн -/
-noncomputable def «a71» : Art := ⟨"Z030000461_", "71", .inForce, []⟩
+noncomputable def «a71» : Art := ⟨"Z030000461_", "71", .excluded, []⟩
 /-- Статья 72. Деятельность инвестиционного комитета.Требования, предъявляемые к членам инвестиционного комитета -/
 noncomputable def «a72» : Art := ⟨"Z030000461_", "72", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("3-1", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce), ("7", .inForce), ("8", .inForce), ("9", .inForce)]⟩
 /-- Статья 72-1. Крупный участник управляющего инвестиционным портфелем -/
@@ -222,9 +222,9 @@ noncomputable def «a72-3» : Art := ⟨"Z030000461_", "72-3", .inForce, [("1", 
 /-- Статья 72-4. Отчетность крупного участника управляющего инвестиционным портфелем -/
 noncomputable def «a72-4» : Art := ⟨"Z030000461_", "72-4", .inForce, [("1", .inForce), ("2", .inForce)]⟩
 /-- Статья 72-5. Аудит крупного участника управляющего инвестиционным портфелем -/
-noncomputable def «a72-5» : Art := ⟨"Z030000461_", "72-5", .inForce, []⟩
+noncomputable def «a72-5» : Art := ⟨"Z030000461_", "72-5", .excluded, []⟩
 /-- Статья 73. Порядок осуществления кастодиальной деятельности -/
-noncomputable def «a73» : Art := ⟨"Z030000461_", "73", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("3/1", .inForce), ("3/2", .inForce), ("3/3", .inForce), ("4", .inForce), ("6", .inForce)]⟩
+noncomputable def «a73» : Art := ⟨"Z030000461_", "73", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("3/1", .inForce), ("3/2", .inForce), ("3/3", .inForce), ("4", .inForce), ("5", .excluded), ("6", .inForce)]⟩
 /-- Статья 74. Функции и обязанности кастодиана -/
 noncomputable def «a74» : Art := ⟨"Z030000461_", "74", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("1/5", .inForce), ("1/6", .inForce), ("1/7", .inForce), ("1/8", .inForce), ("1/9", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("2/4", .inForce), ("2/4-1", .inForce), ("2/5", .inForce)]⟩
 /-- Статья 75. Договор по кастодиальному обслуживанию -/
@@ -262,7 +262,7 @@ noncomputable def «a85» : Art := ⟨"Z030000461_", "85", .inForce, [("1", .inF
 /-- Статья 86. Члены фондовой биржи -/
 noncomputable def «a86» : Art := ⟨"Z030000461_", "86", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce)]⟩
 /-- Статья 87. Финансирование деятельности организатора торгов -/
-noncomputable def «a87» : Art := ⟨"Z030000461_", "87", .inForce, [("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("2/4", .inForce), ("2/5", .inForce), ("2/6", .inForce)]⟩
+noncomputable def «a87» : Art := ⟨"Z030000461_", "87", .inForce, [("1", .excluded), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("2/4", .inForce), ("2/5", .inForce), ("2/6", .inForce)]⟩
 /-- Статья 88. Деятельность фондовой биржи -/
 noncomputable def «a88» : Art := ⟨"Z030000461_", "88", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/2-1", .inForce), ("2/3", .inForce), ("2/4", .excluded), ("2/5", .inForce), ("2/6", .inForce), ("2/7", .inForce), ("2/8", .inForce), ("2/9", .excluded), ("2/10", .inForce), ("2/11", .inForce), ("2/12", .inForce), ("2/13", .excluded), ("2/14", .inForce), ("2/15", .inForce), ("2/16", .inForce), ("2/17", .inForce), ("2/18", .inForce), ("2/18-1", .inForce), ("2/18-2", .inForce), ("2/19", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce)]⟩
 /-- Статья 89. Список фондовой биржи -/
@@ -280,11 +280,11 @@ noncomputable def «a92» : Art := ⟨"Z030000461_", "92", .inForce, []⟩
 /-- Статья 93. Функции профессиональной организации -/
 noncomputable def «a93» : Art := ⟨"Z030000461_", "93", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("1/5", .inForce), ("1/6", .inForce), ("1/7", .inForce), ("1/8", .inForce), ("1/9", .inForce), ("2", .inForce), ("3", .inForce)]⟩
 /-- Статья 94. Внутренние документы профессиональной организации -/
-noncomputable def «a94» : Art := ⟨"Z030000461_", "94", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("1/5", .inForce), ("1/7", .inForce), ("2", .inForce)]⟩
+noncomputable def «a94» : Art := ⟨"Z030000461_", "94", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("1/5", .inForce), ("1/6", .excluded), ("1/7", .inForce), ("2", .inForce)]⟩
 /-- Статья 95. (Статья 95 исключена - Законом РК от 8 июля 2005 г. N 72 (порядок введения в действие см. ст.2). -/
-noncomputable def «a95» : Art := ⟨"Z030000461_", "95", .inForce, []⟩
+noncomputable def «a95» : Art := ⟨"Z030000461_", "95", .excluded, []⟩
 /-- Статья 96. (Статья 96 исключена - Законом РК от 8 июля 2005 г. N 72 (порядок введения в действие см. ст.2). -/
-noncomputable def «a96» : Art := ⟨"Z030000461_", "96", .inForce, []⟩
+noncomputable def «a96» : Art := ⟨"Z030000461_", "96", .excluded, []⟩
 /-- Статья 97. Взаимоотношения профессиональной организации с уполномоченным органом -/
 noncomputable def «a97» : Art := ⟨"Z030000461_", "97", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce)]⟩
 /-- Статья 98. Порядок приема в члены профессиональной организации -/
@@ -296,7 +296,7 @@ noncomputable def «a100» : Art := ⟨"Z030000461_", "100", .inForce, [("1", .i
 /-- Статья 100-1. Общества взаимного страхования ответственности профессиональных участников рынка ценных бумаг -/
 noncomputable def «a100-1» : Art := ⟨"Z030000461_", "100-1", .inForce, [("1", .inForce), ("2", .inForce)]⟩
 /-- Статья 101. Раскрытие информации эмитентом в процессе размещения эмиссионных ценных бумаг на первичном рынке ценных бумаг -/
-noncomputable def «a101» : Art := ⟨"Z030000461_", "101", .inForce, []⟩
+noncomputable def «a101» : Art := ⟨"Z030000461_", "101", .excluded, []⟩
 /-- Статья 102. Раскрытие информации эмитентом -/
 noncomputable def «a102» : Art := ⟨"Z030000461_", "102", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("2/4", .inForce), ("2/5", .inForce), ("2/6", .inForce), ("2/7", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("5/1", .inForce), ("5/2", .inForce), ("5/3", .inForce), ("5/3-1", .inForce), ("5/4", .inForce), ("5/5", .inForce), ("5/6", .inForce), ("5/6-1", .inForce), ("5/7", .inForce), ("5/8", .inForce), ("5/9", .inForce), ("5/10", .inForce), ("5/11", .inForce), ("5/12", .inForce), ("5/13", .inForce), ("5/14", .inForce), ("5/15", .inForce), ("5/16", .inForce), ("5/17", .inForce), ("6", .inForce), ("7", .inForce), ("7-1", .inForce), ("7-2", .inForce), ("8", .inForce)]⟩
 /-- Статья 103. Раскрытие информации лицензиатом -/
@@ -306,13 +306,13 @@ noncomputable def «a104» : Art := ⟨"Z030000461_", "104", .inForce, [("1", .i
 /-- Статья 105. Раскрытие информации инвестором и зарегистрированным лицом -/
 noncomputable def «a105» : Art := ⟨"Z030000461_", "105", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce)]⟩
 /-- Статья 106. Раскрытие информации уполномоченным органом -/
-noncomputable def «a106» : Art := ⟨"Z030000461_", "106", .inForce, []⟩
+noncomputable def «a106» : Art := ⟨"Z030000461_", "106", .excluded, []⟩
 /-- Статья 107. Право уполномоченного органа на получение информации -/
 noncomputable def «a107» : Art := ⟨"Z030000461_", "107", .inForce, []⟩
 /-- Статья 108. Проверка деятельности профессиональных участников рынка ценных бумаг, крупных участников управляющего инвестиционным пор -/
 noncomputable def «a108» : Art := ⟨"Z030000461_", "108", .inForce, [("1", .inForce), ("2", .inForce)]⟩
 /-- Статья 109. Порядок проведения проверки субъекта рынка ценных бумаг -/
-noncomputable def «a109» : Art := ⟨"Z030000461_", "109", .inForce, []⟩
+noncomputable def «a109» : Art := ⟨"Z030000461_", "109", .excluded, []⟩
 /-- Статья 110. Контроль и надзор за деятельностью эмитента -/
 noncomputable def «a110» : Art := ⟨"Z030000461_", "110", .inForce, [("0/1", .inForce), ("0/2", .inForce), ("0/3", .inForce), ("0/4", .inForce), ("0/5", .inForce)]⟩
 /-- Статья 111. Контроль за деятельностью лицензиата -/
@@ -324,7 +324,7 @@ noncomputable def «a113» : Art := ⟨"Z030000461_", "113", .inForce, []⟩
 /-- Статья 113-1. Последствия признания государственной регистрации выпуска акций недействительной либо эмиссии акций несостоявшейся в акц -/
 noncomputable def «a113-1» : Art := ⟨"Z030000461_", "113-1", .inForce, [("1", .inForce), ("2", .inForce)]⟩
 /-- Статья 113-2. Раскрытие информации о клиентах номинального держателя -/
-noncomputable def «a113-2» : Art := ⟨"Z030000461_", "113-2", .inForce, []⟩
+noncomputable def «a113-2» : Art := ⟨"Z030000461_", "113-2", .excluded, []⟩
 /-- Статья 114. Порядок введения в действие настоящего Закона -/
 noncomputable def «a114» : Art := ⟨"Z030000461_", "114", .inForce, [("1", .inForce), ("1-1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce)]⟩
 

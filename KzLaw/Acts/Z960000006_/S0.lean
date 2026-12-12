@@ -66,7 +66,7 @@ noncomputable def «a27» : Art := ⟨"Z960000006_", "27", .inForce, []⟩
 /-- Статья 28. Срок действия авторского права -/
 noncomputable def «a28» : Art := ⟨"Z960000006_", "28", .inForce, [("1", .inForce), ("2", .inForce), ("3", .excluded), ("4", .inForce), ("5", .inForce), ("6", .inForce), ("7", .inForce), ("8", .inForce), ("9", .inForce)]⟩
 /-- Статья 29. Переход произведений в общественное достояние -/
-noncomputable def «a29» : Art := ⟨"Z960000006_", "29", .inForce, [("1", .inForce), ("3", .inForce), ("4", .inForce)]⟩
+noncomputable def «a29» : Art := ⟨"Z960000006_", "29", .inForce, [("1", .inForce), ("2", .excluded), ("3", .inForce), ("4", .inForce)]⟩
 /-- Статья 30. Переход авторских прав -/
 noncomputable def «a30» : Art := ⟨"Z960000006_", "30", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce)]⟩
 /-- Статья 31. Передача имущественных прав. Авторский договор -/
@@ -122,7 +122,7 @@ noncomputable def «a47-3» : Art := ⟨"Z960000006_", "47-3", .inForce, [("1", 
 /-- Статья 48. Нарушение авторских и смежных прав -/
 noncomputable def «a48» : Art := ⟨"Z960000006_", "48", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("2/4", .inForce)]⟩
 /-- Статья 48-1. Контроль за деятельностью физических и юридических лиц, использующих объекты авторского права и смежных прав -/
-noncomputable def «a48-1» : Art := ⟨"Z960000006_", "48-1", .inForce, []⟩
+noncomputable def «a48-1» : Art := ⟨"Z960000006_", "48-1", .excluded, []⟩
 /-- Статья 48-2. Контроль за деятельностью физических и юридических лиц, использующих объекты авторского права и смежных прав -/
 noncomputable def «a48-2» : Art := ⟨"Z960000006_", "48-2", .inForce, [("1", .inForce), ("2", .inForce)]⟩
 /-- Статья 49. Защита авторских и смежных прав -/

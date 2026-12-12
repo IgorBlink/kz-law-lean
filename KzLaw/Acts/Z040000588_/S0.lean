@@ -46,9 +46,9 @@ noncomputable def «a7» : Art := ⟨"Z040000588_", "7", .inForce, [("0/1", .inF
 /-- Статья 7-1. Лицензирование в сфере электроэнергетики -/
 noncomputable def «a7-1» : Art := ⟨"Z040000588_", "7-1", .inForce, [("0/1", .inForce), ("0/2", .inForce)]⟩
 /-- Статья 7-2. Субсидирование строительства, реконструкции и модернизации систем теплоснабжения -/
-noncomputable def «a7-2» : Art := ⟨"Z040000588_", "7-2", .inForce, []⟩
+noncomputable def «a7-2» : Art := ⟨"Z040000588_", "7-2", .excluded, []⟩
 /-- Статья 7-3. Аккредитация на проведение энергетической экспертизы и электролабораторий -/
-noncomputable def «a7-3» : Art := ⟨"Z040000588_", "7-3", .inForce, []⟩
+noncomputable def «a7-3» : Art := ⟨"Z040000588_", "7-3", .excluded, []⟩
 /-- Статья 8. Недопустимость вмешательства в производственно-технологическую деятельность -/
 noncomputable def «a8» : Art := ⟨"Z040000588_", "8", .inForce, []⟩
 /-- Статья 9. Проектирование и строительство электрических станций, линий электропередачи и подстанций -/
@@ -66,7 +66,7 @@ noncomputable def «a9-5» : Art := ⟨"Z040000588_", "9-5", .inForce, [("1", .i
 /-- Статья 10. Системный оператор -/
 noncomputable def «a10» : Art := ⟨"Z040000588_", "10", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/1-1", .inForce), ("1/1-2", .inForce), ("1/2", .inForce), ("1/2-1", .inForce), ("1/3", .inForce), ("1/4", .excluded), ("1/5", .inForce), ("1/6", .inForce), ("1/6-1", .inForce), ("1/7", .inForce), ("1/8", .inForce), ("1/9", .inForce), ("1/10", .inForce), ("1/11", .inForce), ("1/12", .inForce), ("1/13", .inForce), ("1/14", .inForce), ("1/15", .inForce), ("1/16", .inForce), ("1/18", .inForce), ("1/19", .excluded), ("1/22", .excluded), ("1/22-1", .inForce), ("1/22-2", .inForce), ("1/22-3", .inForce), ("1/23", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("2-1", .excluded), ("2-2", .inForce), ("3", .inForce), ("4", .inForce), ("4/1", .inForce), ("4/2", .inForce), ("4/3", .inForce), ("4/4", .inForce), ("4/5", .inForce), ("4/6", .inForce), ("4/7", .inForce), ("5", .inForce)]⟩
 /-- Статья 10-1. Национальный оператор -/
-noncomputable def «a10-1» : Art := ⟨"Z040000588_", "10-1", .inForce, []⟩
+noncomputable def «a10-1» : Art := ⟨"Z040000588_", "10-1", .excluded, []⟩
 /-- Статья 10-2. Совет рынка -/
 noncomputable def «a10-2» : Art := ⟨"Z040000588_", "10-2", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/2-1", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("2", .inForce)]⟩
 /-- Статья 10-3. Единый закупщик -/

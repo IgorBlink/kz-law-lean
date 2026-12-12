@@ -1,0 +1,22 @@
+{
+ "sources": 3771,
+ "records": 5495,
+ "states": {
+  "partial": 1847,
+  "equal": 1534,
+  "absent": 356,
+  "different": 34
+ },
+ "mentions": {
+  "parsed": 5369,
+  "undated": 118,
+  "multiple": 7,
+  "invalid": 1
+ },
+ "before": 7,
+ "issues": 8,
+ "conflictingRows": 34,
+ "anchors": 3469,
+ "shifts": 802,
+ "change": 357
+}

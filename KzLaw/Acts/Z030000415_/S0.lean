@@ -12,7 +12,7 @@ noncomputable def «a2-1» : Art := ⟨"Z030000415_", "2-1", .inForce, [("1", .i
 /-- Статья 3. Акционерное общество -/
 noncomputable def «a3» : Art := ⟨"Z030000415_", "3", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce)]⟩
 /-- Статья 4. (Статья 4 исключена - Законом РК от 8 июля 2005 г. N 72 (порядок введения в действие см. ст.2) -/
-noncomputable def «a4» : Art := ⟨"Z030000415_", "4", .inForce, []⟩
+noncomputable def «a4» : Art := ⟨"Z030000415_", "4", .excluded, []⟩
 /-- Статья 4-1. Публичная компания -/
 noncomputable def «a4-1» : Art := ⟨"Z030000415_", "4-1", .excluded, []⟩
 /-- Статья 5. Учредители общества -/
@@ -24,7 +24,7 @@ noncomputable def «a7» : Art := ⟨"Z030000415_", "7", .inForce, [("1", .inFor
 /-- Статья 8. Порядок заключения учредительного договора (оформления решения единственного учредителя) -/
 noncomputable def «a8» : Art := ⟨"Z030000415_", "8", .inForce, [("1", .inForce), ("2", .inForce)]⟩
 /-- Статья 9. Устав общества -/
-noncomputable def «a9» : Art := ⟨"Z030000415_", "9", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("2/3-1", .inForce), ("2/5", .inForce), ("2/6", .inForce), ("2/7", .inForce), ("2/7-1", .inForce), ("2/8", .inForce), ("2/9", .inForce), ("2/10", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce)]⟩
+noncomputable def «a9» : Art := ⟨"Z030000415_", "9", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("2/3-1", .inForce), ("2/4", .excluded), ("2/5", .inForce), ("2/6", .inForce), ("2/7", .inForce), ("2/7-1", .inForce), ("2/8", .inForce), ("2/9", .inForce), ("2/10", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce)]⟩
 /-- Статья 10. Минимальный размер уставного капитала общества -/
 noncomputable def «a10» : Art := ⟨"Z030000415_", "10", .inForce, []⟩
 /-- Статья 11. Уставный капитал общества -/
@@ -40,7 +40,7 @@ noncomputable def «a15» : Art := ⟨"Z030000415_", "15", .inForce, [("1", .inF
 /-- Статья 16. Право преимущественной покупки ценных бумаг общества -/
 noncomputable def «a16» : Art := ⟨"Z030000415_", "16", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce), ("7", .inForce), ("7/1", .inForce), ("7/2", .inForce), ("7/3", .inForce)]⟩
 /-- Статья 17. (Статья 17 исключена - Законом РК от 8 июля 2005 г. N 72(порядок введения в действие см. ст.2) -/
-noncomputable def «a17» : Art := ⟨"Z030000415_", "17", .inForce, []⟩
+noncomputable def «a17» : Art := ⟨"Z030000415_", "17", .excluded, []⟩
 /-- Статья 18. Размещение акций общества -/
 noncomputable def «a18» : Art := ⟨"Z030000415_", "18", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce)]⟩
 /-- Статья 19. Система реестров держателей акций общества -/
@@ -50,7 +50,7 @@ noncomputable def «a20» : Art := ⟨"Z030000415_", "20", .inForce, [("1", .inF
 /-- Статья 21. Оплата размещаемых акций общества -/
 noncomputable def «a21» : Art := ⟨"Z030000415_", "21", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("3/1", .inForce), ("3/2", .inForce)]⟩
 /-- Статья 22. Дивиденды по акциям общества -/
-noncomputable def «a22» : Art := ⟨"Z030000415_", "22", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("5/1", .inForce), ("5/2", .inForce), ("5/2-1", .inForce), ("6", .inForce), ("7", .inForce)]⟩
+noncomputable def «a22» : Art := ⟨"Z030000415_", "22", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("5/1", .inForce), ("5/2", .inForce), ("5/2-1", .inForce), ("5/3", .excluded), ("6", .inForce), ("7", .inForce)]⟩
 /-- Статья 23. Дивиденды по простым акциям -/
 noncomputable def «a23» : Art := ⟨"Z030000415_", "23", .inForce, [("1", .inForce), ("2", .excluded), ("3", .inForce), ("3/1", .inForce), ("3/2", .inForce), ("3/3", .inForce), ("3/4", .inForce), ("3/5", .inForce), ("3/6", .inForce), ("4", .inForce)]⟩
 /-- Статья 24. Дивиденды по привилегированным акциям -/
@@ -66,7 +66,7 @@ noncomputable def «a27» : Art := ⟨"Z030000415_", "27", .inForce, [("1", .inF
 /-- Статья 28. Ограничения по выкупу обществом размещенных акций -/
 noncomputable def «a28» : Art := ⟨"Z030000415_", "28", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1-1", .inForce), ("2", .inForce)]⟩
 /-- Статья 29. (Статья 29 исключена - Законом РК от 8 июля 2005 г. N 72(порядок введения в действие см. ст.2) -/
-noncomputable def «a29» : Art := ⟨"Z030000415_", "29", .inForce, []⟩
+noncomputable def «a29» : Art := ⟨"Z030000415_", "29", .excluded, []⟩
 /-- Статья 30. Конвертирование ценных бумаг и иных денежных обязательств эмитента в простые акции общества -/
 noncomputable def «a30» : Art := ⟨"Z030000415_", "30", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("4/1", .inForce), ("4/2", .excluded), ("4/2-1", .inForce), ("4/3", .inForce), ("5", .inForce), ("6", .inForce), ("7", .inForce)]⟩
 /-- Статья 30-1. Обмен размещенных акций общества одного вида на акции данного общества другого вида -/
@@ -78,7 +78,7 @@ noncomputable def «a31» : Art := ⟨"Z030000415_", "31", .inForce, [("1", .inF
 /-- Статья 32. Погашение налоговой задолженности общества с участием государства в уставном капитале за счет объявленных акций общества -/
 noncomputable def «a32» : Art := ⟨"Z030000415_", "32", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce), ("7", .inForce)]⟩
 /-- Статья 33. Органы общества -/
-noncomputable def «a33» : Art := ⟨"Z030000415_", "33", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("2-1", .inForce), ("3", .inForce)]⟩
+noncomputable def «a33» : Art := ⟨"Z030000415_", "33", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("2", .excluded), ("2-1", .inForce), ("3", .inForce), ("4", .excluded)]⟩
 /-- Статья 34. Особенности управления обществом с участием государства в уставном капитале -/
 noncomputable def «a34» : Art := ⟨"Z030000415_", "34", .inForce, []⟩
 /-- Статья 34-1. Особенности закупок товаров, работ и услуг -/
@@ -86,7 +86,7 @@ noncomputable def «a34-1» : Art := ⟨"Z030000415_", "34-1", .inForce, [("1", 
 /-- Статья 35. Общее собрание акционеров -/
 noncomputable def «a35» : Art := ⟨"Z030000415_", "35", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce)]⟩
 /-- Статья 36. Компетенция общего собрания акционеров -/
-noncomputable def «a36» : Art := ⟨"Z030000415_", "36", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/1-1", .inForce), ("1/1-2", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/3-1", .inForce), ("1/3-2", .inForce), ("1/3-3", .inForce), ("1/3-4", .inForce), ("1/3-5", .inForce), ("1/4", .inForce), ("1/5", .inForce), ("1/6", .inForce), ("1/7", .inForce), ("1/8", .inForce), ("1/9", .inForce), ("1/9-1", .inForce), ("1/10", .inForce), ("1/13", .inForce), ("1/14", .inForce), ("1/15", .inForce), ("1/16", .inForce), ("1/17", .inForce), ("1/17-1", .inForce), ("1/18", .inForce), ("1-1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce)]⟩
+noncomputable def «a36» : Art := ⟨"Z030000415_", "36", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/1-1", .inForce), ("1/1-2", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/3-1", .inForce), ("1/3-2", .inForce), ("1/3-3", .inForce), ("1/3-4", .inForce), ("1/3-5", .inForce), ("1/4", .inForce), ("1/5", .inForce), ("1/6", .inForce), ("1/7", .inForce), ("1/8", .inForce), ("1/9", .inForce), ("1/9-1", .inForce), ("1/10", .inForce), ("1/11", .excluded), ("1/12", .excluded), ("1/13", .inForce), ("1/14", .inForce), ("1/15", .inForce), ("1/16", .inForce), ("1/17", .inForce), ("1/17-1", .inForce), ("1/18", .inForce), ("1-1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce)]⟩
 /-- Статья 37. Порядок созыва общего собрания акционеров -/
 noncomputable def «a37» : Art := ⟨"Z030000415_", "37", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("3", .inForce), ("3/1", .inForce), ("3/2", .inForce), ("3/3", .inForce), ("3/4", .inForce), ("4", .inForce), ("5", .inForce)]⟩
 /-- Статья 38. Особенности созыва и проведения внеочередного общего собрания акционеров по инициативе крупного акционера -/
@@ -120,7 +120,7 @@ noncomputable def «a51» : Art := ⟨"Z030000415_", "51", .inForce, [("1", .inF
 /-- Статья 52. Протокол общего собрания акционеров -/
 noncomputable def «a52» : Art := ⟨"Z030000415_", "52", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("2/4", .inForce), ("2/5", .inForce), ("2/6", .inForce), ("2/7", .inForce), ("2/8", .inForce), ("2/9", .inForce), ("2/10", .inForce), ("2/11", .inForce), ("3", .inForce), ("3/1", .inForce), ("3/2", .inForce), ("3/3", .excluded), ("3-1", .inForce), ("4", .inForce), ("5", .inForce)]⟩
 /-- Статья 53. Совет директоров -/
-noncomputable def «a53» : Art := ⟨"Z030000415_", "53", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/2-1", .inForce), ("2/3", .inForce), ("2/3-1", .inForce), ("2/4", .inForce), ("2/5", .inForce), ("2/5-1", .inForce), ("2/7", .inForce), ("2/8", .inForce), ("2/9", .inForce), ("2/10", .inForce), ("2/10-1", .inForce), ("2/11", .inForce), ("2/13", .inForce), ("2/14", .inForce), ("2/15", .inForce), ("2/15-1", .inForce), ("2/16", .inForce), ("2/17", .excluded), ("2/18", .inForce), ("2/19", .inForce), ("2/20", .inForce), ("3", .inForce), ("3-1", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce), ("6/1", .inForce), ("6/2", .inForce)]⟩
+noncomputable def «a53» : Art := ⟨"Z030000415_", "53", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/2-1", .inForce), ("2/3", .inForce), ("2/3-1", .inForce), ("2/4", .inForce), ("2/5", .inForce), ("2/5-1", .inForce), ("2/6", .excluded), ("2/7", .inForce), ("2/8", .inForce), ("2/9", .inForce), ("2/10", .inForce), ("2/10-1", .inForce), ("2/11", .inForce), ("2/12", .excluded), ("2/13", .inForce), ("2/14", .inForce), ("2/15", .inForce), ("2/15-1", .inForce), ("2/16", .inForce), ("2/17", .excluded), ("2/18", .inForce), ("2/19", .inForce), ("2/20", .inForce), ("3", .inForce), ("3-1", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce), ("6/1", .inForce), ("6/2", .inForce)]⟩
 /-- Статья 53-1. Комитеты совета директоров -/
 noncomputable def «a53-1» : Art := ⟨"Z030000415_", "53-1", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("2/4", .inForce), ("2/5", .inForce), ("3", .inForce), ("4", .inForce)]⟩
 /-- Статья 54. Состав совета директоров -/
@@ -146,7 +146,7 @@ noncomputable def «a63» : Art := ⟨"Z030000415_", "63", .inForce, [("1", .inF
 /-- Статья 64. Аффилированное лицо общества -/
 noncomputable def «a64» : Art := ⟨"Z030000415_", "64", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("1/5", .inForce), ("1/6", .inForce), ("1/6-1", .inForce), ("1/7", .inForce), ("1/8", .inForce), ("1/9", .inForce), ("1/10", .inForce), ("1-1", .inForce), ("1-1/1", .inForce), ("1-1/2", .inForce), ("1-1/3", .inForce), ("1-1/4", .inForce), ("1-1/5", .inForce), ("2", .inForce), ("3", .inForce), ("3/1", .inForce), ("3/2", .inForce)]⟩
 /-- Статья 65. (Статья 65 исключена - Законом РК от 8 июля 2005 г. N 72 (порядок введения в действие см. ст.2) -/
-noncomputable def «a65» : Art := ⟨"Z030000415_", "65", .inForce, []⟩
+noncomputable def «a65» : Art := ⟨"Z030000415_", "65", .excluded, []⟩
 /-- Статья 66. Особенности совершения сделок с участием аффилированных лиц -/
 noncomputable def «a66» : Art := ⟨"Z030000415_", "66", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce)]⟩
 /-- Статья 67. Раскрытие сведений об аффилированных лицах общества -/
@@ -166,11 +166,11 @@ noncomputable def «a73» : Art := ⟨"Z030000415_", "73", .inForce, [("1", .inF
 /-- Статья 74. Последствия заключения обществом сделок, в отношении совершения которых установлены особые условия -/
 noncomputable def «a74» : Art := ⟨"Z030000415_", "74", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("3-1", .inForce), ("4", .inForce)]⟩
 /-- Статья 75. Финансовая отчетность общества -/
-noncomputable def «a75» : Art := ⟨"Z030000415_", "75", .inForce, [("2", .inForce)]⟩
+noncomputable def «a75» : Art := ⟨"Z030000415_", "75", .inForce, [("1", .excluded), ("2", .inForce)]⟩
 /-- Статья 76. Годовая финансовая отчетность общества -/
-noncomputable def «a76» : Art := ⟨"Z030000415_", "76", .inForce, [("1", .inForce), ("3", .inForce), ("4", .inForce)]⟩
+noncomputable def «a76» : Art := ⟨"Z030000415_", "76", .inForce, [("1", .inForce), ("2", .excluded), ("3", .inForce), ("4", .inForce)]⟩
 /-- Статья 77. (Статья 77 исключена - Законом РК от 08.07.2005 N 72 (порядок введения в действие см. ст. 2). -/
-noncomputable def «a77» : Art := ⟨"Z030000415_", "77", .inForce, []⟩
+noncomputable def «a77» : Art := ⟨"Z030000415_", "77", .excluded, []⟩
 /-- Статья 78. Аудит общества -/
 noncomputable def «a78» : Art := ⟨"Z030000415_", "78", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce)]⟩
 /-- Статья 79. Раскрытие информации обществом -/
@@ -194,7 +194,7 @@ noncomputable def «a87» : Art := ⟨"Z030000415_", "87", .inForce, [("1", .inF
 /-- Статья 88. Ликвидация общества -/
 noncomputable def «a88» : Art := ⟨"Z030000415_", "88", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce)]⟩
 /-- Статья 89. Распределение имущества ликвидируемого общества между акционерами -/
-noncomputable def «a89» : Art := ⟨"Z030000415_", "89", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("2", .inForce)]⟩
+noncomputable def «a89» : Art := ⟨"Z030000415_", "89", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .excluded), ("1/5", .excluded), ("2", .inForce)]⟩
 /-- Статья 90. Переходные положения -/
 noncomputable def «a90» : Art := ⟨"Z030000415_", "90", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce)]⟩
 /-- Статья 91. Порядок введения в действие настоящего Закона -/

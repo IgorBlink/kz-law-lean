@@ -16,7 +16,7 @@ noncomputable def «a5» : Art := ⟨"Z970000127_", "5", .inForce, [("0/1", .inF
 /-- Статья 6. Полномочия Парламента Республики Казахстан -/
 noncomputable def «a6» : Art := ⟨"Z970000127_", "6", .inForce, [("0/1", .inForce), ("0/2", .inForce), ("0/3", .inForce), ("0/4", .inForce)]⟩
 /-- Статья 7. Компетенция Правительства Республики Казахстан -/
-noncomputable def «a7» : Art := ⟨"Z970000127_", "7", .inForce, [("0/1", .inForce), ("0/2", .excluded), ("0/3", .inForce), ("0/4", .inForce), ("0/7", .inForce), ("0/7-1", .inForce), ("0/7-2", .inForce), ("0/7-3", .inForce), ("0/8", .inForce), ("0/9", .inForce), ("0/12", .inForce), ("0/12-1", .excluded), ("0/13", .inForce), ("0/14", .inForce), ("0/15", .inForce), ("0/16", .inForce), ("0/17", .excluded), ("0/18", .excluded), ("0/19", .excluded), ("0/20", .inForce), ("0/21", .inForce), ("0/21-1", .inForce), ("0/21-2", .inForce), ("0/22", .inForce), ("0/23", .excluded), ("0/24", .excluded), ("0/25", .inForce)]⟩
+noncomputable def «a7» : Art := ⟨"Z970000127_", "7", .inForce, [("0/1", .inForce), ("0/2", .excluded), ("0/3", .inForce), ("0/4", .inForce), ("0/5", .excluded), ("0/6", .excluded), ("0/7", .inForce), ("0/7-1", .inForce), ("0/7-2", .inForce), ("0/7-3", .inForce), ("0/8", .inForce), ("0/9", .inForce), ("0/10", .excluded), ("0/11", .excluded), ("0/12", .inForce), ("0/12-1", .excluded), ("0/13", .inForce), ("0/14", .inForce), ("0/15", .inForce), ("0/16", .inForce), ("0/17", .excluded), ("0/18", .excluded), ("0/19", .excluded), ("0/20", .inForce), ("0/21", .inForce), ("0/21-1", .inForce), ("0/21-2", .inForce), ("0/22", .inForce), ("0/23", .excluded), ("0/24", .excluded), ("0/25", .inForce)]⟩
 /-- Статья 7-1. Компетенция уполномоченного органа в области мобилизационной подготовки -/
 noncomputable def «a7-1» : Art := ⟨"Z970000127_", "7-1", .inForce, [("0/1", .inForce), ("0/2", .inForce), ("0/3", .inForce), ("0/3-1", .inForce), ("0/4", .excluded), ("0/5", .inForce), ("0/6", .inForce), ("0/7", .inForce), ("0/8", .inForce), ("0/8-1", .inForce), ("0/8-2", .inForce), ("0/8-3", .inForce), ("0/8-4", .inForce), ("0/9", .inForce), ("0/9-1", .inForce), ("0/9-2", .inForce), ("0/10", .inForce)]⟩
 /-- Статья 8. Компетенция центральных исполнительных органов и государственных органов, непосредственно подчиненных и подотчетных През -/
@@ -36,7 +36,7 @@ noncomputable def «a13» : Art := ⟨"Z970000127_", "13", .inForce, [("1", .inF
 /-- Статья 14. Военно-транспортная обязанность -/
 noncomputable def «a14» : Art := ⟨"Z970000127_", "14", .inForce, [("1", .inForce), ("2", .inForce), ("3", .excluded)]⟩
 /-- Статья 15. Финансирование мобилизационной подготовки, мобилизационных органов и мобилизации -/
-noncomputable def «a15» : Art := ⟨"Z970000127_", "15", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce)]⟩
+noncomputable def «a15» : Art := ⟨"Z970000127_", "15", .inForce, [("1", .inForce), ("2", .excluded), ("3", .excluded), ("4", .inForce)]⟩
 /-- Статья 16. Мобилизационный резерв -/
 noncomputable def «a16» : Art := ⟨"Z970000127_", "16", .inForce, []⟩
 /-- Статья 17. Правовая основа бронирования военнообязанных за государственными органами и организациями -/

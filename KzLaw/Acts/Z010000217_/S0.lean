@@ -26,7 +26,7 @@ noncomputable def «a9» : Art := ⟨"Z010000217_", "9", .inForce, [("1", .inFor
 /-- Статья 10. Действия, не признаваемые нарушением исключительного права правообладателя -/
 noncomputable def «a10» : Art := ⟨"Z010000217_", "10", .inForce, [("0/1", .inForce), ("0/2", .inForce), ("0/3", .inForce), ("0/4", .inForce), ("0/5", .inForce)]⟩
 /-- Статья 11. Регистрация топологии -/
-noncomputable def «a11» : Art := ⟨"Z010000217_", "11", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("3/1", .inForce), ("3/2", .inForce), ("3/3", .inForce), ("3/4", .inForce), ("4", .inForce), ("5", .inForce), ("6", .excluded)]⟩
+noncomputable def «a11» : Art := ⟨"Z010000217_", "11", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("3/1", .inForce), ("3/2", .inForce), ("3/3", .inForce), ("3/4", .excluded), ("4", .inForce), ("5", .inForce), ("6", .excluded)]⟩
 /-- Статья 12. Предупредительная маркировка -/
 noncomputable def «a12» : Art := ⟨"Z010000217_", "12", .inForce, []⟩
 /-- Статья 13. Срок действия исключительного права на топологию -/

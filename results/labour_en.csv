@@ -1,0 +1,341 @@
+﻿question,label,status,rules,inputs,citations
+Ch01.Heavy,Classification of heavy work,consistent,2,Manual load in kg | Energy use in kcal per hour,1 1/5 | 1 1/5
+Ch01.Shift,Shift work,consistent,2,Shifts per day,1 1/6 | 1 1/6
+Ch01.Discrimination,Employment discrimination,consistent,2,Distinction on a ground in paragraph 2 | Distinction prescribed by law for the job or special state protection,6 2 | 6 3
+Ch01.Forced,Compulsory labour,consistent,3,"Final finding of guilt, state supervision and no private assignment | State of emergency or martial law",7 | 7 | 7
+Ch01.Worse,Terms less favourable than labour law,consistent,1,Term less favourable than labour law,10 2
+Ch01.Unilateral,Unilateral changes,consistent,2,Code expressly provides for this case,10 3 | 10 3
+Ch01.Opinion,Consulting worker representatives,consistent,2,Agreement requires consultation | Working days since draft submitted | Representatives delivered a decision,12 1 | 12 3
+Ch01.Discussion,Time for discussing a draft employer act,consistent,1,,12 3
+Ch01.OtherLaws,Other laws and Code guarantees,consistent,3,Provision reduces Code rights or guarantees | Case covered by the Code,2 2 | 2 2 | 8 4
+Ch03.Election,Election of worker representatives,consistent,3,Floor of three times attendance divided by workforce | Majority of participants voted in favour,1 1/44 | 20 1 | 20 1
+Ch03.Elected,Election result,consistent,3,Union present | Floor of twice union membership divided by headcount,20 1 | 20 1 | 20 1
+Ch03.Negotiations,Union representation in negotiations,consistent,1,Union formed in the organisation,20 1
+Ch03.Reserve,Written notice for reserve duty,consistent,1,,22 2/8
+Ch03.Threat,Danger to the worker,consistent,2,Risk to the worker’s life or health,22 2/1 | 22 1/19
+Ch03.Suspend,Suspension in dangerous conditions,consistent,1,Continuing work endangers the worker or others,23 2/13
+Ch04a.Equality,Refusal to hire,consistent,2,Refusal on that ground | Code expressly provides for this case,25 2 | 25 2
+Ch04a.RefusalReason,Reasons for refusing employment,consistent,1,Person covered by Article 25(2) | Person requested it,25 2
+Ch04a.FormerOfficial,Former public officials,consistent,2,Months since leaving public service | Supervised the organisation or decided its affairs in the past year | Managerial role | Quasi-public organisation | State ownership above 50%,26 1/1 | 26 2/1
+Ch04a.Corruption,Restrictions after corruption offences,consistent,3,Committed a corruption offence | Administrative penalty for corruption | Years since penalty | Position covered by Article 26(1)(2) | Quasi-public entity,26 1/2 | 26 1/2-1 | 26 2/2
+Ch04a.Immigrants,Migrant workers per employer,consistent,1,,26 1/7
+Ch04a.Disguised,Indicators of employment,consistent,2,"Work by qualification, specialty, occupation or role | Personal service subject to workplace rules | Pay for labour",26 1-1 | 27
+Ch04a.CivilContract,Civil contract or employment,consistent,1,Employment indicator under Article 27,26 1-1
+Ch04a.MinorsRecord,Work with minors and criminal records,consistent,1,Conviction or prosecution for a listed offence | Organisation involving minors | Dismissal under Criminal Procedure Code 35(1)(1–2),26 2/3
+Ch04a.RecordCertificate,Criminal record certificate,consistent,1,"Work with minors in education, sport, healthcare or culture",32 2
+Ch04a.PartTimeJob,Secondary employment,consistent,2,"Age in completed years | Heavy, harmful or hazardous work | Healthcare worker",26 2/5 | 26 2/5
+Ch04a.Place,Place of work,consistent,2,Remote work | Hybrid remote work,28 1/3 | 28 1/3
+Ch04a.Disabled,Employment of a disabled worker,consistent,1,Worker with a disability,28 2
+Ch04a.Term,Length of a fixed-term contract,consistent,4,"Term in months | Specific task, substitution, seasonal or foreign permit contract under subpoints 3–6 | Small business employer",30 1/2 | 30 1/2 | 30 1/3 | 30 2
+Ch04a.Extensions,Number of contract extensions,consistent,4,Prior renewals | Retirement age reached and highly qualified | Foreign employee of an autonomous education organisation,30 1/2 | 30 1/2 | 30 1/2 | 30 5
+Ch04a.Age,Minimum age for employment,consistent,5,"Age in completed years | Attending lower or upper secondary school | Student working outside class without harm to health or study | Film, theatre, concerts or circus without harm to health or moral development",31 1 | 31 2/1 | 31 2/2 | 31 2/3 | 31 1
+Ch04a.Guardian,Guardian signature,consistent,1,Age in completed years,31 3
+Ch04a.Documents,Hiring documents,consistent,4,Document listed in Article 32 | Document required by another legal act | Secondary job requiring a certificate from main employer,32 6 | 32 6 | 32 1 | 32 4
+Ch04a.Form,Contract form,consistent,1,,33 1
+Ch04a.ChangeNotice,Notice of proposed changes,consistent,1,,33 2
+Ch04a.Admission,Admission to work,consistent,1,Employment contract concluded,33 3
+Ch04a.Probation,Length of probation,consistent,4,"Probation in months | Head, branch head, representative office head, chief accountant or deputy",23 1/9 | 36 2 | 36 2 | 36 2
+Ch04a.ProbationEnd,Expiry of probation,consistent,1,Probation has expired | Employer gave termination notice | Negative result,37 2
+Ch04a.Transfer,Transfer without worker consent,ordered-by-text,7,"Transfer to a separate unit | Same locality | Same role, speciality, occupation and qualification | Pay and pay terms retained | Operational necessity | Months of such transfers in the calendar year | Work stoppage | Medical opinion rules out the work",38 2 | 38 2 | 38 2 | 41 | 41 | 42 1 | 45 1
+Ch04a.HealthBan,Medical restrictions on transfers,consistent,1,Health restriction confirmed by medical opinion,38 3
+Ch04a.Relocation,Relocation notice,consistent,1,,39 1
+Ch04a.Secondment,Secondment conditions,consistent,5,"Parties consented in writing | Host connected to employer under Article 40(1) | Host replacement of refusing workers, downtime, bankruptcy or part-time work | Over 10% of host’s average headcount at once | Host worker representatives agreed",40 4 | 40 1 | 40 8 | 40 2 | 40 1
+Ch04a.SecondmentBreach,Discipline during secondment,consistent,1,,40 6
+Ch04a.TransferPay,Pay after temporary transfer,consistent,3,Operational transfer | Transfer during downtime | Pregnancy-related transfer under Article 44,41 | 42 2 | 44
+Ch04a.HealthTransfer,Transfer on health grounds,consistent,1,Occupational or other injury | Medical report,43 1
+Ch04a.Pregnant,Transfer during pregnancy,consistent,2,Medical report identifies harmful factors | Rotational work | Weeks of pregnancy,44 | 44
+Ch04a.PregnantPay,Pay during pregnancy-related transfers,consistent,2,Proposed transfer declined,44 | 44
+Ch04a.ConditionsChange,Notice of changes to working conditions,consistent,1,,46 2
+Ch04a.Suspension,Suspension from work,consistent,8,Authorised body issued a statutory act | Intoxication at work | Failed safety exam | Protective equipment unused | Required medical exam missed | Driving right or other permit lost | Serious consequences caused or possible | Failed to safeguard property under full financial liability,48 1 | 48 2/1 | 48 2/2 | 48 2/3 | 48 2/4 | 48 2/5 | 48 2/6 | 48 3
+Ch04a.SuspensionPay,Pay during suspension,consistent,2,Unlawful suspension,48 4 | 48 6
+Ch04b.AutoExtend,Automatic extension,consistent,2,Prior renewals | Party gave notice of termination | Article 51(2) case,30 1/2 | 30 1/2
+Ch04b.AgreementAnswer,Time to respond to termination by agreement,consistent,1,,50 2
+Ch04b.Reduction,Termination after staff reductions,consistent,5,"Pregnancy, mother of child under 3 or single parent of child under 14 or disabled child under 18 | Less than two years to retirement | Parity committee approved | Temporary incapacity or leave | At least one month of notice | Written consent to early termination",52 1/2 | 54 2 | 53 1 | 54 1 | 53 1
+Ch04b.Decline,Termination after a decline in output,consistent,5,"Pregnancy, mother of child under 3 or single parent | Temporary incapacity or leave | Structural unit closed | Transfer impossible | Worker representatives given at least one month of notice | Worker given 15 working days of notice | Payment substituted for notice by agreement",53 2 | 53 2 | 53 2 | 54 2 | 54 1
+Ch04b.Sick,Termination during incapacity,consistent,4,"Temporary incapacity or leave | Article 52(1)(20) ground | Article 52(1)(1, 18, 23) or (1-1) ground | Absent over two consecutive months due to incapacity | Maternity leave | Listed illness with longer period | Occupational injury or disease | Sick leave certificate provided",54 1 | 52 1/20 | 52 1 | 53 8
+Ch04b.Unknown,Unexplained absence,consistent,2,Unexplained absence over a month | Calendar days since absence record sent by registered mail | Worker explained absence,53 10 | 53 10
+Ch04b.Truancy,Absence during the working day,consistent,1,Consecutive hours absent in a working day | Valid reason,52 1/8
+Ch04b.Pension,Termination at retirement age,consistent,2,Retirement age reached | One month or more of notice given after retirement age,53 9 | 53 9
+Ch04b.Proof,Evidence required for termination,consistent,12,"Article 52(1) subpoint number | Required decision, medical opinion or record exists",53 3 | 53 4 | 53 5 | 53 7 | 53 7-1 | 53 7-2 | 52 1/4 | 52 1/5 | 52 1/6 | 52 1/9 | 52 1/10 | 52 1/13
+Ch04b.Mandatory,Mandatory termination grounds,consistent,2,Foreign citizen heading or serving on a quasi-public body | Corruption offence by worker in Article 26(2)(2) post,52 1-1/1 | 52 1-1/2
+Ch04b.SecondJob,Termination of secondary employment,consistent,1,A new hire takes this as their main job,52 2
+Ch04b.Resign,Resignation notice,consistent,4,At least one month of notice given | Written employer consent to early termination | Breach persists seven working days after worker notice | At least three working days of notice,56 1 | 56 2 | 56 3 | 56 1
+Ch04b.Withdraw,Withdrawal of notice,consistent,1,Notice period still running,56 4
+Ch04b.Circumstances,Circumstances beyond the parties’ control,consistent,1,Article 57(1) event,57 1
+Ch04b.Service,Notice before entering service,consistent,1,,57 1/6
+Ch04b.Refusal,Refusal to continue work,consistent,6,"Article 58(1) refusal of relocation, changed terms or health transfer | Written refusal or record of refusal to provide one | Temporary incapacity, including maternity, or leave",39 2 | 46 3 | 43 2 | 58 1 | 58 2 | 58 3
+Ch04b.Elected,Move to an elected post,consistent,1,Other paid work prohibited by law,59
+Ch04b.Violation,Breach preventing continued employment,consistent,1,Article 60 breach prevents continuation,60
+Ch04b.Transfer55,Transfer to another legal entity,consistent,2,More than 50% ownership link under Article 55(1) | Worker request and consent of the other party,55 1 | 55 2
+Ch04b.ActCopy,Copy of the termination act,consistent,1,,61 3
+Ch04b.Certificate,Employment certificate,consistent,1,,62 2
+Ch05.Kinds,Types of discipline,consistent,2,Sanction listed in the Code or a law,64 1 | 64 2
+Ch05.Dismissal,Dismissal as a sanction,consistent,2,Article 52(1) subpoint number,64 1/4 | 53 6
+Ch05.Explanation,Written explanation,consistent,1,Written explanation requested,65 2
+Ch05.OnePerOffence,Sanctions per offence,consistent,1,,65 3
+Ch05.Blocked,When a sanction is barred,consistent,7,"Temporary incapacity | Public or state duties | Leave or rest between rotations | Business trip | Accident investigation | Reserve training | Volunteer firefighting | Criminal or administrative proceedings | Training, courses or internship | Court appeal | Qualification recognition",65 4/1 | 65 4/2 | 65 4/3 | 65 4/4 | 65 4/5 | 65 4/6 | 65 4/7
+Ch05.Deadline,Time to impose a sanction,consistent,4,"Months since discovery excluding pauses, rounded up | Months since misconduct, rounded up | Audit, inspection or statutory exception",66 1 | 66 2 | 66 2 | 64 1
+Ch05.Announce,Notice of a disciplinary sanction,consistent,1,,65 5
+Ch05.Validity,Duration of discipline,consistent,1,Dismissal as a disciplinary measure,66 4
+Ch06.Weekly,Weekly working hours,consistent,5,"Age in completed years | Listed heavy, harmful or hazardous work | Group I or II disability",68 1 | 69 1/1 | 69 1/2 | 69 2 | 69 3
+Ch06.MinorHours,Weekly hours for workers under 18,gap,2,Age in completed years,69 1/1 | 69 1/2
+Ch06.Daily,Daily hours,consistent,2,"Flexible schedule with aggregated hours | Other statutory case such as media, sport, creative work, aggregated hours or rotation",71 4 | 73-1 1
+Ch06.WithSecondJob,Combined hours across jobs,consistent,1,,68 3
+Ch06.PartTime,Part-time schedule,consistent,2,"Written worker application | Pregnancy, parent of child under three or care for ill relative | Written agreement of the parties",70 3 | 70 1
+Ch06.JointEmployment,Job sharing,consistent,2,"Carer, parent of child under three, single parent, student, pensioner or under two years to retirement | Parties agreed",68 4 | 68 4
+Ch06.Split,Split workdays,consistent,2,Variable work intensity | Worker initiated,72 1 | 72 1
+Ch06.ShiftSchedule,Notice of shift schedules,consistent,1,Hiring or transfer to shift work,73 3
+Ch06.DoubleShift,Consecutive shifts,consistent,1,Article 86 case,73 4
+Ch06.Periods,Accounting period in months,consistent,3,Working time regime,73-1 2 | 74 4 | 75 3
+Ch06.Summarized,Aggregated working time,consistent,5,Continuous operation makes normal hours impossible | Age in completed years | Pregnant | Shift exceeds eight hours | Group I disability | Expert commission rules out schedule for Group II or III,75 1 | 75 6 | 75 7 | 75 8 | 75 8
+Ch06.Night,Night hours,consistent,2,"Hour of day, 0–23",76 1 | 76 1
+Ch06.NightWork,Who can work at night,consistent,5,Age in completed years | Pregnancy confirmed by certificate | Person with a disability | Written consent | Medical restriction | Mother of child under seven or person raising child without the mother | Raising a disabled child under 18,76 2 | 76 2 | 76 3 | 76 4/1 | 76 4/2
+Ch06.Overtime,Overtime consent,consistent,5,"Written consent | Article 77(2) emergency, defence, essential services, absent relief worker or urgent care | Pregnancy confirmed by certificate | Age in completed years | Person with a disability",77 1 | 77 2 | 77 3/1 | 77 3/2 | 77 3/3
+Ch06.OvertimeDay,Daily overtime,consistent,2,"Heavy, harmful or dangerous work | Article 77(2)(1) or (4) case",78 1 | 78 1
+Ch06.OvertimeTotal,Cumulative overtime,consistent,2,Aggregated hours | Article 77(2)(1) or (4) case | Period,78 2 | 78 2
+Ch07.Meal,Meal break,consistent,1,,81 1
+Ch07.Feeding,Feeding breaks,consistent,2,Youngest child’s age in completed months | Children under 18 months,82 3/1 | 82 3/2
+Ch07.FeedingEvery,Frequency of feeding breaks,consistent,1,Child’s age in completed months,82 3
+Ch07.DailyRest,Rest between shifts,consistent,1,,83
+Ch07.DaysOff,Weekly days off,consistent,2,Working days per week,84 2 | 84 2
+Ch07.Holiday,Work on rest days and holidays,consistent,4,"Worker’s written request or consent | Shift or rotational schedule | Holiday or Article 84(5) rest day | Article 86 accident, emergency or urgent work | Pregnancy confirmed by certificate",85 1 | 85 1 | 86 | 85 4
+Ch07.Annual,Basic annual leave,consistent,4,"Heavy, harmful or dangerous work | Group I or II disability",88 | 89 1/1 | 89 1/2 | 90 2
+Ch07.LeavePart,Minimum portion of leave,consistent,1,,92 3
+Ch07.LeavePay,Advance payment of leave pay,consistent,1,Scheduled leave,92 4
+Ch07.ScheduleChange,Changes to the leave schedule,consistent,1,,93 2
+Ch07.Unused,Unused leave,consistent,1,,94 3
+Ch07.Recall,Recall from leave,consistent,3,"Operational necessity | Written consent | Age in completed years | Pregnancy confirmed by certificate | Heavy, harmful or dangerous work",95 1 | 95 1 | 95 4
+Ch07.Unpaid,Unpaid leave,consistent,3,"Marriage, birth or death of close relative with notification | Stay in a domestic violence support facility | Agreement after request",97 3 | 97 4 | 97 1
+Ch07.UnpaidDays,Days of unpaid leave,consistent,2,Ground code,97 3 | 97 4
+Ch07.Screening,Leave for screening,consistent,2,Type code,87 5/5 | 87 5/6
+Ch07.Maternity,Postnatal leave in days,gap,8,"Complications or multiple birth | Resident of nuclear testing area | Birth at 22–29 weeks and weight at least 500 g | 0 stillbirth or death before seven days, 1 exactly seven, 2 survived longer",99 2 | 99 2 | 99 2 | 99 2 | 99 2 | 99 2 | 99 2 | 99 2
+Ch07.Prenatal,Prenatal leave in days,consistent,2,Resident of nuclear testing area,99 2 | 99 2
+Ch07.Childcare,Childcare leave,consistent,1,Child’s age in years | Written application,100 1
+Ch07.ReturnNotice,Early return from childcare leave,consistent,1,,100 4
+Ch07.SecondJobLeave,Leave at a secondary job,consistent,1,Shorter leave in secondary job | Worker request,92 5
+Ch08.NormsNotice,Notice of new work standards,consistent,1,,101 4
+Ch08.MinWage,Minimum wage,consistent,3,Full workload and duties met | Part-time or job share | Comparison category,103 2 | 104 3 | 104 2
+Ch08.Agency,Base pay for supplied staff,consistent,1,,103 1-1
+Ch08.Harmful,Pay for hazardous work,consistent,2,Job on statutory list | Confirmed by assessment | Assessment performed or required,105 3 | 105 3
+Ch08.Hourly,Hourly pay,consistent,2,"Reduced hours under Article 69 | Part day, job share, temporary or one-off work",106 1 | 106 1
+Ch08.BaseShare,Base share of pay,consistent,1,,107 4
+Ch08.PayWorse,Less favourable pay terms,consistent,1,Less favourable than Code or regulations,107 5
+Ch08.Premium,Premium pay,consistent,4,Work type | Piecework,108 | 108 | 109 | 110
+Ch08.OvertimeRest,Time off for overtime,consistent,1,,108
+Ch08.ExtraWork,Additional duties,consistent,1,,111 4
+Ch08.Idle,Pay during stoppages,consistent,3,Reason for stoppage,112 1 | 112 1 | 112 1
+Ch08.PayDay,Latest monthly payday,consistent,1,,113 1
+Ch08.FinalPay,Final settlement after termination,consistent,1,,113 4
+Ch08.Average,Period for average earnings,consistent,2,Months worked | Collective agreement sets a different non-detrimental period,114 2 | 114 2
+Ch08.Deduction,Permitted deductions,consistent,5,"Court decision | Statutory case | 1 trip, 2 training, 3 advance, 4 leave rescheduling or recall, 5 other | Worker’s written consent | Recall compensated under Article 95(3)",115 1 | 115 2 | 115 2/4 | 115 2/5 | 115 1
+Ch08.DeductionCap,Deduction limit,consistent,1,,115 3
+Ch09.TrainingContract,Training agreement,consistent,1,Number of six required terms under paragraph 4,118 4
+Ch09.TrainingRelease,Release from work for training,consistent,1,"Training, retraining, development or recognition | Agreement with employer",118 5
+Ch09.Practice,Work placement,consistent,1,,118 8
+Ch09.Dual,Dual training,consistent,1,Dual training contract in effect,119
+Ch10.Worker,Employee liability for direct loss,consistent,4,"Wrongful conduct with fault | Causal link to loss | Force majeure, necessity, defence or employer failure to safeguard | Normal business risk",123 3 | 120 1 | 123 2 | 123 5
+Ch10.Full,Full liability,consistent,1,"1 full liability contract, 2 single document, 3 intoxication, 4 shortage or wilful damage, 5 non-compete breach, 6 other contractual basis",123 8
+Ch10.Survives,Liability after termination,consistent,1,Contract ended after loss,120 4
+Ch10.LostPay,Lost earnings,consistent,1,"Unlawful transfer, refusal of access, change, suspension or termination",121 1
+Ch10.Health,Loss of occupational capacity,consistent,1,"Occupational capacity lost, percent",122 3
+Ch10.HealthDuty,Compensation for harm at work,consistent,1,Harm related to work duties,122 1
+Ch11.KeepJob,Job protection,consistent,9,"1 public office, 2 call-up, 3 reserve, 4 volunteer firefighter, 5 medical exam, 6 blood donor, 7 early pregnancy registration, 8 organ donor, 9 trip",124 1 | 124 3 | 124-1 | 124-2 | 125 | 126 | 126-1 | 126-2 | 127 1
+Ch11.KeepPay,Pay protection,consistent,5,Reason code,124-2 | 125 | 126 | 126-1 | 126-2
+Ch11.DutyPay,Pay during public duties,consistent,1,,124 2
+Ch11.Return,Return to work,consistent,1,,124 3
+Ch11.TripCosts,Business travel costs,consistent,1,,127 2
+Ch11.TripSend,Assignment to a business trip,consistent,1,"Under 18, pregnant or disabled | Medically prohibited",127 4
+Ch11.TripRefuse,Right to refuse travel,consistent,2,"Under 18, pregnant or disabled | Child under three or ongoing care for sick person or disabled child",127 4 | 127 5
+Ch11.ProfPay,Occupational payment,consistent,2,Age in completed years | Months of occupational pension contributions | Left hazardous work or transferred | Retirement age reached,127-3 1 | 127-3 3
+Ch11.ProfPaySize,Amount of occupational payment,consistent,1,,127-3 4
+Ch11.Moving,Relocation costs,consistent,1,Relocation with employer,128 1
+Ch11.OwnProperty,Use of personal property,consistent,1,Agreement of parties and employer consent,129
+Ch11.Travel,Travel-based work,consistent,1,Travel-based work,130 1
+Ch11.Field,Field allowance,consistent,1,"Field exploration, surveying or mapping away from home",132 1
+Ch11.Severance,Severance,consistent,4,Ground code,131 1/1 | 131 1/2 | 131 2 | 131 1/3
+Ch11.Sick,Temporary incapacity benefit,consistent,2,"Certificate of temporary incapacity | Paragraph 4 exception involving crime, compulsory treatment, arrest, substances or leave",133 1 | 133 4
+Ch11.SickCap,Benefit ceiling,consistent,1,"Work injury, occupational disease, veteran or diplomat abroad",133 4-1
+Ch11.SickFull,Full benefit,consistent,3,Category,133 4-1 | 133 4-1 | 133 4-1
+Ch12.SeasonTerm,Seasonal contract length,consistent,1,,134 1
+Ch12.SeasonEnd,Seasonal termination,consistent,2,Days of stoppage for operational reasons | Consecutive months absent due to incapacity,134 4/1 | 134 4/2
+Ch12.RotationAccess,Eligibility for rotational work,consistent,5,"Age in completed years | Weeks of pregnancy, 0 if not pregnant | Pregnancy certificate | Group I disability with medical report | Medical opinion rules out the work",135 3 | 135 3 | 135 3 | 135 3 | 135 3
+Ch12.RotationLength,Rotation length,consistent,3,"Worker’s written consent | Seagoing crew member | Emergency, martial law, accident, quarantine or threat to life",135 4 | 135 4 | 135 4
+Ch12.RotationPeriod,Rotation accounting period,consistent,2,,135 5 | 75 3
+Ch12.RotationMeal,Meal break on rotation,consistent,2,Shift exceeds eight hours,81 1 | 135 6
+Ch12.RotationCare,"Housing, food and travel on rotation",consistent,1,Rotational work,135 2
+Ch12.HomeWork,Home work,consistent,1,Number of three required terms under paragraph 3,137 3
+Ch12.Staffing,Temporary staff supply,consistent,7,"1 household, 2 specific work, 3 replacement, 4 seasonal, other | Replacing strikers | Replacing workers who refused for reasons other than health | Downtime, bankruptcy or reduced hours to preserve jobs | Accident insurance in place | Hazardous work without assessment results or notification",137-1 3 | 137-1 3 | 137-1 5/1 | 137-1 5/2 | 137-1 5/3 | 137-1 2 | 137-1 2
+Ch12.StaffingDiscipline,Discipline of supplied staff,consistent,1,,137-1 12
+Ch12.RemoteSet,Introducing remote work,consistent,2,"Parties agreed | Temporary employer act during emergency, martial law, quarantine or danger",138 2 | 138 3
+Ch12.RemoteReach,Availability outside hours,consistent,2,Outside working hours | Article 77(2) or 86 case,138 5 | 138 5
+Ch12.RemoteEquipment,Remote equipment and communication,consistent,1,Worker provides equipment or pays communication costs,138 4
+Ch12.RemotePay,Remote pay,consistent,1,Contracted workload completed,138 6
+Ch12.CivilBans,Restrictions on civil employees,consistent,4,Action code,139 6/1 | 139 6/2 | 139 6/3 | 139 6/4
+Ch12.CivilRural,Rural civil employees,consistent,1,"Rural professional in healthcare, education, culture or similar field | Law provides otherwise",139 9
+Ch12.CivilLeave,Civil employee leave,consistent,2,Budget-funded civil employee,88 | 139 10
+Ch12.CivilTransfer,Civil employee transfers,consistent,1,Written application | Management approval,139 8
+Ch12.SoleFounder,Sole founder as executive,consistent,1,Sole founder is sole executive,140 2
+Ch12.Platform,Platform work,consistent,1,Online platform or platform app employer,146-1 2
+Ch12_1.DigitalHR,Digital personnel records,consistent,2,Public institution or quasi-public entity | Article 146-3(2) exception,146-4 1 | 146-3 2
+Ch13.Answer,Response to proposed negotiations,consistent,1,,150 1
+Ch13.SignWithin,Time to sign an agreement,consistent,1,,150 1
+Ch13.AgreementTerm,Duration of an agreement,consistent,1,,150 4
+Ch13.MostFavourable,Most favourable agreement,consistent,1,Several agreements apply | Written worker application,150 5
+Ch13.Consensus,Consensus,consistent,1,All parties consent,150 6
+Ch13.Register,Registration of agreements,consistent,1,,151 1
+Ch13.Publish,Publication of agreements,consistent,1,,154 5
+Ch13.Content,Required agreement provisions,consistent,1,Number of four mandatory terms under Article 153(1),153 1
+Ch13.Worse,Less favourable agreements,consistent,1,Less favourable than labour legislation,153 7
+Ch14.Answer,Response to collective bargaining proposal,consistent,1,,156 2
+Ch14.One,Collective agreements per employer,consistent,1,,156 3
+Ch14.Copies,Signed copies,consistent,1,,156 6
+Ch14.Disagree,Unresolved terms,consistent,1,,156 7
+Ch14.Change,Changing a collective agreement,consistent,1,Mutual consent,156 8
+Ch14.Secrets,Confidential information,consistent,1,Legally protected secret,156 9
+Ch14.Submit,Submission of a collective agreement,consistent,1,,156 11
+Ch14.Worse,Less favourable collective terms,consistent,1,Less favourable than legislation or agreements,157 3
+Ch14.Prolong,Extending a collective agreement,consistent,1,New agreement proposed before expiry | Unlimited extension clause,158 2
+Ch15.Commission,Conciliation committee jurisdiction,consistent,2,"Microenterprise, non-profit, small foreign branch, household, executive or special service exception",159 1 | 159 1
+Ch15.Mediator,Response about a mediator,consistent,1,,159 3
+Ch15.Registration,Registration of a dispute,consistent,1,,159 4
+Ch15.Review,Time to review an application,consistent,2,Stage,159 5 | 159 5
+Ch15.Quorum,Committee quorum,consistent,2,Equal numbers attending from each side,159 5 | 159 5
+Ch15.Chair,Rotation of committee chair,consistent,1,,159 5
+Ch15.Execute,Enforcement of a decision,consistent,2,Reinstatement dispute,159 6 | 161 2
+Ch15.Whistleblower,Whistleblower safeguards,consistent,1,,159 4-1
+Ch15.Deadline,Time to bring a dispute,consistent,4,"Reinstatement dispute | Direct access to court without committee | 1 committee, 2 court after committee",160 0/1 | 160 0/1 | 160 | 160 0/2
+Ch15.BackPay,Back pay after reinstatement,consistent,1,,161 1
+Ch16.Demands,Adopting collective demands,consistent,2,"Attendance in sixths of workforce | Votes in sixths of attendees, 3 means half",164 2 | 164 2
+Ch16.StrikeVote,Strike vote,consistent,2,Attendance in sixths of workforce | Votes in sixths of attendees,171 2 | 171 2
+Ch16.Steps,Stages of dispute resolution,consistent,6,Stage,163 2 | 163 2 | 165 1 | 165 3 | 166 1 | 166 6
+Ch16.SendDemands,Time to submit demands,consistent,1,,164 3
+Ch16.Arbitration,Labour arbitration,consistent,1,,166 2
+Ch16.ArbitrationSeat,Arbitration membership,consistent,1,Conciliation committee member for same demands,166 2
+Ch16.ArbitrationRequired,Compulsory arbitration,consistent,2,Conciliation committee failed to agree | Strikes banned or restricted,165 6 | 166 7
+Ch16.Warning,Warning strike,consistent,2,Dispute before labour arbitration | Previous warning strikes | Duration in minutes | Participants | Working days since written warning to employer | Article 176(1) case,166 5-1 | 166 5-1
+Ch16.Strike,Decision to strike,consistent,4,"Conciliation failed, employer evaded or failed to comply | Working days since written warning | Article 176(1) emergency, defence, minimum service or risk to life",171 1 | 172 1 | 176 1 | 176 1/3
+Ch16.Resume,Notice before resuming a strike,consistent,1,,173 3
+Ch16.BackToWork,Return after a strike,consistent,1,,174
+Ch16.Minimum,Minimum services,consistent,1,Minimum services maintained,174
+Ch16.Discipline,Discipline for striking,consistent,2,Strike status,175 1 | 177
+Ch16.StrikePay,Pay during a strike,consistent,2,Strike over unpaid or delayed wages,175 2 | 175 2
+Ch16.Replace,Replacing striking employees,consistent,2,,175 3 | 137-1 5/1
+Ch16.Representative,Protection of representatives,consistent,1,Authorising body consents,169
+Ch16.Lockout,Lockout,consistent,1,Article 52(1)(22) ground,178
+Ch16.Evade,Avoiding conciliation,consistent,1,,170 1
+Ch17.Cost,Safety costs,consistent,1,,180 3
+Ch17.Binding,Binding safety requirements,consistent,1,,180 2
+Ch18.Refuse,Refusal of unsafe work,consistent,2,Protective equipment not issued | Threat to health or life | Written notice to supervisor or employer,181 1/5 | 137-1 9
+Ch18.KeepPay,Pay during safety suspension,consistent,1,Operations suspended for safety breaches,181 1/8
+Ch18.Report,Reporting danger,consistent,2,"Injury, signs of occupational disease or danger to life",181 2/2 | 181-1 2/2
+Ch18.Loads,Manual lifting limits,consistent,4,Under 18 | Woman | Load above the limit for this group,182 2/6 | 182 2/7 | 182-1 2/5 | 182-1 2/6
+Ch18.Periods,Safety review intervals,consistent,4,Type code,182 2/3 | 182 2/9 | 182 2/12 | 183 2
+Ch18.Insure,Accident insurance,consistent,1,,182 2/14
+Ch18.Exams,Medical examinations,consistent,2,"Heavy, harmful or dangerous work | Exam required by law, agreement, transfer or signs of occupational disease",185 1 | 182 2/17
+Ch18.Staffing,Safety of supplied staff,consistent,1,Host provided assessment results,182-1 2/1
+Ch19.Attestation,Workplace assessment,consistent,2,Worker representatives declined committee participation,183 1 | 183 6
+Ch19.Results,Assessment results,consistent,1,,183 7
+Ch19.Coordinator,Site coordination,consistent,1,Organisations working simultaneously,184 6
+Ch19.Preshift,Examination before a shift,consistent,1,Listed high-risk job involving machinery,185 2
+Ch20.Special,Special investigation,consistent,4,Serious or fatal outcome | People injured at the same time | Group acute poisoning,188 3/1 | 188 3/2 | 188 3/3 | 190 1
+Ch20.Member,Investigation committee membership,consistent,1,Direct safety responsibility at the site,188 2
+Ch20.Deadlines,Accident investigation deadlines,consistent,12,Time limit type,188 1 | 188 4 | 188-1 3 | 187 2 | 187 2-1 | 186 5 | 189 1 | 189 2 | 189 8 | 190 6 | 190 3 | 190 10
+Ch20.Extensions,Investigation extensions,consistent,1,,189 1
+Ch20.VictimFault,Fault of injured worker,consistent,2,Injured person’s gross negligence caused or aggravated harm,190 2 | 190 2
+Ch20.Parallel,Parallel investigation,consistent,1,Special investigation chair approved,189 4
+Ch20.Keep,Record retention,consistent,1,,190 13
+Ch21.Suspend,Suspension by inspectors,consistent,3,"Subject of suspension | Chief national, regional or municipal inspector | Safety breach with danger to life requiring full stoppage for an organisation",193 0/6 | 193 0/6 | 193 0/6
+Ch21.SuspendDays,Duration of suspension,consistent,1,,193 0/6
+Ch21.Copies,Inspection copies,consistent,1,,195 2
+Ch21.Binding,Binding inspection orders,consistent,1,,195 3
+Ch21.Secrets,Inspector confidentiality,consistent,1,,194 0/8
+Ch21.PayOrder,Order for unpaid wages,consistent,3,Stage,198 3 | 198 3 | 198 3
+Ch22.Service,Safety service at 50 workers,gap,2,Production activity | Headcount,202 1 | 202 3
+Ch22.Outsource,Outsourcing safety duties,consistent,1,Small business,202 6
+Ch22.Analysis,Frequency of injury analysis,consistent,1,,202 5/1
+Ch22.Council,Safety council,consistent,2,Stage,203 1 | 203 3
+Ch22.CouncilBinding,Binding decisions of the council,consistent,1,,203 3
+Supplement.Purpose,Purpose of labour regulation,consistent,1,,3 1
+Supplement.FreeChoice,Freedom to choose work,consistent,1,,5
+Supplement.Standards,Minimum social standards,consistent,1,"1 minimum monthly wage, 2 shift length, 3 basic annual leave",9
+Supplement.Form,Written or digital form,consistent,2,Written form | Electronic document | Certified by digital signature,11 | 11
+Supplement.WorkingDays,Working-day counting,consistent,1,Expressly named in the Labour Code,13 2
+Supplement.TermStart,Start of a period,consistent,1,Time defined by a period,13 3
+Supplement.TermEnd,Last non-working day,consistent,1,Last day is non-working | Labour Code provides otherwise,13 5
+Supplement.Liability,Liability for violations,consistent,1,Fault established for labour law breach,14
+Supplement.Party,Parties to employment,consistent,1,"1 worker, 2 employer",19
+Supplement.Union,Union participation,consistent,1,Employer,20-1 1
+Supplement.Relation,Creation of employment relationship,consistent,1,Concluded under Labour Code,21 1
+Supplement.Personal,Personal performance of work,consistent,1,Employee under contract,24
+Supplement.NonCompete,Non-compete agreement,consistent,1,Consent of parties,29 1
+Supplement.NonCompetePay,Non-compete compensation,consistent,1,Such a contract is concluded,29 2
+Supplement.Continuity,Continuity after organisational changes,consistent,1,Name change | Change in reporting structure | Ownership of company interests changed | Legal entity reorganised,47
+Supplement.WorkRules,Approval of workplace rules,consistent,1,Employer,63 1
+Supplement.WorkHours,Working time classification,consistent,1,Preparatory or closing work,67 1
+Supplement.Clock,Time records,consistent,1,Employer,79 1
+Supplement.SeparateClock,Separate time records,consistent,1,Employer,79 2
+Supplement.LeaveService,Service counted for leave,consistent,4,Actual work | Job and at least partial pay retained during absence | Temporary incapacity including maternity leave | Forced absence before reinstatement,91 0/1 | 91 0/2 | 91 0/3 | 91 0/4
+Supplement.LeaveAtExpiry,Leave beyond contract expiry,consistent,1,Termination on expiry | Leave partly or fully exceeds term,96 1
+Supplement.Balance,Unused leave balance,consistent,1,Employment contract ended | Unused days,96 2
+Supplement.Basis,Basis for leave compensation,consistent,1,Compensation due under Article 96,96 2
+Supplement.Study,Study leave,consistent,2,Student at an educational institution | Purpose under paragraph 1 | Study or internship abroad under Bolashak,98 1 | 98 3
+Supplement.StudyPay,Pay for study leave,consistent,1,,98 2
+Supplement.StudyPosition,Job protection while studying,consistent,1,Sent abroad under Bolashak,98 3
+Supplement.ExternalGuarantee,Special territorial and service guarantees,consistent,2,Environmental disaster or radiation risk zone | Peacekeeping mission,127-1 | 127-2
+Supplement.Aviation,Aviation employees,consistent,1,Civil or experimental aviation,141
+Supplement.Sea,Seagoing employees,consistent,1,Seagoing crew member,142
+Supplement.Officials,Public officials,consistent,1,"Public servant, government contractor, legislator or judge",143
+Supplement.Integrity,Integrity requirements,consistent,1,Anti-corruption law applies,143-1
+Supplement.State,State employment,consistent,1,Public employee under contract or manager in public legal entity,143-2
+Supplement.Service,Special services,consistent,1,Article 144 service category,144
+Supplement.NationalBank,National Bank employees,consistent,1,National Bank or agency employee,145
+Supplement.Regulator,Financial regulation employees,consistent,1,Financial regulator employee,145-1
+Supplement.Research,Researchers,consistent,1,Researcher,146-2
+Supplement.UnionScope,Union officers,consistent,2,Union body member | Covered by Article 143,146 | 146
+Supplement.HR,Coordination of digital personnel records,consistent,1,Civil service authority,146-5 1
+Supplement.Partnership,Social partnership,consistent,1,"1 state, 2 employees, 3 employers via representatives",147 1
+Supplement.Organiser,Organising social partnership,consistent,3,"1 national, 2 industry, 3 regional",148 2/1 | 148 2/2 | 148 2/3
+Supplement.Agreement,Type of agreement,consistent,3,"1 national, 2 industry, 3 regional",152 1 | 152 2 | 152 3
+Supplement.Talks,Negotiations,consistent,1,Social partner,149 1
+Supplement.PublicControl,Public oversight,consistent,1,National or industry employee association,155
+Supplement.Independent,Independent mediator,consistent,1,Parties involve a mediator,167 2
+Supplement.Mediation,Use of mediation,consistent,1,Mediator involved,167 2
+Supplement.Settlement,Settlement of a collective dispute,consistent,1,Collective dispute settled by parties,168 1
+Supplement.Strike,Declaration of strike,consistent,1,Settlement reached | Strike declared,168 2
+Supplement.Incident,Accident involving seconded staff,consistent,1,Accident involving a seconded worker,187-1 0/3
+Supplement.Inspection,Labour inspection,consistent,1,,191 1
+Supplement.Support,Assistance to inspectors,consistent,1,Government body,196 2
+Supplement.Declare,Employer declaration,consistent,1,Employer making declaration,200
+Supplement.Internal,Internal controls,consistent,1,Employer,201 2
+Supplement.Inspector,Labour inspector,consistent,1,,203-1 1
+Supplement.Start,General commencement of the Labour Code,consistent,2,Date as YYYYMMDD,204 1 | 204 1
+Supplement.SetPrinciples1,Statutory principles,consistent,12,One-based position in the quoted block,4 0/1 | 4 0/2 | 4 0/3 | 4 0/4 | 4 0/5 | 4 0/6 | 4 0/7 | 4 0/8 | 4 0/9 | 4 0/10 | 4 0/11 | 4 0/12
+Supplement.SetCabinet1,Government powers,consistent,3,One-based position in the quoted block,15 0/1 | 15 0/4 | 15 0/8
+Supplement.SetMinistry1,"Ministry powers, part 1",consistent,12,One-based position in the quoted block,16 0/1 | 16 0/1-1 | 16 0/2 | 16 0/3 | 16 0/6 | 16 0/7 | 16 0/8 | 16 0/9 | 16 0/9-1 | 16 0/10 | 16 0/11 | 16 0/12
+Supplement.SetMinistry2,"Ministry powers, part 2",consistent,12,One-based position in the quoted block,16 0/13 | 16 0/14 | 16 0/15 | 16 0/16 | 16 0/16-1 | 16 0/16-2 | 16 0/17 | 16 0/18 | 16 0/19 | 16 0/20 | 16 0/21 | 16 0/22
+Supplement.SetMinistry3,"Ministry powers, part 3",consistent,12,One-based position in the quoted block,16 0/23 | 16 0/24 | 16 0/25 | 16 0/26 | 16 0/27 | 16 0/28 | 16 0/29 | 16 0/30 | 16 0/31 | 16 0/32 | 16 0/33 | 16 0/34
+Supplement.SetMinistry4,"Ministry powers, part 4",consistent,12,One-based position in the quoted block,16 0/35 | 16 0/36 | 16 0/37 | 16 0/38 | 16 0/39 | 16 0/40 | 16 0/40-1 | 16 0/41 | 16 0/41-1 | 16 0/41-2 | 16 0/41-3 | 16 0/41-4
+Supplement.SetMinistry5,"Ministry powers, part 5",consistent,6,One-based position in the quoted block,16 0/41-5 | 16 0/41-6 | 16 0/41-7 | 16 0/41-9 | 16 0/41-10 | 16 0/42
+Supplement.SetRegion1,"Regional powers, part 1",consistent,12,One-based position in the quoted block,17 0/1 | 17 0/2 | 17 0/3 | 17 0/4 | 17 0/4-1 | 17 0/4-2 | 17 0/4-3 | 17 0/7 | 17 0/8 | 17 0/9 | 17 0/12 | 17 0/14
+Supplement.SetRegion2,"Regional powers, part 2",consistent,1,One-based position in the quoted block,17 0/15
+Supplement.SetLocal1,Local powers,consistent,11,One-based position in the quoted block,18 0/1 | 18 0/2 | 18 0/3 | 18 0/4 | 18 0/5 | 18 0/6 | 18 0/7 | 18 0/7-1 | 18 0/7-2 | 18 0/7-3 | 18 0/8
+Supplement.SetEvidence1,Proof of employment,consistent,10,One-based position in the quoted block,35 0/1 | 35 0/2 | 35 0/3 | 35 0/4 | 35 0/5 | 35 0/6 | 35 0/7 | 35 0/7-1 | 35 0/8 | 35 0/9
+Supplement.SetGrounds1,Grounds for termination,consistent,9,One-based position in the quoted block,49 0/1 | 49 0/2 | 49 0/3 | 49 0/4 | 49 0/5 | 49 0/6 | 49 0/7 | 49 0/8 | 49 0/9
+Supplement.SetRest1,Types of rest,consistent,5,One-based position in the quoted block,80 0/1 | 80 0/2 | 80 0/3 | 80 0/4 | 80 0/5
+Supplement.SetGuarantees1,Guarantees,consistent,7,One-based position in the quoted block,102 0/1 | 102 0/2 | 102 0/3 | 102 0/4 | 102 0/5 | 102 0/6 | 102 0/7
+Supplement.SetTraining1,Training categories,consistent,9,One-based position in the quoted block,116 0/1 | 116 0/2 | 116 0/3 | 116 0/3-1 | 116 0/4 | 116 0/5 | 116 0/6 | 116 0/6-1 | 116 0/8
+Supplement.SetDispute1,Collective dispute terminology,consistent,4,One-based position in the quoted block,162 0/1 | 162 0/2 | 162 0/3 | 162 0/4
+Supplement.SetOversight1,Oversight,consistent,11,One-based position in the quoted block,179 0/1 | 179 0/2 | 179 0/3 | 179 0/4 | 179 0/5 | 179 0/6 | 179 0/7 | 179 0/8 | 179 0/9 | 179 0/10 | 179 0/11
+Supplement.SetTasks1,Tasks,consistent,3,One-based position in the quoted block,192 0/1 | 192 0/2 | 192 0/3
+Ch04b.Extend,Extending a fixed-term contract,special,5,"Prior renewals | Extension shorter than one year | Pregnancy certificate at 12 or more weeks | Child under three and request for extension for care leave | Contract term at least one year | Replacement or seasonal contract | Retirement age, high qualification and annual extension | Small business",30 1/2 | 30 1/2 | 30 1/2 | 30 5 | 51 2
+Cross.SeasonStoppage,Seasonal stoppage during leave or illness,contradiction,2,"Seasonal work | Days of stoppage for operational reasons | Temporary incapacity or leave | Article 54(1) exception under Article 52(1)(1, 18, 20, 23) or (1-1)",54 1 | 134 4/1
+Cross.RotationPregnant,Pregnancy and rotational shifts,contradiction,4,"Rotational work | Age in completed years | Weeks of pregnancy, 0 if not pregnant | Pregnancy certificate | Group I disability | Shift exceeds eight hours | Medical opinion rules out the work",135 5 | 75 6 | 75 7 | 75 8
+Cross.RemoteOvertime,Remote work and overtime,special,4,Remote work | Written consent | Article 77(2) case | Pregnancy confirmed by certificate | Age in completed years | Person with a disability,77 1 | 77 2 | 77 3 | 138 5
+Cross.SeasonProbation,Probation for seasonal workers,special,2,Seasonal work,23 1/9 | 134 3
+Cross.SeasonResign,Resignation by seasonal workers,special,3,Seasonal work | At least one month of notice given | At least seven calendar days of notice | Employer consented in writing | Employer breach under Article 56(3),56 1 | 56 1 | 134 5
+Cross.SeasonSick,Sickness during seasonal work,special,2,"Seasonal work | Incapacity, 0 none, 1 under one month, 2 at least one continuous month | Leave | Article 54(1) exception under Article 52(1)(1, 18, 20, 23) or (1-1)",54 1 | 134 4/2
+Cross.DomesticAct,Domestic worker termination documents,special,2,Domestic worker,34 | 136 2
+Cross.SoleFounder,Sole founder and contract form,special,2,Employment contract concluded | Sole founder and sole executive,33 3 | 140 2
+Cross.SeasonNotice,Seasonal termination notice,dominated,2,Seasonal work | Article 52(1) ground,53 1 | 134 6
+Cross.SeasonSeverance,Severance for seasonal work,dominated,2,Seasonal work | Article 52(1) ground,131 1 | 134 8
+Cross.ExecDeadline,Executive dispute time limits,dominated,2,"Executive, internal audit, compliance or corporate secretary role",66 1 | 140 5

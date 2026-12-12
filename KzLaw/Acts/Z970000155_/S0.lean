@@ -4,7 +4,7 @@ namespace KzLaw.Acts.Z970000155_
 open KzLaw
 
 /-- Статья 1. Нотариат в Республике Казахстан -/
-noncomputable def «a1» : Art := ⟨"Z970000155_", "1", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("2/4", .inForce)]⟩
+noncomputable def «a1» : Art := ⟨"Z970000155_", "1", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("2/3-1", .excluded), ("2/4", .inForce)]⟩
 /-- Статья 2. Законодательство о нотариате -/
 noncomputable def «a2» : Art := ⟨"Z970000155_", "2", .inForce, []⟩
 /-- Статья 2-1. Основные цель и задача нотариата -/
@@ -38,7 +38,7 @@ noncomputable def «a9» : Art := ⟨"Z970000155_", "9", .inForce, [("1", .inFor
 /-- Статья 10. Приостановление действия лицензии нотариуса -/
 noncomputable def «a10» : Art := ⟨"Z970000155_", "10", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/2-1", .inForce), ("2/3", .inForce), ("2/4", .inForce), ("2/5", .inForce), ("2/6", .inForce), ("2/7", .inForce), ("2/8", .inForce), ("2/9", .inForce), ("2/10", .inForce), ("2-1", .inForce), ("2-1/1", .inForce), ("2-1/2", .inForce), ("2-1/3", .inForce), ("3", .inForce), ("3-1", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce), ("7", .inForce)]⟩
 /-- Статья 11. Лишение лицензии нотариуса -/
-noncomputable def «a11» : Art := ⟨"Z970000155_", "11", .inForce, [("0/2", .inForce), ("0/3", .inForce), ("0/4", .inForce), ("0/5", .inForce), ("0/5-1", .inForce), ("0/6", .inForce), ("0/7", .excluded), ("0/8", .inForce)]⟩
+noncomputable def «a11» : Art := ⟨"Z970000155_", "11", .inForce, [("0/1", .excluded), ("0/2", .inForce), ("0/3", .inForce), ("0/4", .inForce), ("0/5", .inForce), ("0/5-1", .inForce), ("0/6", .inForce), ("0/7", .excluded), ("0/8", .inForce)]⟩
 /-- Статья 12. Прекращение действия лицензии нотариуса -/
 noncomputable def «a12» : Art := ⟨"Z970000155_", "12", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("1/4-1", .inForce), ("1/5", .inForce), ("1/6", .inForce), ("1/7", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce)]⟩
 /-- Статья 13. Государственный нотариус -/
@@ -46,11 +46,11 @@ noncomputable def «a13» : Art := ⟨"Z970000155_", "13", .excluded, []⟩
 /-- Статья 14. Государственная нотариальная контора -/
 noncomputable def «a14» : Art := ⟨"Z970000155_", "14", .inForce, [("1", .inForce), ("2", .inForce)]⟩
 /-- Статья 15. Нотариус, занимающийся частной практикой -/
-noncomputable def «a15» : Art := ⟨"Z970000155_", "15", .inForce, [("1", .inForce), ("2", .inForce), ("4", .inForce), ("7", .inForce)]⟩
+noncomputable def «a15» : Art := ⟨"Z970000155_", "15", .inForce, [("1", .inForce), ("2", .inForce), ("4", .inForce), ("5", .excluded), ("6", .excluded), ("7", .inForce)]⟩
 /-- Статья 16. Страхование деятельности частного нотариуса -/
 noncomputable def «a16» : Art := ⟨"Z970000155_", "16", .inForce, [("1", .inForce), ("2", .inForce)]⟩
 /-- Статья 17. Права нотариуса -/
-noncomputable def «a17» : Art := ⟨"Z970000155_", "17", .inForce, [("0/1", .inForce), ("0/2", .inForce), ("0/3", .inForce), ("0/4", .excluded), ("0/5", .inForce), ("0/6", .inForce), ("0/8", .inForce), ("0/9", .inForce), ("0/10", .inForce)]⟩
+noncomputable def «a17» : Art := ⟨"Z970000155_", "17", .inForce, [("0/1", .inForce), ("0/2", .inForce), ("0/3", .inForce), ("0/4", .excluded), ("0/5", .inForce), ("0/6", .inForce), ("0/7", .excluded), ("0/8", .inForce), ("0/9", .inForce), ("0/10", .inForce)]⟩
 /-- Статья 17-1. Консультирование -/
 noncomputable def «a17-1» : Art := ⟨"Z970000155_", "17-1", .inForce, [("0/1", .inForce), ("0/2", .inForce)]⟩
 /-- Статья 18. Обязанности нотариуса -/
@@ -100,7 +100,7 @@ noncomputable def «a29» : Art := ⟨"Z970000155_", "29", .inForce, [("1", .inF
 /-- Статья 29-1. Частный нотариальный архив -/
 noncomputable def «a29-1» : Art := ⟨"Z970000155_", "29-1", .inForce, []⟩
 /-- Статья 30. Оплата нотариальных действий -/
-noncomputable def «a30» : Art := ⟨"Z970000155_", "30", .inForce, [("1", .inForce), ("2", .inForce), ("4", .inForce), ("5", .inForce), ("5-1", .inForce), ("5-1/1", .inForce), ("5-1/2", .inForce), ("5-1/3", .inForce), ("5-1/4", .inForce), ("5-1/5", .inForce), ("5-1/6", .inForce), ("5-1/7", .inForce), ("5-1/8", .inForce), ("6", .inForce)]⟩
+noncomputable def «a30» : Art := ⟨"Z970000155_", "30", .inForce, [("1", .inForce), ("2", .inForce), ("3", .excluded), ("4", .inForce), ("5", .inForce), ("5-1", .inForce), ("5-1/1", .inForce), ("5-1/2", .inForce), ("5-1/3", .inForce), ("5-1/4", .inForce), ("5-1/5", .inForce), ("5-1/6", .inForce), ("5-1/7", .inForce), ("5-1/8", .inForce), ("6", .inForce), ("7", .excluded)]⟩
 /-- Статья 30-1. Оплата услуг правового и технического характера при совершении нотариальных действий частным нотариусом -/
 noncomputable def «a30-1» : Art := ⟨"Z970000155_", "30-1", .excluded, []⟩
 /-- Статья 31. Контроль за деятельностью нотариуса -/
@@ -112,11 +112,11 @@ noncomputable def «a32» : Art := ⟨"Z970000155_", "32", .inForce, [("0/1", .i
 /-- Статья 33. Компетенция территориального органа юстиции в области регулирования нотариата -/
 noncomputable def «a33» : Art := ⟨"Z970000155_", "33", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/1-1", .inForce), ("1/1-2", .inForce), ("1/2", .inForce), ("1/2-1", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("1/4-1", .inForce), ("1/5", .inForce), ("1/6", .inForce), ("1/7", .inForce), ("1/8", .inForce), ("1/9", .excluded), ("1/10", .inForce), ("1/11", .excluded), ("2", .inForce), ("2/1", .excluded), ("2/2", .inForce), ("2/3", .excluded), ("2/4", .inForce), ("2/5", .inForce), ("2/6", .inForce), ("2/7", .excluded), ("2/8", .excluded), ("2/9", .excluded), ("2/10", .inForce)]⟩
 /-- Статья 34. Нотариальные действия, совершаемые нотариусом -/
-noncomputable def «a34» : Art := ⟨"Z970000155_", "34", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("1/5", .inForce), ("1/6", .excluded), ("1/7", .inForce), ("1/8", .inForce), ("1/9", .inForce), ("1/10", .inForce), ("1/11", .inForce), ("1/12", .inForce), ("1/13", .inForce), ("1/14", .inForce), ("1/15-1", .inForce), ("1/15-2", .inForce), ("1/16", .inForce), ("1/17", .inForce), ("1/18", .inForce), ("1/19", .inForce), ("1/20", .inForce), ("1/21", .inForce), ("2", .inForce)]⟩
+noncomputable def «a34» : Art := ⟨"Z970000155_", "34", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("1/5", .inForce), ("1/6", .excluded), ("1/7", .inForce), ("1/8", .inForce), ("1/9", .inForce), ("1/10", .inForce), ("1/11", .inForce), ("1/12", .inForce), ("1/13", .inForce), ("1/14", .inForce), ("1/15", .excluded), ("1/15-1", .inForce), ("1/15-2", .inForce), ("1/16", .inForce), ("1/17", .inForce), ("1/18", .inForce), ("1/19", .inForce), ("1/20", .inForce), ("1/21", .inForce), ("2", .inForce)]⟩
 /-- Статья 35. Нотариальные действия, совершаемые должностным лицом аппарата акима города районного значения, поселка, села, сельского  -/
-noncomputable def «a35» : Art := ⟨"Z970000155_", "35", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("2", .inForce)]⟩
+noncomputable def «a35» : Art := ⟨"Z970000155_", "35", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("1/5", .excluded), ("2", .inForce)]⟩
 /-- Статья 36. Нотариальные действия, совершаемые лицами, осуществляющими консульские функции -/
-noncomputable def «a36» : Art := ⟨"Z970000155_", "36", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("1/5", .inForce), ("1/6", .inForce), ("1/7", .inForce), ("1/8", .inForce), ("1/9", .inForce), ("1/10", .inForce), ("1/11", .inForce), ("1/12", .inForce), ("1/14", .inForce), ("1/15", .inForce), ("1/16", .inForce), ("2", .inForce)]⟩
+noncomputable def «a36» : Art := ⟨"Z970000155_", "36", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .excluded), ("1/3", .inForce), ("1/4", .inForce), ("1/5", .inForce), ("1/6", .inForce), ("1/7", .inForce), ("1/8", .inForce), ("1/9", .inForce), ("1/10", .inForce), ("1/11", .inForce), ("1/12", .inForce), ("1/13", .excluded), ("1/14", .inForce), ("1/15", .inForce), ("1/16", .inForce), ("2", .inForce)]⟩
 /-- Статья 37. Удостоверение должностными лицами завещаний и доверенностей, приравниваемых к нотариально удостоверенным -/
 noncomputable def «a37» : Art := ⟨"Z970000155_", "37", .inForce, [("0/1", .inForce), ("0/2", .inForce), ("0/3", .inForce), ("0/4", .inForce), ("0/5", .inForce), ("0/6", .inForce), ("0/7", .inForce), ("0/8", .inForce)]⟩
 /-- Статья 38. Передача удостоверенного должностными лицами завещания нотариусу -/
@@ -156,7 +156,7 @@ noncomputable def «a53» : Art := ⟨"Z970000155_", "53", .inForce, []⟩
 /-- Статья 54. Удостоверение договоров об отчуждении и залоге имущества, подлежащего регистрации -/
 noncomputable def «a54» : Art := ⟨"Z970000155_", "54", .inForce, [("1", .inForce), ("2", .excluded), ("3", .inForce)]⟩
 /-- Статья 55. (Статья 55 исключена - Законом РК от 05.05.2003 № 408) -/
-noncomputable def «a55» : Art := ⟨"Z970000155_", "55", .inForce, []⟩
+noncomputable def «a55» : Art := ⟨"Z970000155_", "55", .excluded, []⟩
 /-- Статья 56. Удостоверение завещаний -/
 noncomputable def «a56» : Art := ⟨"Z970000155_", "56", .inForce, [("1", .inForce), ("2", .inForce)]⟩
 /-- Статья 57. Порядок изменения и отмены завещаний -/
@@ -170,11 +170,11 @@ noncomputable def «a60» : Art := ⟨"Z970000155_", "60", .inForce, [("1", .inF
 /-- Статья 61. Принятие заявлений об отказе от наследства или выдаче свидетельства о праве на него -/
 noncomputable def «a61» : Art := ⟨"Z970000155_", "61", .inForce, []⟩
 /-- Статья 62. (Статьи 62-68 исключены - Законом РК от 05.05.2003 № 408) -/
-noncomputable def «a62» : Art := ⟨"Z970000155_", "62", .inForce, []⟩
+noncomputable def «a62» : Art := ⟨"Z970000155_", "62", .excluded, []⟩
 /-- Статья 69. Место и сроки выдачи свидетельства о праве на наследство -/
 noncomputable def «a69» : Art := ⟨"Z970000155_", "69", .inForce, [("1", .inForce), ("2", .inForce)]⟩
 /-- Статья 70. Порядок выдачи свидетельства о праве на наследство -/
-noncomputable def «a70» : Art := ⟨"Z970000155_", "70", .inForce, [("1", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce)]⟩
+noncomputable def «a70» : Art := ⟨"Z970000155_", "70", .inForce, [("1", .inForce), ("2", .excluded), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce)]⟩
 /-- Статья 71. Условия выдачи свидетельства о праве на наследство по закону -/
 noncomputable def «a71» : Art := ⟨"Z970000155_", "71", .inForce, [("1", .inForce), ("2", .inForce)]⟩
 /-- Статья 72. Условия выдачи свидетельства о праве на наследство по завещанию -/
@@ -254,6 +254,6 @@ noncomputable def «a103» : Art := ⟨"Z970000155_", "103", .inForce, []⟩
 /-- Статья 104. Международный договор -/
 noncomputable def «a104» : Art := ⟨"Z970000155_", "104", .inForce, [("1", .inForce), ("2", .inForce)]⟩
 /-- Статья 105. Обеспечение исполнения настоящего Закона -/
-noncomputable def «a105» : Art := ⟨"Z970000155_", "105", .inForce, [("3", .inForce), ("4", .excluded)]⟩
+noncomputable def «a105» : Art := ⟨"Z970000155_", "105", .inForce, [("1", .excluded), ("2", .excluded), ("3", .inForce), ("4", .excluded)]⟩
 
 end KzLaw.Acts.Z970000155_

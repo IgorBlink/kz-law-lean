@@ -18,7 +18,7 @@ noncomputable def «a5» : Art := ⟨"Z980000304_", "5", .inForce, [("1", .inFor
 /-- Статья 6. Компетенция Правительства Республики Казахстан -/
 noncomputable def «a6» : Art := ⟨"Z980000304_", "6", .excluded, []⟩
 /-- Статья 7. Компетенция уполномоченного органа -/
-noncomputable def «a7» : Art := ⟨"Z980000304_", "7", .inForce, [("0/1", .inForce), ("0/1-1", .inForce), ("0/1-2", .inForce), ("0/1-3", .inForce), ("0/1-4", .inForce), ("0/2", .inForce), ("0/3", .inForce), ("0/4", .inForce), ("0/5", .inForce), ("0/6", .inForce), ("0/7", .excluded), ("0/8", .inForce), ("0/9", .inForce), ("0/9-1", .inForce), ("0/9-2", .excluded), ("0/9-3", .excluded), ("0/13", .inForce), ("0/14", .excluded), ("0/14-1", .inForce), ("0/15", .inForce), ("0/16", .excluded), ("0/17", .inForce), ("0/18", .excluded), ("0/18-1", .inForce), ("0/18-2", .inForce), ("0/18-3", .inForce), ("0/19", .inForce)]⟩
+noncomputable def «a7» : Art := ⟨"Z980000304_", "7", .inForce, [("0/1", .inForce), ("0/1-1", .inForce), ("0/1-2", .inForce), ("0/1-3", .inForce), ("0/1-4", .inForce), ("0/2", .inForce), ("0/3", .inForce), ("0/4", .inForce), ("0/5", .inForce), ("0/6", .inForce), ("0/7", .excluded), ("0/8", .inForce), ("0/9", .inForce), ("0/9-1", .inForce), ("0/9-2", .excluded), ("0/9-3", .excluded), ("0/10", .excluded), ("0/13", .inForce), ("0/14", .excluded), ("0/14-1", .inForce), ("0/15", .inForce), ("0/16", .excluded), ("0/17", .inForce), ("0/18", .excluded), ("0/18-1", .inForce), ("0/18-2", .inForce), ("0/18-3", .inForce), ("0/19", .inForce)]⟩
 /-- Статья 7-1. Государственный контроль в области аудиторской деятельности и деятельности профессиональных организаций -/
 noncomputable def «a7-1» : Art := ⟨"Z980000304_", "7-1", .inForce, [("1", .inForce), ("2", .inForce)]⟩
 /-- Статья 8. Аудитор -/
@@ -68,7 +68,7 @@ noncomputable def «a24» : Art := ⟨"Z980000304_", "24", .inForce, []⟩
 /-- Статья 25. Права и обязанности аудируемого субъекта -/
 noncomputable def «a25» : Art := ⟨"Z980000304_", "25", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("3", .inForce), ("4", .inForce)]⟩
 /-- Статья 26. Обязанности аудируемого субъекта -/
-noncomputable def «a26» : Art := ⟨"Z980000304_", "26", .inForce, []⟩
+noncomputable def «a26» : Art := ⟨"Z980000304_", "26", .excluded, []⟩
 /-- Статья 27. Ответственность аудируемого субъекта -/
 noncomputable def «a27» : Art := ⟨"Z980000304_", "27", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce)]⟩
 /-- Статья 28. Рассмотрение споров -/

@@ -28,7 +28,7 @@ noncomputable def «a299» : Art := ⟨"K940001000_", "299", .inForce, [("1", .i
 /-- Статья 300. Основания возникновения залога -/
 noncomputable def «a300» : Art := ⟨"K940001000_", "300", .inForce, [("1", .inForce), ("2", .inForce)]⟩
 /-- Статья 301. Предмет залога -/
-noncomputable def «a301» : Art := ⟨"K940001000_", "301", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce)]⟩
+noncomputable def «a301» : Art := ⟨"K940001000_", "301", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .excluded), ("5", .excluded)]⟩
 /-- Статья 302. Требования, обеспечиваемые залогом -/
 noncomputable def «a302» : Art := ⟨"K940001000_", "302", .inForce, [("1", .inForce), ("2", .inForce)]⟩
 /-- Статья 303. Виды залога -/
@@ -78,7 +78,7 @@ noncomputable def «a323» : Art := ⟨"K940001000_", "323", .inForce, [("1", .i
 /-- Статья 324. Последствия принудительного изъятия заложенного имущества -/
 noncomputable def «a324» : Art := ⟨"K940001000_", "324", .inForce, [("1", .inForce), ("2", .inForce)]⟩
 /-- Статья 325. Уступка прав по договору о залоге -/
-noncomputable def «a325» : Art := ⟨"K940001000_", "325", .inForce, [("1", .inForce), ("2", .inForce)]⟩
+noncomputable def «a325» : Art := ⟨"K940001000_", "325", .inForce, [("1", .inForce), ("2", .inForce), ("3", .excluded)]⟩
 /-- Статья 326. Перевод долга по обязательству, обеспеченному залогом -/
 noncomputable def «a326» : Art := ⟨"K940001000_", "326", .inForce, []⟩
 /-- Статья 327. Залог товаров в обороте -/
@@ -176,7 +176,7 @@ noncomputable def «a366» : Art := ⟨"K940001000_", "366", .inForce, [("1", .i
 /-- Статья 367. Основания прекращения обязательства -/
 noncomputable def «a367» : Art := ⟨"K940001000_", "367", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce)]⟩
 /-- Статья 368. Прекращение обязательства исполнением -/
-noncomputable def «a368» : Art := ⟨"K940001000_", "368", .inForce, [("1", .inForce)]⟩
+noncomputable def «a368» : Art := ⟨"K940001000_", "368", .inForce, [("1", .inForce), ("2", .excluded)]⟩
 /-- Статья 369. Отступное -/
 noncomputable def «a369» : Art := ⟨"K940001000_", "369", .inForce, []⟩
 /-- Статья 370. Прекращение обязательства зачетом -/

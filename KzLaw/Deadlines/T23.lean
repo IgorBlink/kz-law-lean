@@ -1,0 +1,147 @@
+import KzLaw.Kernel.Deadlines
+import KzLaw.Acts.Z040000588_.S0
+import KzLaw.Acts.Z040000593_.S0
+import KzLaw.Acts.Z050000030_.S0
+import KzLaw.Acts.Z050000036_.S0
+import KzLaw.Acts.Z050000054_.S0
+import KzLaw.Acts.Z050000093_.S0
+import KzLaw.Acts.Z060000113_.S0
+import KzLaw.Acts.Z060000126_.S0
+import KzLaw.Acts.Z060000149_.S0
+import KzLaw.Acts.Z060000157_.S0
+import KzLaw.Acts.Z060000163_.S0
+import KzLaw.Acts.Z060000169_.S0
+import KzLaw.Acts.Z060000175_.S0
+import KzLaw.Acts.Z060000207_.S0
+import KzLaw.Acts.Z070000219_.S0
+import KzLaw.Acts.Z070000223_.S0
+import KzLaw.Acts.Z070000301_.S0
+import KzLaw.Acts.Z070000305_.S0
+import KzLaw.Acts.Z070000310_.S0
+
+namespace KzLaw.Deadlines.T23
+set_option maxHeartbeats 8000000
+noncomputable def spans : List Span := [
+  ⟨⟨KzLaw.Acts.Z040000588_.«a6-4», "22", some 72⟩, 1149, 0xac67d6673e74f924a8b98f8b969296ded1f7384437d621b880cc68ee6e663f0e, 262, 208, 237, 245, ⟨.work, 10, .upper, .fromDay⟩⟩,
+  ⟨⟨KzLaw.Acts.Z040000588_.«a12-1», "3-1", some 4⟩, 1937, 0x62809f904e48d5c33372604399e34b0a4d680fd9b050046b0e13e9767b6a0d9b, 371, 62, 97, 105, ⟨.calendar, 30, .upper, .fromDay⟩⟩,
+  ⟨⟨KzLaw.Acts.Z040000588_.«a13», "3-3", some 13⟩, 2035, 0x3a86dbd58b4902b678d12384f4f46f555be338110ee074e45c17e4f02e9d5ca1, 117, 8, 45, 56, ⟨.calendar, 45, .upper, .fromMoment⟩⟩,
+  ⟨⟨KzLaw.Acts.Z040000588_.«a13-1», "8", some 15⟩, 2187, 0xc179ea10d0fedfe4423a5dc7e653dc25b5b2e1fdf2650b9022c8388f0a74a89c, 335, 32, 54, 65, ⟨.years, 1, .upper, .fromMoment⟩⟩,
+  ⟨⟨KzLaw.Acts.Z040000588_.«a15-1», "2", some 8⟩, 2275, 0xa128106430d103ff2988ed6703c8e5ce85b2b424cf73ea3e942e4eb1d11b5ae0, 275, 24, 40, 48, ⟨.months, 1, .upper, .fromDay⟩⟩,
+  ⟨⟨KzLaw.Acts.Z040000588_.«a15-1», "3", some 9⟩, 2277, 0xbcfc8b8bb394b9bb8534e2ae9c745a65830fc50537a9935f5844f2aeac41ae72, 239, 182, 215, 223, ⟨.work, 15, .upper, .fromDay⟩⟩,
+  ⟨⟨KzLaw.Acts.Z040000588_.«a15-1», "6", some 12⟩, 2287, 0xe0506124bc4e1c04add961337378f697216db84ba8698d67d57be289a49a4575, 165, 119, 141, 149, ⟨.months, 3, .upper, .fromDay⟩⟩,
+  ⟨⟨KzLaw.Acts.Z040000588_.«a15-1», "7", some 13⟩, 2289, 0x2dec25b624ef6e18d77b073018426b7218823384701d029e0f31ed4cd0df2399, 233, 179, 209, 217, ⟨.work, 10, .upper, .fromDay⟩⟩,
+  ⟨⟨KzLaw.Acts.Z040000588_.«a15-2», "3", some 2⟩, 2307, 0x3c3c235bf097ac47f13beec528b1c5479d7b8f6b512959f6622df23515e400e0, 250, 165, 201, 208, ⟨.calendar, 20, .upper, .after⟩⟩,
+  ⟨⟨KzLaw.Acts.Z040000588_.«a15-2», "4", some 5⟩, 2315, 0xdaa46eec1e3f557b082a39af78b5755640731602c421b6d31509058257d688c4, 436, 94, 126, 133, ⟨.calendar, 5, .upper, .after⟩⟩,
+  ⟨⟨KzLaw.Acts.Z040000588_.«a15-3», "3-2", some 11⟩, 2379, 0x8978062a7c3a4c5dc291acf92b3491130498e8c4b558f979fcb60fcf8e52e76a, 259, 176, 211, 218, ⟨.work, 45, .upper, .after⟩⟩,
+  ⟨⟨KzLaw.Acts.Z040000588_.«a15-3», "8", some 30⟩, 2437, 0x5603bf9a7a2629e888ba5cfc22baa349fcd8b45960fa77ef014dda4a7a722f85, 394, 226, 262, 269, ⟨.calendar, 30, .upper, .after⟩⟩,
+  ⟨⟨KzLaw.Acts.Z040000588_.«a15-5», "10", some 20⟩, 2581, 0x2a3629eb006c49afa7edbcc9cb7aadfa76ed72b2bfc6a29f2d6b862ae1bc49c1, 588, 65, 103, 111, ⟨.calendar, 45, .upper, .fromDay⟩⟩,
+  ⟨⟨KzLaw.Acts.Z040000588_.«a15-5», "11", some 21⟩, 2583, 0x9aa2faff3b67c49307540eda8fb729b8fe449f1be2e7e104fd4d9fa9b5b8bcf9, 452, 228, 276, 284, ⟨.calendar, 185, .upper, .fromDay⟩⟩,
+  ⟨⟨KzLaw.Acts.Z040000588_.«a15-5», "12", some 22⟩, 2585, 0x0eef0f26552a54373d3939dd7f86e2558917aa08698b3556bd4a68334a9ff90e, 493, 4, 39, 47, ⟨.calendar, 30, .upper, .fromDay⟩⟩,
+  ⟨⟨KzLaw.Acts.Z040000588_.«a15-6», "3", some 2⟩, 2605, 0xd980835f498d43eb61e56ee878b870c34c07788a5db2156171b076a22dddecf5, 397, 24, 52, 60, ⟨.work, 3, .upper, .fromDay⟩⟩,
+  ⟨⟨KzLaw.Acts.Z040000588_.«a15-6», "6", some 9⟩, 2619, 0x71d368b74b45df7bc3592edeff8d175e56fcb407a0e8f93187f7d0596a7460ea, 205, 117, 156, 164, ⟨.work, 15, .upper, .fromDay⟩⟩,
+  ⟨⟨KzLaw.Acts.Z040000588_.«a15-6», "6", some 9⟩, 2621, 0x761a3dbe227605ae66bdb095032044c16f9be31af3669b03e4ee386723293b45, 382, 21, 48, 56, ⟨.work, 5, .upper, .fromDay⟩⟩,
+  ⟨⟨KzLaw.Acts.Z040000588_.«a15-6», "6", some 9⟩, 2623, 0x4060bbf98da2fe7d7b93f45d30891e46abe9bab547adee4132d28861e40d01ba, 255, 91, 118, 126, ⟨.work, 5, .upper, .fromDay⟩⟩,
+  ⟨⟨KzLaw.Acts.Z040000588_.«a15-6», "8", some 15⟩, 2637, 0xe4148af2c32955b4db6d11ad46478257bbf9363f1e00af8203f7e549273b6326, 460, 3, 38, 46, ⟨.calendar, 20, .upper, .fromDay⟩⟩,
+  ⟨⟨KzLaw.Acts.Z040000588_.«a15-6», "9", some 16⟩, 2639, 0x1c48fa79960215e68acced77e9596f2a2e464e5491745096611c1fc6c0c626d7, 409, 3, 38, 46, ⟨.calendar, 30, .upper, .fromDay⟩⟩,
+  ⟨⟨KzLaw.Acts.Z040000588_.«a15-8», "5/4", some 19⟩, 2717, 0xb5c4fbe1f9660013d4b5976cb649ba2285fe0c35dfc117a687f87be0b6d470d4, 196, 24, 55, 59, ⟨.months, 6, .noticeMin, .prior⟩⟩,
+  ⟨⟨KzLaw.Acts.Z040000588_.«a15-8», "5/5", some 20⟩, 2719, 0xd6ceb19c109b583c617a8731430263001cf10680fa86bc63b78dd2108dc2aaa2, 343, 58, 101, 105, ⟨.calendar, 30, .noticeMin, .prior⟩⟩,
+  ⟨⟨KzLaw.Acts.Z040000588_.«a15-8», "5/6", some 21⟩, 2721, 0x56fd7f8dccce726c6281cba78efcca06d5cb33b962ebb44d7faf8ea2d06f7e68, 247, 52, 97, 101, ⟨.calendar, 15, .noticeMin, .prior⟩⟩,
+  ⟨⟨KzLaw.Acts.Z040000588_.«a15-8», "6/5", some 28⟩, 2743, 0xa9a3c47f455f84e29787a959b8999f3735769f466c392cc20bd2e5b708a7b5d1, 247, 52, 97, 101, ⟨.calendar, 15, .noticeMin, .prior⟩⟩,
+  ⟨⟨KzLaw.Acts.Z040000588_.«a15-8», "6/7", some 30⟩, 2749, 0xc85486e189fbd2104052ae7fb5f96faa696f4d022997b9585d379e43d0502caa, 196, 24, 55, 59, ⟨.months, 6, .noticeMin, .prior⟩⟩,
+  ⟨⟨KzLaw.Acts.Z040000588_.«a15-8», "7/3", some 34⟩, 2757, 0xe548a1e5c21558072a06b7266f155fee926d50daa113a6e563bfad40b4609c06, 247, 52, 97, 101, ⟨.calendar, 15, .noticeMin, .prior⟩⟩,
+  ⟨⟨KzLaw.Acts.Z040000588_.«a15-8», "7/5", some 36⟩, 2763, 0xc1e4f9d22f4d628a8c6153b385b450ef34c967064b7f7ee01aeae4171094af6a, 196, 24, 55, 59, ⟨.months, 6, .noticeMin, .prior⟩⟩,
+  ⟨⟨KzLaw.Acts.Z040000588_.«a15-8», "8", some 37⟩, 2765, 0x01725faa8b84d90c6081376bc11f2816bcbdc323fbb0ff4a1ec2fa6d2fd8f33e, 222, 19, 56, 64, ⟨.calendar, 15, .upper, .fromDay⟩⟩,
+  ⟨⟨KzLaw.Acts.Z040000588_.«a15-8», "8", some 37⟩, 2767, 0x038c197d260a4d0df9fc570ed08dbcade60fa873bfe2159ac4312483679cd714, 492, 29, 64, 72, ⟨.calendar, 30, .upper, .fromDay⟩⟩,
+  ⟨⟨KzLaw.Acts.Z040000588_.«a15-10», "9", some 12⟩, 2939, 0x563f3abf6de2fc811f4a503daf886f371a08dee6ef629fc7ed3bac5ef77543e6, 415, 347, 382, 389, ⟨.work, 45, .upper, .after⟩⟩,
+  ⟨⟨KzLaw.Acts.Z040000588_.«a15-10», "9", some 12⟩, 2941, 0x456c0bef0a0161018414043e04a412d123a8a6c7b36c44ff2175a5df0c17bbf3, 394, 325, 361, 368, ⟨.calendar, 30, .upper, .after⟩⟩,
+  ⟨⟨KzLaw.Acts.Z040000588_.«a19-1», "5/8", some 32⟩, 3223, 0xdbcaa89f920de5ee462ca0550fe00cc09024b543b69b5df9145c29ea1bb31458, 772, 447, 473, 477, ⟨.hours, 2, .noticeMin, .prior⟩⟩,
+  ⟨⟨KzLaw.Acts.Z040000588_.«a20», "3", some 2⟩, 3283, 0x3839b7d04a93a8414b15a864c78710f2d8638f22c601eae01d7e1dc4086e76ae, 654, 357, 388, 395, ⟨.calendar, 3, .upper, .after⟩⟩,
+  ⟨⟨KzLaw.Acts.Z040000588_.«a25», "18", some 21⟩, 3385, 0x5af32ed57a9644f4dc3438eca909cf7e159efb9280f9fbde6498b57487fd66de, 347, 282, 301, 309, ⟨.years, 10, .upper, .fromDate⟩⟩,
+  ⟨⟨KzLaw.Acts.Z040000593_.«a26», "1-3", some 6⟩, 1210, 0x475e1163d5c10e5ca82f77a557481fef6e843bd84ff6538458346b265f146395, 347, 184, 211, 222, ⟨.work, 2, .upper, .fromMoment⟩⟩,
+  ⟨⟨KzLaw.Acts.Z040000593_.«a49», "8", some 7⟩, 1990, 0x4a6ad6245a52e9fc80913685bb2d08a34b5f25a873bb1916f7a84641bf104d98, 309, 251, 281, 289, ⟨.work, 10, .upper, .fromDay⟩⟩,
+  ⟨⟨KzLaw.Acts.Z040000593_.«a49», "11", some 13⟩, 2002, 0xa39469fca39818f4aaef7e268ec98b2b6b3fb6f17263e1b49853c14f49df8b88, 241, 170, 201, 229, ⟨.work, 30, .upper, .next⟩⟩,
+  ⟨⟨KzLaw.Acts.Z040000593_.«a49», "12", some 14⟩, 2004, 0xe46c70835e79759586e1cd28cbc34977efb73af150b47fa6c7decfe14cb8d310, 373, 296, 323, 351, ⟨.work, 5, .upper, .next⟩⟩,
+  ⟨⟨KzLaw.Acts.Z040000593_.«a49-3», "9", some 38⟩, 2292, 0x55022c3339733939c52965985c2e6c5abb5e3afc958cba2a8000956d61ae9e8f, 138, 82, 110, 118, ⟨.work, 10, .lower, .fromDay⟩⟩,
+  ⟨⟨KzLaw.Acts.Z040000593_.«a49-3», "9", some 38⟩, 2298, 0xd6dc319d6b33ee013db179b7d99851606643da1adabb3943d99798619ad788b5, 394, 301, 328, 336, ⟨.work, 3, .upper, .fromDay⟩⟩,
+  ⟨⟨KzLaw.Acts.Z040000593_.«a49-3», "11", some 59⟩, 2334, 0x7a0e3c221a66a7175cdac0a14965726993097ded434001656ce0c1d5fbec0bb6, 462, 274, 301, 309, ⟨.work, 3, .upper, .fromDay⟩⟩,
+  ⟨⟨KzLaw.Acts.Z050000030_.«a8», "2/2-1", some 14⟩, 183, 0xbfbba2f8142788d0197c72ea0147d4bff424218e225e9841b26a4dd34760c102, 139, 5, 34, 45, ⟨.work, 10, .upper, .fromMoment⟩⟩,
+  ⟨⟨KzLaw.Acts.Z050000030_.«a8», "2/16", some 29⟩, 213, 0x9d1fc58f5429da2e0546a8e829724d89c033695d94ce95620df9888603f00c27, 159, 4, 33, 41, ⟨.work, 10, .upper, .fromDay⟩⟩,
+  ⟨⟨KzLaw.Acts.Z050000030_.«a8», "2/17", some 30⟩, 215, 0x0b38e03fdad17d7b79339c370d6102fd0a7ffc037ce35cd661d18ef14aee4449, 191, 4, 33, 41, ⟨.work, 10, .upper, .fromDay⟩⟩,
+  ⟨⟨KzLaw.Acts.Z050000030_.«a9», "2/5", some 17⟩, 257, 0xe9d5f5e34e37b05189b958b29aa1a5fbe66e445be3d4dc0ac4f80ea48f770beb, 461, 89, 116, 124, ⟨.work, 7, .upper, .fromDay⟩⟩,
+  ⟨⟨KzLaw.Acts.Z050000030_.«a9», "2/5-2", some 19⟩, 261, 0x774c43aa9b0ef3e6647705373666acfd30d4e7055b9a0b760f38c47c3a9751c6, 241, 196, 223, 231, ⟨.work, 3, .upper, .fromDay⟩⟩,
+  ⟨⟨KzLaw.Acts.Z050000030_.«a9», "2", some 10⟩, 281, 0x60e947120caf7456cd5e2a783c7c0ad8130507cb44ccae65ccfd38681a2e9b10, 197, 18, 49, 61, ⟨.work, 20, .upper, .next⟩⟩,
+  ⟨⟨KzLaw.Acts.Z050000030_.«a19», "1", some 0⟩, 536, 0xd22a590c510bb0277df26cb15f0eb5077dc2fcc0a9b20cb4e6a8a7a4b4db9497, 469, 351, 378, 389, ⟨.work, 7, .upper, .fromMoment⟩⟩,
+  ⟨⟨KzLaw.Acts.Z050000030_.«a19», "2", some 1⟩, 560, 0x7092db5fb33f962c56f16b7708af39906f9c41dbb5e8cd8d00479be5c61b6286, 308, 172, 199, 210, ⟨.work, 7, .upper, .fromMoment⟩⟩,
+  ⟨⟨KzLaw.Acts.Z050000030_.«a19-1», "1", some 0⟩, 594, 0x70638a7d2d7ffc04e790095f9136d87cf46f69ad4c3d17c234d7585b7d7d20d5, 355, 88, 115, 123, ⟨.work, 7, .upper, .fromDay⟩⟩,
+  ⟨⟨KzLaw.Acts.Z050000030_.«a23», "2", some 1⟩, 676, 0xdf7ebe5e1f2f1ec8de9c953155ac6bfa2bf6aa881403c329d141fd17a2094bb0, 149, 33, 61, 69, ⟨.work, 5, .upper, .fromDay⟩⟩,
+  ⟨⟨KzLaw.Acts.Z050000030_.«a23-1», "2", some 1⟩, 692, 0x09174e956c9255de5f2eee2074c4c402c3c9daae021ed65078c504f2908f2623, 244, 49, 77, 85, ⟨.work, 7, .upper, .fromDay⟩⟩,
+  ⟨⟨KzLaw.Acts.Z050000030_.«a24-1», "3", some 2⟩, 744, 0xfe1413a3c1239217b1089f6041404dd6045a05393770459ce44016824b8ce728, 291, 238, 265, 273, ⟨.work, 3, .upper, .fromDate⟩⟩,
+  ⟨⟨KzLaw.Acts.Z050000036_.«a6-3», "3", some 2⟩, 416, 0x01f5fbd67e4e379ecb28bbf5160514f093e9584b2724988da6706b97fd3ac361, 129, 91, 109, 116, ⟨.years, 3, .upper, .after⟩⟩,
+  ⟨⟨KzLaw.Acts.Z050000054_.«a18», "1", some 0⟩, 406, 0x66c11889163dff790e50ead89e5d1d97bf4e7106d68790bb5e52372e14a0a6a4, 263, 143, 167, 175, ⟨.months, 6, .upper, .fromDate⟩⟩,
+  ⟨⟨KzLaw.Acts.Z050000093_.«a8», "4", some 3⟩, 233, 0x309f3f7ce882e9ace481bdc760bea2f6b7a9ee4484f2f308209d112cbf5ef0d5, 119, 62, 89, 97, ⟨.months, 12, .lower, .fromDate⟩⟩,
+  ⟨⟨KzLaw.Acts.Z050000093_.«a12», "2/6-1", some 16⟩, 349, 0x39d2639c9fdd523f41fa8262c587a63aa1192a8daaffa9fc28a788d0fa8483d9, 377, 219, 246, 254, ⟨.work, 3, .upper, .fromDay⟩⟩,
+  ⟨⟨KzLaw.Acts.Z050000093_.«a12», "2/10", some 20⟩, 357, 0x0a6035191580e70cdbe3b53827832fb601a2fdb8dfc2a01538e2f04b443839d3, 374, 120, 141, 149, ⟨.days, 10, .upper, .fromDay⟩⟩,
+  ⟨⟨KzLaw.Acts.Z050000093_.«a12», "2/12", some 22⟩, 361, 0xc28bce88367bd5e7e96be36ed8271f44895d9e9f5ed4ea64926ec2c71158dfbe, 240, 195, 222, 230, ⟨.work, 3, .upper, .fromDay⟩⟩,
+  ⟨⟨KzLaw.Acts.Z050000093_.«a20», "1", some 0⟩, 475, 0x3193c1dcf8094bb7f0dddf29ff3188c4bd71cab2f8ec1059b1827ced29ce0d45, 148, 47, 70, 78, ⟨.days, 30, .upper, .fromDay⟩⟩,
+  ⟨⟨KzLaw.Acts.Z050000093_.«a20», "2", some 1⟩, 479, 0xbebde604ce28b2951f98b554ddb8d3583175e750d29f30252ae76e1b97a25f9f, 289, 72, 99, 107, ⟨.work, 3, .upper, .fromDay⟩⟩,
+  ⟨⟨KzLaw.Acts.Z050000093_.«a22», "4", some 11⟩, 527, 0xb4390aa9070f545c8ad324fffa6babededfbda041ee2491b53122694dea2aefd, 532, 74, 103, 111, ⟨.work, 10, .upper, .fromDay⟩⟩,
+  ⟨⟨KzLaw.Acts.Z050000093_.«a22-1», "3", some 2⟩, 547, 0xfe1413a3c1239217b1089f6041404dd6045a05393770459ce44016824b8ce728, 291, 238, 265, 273, ⟨.work, 3, .upper, .fromDate⟩⟩,
+  ⟨⟨KzLaw.Acts.Z060000113_.«a6», "0/3", some 2⟩, 48, 0xfd3a61cb791e8f3a73f6774c77e16362ff8e1cb52253d3bffb3b703ca388aabc, 399, 189, 213, 220, ⟨.months, 6, .upper, .after⟩⟩,
+  ⟨⟨KzLaw.Acts.Z060000126_.«a14-2», "5", some 5⟩, 618, 0x95df049034a4ab938e5392ab99bec89aead9d7262fea43c495c5642abb72875f, 270, 144, 173, 194, ⟨.work, 1, .upper, .next⟩⟩,
+  ⟨⟨KzLaw.Acts.Z060000126_.«a14-3», "1", some 0⟩, 628, 0x793a523476d4727095ea659f9e5a2ca0369be0c0ed42705bf3e18ffe1c9e435b, 261, 89, 127, 135, ⟨.calendar, 15, .upper, .fromDate⟩⟩,
+  ⟨⟨KzLaw.Acts.Z060000126_.«a14-3», "2", some 4⟩, 636, 0x6e12698c9ad489a1f1c40d103cb8f62cdfd862517fdcf4811cd5823f97eb86e2, 526, 3, 38, 46, ⟨.calendar, 30, .upper, .fromDate⟩⟩,
+  ⟨⟨KzLaw.Acts.Z060000126_.«a14-3», "3", some 9⟩, 646, 0xbca71aadf83912c4dc98228696eb40f09e7e661003da97a321389d14a8967f15, 594, 14, 43, 64, ⟨.work, 1, .upper, .next⟩⟩,
+  ⟨⟨KzLaw.Acts.Z060000126_.«a14-3», "3", some 9⟩, 646, 0xbca71aadf83912c4dc98228696eb40f09e7e661003da97a321389d14a8967f15, 594, 162, 197, 208, ⟨.calendar, 30, .upper, .next⟩⟩,
+  ⟨⟨KzLaw.Acts.Z060000126_.«a14-3», "3", some 9⟩, 654, 0x230d400fda28f69c3470492a5e8a85a645e372c930e22fefe77b3cd653afd061, 136, 11, 40, 61, ⟨.work, 1, .upper, .next⟩⟩,
+  ⟨⟨KzLaw.Acts.Z060000149_.«a3», "3", some 4⟩, 74, 0x2f1bd2d47d93fe182b22f131bfc66502f3eef04374453b176066aa05885aebf1, 85, 43, 70, 78, ⟨.work, 5, .upper, .fromDay⟩⟩,
+  ⟨⟨KzLaw.Acts.Z060000149_.«a3», "8", some 9⟩, 90, 0x508e2245c22b57287ea0fc7528b6dd3bb0c7c78bfaea71eff40229f9c2f7db7d, 289, 249, 266, 274, ⟨.years, 3, .upper, .fromDay⟩⟩,
+  ⟨⟨KzLaw.Acts.Z060000157_.«a4», "2", some 1⟩, 72, 0x6103828a1e91dc5103ada05b498689d391eb39632f41db7d13ff6cf8c078a7a5, 304, 259, 282, 290, ⟨.months, 2, .upper, .fromDay⟩⟩,
+  ⟨⟨KzLaw.Acts.Z060000157_.«a11», "2", some 3⟩, 198, 0xcaa11e0fd831bbee5ec3564ca3a5514dc57ac2e3f8b3654c7221bda6ebaf3610, 214, 109, 142, 150, ⟨.work, 15, .upper, .fromDay⟩⟩,
+  ⟨⟨KzLaw.Acts.Z060000163_.«a7», "", none⟩, 126, 0x905f527aece568b4556904935876f886386cd8e2879de4472579e0cd2ca3015b, 181, 17, 48, 56, ⟨.work, 30, .upper, .fromDay⟩⟩,
+  ⟨⟨KzLaw.Acts.Z060000163_.«a8», "6", some 15⟩, 170, 0x7a23f71f165573600a383f60e9f367c1870c5833ef1e7187efe60d8d53a83345, 389, 20, 53, 60, ⟨.calendar, 10, .upper, .after⟩⟩,
+  ⟨⟨KzLaw.Acts.Z060000163_.«a11», "3", some 7⟩, 244, 0x78a14bbff73fef1301f2215a2ba5f1db082255d266fee7017fb2cba2003997ef, 219, 172, 194, 202, ⟨.months, 1, .upper, .fromDate⟩⟩,
+  ⟨⟨KzLaw.Acts.Z060000163_.«a20», "7/2", some 8⟩, 434, 0x54190d7072a7b7be0a6fd9bb516b6cc89dba1039a2cdac447c82d97bb3c14c00, 206, 143, 170, 178, ⟨.days, 14, .upper, .fromDate⟩⟩,
+  ⟨⟨KzLaw.Acts.Z060000169_.«a1», "0/6-2", some 8⟩, 48, 0x8fb51914a8b37663a21f594c443f3f4c289fb65cdb43aba7694b69101723e77a, 182, 114, 135, 143, ⟨.years, 1, .upper, .fromDate⟩⟩,
+  ⟨⟨KzLaw.Acts.Z060000169_.«a10», "4", some 3⟩, 262, 0xd1a4e4477f9ecea223da0be08eaf79978f1322ce8fe9ffe11649616246af2e30, 483, 70, 97, 105, ⟨.work, 2, .upper, .fromDay⟩⟩,
+  ⟨⟨KzLaw.Acts.Z060000169_.«a11», "2/10", some 12⟩, 298, 0xec86e68704a41535d49c85983c954f65786ebdf01698af9d9782cf83c4dcc8f2, 328, 32, 59, 67, ⟨.work, 5, .upper, .fromDay⟩⟩,
+  ⟨⟨KzLaw.Acts.Z060000169_.«a13», "2/3", some 7⟩, 346, 0x5d424bc66cd9078c3378bf9a015fb791a9a0eade6f3d8492ea9056d582dffaaf, 286, 215, 246, 257, ⟨.calendar, 5, .upper, .fromMoment⟩⟩,
+  ⟨⟨KzLaw.Acts.Z060000169_.«a13», "3", some 14⟩, 362, 0xf0e358c905ad64f34f499a325db88e60e71694e13334aa5ccda97b8556330a27, 696, 252, 279, 287, ⟨.work, 5, .upper, .fromDate⟩⟩,
+  ⟨⟨KzLaw.Acts.Z060000169_.«a14», "1", some 0⟩, 372, 0xe3687839209443413ac6310e55c39cc0c2edbc86632c8c6cb94693e86ecd4313, 266, 147, 174, 182, ⟨.work, 5, .upper, .fromDay⟩⟩,
+  ⟨⟨KzLaw.Acts.Z060000169_.«a14», "2", some 1⟩, 374, 0x8e6eb7fd71a0bd4c02c800b09814eeb4b0293a62af10633f51277d21e9595fe0, 320, 118, 145, 156, ⟨.work, 2, .upper, .fromMoment⟩⟩,
+  ⟨⟨KzLaw.Acts.Z060000169_.«a15», "4", some 14⟩, 412, 0xecaf6be081d31a6b36b8bc1ea96ed7235a296478c8871bfac28f0fcc331fdd35, 652, 448, 470, 478, ⟨.months, 3, .upper, .fromDay⟩⟩,
+  ⟨⟨KzLaw.Acts.Z060000169_.«a21», "1", some 0⟩, 484, 0xb1ad93ec165722ae13aac0fd42b25c0e681a624739a412cf3c9cb741a0deadae, 737, 70, 103, 111, ⟨.work, 15, .upper, .fromDate⟩⟩,
+  ⟨⟨KzLaw.Acts.Z060000169_.«a21», "2", some 1⟩, 492, 0x395225a18f9b866a1294159e004b697cbdaf5f51bac472bc5cb72077af99d411, 180, 58, 79, 87, ⟨.years, 1, .upper, .fromDate⟩⟩,
+  ⟨⟨KzLaw.Acts.Z060000169_.«a21», "3", some 2⟩, 498, 0x0f132591883f3c5f2a2037ed32bd886692db7378e69fb21215cddde1316a6440, 302, 181, 209, 217, ⟨.work, 5, .upper, .fromDay⟩⟩,
+  ⟨⟨KzLaw.Acts.Z060000169_.«a21-1», "2", some 1⟩, 518, 0x91d9600f15b406ce8fd617c23f854a864113e808bc826adc83955291bdf5e0e1, 489, 70, 101, 108, ⟨.work, 30, .upper, .after⟩⟩,
+  ⟨⟨KzLaw.Acts.Z060000169_.«a21-1», "4", some 5⟩, 546, 0x8517c8b97cf5cbe783aa08324eb78c11563c84c5a352fd578ed8c6171703058f, 181, 129, 157, 165, ⟨.work, 5, .upper, .fromDay⟩⟩,
+  ⟨⟨KzLaw.Acts.Z060000169_.«a23», "", none⟩, 600, 0xa1d0a9a77c7cd379348c870d98ef3bf32ef6d908ebfa24e1e6ca063fe2650ff0, 314, 192, 225, 233, ⟨.work, 45, .upper, .fromDate⟩⟩,
+  ⟨⟨KzLaw.Acts.Z060000169_.«a25», "2", some 1⟩, 614, 0x32f03eafd21e78c4cbd4dc6acf201b982f7a1e9b7def8c4b8f5758bf6a065331, 356, 135, 157, 165, ⟨.months, 3, .upper, .fromDay⟩⟩,
+  ⟨⟨KzLaw.Acts.Z060000175_.«a23», "2", some 1⟩, 758, 0x4df54298b83ec6ff43498fd2556b0fc3eff9a88679ce52588b2d28dc6099fe7a, 448, 155, 176, 184, ⟨.years, 1, .upper, .fromDay⟩⟩,
+  ⟨⟨KzLaw.Acts.Z060000207_.«a9-1», "5/8", some 13⟩, 621, 0x33e51beade07181f5ac945ef758139dc0e6b44d378991d79ae7181882ccb3a72, 274, 201, 240, 244, ⟨.work, 30, .noticeMin, .prior⟩⟩,
+  ⟨⟨KzLaw.Acts.Z060000207_.«a24-2», "", none⟩, 1087, 0xa81a518b34c9043b6fe70172a62fcf186a78c7d4a252bf6728956889d139fa60, 478, 122, 157, 165, ⟨.calendar, 30, .upper, .fromDay⟩⟩,
+  ⟨⟨KzLaw.Acts.Z060000207_.«a24-2», "", none⟩, 1087, 0xa81a518b34c9043b6fe70172a62fcf186a78c7d4a252bf6728956889d139fa60, 478, 358, 385, 393, ⟨.work, 3, .upper, .fromDay⟩⟩,
+  ⟨⟨KzLaw.Acts.Z070000219_.«a12», "4", some 3⟩, 327, 0xf7cb3329a714385ac9336ceb2c4ee2a9645c54ceb87fe91d791b105e03e9887d, 500, 400, 432, 443, ⟨.calendar, 3, .upper, .fromMoment⟩⟩,
+  ⟨⟨KzLaw.Acts.Z070000219_.«a12», "12", some 12⟩, 351, 0x629a7d37e4b3a22841cceb92ad88371e2c0d6cd19f85b45a0cd9c188fbc0bce8, 680, 355, 383, 390, ⟨.work, 3, .upper, .after⟩⟩,
+  ⟨⟨KzLaw.Acts.Z070000219_.«a12-3», "2", some 1⟩, 433, 0x82b35e7976e15b553c37be9a2f285698cefb848ad4bf4f3dc2758bec9baf7bb6, 409, 197, 225, 233, ⟨.work, 5, .upper, .fromDay⟩⟩,
+  ⟨⟨KzLaw.Acts.Z070000219_.«a12-3», "4", some 3⟩, 437, 0xa437e8e8109c764aa394aa470d3b18a52749abda6471bdc762414c1c9cab45e1, 698, 75, 107, 115, ⟨.work, 20, .upper, .fromDay⟩⟩,
+  ⟨⟨KzLaw.Acts.Z070000219_.«a14», "5", some 4⟩, 483, 0x449c980a49eab4a998a11bed848b90d45950aab9d48f20be82392d052637dfee, 310, 139, 166, 174, ⟨.work, 3, .upper, .fromDay⟩⟩,
+  ⟨⟨KzLaw.Acts.Z070000219_.«a16-1», "7", some 6⟩, 607, 0xdaccc976a9cda9751378088871ff31f4507dabf1b15fb56d5f2dca504a826731, 288, 230, 260, 268, ⟨.work, 10, .upper, .fromDay⟩⟩,
+  ⟨⟨KzLaw.Acts.Z070000219_.«a16-1», "9", some 11⟩, 619, 0x48683a8a1e2de9681fe449df06df4355bd2af964379b8b15faf6c365789dcee5, 228, 159, 188, 216, ⟨.work, 10, .upper, .next⟩⟩,
+  ⟨⟨KzLaw.Acts.Z070000219_.«a16-1», "10", some 12⟩, 621, 0x01c8fe83c221d010e38d6792a413e7022332c557c315d204bc42fb18bbe73b4a, 238, 161, 188, 216, ⟨.work, 5, .upper, .next⟩⟩,
+  ⟨⟨KzLaw.Acts.Z070000223_.«a8», "2/1", some 2⟩, 194, 0x18c83d20dd51076d5d5e311845310de8dca2d2fb1a893b9cbb1a701467550343, 173, 106, 135, 146, ⟨.work, 1, .upper, .fromMoment⟩⟩,
+  ⟨⟨KzLaw.Acts.Z070000223_.«a8», "2/2", some 3⟩, 196, 0xd050a773bbf1e4652ba153664fa42ae26daafc3bd667691d52427ab2277caa15, 244, 177, 206, 217, ⟨.work, 1, .upper, .fromMoment⟩⟩,
+  ⟨⟨KzLaw.Acts.Z070000223_.«a8», "2/3", some 4⟩, 198, 0xbf8f60d761145f38fb73f542641d5ad04e2cffd7add9b60fde6608f38017a02f, 233, 166, 195, 206, ⟨.work, 1, .upper, .fromMoment⟩⟩,
+  ⟨⟨KzLaw.Acts.Z070000223_.«a8», "3/1", some 6⟩, 202, 0xfa48f292276c2b18b19acaa057e2978e1dec52c97a15a32caf8ff00d41109204, 296, 229, 258, 269, ⟨.work, 1, .upper, .fromMoment⟩⟩,
+  ⟨⟨KzLaw.Acts.Z070000223_.«a8», "3/2", some 7⟩, 204, 0xe958e7bb8670d78fae456b70c50248d05308c76c05b1aecc1476b227695c769d, 233, 166, 195, 206, ⟨.work, 1, .upper, .fromMoment⟩⟩,
+  ⟨⟨KzLaw.Acts.Z070000301_.«a24», "3", some 6⟩, 620, 0xa4985849c3ba14d9703cbc4dc9291fe0a81323697cb51dc487892513e373e4e3, 121, 61, 82, 93, ⟨.years, 1, .upper, .fromMoment⟩⟩,
+  ⟨⟨KzLaw.Acts.Z070000305_.«a11», "9", some 19⟩, 332, 0x1938359c1419819b33bf57b9be5d4eec8135c68b2fd254c793b414c8284e54e1, 256, 88, 108, 119, ⟨.years, 10, .upper, .fromMoment⟩⟩,
+  ⟨⟨KzLaw.Acts.Z070000310_.«a17», "4", some 16⟩, 419, 0xce679529dc5474866933a3485a776c9b4580eb314a2b41253bcf442daa711801, 200, 125, 153, 161, ⟨.work, 3, .upper, .fromDay⟩⟩,
+  ⟨⟨KzLaw.Acts.Z070000310_.«a23», "1", some 0⟩, 655, 0x3f58c99aec8d012847ea7fb485fdced94d6b956362bdbc3a47af64e5bf04b1c3, 282, 109, 136, 147, ⟨.work, 3, .upper, .fromMoment⟩⟩,
+  ⟨⟨KzLaw.Acts.Z070000310_.«a23», "1-1", some 1⟩, 657, 0xd954649768b55a54b4032b5c1674e8100340f5cf08d6565579040f56a6202e65, 271, 53, 83, 104, ⟨.work, 1, .upper, .next⟩⟩,
+  ⟨⟨KzLaw.Acts.Z070000310_.«a23», "1-2", some 2⟩, 659, 0x601ae8078063610d6b7379c0a7c1f7c0c2fd1fc86760631268dd041a44251ae6, 283, 123, 152, 163, ⟨.work, 1, .upper, .fromMoment⟩⟩,
+  ⟨⟨KzLaw.Acts.Z070000310_.«a23», "1-3", some 3⟩, 661, 0xbe510a4a04ccae8677537dda132903b15ad12ad6a304211f149e7b67b9a43a74, 232, 136, 166, 187, ⟨.work, 1, .upper, .next⟩⟩,
+  ⟨⟨KzLaw.Acts.Z070000310_.«a23», "2-1", some 5⟩, 665, 0x878366b0e166a0cb8ad23efd890b87bb2cf1834a4fbdc087e35c10ac0d1ea86d, 198, 113, 142, 153, ⟨.work, 1, .upper, .fromMoment⟩⟩,
+  ⟨⟨KzLaw.Acts.Z070000310_.«a27», "1/7", some 8⟩, 757, 0x26bf28f1179b48a7492746386440cbe4b1f1db57e0ee02c3ce3ad5c8634d3c6e, 284, 8, 35, 46, ⟨.work, 3, .upper, .fromMoment⟩⟩]
+theorem checked : spans.all Span.valid = true := by decide +kernel
+theorem size : spans.length = 120 := by decide +kernel
+end KzLaw.Deadlines.T23

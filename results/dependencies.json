@@ -1,0 +1,49 @@
+{
+ "rows": 22621,
+ "acts": 299,
+ "articles": 9771,
+ "modes": {
+  "terms": 1222,
+  "setBy": 2667,
+  "accord": 11406,
+  "approve": 810,
+  "procedure": 4692,
+  "basis": 730,
+  "agree": 854,
+  "joint": 184,
+  "request": 56
+ },
+ "targets": {
+  "present": 2528,
+  "laws": 2278,
+  "treaty": 351,
+  "state": 313,
+  "legislation": 5282,
+  "pin": 4409,
+  "government": 481,
+  "decision": 108,
+  "contract": 710,
+  "regulation": 714,
+  "judgment": 144,
+  "regulator": 3072,
+  "localGov": 36,
+  "code": 558,
+  "rules": 1212,
+  "court": 49,
+  "constitution": 48,
+  "president": 115,
+  "bank": 107,
+  "management": 54,
+  "council": 38,
+  "minister": 14
+ },
+ "lines": 21259,
+ "positions": 19673,
+ "numbered": 18546,
+ "multi": 2206,
+ "skips": {
+  "outsideGrammar": 11100,
+  "duplicateOrMissing": 513,
+  "ambiguous": 81
+ }
+}

@@ -36,7 +36,7 @@ noncomputable def «a9-4» : Art := ⟨"Z980000254_", "9-4", .inForce, [("1", .i
 /-- Статья 10. Обязанности регистрирующего органа, Государственной корпорации и залогодержателей -/
 noncomputable def «a10» : Art := ⟨"Z980000254_", "10", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("2", .inForce), ("2-1", .inForce), ("3", .inForce), ("4", .inForce), ("4/1", .inForce), ("4/2", .inForce), ("4/3", .inForce), ("4/4", .inForce), ("4/5", .inForce), ("5", .inForce), ("6", .inForce)]⟩
 /-- Статья 11. Отказ в регистрации залога движимого имущества -/
-noncomputable def «a11» : Art := ⟨"Z980000254_", "11", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("2", .inForce), ("3", .inForce)]⟩
+noncomputable def «a11» : Art := ⟨"Z980000254_", "11", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("2", .inForce), ("3", .inForce), ("4", .excluded)]⟩
 /-- Статья 12. Реестр зарегистрированного залога движимого имущества -/
 noncomputable def «a12» : Art := ⟨"Z980000254_", "12", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("1/5", .inForce), ("1/6", .inForce), ("1/7", .inForce), ("1/8", .inForce), ("2", .inForce), ("3", .inForce)]⟩
 /-- Статья 13. Свидетельство о регистрации залога движимого имущества -/
@@ -44,13 +44,13 @@ noncomputable def «a13» : Art := ⟨"Z980000254_", "13", .inForce, [("1", .inF
 /-- Статья 14. Срок действия регистрации залога движимого имущества -/
 noncomputable def «a14» : Art := ⟨"Z980000254_", "14", .inForce, [("1", .inForce), ("2", .inForce)]⟩
 /-- Статья 15. Исправление ошибок, допущенных при регистрации -/
-noncomputable def «a15» : Art := ⟨"Z980000254_", "15", .inForce, [("1", .inForce)]⟩
+noncomputable def «a15» : Art := ⟨"Z980000254_", "15", .inForce, [("1", .inForce), ("2", .excluded)]⟩
 /-- Статья 16. Порядок регистрации изменений, дополнений и прекращения зарегистрированного залога -/
 noncomputable def «a16» : Art := ⟨"Z980000254_", "16", .inForce, []⟩
 /-- Статья 17. Заявление о регистрации изменений, дополнений и о прекращении зарегистрированного залога -/
 noncomputable def «a17» : Art := ⟨"Z980000254_", "17", .inForce, [("1", .inForce), ("1-1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("2/4", .inForce), ("3", .inForce)]⟩
 /-- Статья 18. Доступность сведений о регистрации залога движимого имущества -/
-noncomputable def «a18» : Art := ⟨"Z980000254_", "18", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("3", .inForce)]⟩
+noncomputable def «a18» : Art := ⟨"Z980000254_", "18", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("3", .inForce), ("4", .excluded), ("5", .excluded)]⟩
 /-- Статья 19. Прекращение регистрации залога на основании решения суда -/
 noncomputable def «a19» : Art := ⟨"Z980000254_", "19", .inForce, []⟩
 /-- Статья 20. Порядок разрешения споров -/

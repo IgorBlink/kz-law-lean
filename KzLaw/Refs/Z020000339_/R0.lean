@@ -28,8 +28,8 @@ noncomputable def r0 : List Ref := [
   ⟨⟨KzLaw.Acts.Z020000339_.«a14-2», "13", some 17⟩, ⟨KzLaw.Acts.Z020000339_.«a14-2», "10", some 14⟩⟩,
   ⟨⟨KzLaw.Acts.Z020000339_.«a23», "7", some 6⟩, ⟨KzLaw.Acts.Z020000339_.«a14-1», "5-1", some 25⟩⟩,
   ⟨⟨KzLaw.Acts.Z020000339_.«a35», "1/3-1", some 4⟩, ⟨KzLaw.Acts.Z020000339_.«a11», "", none⟩⟩,
-  ⟨⟨KzLaw.Acts.Z020000339_.«a35», "2/6-1", some 20⟩, ⟨KzLaw.Acts.Z020000339_.«a35», "1/4", some 5⟩⟩,
-  ⟨⟨KzLaw.Acts.Z020000339_.«a35», "3", some 24⟩, ⟨KzLaw.Acts.Z020000339_.«a35», "1/4-2", some 7⟩⟩]
+  ⟨⟨KzLaw.Acts.Z020000339_.«a35», "2/6-1", some 21⟩, ⟨KzLaw.Acts.Z020000339_.«a35», "1/4", some 5⟩⟩,
+  ⟨⟨KzLaw.Acts.Z020000339_.«a35», "3", some 25⟩, ⟨KzLaw.Acts.Z020000339_.«a35», "1/4-2", some 7⟩⟩]
 theorem r0_ok : r0.all Ref.ok = true := by decide +kernel
 
 end KzLaw.Refs.Z020000339_.R0

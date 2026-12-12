@@ -4,13 +4,13 @@ namespace KzLaw.Acts.Z030000400_
 open KzLaw
 
 /-- Статья 1. Основные понятия, используемые в настоящем Законе -/
-noncomputable def «a1» : Art := ⟨"Z030000400_", "1", .inForce, [("0/1", .inForce), ("0/2", .inForce), ("0/3", .inForce), ("0/4", .inForce)]⟩
+noncomputable def «a1» : Art := ⟨"Z030000400_", "1", .inForce, [("0/1", .inForce), ("0/2", .inForce), ("0/3", .inForce), ("0/4", .inForce), ("0/5", .excluded)]⟩
 /-- Статья 2. Законодательство Республики Казахстан о кредитных товариществах -/
 noncomputable def «a2» : Art := ⟨"Z030000400_", "2", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce)]⟩
 /-- Статья 2-1. Основные цели, задачи и принципы государственного регулирования в сфере деятельности кредитных товариществ -/
 noncomputable def «a2-1» : Art := ⟨"Z030000400_", "2-1", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("3", .inForce), ("3/1", .inForce), ("3/2", .inForce), ("3/3", .inForce)]⟩
 /-- Статья 3. Кредитное товарищество -/
-noncomputable def «a3» : Art := ⟨"Z030000400_", "3", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("7", .inForce)]⟩
+noncomputable def «a3» : Art := ⟨"Z030000400_", "3", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .excluded), ("7", .excluded)]⟩
 /-- Статья 4. Учредительные документы кредитного товарищества -/
 noncomputable def «a4» : Art := ⟨"Z030000400_", "4", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("3", .inForce), ("3/1", .inForce), ("3/2", .inForce), ("3/3", .inForce), ("3/4", .inForce), ("3/5", .inForce), ("3/6", .inForce), ("3/7", .inForce), ("3/8", .inForce), ("3/9", .inForce), ("3/10", .inForce), ("4", .excluded)]⟩
 /-- Статья 5. Права и обязанности участников кредитного товарищества -/
@@ -46,7 +46,7 @@ noncomputable def «a19» : Art := ⟨"Z030000400_", "19", .inForce, []⟩
 /-- Статья 20. Порядок кредитования -/
 noncomputable def «a20» : Art := ⟨"Z030000400_", "20", .inForce, [("1", .excluded), ("2", .inForce), ("3", .inForce), ("4", .excluded), ("4-1", .excluded), ("5", .inForce), ("6", .inForce)]⟩
 /-- Статья 20-1. Расчет годовой эффективной ставки вознаграждения по кредиту -/
-noncomputable def «a20-1» : Art := ⟨"Z030000400_", "20-1", .inForce, []⟩
+noncomputable def «a20-1» : Art := ⟨"Z030000400_", "20-1", .excluded, []⟩
 /-- Статья 21. Тайна операций, проводимых кредитным товариществом -/
 noncomputable def «a21» : Art := ⟨"Z030000400_", "21", .excluded, []⟩
 /-- Статья 22. Кредитный комитет кредитного товарищества -/
