@@ -1550,7 +1550,9 @@ function stResult(r,day,pub,end,reviewed){
    }else start=stNext(pub,r.kind==='publication'?0:+r.argument+1);
  }
  if(!start)return 'Date outside the supported calendar.';
- return (day<start?'Before the start':'Start reached')+' · '+start+' · '+startTitle(r);
+ const stop=E.courtEnds[r.id];
+ if(stop&&day>=stop)return 'Excluded from '+stop+' · Historical start '+start+' · '+startTitle(r);
+ return (day<start?'Before the start':stop?'Within the modeled dates':'Start reached')+' · '+start+' · '+startTitle(r);
 }
 function startCase(id){
  const r=at(E.starts,id);if(!r)return starts();
@@ -1560,6 +1562,7 @@ function startCase(id){
  const printed=news?[news[3],news[4],news[5]]:[];
  main.innerHTML=local('starts','← Start rules')+head(place(r.article,r.path)+' · '+a,title(a),stMode(r))+
  (court?'<p>Article 67 gives a general start and two special dates. Chapter 10 ends at Article 65. Section 3 starts with Article 66. Compare items 6 and 7 under 44(4), then '+local('petition','check the new paragraph in Article 66')+'.</p>':'')+
+ (E.courtEnds[id]?'<p class="callout" id="stHistorical"><b>Historical provision.</b> Act 305 removed this item on 1 July 2026. '+sourceAt('Z2600000305','rus',r.target==='44'?'z617':r.targetPath==='3'?'z647':'z644','Amendment')+' · '+sourceAt('Z2600000305','kaz',r.target==='44'?'z621':r.targetPath==='3'?'z651':'z648','Kazakh text')+'</p>':'')+
  (tax?'<p>The general start is 1 January 2026. Article 189 has a July date. Article 92 and the eight articles in Chapter 90 follow in 2027.</p>':'')+
  (energy?'<p>The two newspapers carry different publication dates. Try both below for 26 July 2009. The arithmetic cannot select the controlling publication.</p>':'')+
  '<div class="line">'+field('stAddress','Which rule?',Object.fromEntries(opts.map(x=>[x.id,startTitle(x)])),r.id)+stInput('stDay','Test date',day)+'</div>'+
@@ -1568,11 +1571,11 @@ function startCase(id){
  '<div class="line">'+printed.map((s,i)=>s?'<button type="button" data-print="'+h(s)+'">'+['Kazakhstanskaya Pravda','Egemen Qazaqstan','Electronic register'][i]+' · '+h(s)+'</button>':'').join('')+'</div>')+
  '<div class="line">'+field('stReview','Edition, scope and exceptions',{n:'Unconfirmed',y:'Assume reviewed for this example'},'n')+'</div>'+
  '<p id="stAnswer" class="callout" aria-live="polite"></p>'+
- '<p class="note">This tests one opening date. Repeals, suspensions and later amendments remain separate. Changing the selected rule resets your assumptions.</p>'+
+ '<p class="note">This tests one start and any displayed end date. Check other amendments and suspensions separately. Changing the selected rule resets your assumptions.</p>'+
  (g.qualified==='1'?'<p>Qualifications appear in this clause. There are '+h(g.special)+' modeled special targets and '+h(g.unresolved)+' passages flagged for further review. Other conditions may also apply.</p>':'')+
  '<p>'+file(r.file+'#L'+r.line+(r.form==='split'?'-L'+(+r.line+2):''),'Archived clause')+' · '+official(a)+' · '+official(a,'Kazakh text','kaz')+' · '+official(a,'Publication record','rus','/info')+' · '+local('act/'+a,'Coverage')+'</p>'+
  '<p><code>KzLaw.StartData.r'+h(r.id)+'</code></p>'+
- (opts.length>1?'<details><summary>All linked starts in this act</summary>'+table(['Target','Trigger','From'],opts.map(x=>[local('start/'+x.id,startTitle(x)),h(stMode(x)),h(place(x.article,x.path))]))+'</details>':'');
+ (opts.length>1?'<details><summary>All linked starts in this act</summary>'+table(['Target','Trigger','From'],opts.map(x=>[local('start/'+x.id,startTitle(x)),h(stMode(x))+(E.courtEnds[x.id]?'<br>Excluded from '+h(E.courtEnds[x.id]):''),h(place(x.article,x.path))]))+'</details>':'');
  function update(){
   $('#stAnswer').textContent=stResult(r,$('#stDay').value,$('#stPub')?.value,$('#stEnd')?.value,$('#stReview').value==='y');
  }

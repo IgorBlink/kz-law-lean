@@ -1,7 +1,7 @@
 """Compare the archived source with local Adilet HTML. Store hashes only."""
 from pathlib import Path
 import json,html,re,sys
-from age_sources import norm
+from age_sources import norm,open_rows
 from rules import digest
 from percentage_sources import blocks
 from catalog import verify,LAW,write
@@ -19,6 +19,61 @@ def metadata(pages,a,l):
     rows=[norm(html.unescape(re.sub('<[^>]*>',' ',t))) for t in re.findall(r'<tr\b[^>]*>(.*?)</tr>',raw,re.S)]
     row,=[t for t in rows if 'официальном опубликовании' in t or 'ресми түрде жариялау' in t]
     return row
+
+
+def courtChecks(pages,l,rules):
+    from bilingual import heading
+    from rules import POINT,SUB
+    from collections import defaultdict
+    found=defaultdict(list);n=p=''
+    for j,(_,z,t) in enumerate(blocks(pages,COURT,l)):
+        t=norm(t)
+        # The Russian page places the heading of article 29 inside chapter 6.
+        if l=='rus' and t.startswith('Глава 6.') and 'Статья 29.' in t:t=t[t.index('Статья 29.'):]
+        h=heading['ru' if l=='rus' else 'kk'].match(t)
+        if h:
+            n=h[1];p='';found[n,''].append((j,z,t));continue
+        m=POINT.match(t)
+        if m:p=m[1];found[n,p].append((j,z,t))
+        sub=SUB.fullmatch(t)
+        if sub:found[n,(p or '0')+'/'+sub[1]].append((j,z,t))
+    body=(pages/f'{COURT}-{l}.html').read_text()
+    pins=[]
+    for r in rules:
+        key=r['target'],r['targetPath']
+        if key in WITHDRAWN:
+            assert not found[key]
+            z,label=WITHDRAWN[key];j=-1
+            mark=body.split('name="'+z+'"></a>',1)[1].split('<br>',1)[0]
+            t=norm(html.unescape(re.sub('<[^>]+>','',mark)))
+            assert t.startswith(label) and '01.07.2026' in t and '305-VIII' in t
+            assert ('исключен' if l=='rus' else 'алып тасталды') in t.lower() and EDIT in mark
+        else:
+            (j,z,t),=found[key]
+        pins.append([r['id'],r['key'],j,z,digest(t)])
+    return pins
+
+WITHDRAWN={('44','4/5'):('z320','5)'),('44','4/6'):('z322','6)'),
+           ('47','2/4'):('z353','4)'),('47','3'):('z357','3.')}
+
+def targetEvidence(pages,record):
+    targetFile=Path('tools/court_targets.json')
+    saved={} if record else json.loads(targetFile.read_text())
+    rules=[r for r in open_rows('starts') if r['act']==COURT and r['target']]
+    assert len(rules)==55
+    grouped={};rows=[]
+    for l in ('rus','kaz'):
+        pins=courtChecks(pages,l,rules) if pages else saved[l]
+        grouped[l]=pins
+        for x,(idx,k,j,z,sha) in zip(rules,pins,strict=True):
+            assert (idx,k)==(x['id'],x['key'])
+            removed=(x['target'],x['targetPath']) in WITHDRAWN
+            assert (j==-1)==removed
+            rows.append(dict(id=idx,article=x['target'],path=x['targetPath'],language=l,block=j,anchor=z,
+                             sha256=sha,endExclusive='2026-07-01' if removed else ''))
+    if record:targetFile.write_text(json.dumps(grouped,indent=1)+'\n')
+    else:assert grouped==saved
+    write('court_targets',rows)
 
 def collect(law,pages=None,record=False):
     verify(law,LAW)
@@ -71,7 +126,7 @@ def collect(law,pages=None,record=False):
                     assert (norm(addition) in lines)==(not ru)
                     assert [(z,t[:9]) for tag,z,t in web[488+(not ru):490+(not ru)] if tag[0]=='h']
             if a==EDIT:
-                for j in [514,699,700,878,879,880,881]:
+                for j in [514,601,618,620,641,644,647,650,699,700,878,879,880,881]:
                     k=j+(0 if ru else 5)
                     check('amend'+str(j),0,k)
                 if pages:
@@ -84,6 +139,7 @@ def collect(law,pages=None,record=False):
                         assert '6' not in groups and set(groups)=={'1','4','8'}
     if record:PIN.write_text(json.dumps(pins,indent=1)+'\n')
     else:assert saved==pins
+    targetEvidence(pages,record)
     write('start_sources',out)
     print('Start evidence',len(out),'checks',sum(bool(r['archived']) for r in out),'archive comparisons')
 if __name__=='__main__':

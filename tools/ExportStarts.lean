@@ -39,6 +39,15 @@ def main : IO Unit := do
     for y in [1995,2009,2022,2023,2024,2026,2027,2029] do
       for d in [Date.mk y 1 1,⟨y,2,29⟩,⟨y,7,1⟩,⟨y,12,31⟩] do
         IO.println ("date," ++ result (run r yes d))
+    if r.act == "Z2200000153" && r.special then
+      for d in [Date.mk 2022 12 31,⟨2023,1,1⟩,⟨2023,12,31⟩,⟨2024,1,1⟩,⟨2026,6,30⟩,⟨2026,7,1⟩,⟨2026,7,2⟩] do
+        let t := match statusOn r yes d with
+          | .before => "B"
+          | .withinKnownDates => "W"
+          | .excluded => "X"
+          | .startOnly => "S"
+          | .unresolved => "?"
+        IO.println ("court," ++ t)
   for y in [2025,2026,2027] do
     for m in List.range 14 do
       for d in List.range 33 do

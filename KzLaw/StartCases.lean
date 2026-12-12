@@ -93,4 +93,37 @@ theorem edition :
     petition ⟨2026,7,1⟩ (some true) (some false) = .needsAlignment ∧
     petition ⟨2026,7,1⟩ (some true) (some true) = .sequenceMet := by decide +kernel
 
+
+/-- Act 305, article 1(6), subpoints 19 and 22. Keep the opening
+calculation separate from these four verified exclusions. -/
+def removed (r : Rule) : Bool :=
+  r.act == "Z2200000153" && r.special &&
+   [("44","4/5"),("44","4/6"),("47","2/4"),("47","3")].contains (r.target,r.targetPath)
+
+inductive WindowStatus where
+  | before | withinKnownDates | excluded | startOnly | unresolved
+  deriving Repr, DecidableEq
+
+def statusOn (r : Rule) (e : KzLaw.Starts.Evidence) (d : Date) : WindowStatus :=
+  match Starts.run r e d with
+  | .before => .before
+  | .reached =>
+    if !removed r then .startOnly
+    else if d.ordinal < (Date.mk 2026 7 1).ordinal then .withinKnownDates else .excluded
+  | _ => .unresolved
+
+theorem ends (r : Rule) (e : KzLaw.Starts.Evidence) (d : Date) :
+    statusOn r e d = .excluded ↔
+    Starts.run r e d = .reached ∧ removed r = true ∧ (Date.mk 2026 7 1).ordinal ≤ d.ordinal := by
+  cases h : Starts.run r e d <;> simp [statusOn,h]
+  cases removed r <;> simp
+
+theorem lastDays :
+    [r304,r314,r335,r336].all (fun r =>
+      let e : KzLaw.Starts.Evidence := {key := r.key, reviewed := true}
+      removed r && decide (statusOn r e ⟨2026,6,30⟩ = .withinKnownDates) &&
+        decide (statusOn r e ⟨2026,7,1⟩ = .excluded)) = true ∧
+    removed r305 = false ∧ removed r334 = false ∧
+    statusOn r335 {key := r335.key, reviewed := false} ⟨2026,7,1⟩ = .unresolved := by decide +kernel
+
 end KzLaw.StartCases

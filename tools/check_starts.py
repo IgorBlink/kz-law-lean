@@ -41,6 +41,10 @@ def expected():
         for year in [1995,2009,2022,2023,2024,2026,2027,2029]:
             for month,dom in [(1,1),(2,29),(7,1),(12,31)]:
                 yield 'date,'+verdict(r,valid(year,month,dom),pub)
+        if r['act']=='Z2200000153' and r['target']:
+            removed=(r['target'],r['targetPath']) in [('44','4/5'),('44','4/6'),('47','2/4'),('47','3')]
+            for t in ['2022-12-31','2023-01-01','2023-12-31','2024-01-01','2026-06-30','2026-07-01','2026-07-02']:
+                yield 'court,'+('B' if t<r['argument'] else 'S' if not removed else 'X' if t>='2026-07-01' else 'W')
     for y,m,d,p,a in product(range(2025,2028),range(14),range(33),[None,False,True],[None,False,True]):
         t=valid(y,m,d)
         yield 'petition,'+('I' if not t else 'O' if t<date(2026,7,1) else 'X' if p is False else

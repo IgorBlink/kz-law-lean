@@ -145,7 +145,7 @@ import re,sys
 s=open(sys.argv[1]).read()
 requested=re.findall(r'^#print axioms (.+)$',open(sys.argv[2]).read(),re.M)
 reported=re.findall(r"^'(.+?)' (?:depends on axioms:|does not depend on any axioms)",s,re.M)
-assert len(requested)==len(set(requested))==2441
+assert len(requested)==len(set(requested))==2443
 assert requested==reported, (len(requested),len(reported))
 for names in re.findall(r'depends on axioms: \[(.*?)\]',s,re.S):
     assert set(re.split(r',\s*',names)) <= {'propext','Classical.choice','Quot.sound'}, names

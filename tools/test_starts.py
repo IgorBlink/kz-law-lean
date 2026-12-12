@@ -105,8 +105,8 @@ class Starts(unittest.TestCase):
 
     def test_pinned_editions(self):
         pins=json.loads(PIN.read_text());rs=read('start_sources')
-        self.assertEqual(len(pins),54)
-        self.assertEqual(len(rs),54)
+        self.assertEqual(len(pins),68)
+        self.assertEqual(len(rs),68)
         for r in rs:
             self.assertEqual(pins['/'.join(r[k] for k in ('language','act','role'))],
                              [int(r['line']),int(r['block']),r['anchor'],r['archived'],r['adilet']])
@@ -114,6 +114,17 @@ class Starts(unittest.TestCase):
         self.assertEqual([(r['language'],r['role']) for r in rs if r['archived'] and r['archived']!=r['adilet']],[('kaz','first')])
         self.assertEqual([r['language'] for r in rs if r['role']=='added' and r['archived']],['kaz'])
 
+    def test_removed(self):
+        source=read('court_targets')
+        self.assertEqual(len(source),110)
+        self.assertEqual(Counter((x['article'],x['path']) for x in source if x['endExclusive']),
+                         {('44','4/5'):2,('44','4/6'):2,('47','2/4'):2,('47','3'):2})
+        self.assertEqual(self.en['courtEnds'],{x['id']:x['endExclusive'] for x in source if x['endExclusive']})
+        for x in source:
+            rule=self.rows[int(x['id'])]
+            self.assertEqual((rule['act'],rule['target'],rule['targetPath']),(COURT,x['article'],x['path']))
+            self.assertEqual(x['block']=='-1',bool(x['endExclusive']))
+
     def test_independent_cases(self):
         self.assertEqual(Counter(v.split(',')[0] for v in expected()),
-                         dict(keys=458,date=14656,petition=12474,print=132))
+                         dict(keys=458,date=14656,petition=12474,print=132,court=385))

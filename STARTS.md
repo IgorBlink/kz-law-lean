@@ -12,6 +12,12 @@
 | First set of exceptions | [Article 44(4), item 7](docs/index.html#start/305) | 1 January 2023 |
 | Second set of exceptions | [Article 44(4), item 6](docs/index.html#start/335) | 1 January 2024 |
 
+### Four later exclusions
+
+[Act 305](https://old.adilet.zan.kz/rus/docs/Z2600000305#z617) removed items 5 and 6 of Article 44(4) on 1 July 2026. It also removed [item 4 of Article 47(2)](https://old.adilet.zan.kz/rus/docs/Z2600000305#z644) and [Article 47(3)](https://old.adilet.zan.kz/rus/docs/Z2600000305#z647). The [Kazakh text](https://old.adilet.zan.kz/kaz/docs/Z2600000305#z621) records the same change to Article 44. The [target ledger](results/court_targets.csv) locates all 55 special targets in both saved language versions. Four have explicit exclusion notices. The other 51 have a matching location, which alone cannot settle their legal status.
+
+Try 30 June and 1 July 2026 for [item 6](docs/index.html#start/335). The calculator treats 1 July as the first excluded day. The comparison does not infer continued legal effect for item 7.
+
 The [parser](tools/parse.py) used to carry the most recent chapter number through a section heading. That attached Articles 66 and 67 to Chapter 10. The [Russian](https://old.adilet.zan.kz/rus/docs/Z2200000153#z513) and [Kazakh](https://old.adilet.zan.kz/kaz/docs/Z2200000153#z513) versions both place them in Section 3. Chapter 10 stops at Article 65. The new parser clears the chapter when a new section begins. The [boundary ledger](results/section_resets.csv) records 188 changed labels across eight acts. This correction leaves all 200,578 body lines and their indices unchanged.
 
 ## Why one archive lacks Article 66(3)
@@ -44,6 +50,6 @@ python3 tools/check_starts.py
 python3 -m unittest discover -s tools -p test_starts.py
 ```
 
-The [independent comparisons](tools/check_starts.py) check 27,720 output rows. These include 458 rule and input combinations, 14,656 date cases, 12,474 petition cases and 132 publication comparisons. The [rebuild](tools/rebuild.sh) checks the local source archives against [pinned evidence](tools/start_evidence.json). The [evidence register](results/start_sources.csv) includes 54 rows. Of the 31 comparisons against archive lines, 30 match after normalization and one Kazakh clause differs only in spacing.
+The [independent comparisons](tools/check_starts.py) check 28,105 output rows. These include 458 rule and input combinations, 14,656 date cases, 12,474 petition cases, 385 court date checks and 132 publication comparisons. The [rebuild](tools/rebuild.sh) checks the local source archives against [pinned evidence](tools/start_evidence.json). The [evidence register](results/start_sources.csv) includes 68 rows. Of the 31 comparisons against archive lines, 30 match after normalization and one Kazakh clause differs only in spacing.
 
 For an independent Adilet comparison run `python3 tools/start_sources.py "$LAW" "$PAGES"` with both languages for the six acts in the register. Name the files like `Z2200000153-rus.html`, `Z2200000153-kaz.html` and `Z2200000153-kaz-info.html`. Publication records are used for the court and three newspaper examples. Raw pages remain outside the repository.

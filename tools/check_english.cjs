@@ -49,6 +49,13 @@ const {pathToFileURL}=require('node:url');
     await page.selectOption('#stAddress','335');await match('h1',/Constitutional Court/);
     await page.waitForFunction(()=>location.hash==='#start/335'&&document.querySelector('#stReview').value==='n');
     await page.selectOption('#stReview','y');await match('#stAnswer',/Before the start · 2024-01-01/);
+    await match('#stHistorical',/Historical provision/);
+    await page.fill('#stDay','2026-06-30');await match('#stAnswer',/Within the modeled dates/);
+    await page.fill('#stDay','2026-07-01');await match('#stAnswer',/Excluded from 2026-07-01/);
+    for(const k of [304,314,336]){
+      await go('start/'+k);await page.selectOption('#stReview','y');
+      await page.fill('#stDay','2026-07-01');await match('#stAnswer',/Excluded from 2026-07-01/);
+    }
     await go('start/305');await page.selectOption('#stReview','y');await match('#stAnswer',/Start reached · 2023-01-01/);
     await go('start/39');assert.equal(await page.locator('#stAddress option').count(),11);
     await go('start/40');await page.selectOption('#stReview','y');await match('#stAnswer',/Start reached · 2026-07-01/);
