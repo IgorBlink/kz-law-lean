@@ -4,6 +4,8 @@
 
 Start with [the 75 citations flagged for review](results/review_en.csv), [the coverage map](results/coverage_en.csv) or [the Labour Code questions](results/labour_en.csv). To use the interactive report, clone the repository and open [docs/index.html](docs/index.html) in a browser. No server or network connection is needed. English is the default. Source passages retain their original language.
 
+[Trace two overlapping budget tables](TRANSFERS.md). Adding two minimums again would inflate a three-year plan by ₸297.8 billion. The printed totals reconcile. [Compare the annexes](docs/index.html#spending/2027/0) or [follow regional transfers](docs/index.html#transfers/2028) for 24 years.
+
 [Check identity documents](FILINGS.md). A birth certificate has five express exceptions, while a separate clause still requires an identification number. Try [twelve document types](docs/index.html#identity) or [explore 114 lists](docs/index.html#filings) across 57 acts.
 
 [Compare seven payment schedules](PAYMENTS.md). On the same ₸50,000 payment the priority order changes the allocation to an existing penalty by ₸8,000. [Try the amounts](docs/index.html#priority/newBank) or [look up the three repeal dates](docs/index.html#bank) for the former banking law. Coverage preserves historical positions.
@@ -81,13 +83,13 @@ The archives have different capture dates. Neither the union of their identifier
 | Articles | 21,180 | Includes articles marked as excluded |
 | Numbered positions | 148,713 | Of these, 5,499 are marked as excluded |
 | Remaining positions | 143,214 | Denominator for direct coverage |
-| With at least one partial model | 80,038 | Includes the narrower categories below |
+| With at least one partial model | 80,083 | Includes the narrower categories below |
 | Repeated addresses | 1,233 | Each occurrence has its own index |
-| Without a direct model | 61,943 | No direct rule in the current model |
+| Without a direct model | 61,898 | No direct rule in the current model |
 | Definitions with conditions | 3,820 | Includes conditional readings of trailing clauses |
 | Age condition only | 303 | Positions first covered by a numerical age test |
 | Percentage expression only | 289 | Additional positions with a comparison or rate |
-| With a manual model of some part | 1,391 | Includes hand-checked fragments of provisions |
+| With a manual model of some part | 1,437 | Includes hand-checked fragments of provisions |
 
 **A complete formalisation is still open.** A position may have a model for one condition, reference or amount while most of its meaning remains unresolved. The [coverage categories](results/coverage.json) assign one label per numbered position to avoid double counting. Unnumbered paragraphs have no separate place in this denominator.
 
@@ -116,7 +118,7 @@ python3 tools/test.py
 python3 tools/standalone.py Kazakhstan-Law-in-Lean.html
 ```
 
-The tests that need the source archives are skipped when their inputs are absent. The [audit](tools/audit.sh) checks for proof shortcuts and inspects the axiom dependencies of 2,100 theorems. The accepted standard axioms are `propext`, `Classical.choice` and `Quot.sound`. The language parsers, archive capture and legal interpretation remain outside the Lean kernel.
+The tests that need the source archives are skipped when their inputs are absent. The [audit](tools/audit.sh) checks for proof shortcuts and inspects the axiom dependencies of 2,156 theorems. The accepted standard axioms are `propext`, `Classical.choice` and `Quot.sound`. The language parsers, archive capture and legal interpretation remain outside the Lean kernel.
 
 To regenerate the data in a clean checkout, use the exact source revisions below. The archives stay in the ignored `data/` directory. The optional external captures are documented separately in [CALENDAR.md](CALENDAR.md) and [POWERS.md](POWERS.md).
 

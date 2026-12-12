@@ -1,0 +1,76 @@
+{
+ "planYears": 24,
+ "annualYears": 22,
+ "planValues": 458,
+ "annualValues": 415,
+ "permutations": [
+  [
+   2011,
+   2,
+   "ru"
+  ],
+  [
+   2011,
+   2,
+   "kk"
+  ],
+  [
+   2012,
+   2,
+   "ru"
+  ],
+  [
+   2012,
+   2,
+   "kk"
+  ],
+  [
+   2013,
+   2,
+   "ru"
+  ],
+  [
+   2013,
+   2,
+   "kk"
+  ],
+  [
+   2014,
+   2,
+   "ru"
+  ],
+  [
+   2014,
+   2,
+   "kk"
+  ]
+ ],
+ "annexRows": 853,
+ "annexFigures": 1960,
+ "sourceRanges": 246,
+ "regions": [
+  "Total",
+  "Abai",
+  "Akmola",
+  "Aktobe",
+  "Almaty region",
+  "Atyrau",
+  "West Kazakhstan",
+  "Zhambyl",
+  "Zhetysu",
+  "Karaganda",
+  "Kostanay",
+  "Kyzylorda",
+  "Mangystau",
+  "Pavlodar",
+  "North Kazakhstan",
+  "Turkistan",
+  "Ulytau",
+  "East Kazakhstan",
+  "Almaty city",
+  "Astana",
+  "Shymkent",
+  "South Kazakhstan",
+  "Nur-Sultan"
+ ]
+}

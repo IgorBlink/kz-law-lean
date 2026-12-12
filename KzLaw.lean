@@ -57,3 +57,4 @@ import KzLaw.AgeCases
 import KzLaw.CitationCases
 import KzLaw.PriorityCases
 import KzLaw.FilingCases
+import KzLaw.TransferCases

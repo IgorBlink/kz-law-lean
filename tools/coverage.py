@@ -146,6 +146,14 @@ def main():
         checks.update(('K2500000214',art,p) for p in paths)
     # Each threshold has a manually reviewed unit and base. Do not count skipped hits.
     # Keep the occurrence index. An article-level hit cannot cover a numbered child.
+    # Seven transfer acts have a numbered domestic index. The eighth
+    # (2023–25) stays in the secondary ledger, outside this denominator.
+    from transfers import ACTS as transfer_acts, CODE as budget_code
+    checks.update((a,n,p) for a in transfer_acts if a!='Z2200000161'
+                  for n in ('1','2') for p in ('1','2','3'))
+    checks.update((budget_code,'79',p) for p in ('1','2','3'))
+    checks.add((budget_code,'80','1'))
+    checks.update((transfer_acts[-1],n,'') for n in ['3','4']+['annex'+str(i) for i in range(1,6)])
     # Act 73-V. Only Art. 6(1)'s twelve document types, the Art. 7
     # field and language tests and the ten surviving Art. 19 alternatives.
     for n,paths in [('6',['1']+['1/'+str(i) for i in range(1,13)]),

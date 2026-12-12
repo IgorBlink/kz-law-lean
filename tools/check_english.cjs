@@ -31,6 +31,21 @@ const {pathToFileURL}=require('node:url');
     await page.selectOption('#filter','sentence');await match('#count',/118 of 280/);
     await page.selectOption('#filter','review');await match('#count',/7 of 280/);
     await page.selectOption('#filter','');await match('#count',/280 of 280/);
+    await go('transfers/2028');await match('main',/Unlisted/);await match('main',/1,248,369/);
+    assert.equal(await page.locator('tbody tr').count(),20);
+    await page.selectOption('#trYear','2011');await page.waitForSelector('#trYear option[value="2011"][selected]',{state:'attached'});
+    await match('main',/switch row positions/);
+    await go('spending/2027/0');await match('#trOverlap',/140\.104 billion/);
+    await match('main',/297,800,531,000/);
+    if(process.env.SHOTS)await page.screenshot({path:process.env.SHOTS+'/spending-'+width+'.png'});
+    await page.selectOption('#spendArea','13');await page.waitForSelector('#trConfirm');
+    await match('#trDifference',/Confirm/);await page.selectOption('#trConfirm','yes');
+    await match('#trDifference',/295,498 thousand/);await page.fill('#trRevision','4100000');
+    await match('#trDifference',/100,000 thousand/);await page.fill('#trRevision','0');
+    await match('#trDifference',/· 0 thousand/);
+    await page.fill('#trPlan','-1');await match('#trDifference',/nonnegative/);
+    await go('spending/2028/13');await match('main',/21,392,029/);
+    await page.selectOption('#trKind','4/0');await match('#trDifference',/No minimum/);
     await go('identity');await match('#docResult',/5 explicit exceptions/);
     assert.equal(await page.locator('#docResult tbody tr').count(),11);
     assert(!/[А-Яа-яЁё]/.test(await page.innerText('body')));
@@ -297,6 +312,15 @@ const {pathToFileURL}=require('node:url');
     }
     for(const [id,label] of Object.entries(window.english.titles)){
       if(visit('act/'+id).querySelector('h1').textContent!==label)throw Error('Act '+id);
+    }
+    for(let year=2005;year<=2028;year++){
+      const el=visit('transfers/'+year);
+      if(el.querySelector('#trYear').value!==String(year)||el.textContent.includes('Review'))throw Error('Transfer comparison '+year);
+    }
+    for(let year=2026;year<=2028;year++)for(let n=0;n<=20;n++){
+      const el=visit('spending/'+year+'/'+n);
+      if(el.querySelectorAll('tbody tr').length!==7||el.querySelector('#spendArea').value!==String(n))
+        throw Error('Expenditure '+year+'/'+n);
     }
     let totalItems=0;
     window.english.filings.forEach((g,i)=>{

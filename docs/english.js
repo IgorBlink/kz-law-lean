@@ -41,6 +41,8 @@ const entries=(items,describe)=>items.map((item,i)=>{
 });
 function home(){
  const cards=[
+ ['spending/2027/0','Budget transfers · 2026–2028','Which amounts appear twice?','Trace ₸297.8 billion in two funding minimums already included in the capital expenditure table.'],
+ ['transfers/2028','Eight transfer acts · 24 years','Which way does the money go?','See when Mangystau switches from receiving funds to paying in and why Pavlodar needs a separate check.'],
  ['identity','Identity Documents Act · Article 7','Why does a birth certificate need no photo?','Compare twelve document types, five exceptions and a separate identification number rule.'],
  ['filings','Document lists · 57 acts','All items or one alternative?','Test a set of attachments or a choice of documents. Check what happens when a numbered item is removed.'],
  ['priority/newBank','Seven payment schedules','Where does the next tenge go?','Move a penalty in the payment order and see why the result changes by ₸8,000.'],
@@ -125,6 +127,9 @@ const priDates={march:'2026-03-19',july:'2026-07-01',january:'2027-01-01'};
 const priTag=k=>priDates[k]||({excluded:'Excluded in snapshot',mixed:'Several dates'})[k];
 const bankRows=new Map(E.priority.bank.map(([n,p,i,k])=>[n+'/'+i,k]));
 function priorNote(a,n,i){
+ const plan=Object.keys(TR.years).find(y=>TR.years[y].plan.act===a);
+ if(plan&&['1','2'].includes(n))return '<p>'+local('transfers/'+(+plan+i),'Check the regional amounts')+'</p>';
+ if(a===trCode&&['79','80'].includes(n))return '<p>'+local('spending/2027/13','Check a funding minimum')+'</p>';
  if(a===identityAct&&['6','7','19'].includes(n))return '<p>'+local(n==='19'?'filing/83':'identity','Check the identity document rules')+'</p>';
  if(a!=='Z950002444_')return '';
  const tag=bankRows.get(n+'/'+i);
@@ -132,6 +137,91 @@ function priorNote(a,n,i){
 }
 const priInput=(id,name,v)=>'<label>'+h(name)+'<input inputmode="numeric" id="'+h(id)+'" maxlength="13" value="'+h(v)+'"></label>';
 const priMoney=v=>'₸'+num(v);
+
+const TR=E.transfer,trName=r=>TR.regions[r],trAct='Z2500000238',trCode='K2500000171';
+const trYears=Object.fromEntries(Object.keys(TR.years).map(y=>[y,y]));
+const trUnit=n=>n==null?'Blank':num(n);
+const trBillions=n=>(n%1000?'≈ ₸':'₸')+(n/1e6).toLocaleString('en-US',{maximumFractionDigits:3})+' billion';
+const trYear=(id,name,v)=>field(id,name,{2026:2026,2027:2027,2028:2028},v);
+const trRegions=Object.fromEntries(TR.regions.slice(1,21).map((s,i)=>[i+1,s]));
+function transfers(y='2028'){
+ if(!has(TR.years,y))y='2028';
+ const {plan,annual}=TR.years[y],labels=['','To national budget','From national budget'];
+ const [up,down]=[1,2].map(d=>plan.lines[d][0][1]);
+ const display=(kind,d)=>kind.lines[d].slice(1).map(x=>x[0]);
+ const all=[...new Set([...(y>=2026?Object.keys(trRegions).map(Number):[]),...display(plan,1),...display(plan,2)])].sort((a,b)=>trName(a).localeCompare(trName(b),'en'));
+ const withOrder=annual&&[1,2].some(d=>String(display(plan,d))!==String(display(annual,d)));
+ const rows=all.map(r=>{
+   const d=display(plan,1).includes(r)?1:display(plan,2).includes(r)?2:0;
+   const place=(kind,r)=>d?kind.lines[d].findIndex(v=>v[0]===r):-1;
+   const a=place(plan,r),b=annual?place(annual,r):-1;
+   const match=annual&&d&&a>0&&b>0&&plan.lines[d][a][1]===annual.lines[d][b][1];
+   const note=!d?'Neither list':!annual?'No annual check':!match?'Review':a===b?'Matches':'Matches · row '+a+' → '+b;
+   return [y>=2026?local('spending/'+y+'/'+r,trName(r)):h(trName(r)),d?labels[d]:'—',d?num(plan.lines[d][a][1]):'Unlisted',note];
+ });
+ main.innerHTML=local('spending/2027/0','Compare overlapping expenditure tables →')+
+ head('Eight transfer acts · 2005–2028','Which way does the money go?',
+ 'Article 1 lists withdrawals paid into the national budget. Article 2 lists subventions paid out to regions and cities. These figures describe plans. Actual payments can differ.')+
+ '<div class="line">'+field('trYear','Budget year',trYears,y)+'</div>'+
+ '<div class="pair">'+ageBox('Withdrawals',trBillions(up),display(plan,1).length+' budgets pay in')+
+ ageBox('Subventions',trBillions(down),display(plan,2).length+' budgets receive funds')+'</div>'+
+ '<p class="callout">Net planned outflow to local budgets in '+y+' · <b>₸'+num((down-up)*1000)+'</b></p>'+
+ (y>=2026?'<p>Mangystau switches from receiving funds in 2027 to paying in under the 2028 plan. Pavlodar appears in neither 2028 list. It still has an entry in '+local('spending/2028/13','Annex 1')+'.</p>':'')+
+ (withOrder?'<p class="note">Kostanay and Kyzylorda switch row positions. Match the jurisdiction first, then compare its amount.</p>':'')+
+ '<p>Figures in thousands of tenge. '+(annual?'Both editions were also checked against the annual budget.':'There is no comparison with an annual appropriation for this year.')+'</p>'+
+ table(['Region or city','Flow','Thousands of ₸','Annual budget'],rows)+
+ '<p>'+official(plan.act,'Transfer law in Russian')+' · '+official(plan.act,'Kazakh','kaz')+
+ (annual?' · '+official(annual.act,'Annual budget · Articles '+annual.articles[1]+' and '+annual.articles[2]):'')+
+ ' · <code>KzLaw.TransferData.y'+y+'</code></p>'+
+ '<p>Historical place names follow the printed schedules. The 2023–2025 act comes from the secondary archive. It is outside the count of 313 indexed acts.</p>';
+ $('#trYear').onchange=e=>location.hash='transfers/'+e.target.value;
+}
+function spending(y='2027',id='0'){
+ if(!['2026','2027','2028'].includes(y))y='2027';
+ if(id!=='0'&&!has(trRegions,id))id='0';
+ const data=key=>TR.tables[key][id],val=key=>data(key)[+y-2026],v=val('4/0'),r=val('5/0');
+ const extra=(v??0)+(r??0),cap=val('2/0');
+ const name=id==='0'?'All regions and cities':trName(id);
+ const src=key=>file('ru/zakony/2025/'+trAct+'.md#L'+data(key)[3],'Line '+data(key)[3]);
+ const items=[['1/0','Earmarked general transfers'],['2/0','Capital expenditure'],['3/0','Development expenditure'],
+  ['4/0','Minimum · veterinary facilities'],['5/0','Minimum · rural infrastructure']];
+ const source=key=>items.find(x=>x[0]===key)[1];
+ main.innerHTML=local('transfers/'+y,'← Main transfer schedules')+
+ head('Act 238-VIII · Article 3','Which amounts appear twice?',
+ 'The capital expenditure table already includes two categories that reappear as funding minimums. Compare the same region and year across all five annexes.')+
+ '<div class="line transfer">'+trYear('spendYear','Year',y)+field('spendArea','Regional budget',{0:'All areas',...trRegions},id)+'</div>'+
+ '<div class="pair" id="trOverlap">'+ageBox('Annex 2 · '+name,cap==null?'Blank':trBillions(cap),'Capital expenditure in '+y)+
+ ageBox('Counted twice if added again',extra?trBillions(extra):'No printed minimum','Amounts repeated in Annexes 4 and 5')+'</div>'+
+ '<p class="note">Figures in thousands of tenge. A blank means that no figure was printed for this cell.</p>'+
+ table(['No.','Annex','Thousands of ₸','Source'],items.map(([key,label])=>[key[0],h(label),trUnit(val(key)),src(key)]))+
+ '<h2>Trace the repeated figures</h2>'+
+ table(['Category','In Annex 2','Minimum','Two source rows'],[['2/1','4/0'],['2/8','5/0']].map(([a,b])=>[
+   h(source(b).split(' · ')[1]),trUnit(val(a)),trUnit(val(b)),src(a)+' · '+src(b)]))+
+ '<p>Lean checked all 126 cells in the two comparisons, including the totals and blanks. The figures agree. Adding both minimums to capital expenditure again would overstate the three-year total by <b>₸297,800,531,000</b>.</p>'+
+ (id==='0'?'<p>'+local('spending/2027/13','Test the year-end calculation for Pavlodar →')+'</p>':
+ '<h2>What falls below the minimum?</h2><p>Assume the rules in Budget Code Article 79(3) apply. Compare the adjusted minimum with the year-end consolidated payment plan. Use thousands of tenge.</p>'+
+ '<div class="line">'+field('trKind','Minimum',{'4/0':'Veterinary facilities','5/0':'Rural infrastructure'},r!=null?'5/0':'4/0')+
+ field('trConfirm','Applicable rules and revisions',{no:'Unconfirmed',yes:'Assume confirmed'},'no')+'</div>'+
+ '<div class="line">'+priInput('trRevision','Approved revised minimum, if any','')+priInput('trPlan','Year-end payment plan',4000000)+'</div>'+
+ '<output id="trDifference" class="callout" aria-live="polite"></output>'+
+ '<p>The positive difference is taken into account for the next three-year period. Its effect on the next allocation is a separate question. This example does not validate the authority to revise a minimum.</p>')+
+ '<p>'+sourceAt(trAct,'rus','z75','Article 3')+' · '+sourceAt(trAct,'kaz','z69','Kazakh')+' · '+
+ sourceAt(trCode,'rus','z2054','Budget Code 79(3)')+' · '+sourceAt(trCode,'kaz','z2054','Kazakh')+' · <code>KzLaw.TransferCases</code></p>';
+ $('#spendYear').onchange=e=>location.hash='spending/'+e.target.value+'/'+id;
+ $('#spendArea').onchange=e=>location.hash='spending/'+y+'/'+e.target.value;
+ if(id==='0')return;
+ function refresh(){
+   const out=$('#trDifference'),amount=val($('#trKind').value);
+   const revised=$('#trRevision').value.trim(),plan=$('#trPlan').value.trim(),integer=x=>/^(0|[1-9]\d{0,12})$/.test(x);
+   if(amount==null){out.textContent='No minimum is printed here. No calculation.';return}
+   if($('#trConfirm').value!=='yes'){out.textContent='Confirm the scope to calculate a difference.';return}
+   if(!integer(plan)||(revised&&!integer(revised))){out.textContent='Use whole nonnegative numbers of up to 13 digits.';return}
+   const minimum=revised?+revised:amount;
+   out.textContent=num(minimum)+' minimum · '+num(plan)+' payment plan · '+num(Math.max(0,minimum-Number(plan)))+' thousand tenge below the minimum.';
+ }
+ main.oninput=refresh;refresh();
+}
+
 function priority(which){
  if(!has(priNames,which))which='newBank';
  const amounts={overduePrincipal:30000,overdueInterest:10000,penalty:8000,principal:20000,interest:5000,overdueFees:0,fees:0,costs:0,tax:30000,lateCharge:10000,fine:15000,customs:45000};
@@ -1285,8 +1375,8 @@ function amnesty(){
 function render(){
  main.oninput=null;
  const [k,a,b,c]=(location.hash.slice(1)||'home').split('/');
- const route={home,identity,filings,filing,priority,bank,housing,revision,ages,age,scientist,pensions,duplicates,duplicate,affiliates,vat,scopes:scopeIndex,scope,care,restrictions,restriction,percent,percentage,percentages,ombudsman,ends,openings,amnesty,tax,excise,oil,profit,votes,ballot,commission,deal,company,coverage,act,refs,ref:reference,calendar,labour,lab,budgets,budget,years:()=>fiscal('years'),sums:()=>fiscal('sums'),skips:()=>fiscal('skips'),publications,pub:imprint,browse,entry,catalogue,source,method,land,debt,teachers};
- const current=({identity:'home',filing:'browse',filings:'browse',priority:'home',bank:'coverage',housing:'refs',revision:'refs',ages:'coverage',age:'coverage',scientist:'home',pensions:'home',affiliates:'home',duplicates:'refs',duplicate:'refs',vat:'tax',scope:'browse',scopes:'browse',care:'home',restrictions:'browse',restriction:'browse',percent:'home',percentage:'coverage',percentages:'coverage',ombudsman:'home',ends:'coverage',openings:'coverage',amnesty:'coverage',excise:'tax',oil:'tax',profit:'tax',commission:'votes',company:'votes',deal:'votes',ballot:'votes',act:'coverage',ref:'refs',lab:'labour',budget:'budgets',years:'budgets',sums:'budgets',skips:'budgets',pub:'publications',entry:'browse',source:'catalogue',land:'home',debt:'home',teachers:'home'})[k]||k;
+ const route={home,spending,transfers,identity,filings,filing,priority,bank,housing,revision,ages,age,scientist,pensions,duplicates,duplicate,affiliates,vat,scopes:scopeIndex,scope,care,restrictions,restriction,percent,percentage,percentages,ombudsman,ends,openings,amnesty,tax,excise,oil,profit,votes,ballot,commission,deal,company,coverage,act,refs,ref:reference,calendar,labour,lab,budgets,budget,years:()=>fiscal('years'),sums:()=>fiscal('sums'),skips:()=>fiscal('skips'),publications,pub:imprint,browse,entry,catalogue,source,method,land,debt,teachers};
+ const current=({spending:'budgets',transfers:'budgets',identity:'home',filing:'browse',filings:'browse',priority:'home',bank:'coverage',housing:'refs',revision:'refs',ages:'coverage',age:'coverage',scientist:'home',pensions:'home',affiliates:'home',duplicates:'refs',duplicate:'refs',vat:'tax',scope:'browse',scopes:'browse',care:'home',restrictions:'browse',restriction:'browse',percent:'home',percentage:'coverage',percentages:'coverage',ombudsman:'home',ends:'coverage',openings:'coverage',amnesty:'coverage',excise:'tax',oil:'tax',profit:'tax',commission:'votes',company:'votes',deal:'votes',ballot:'votes',act:'coverage',ref:'refs',lab:'labour',budget:'budgets',years:'budgets',sums:'budgets',skips:'budgets',pub:'publications',entry:'browse',source:'catalogue',land:'home',debt:'home',teachers:'home'})[k]||k;
  $('nav').innerHTML=Object.entries(nav).map(([id,text])=>`<a href="#${id}" ${current===id?'aria-current="page"':''}>${text}</a>`).join('');
  (has(route,k)?route[k]:home)(a,b,c);
  window.scrollTo(0,0);$('nav [aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest'});

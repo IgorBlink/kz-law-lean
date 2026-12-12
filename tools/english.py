@@ -99,7 +99,21 @@ def main():
     for g in filings:g['items']=[]
     for r in table('filing_items'):
         filings[int(r['group'])]['items'].append([r[k] for k in ('path','index','line','body')])
-    raw=dict(filings=filings,profiles=profiles,filingStats=load('filings'),priority=priority,citationReview=review,ages=table('ages'),ageStats=load('ages'),ageEdits=table('scientist_edits'),
+    transfer=load('transfers')
+    transfer['years']={}
+    for r in table('transfer_amounts'):
+        if r['language']!='ru':continue
+        period=transfer['years'].setdefault(r['year'],{})
+        schedule=period.setdefault(r['kind'],dict(act=r['act'],articles={},lines={}))
+        d=r['direction']
+        schedule['articles'][d]=r['article']
+        schedule['lines'].setdefault(d,[]).append([int(r['region']),int(r['thousands'])])
+    transfer['tables']={}
+    for r in table('transfer_annexes'):
+        if r['section']=='0' or r['annex']=='2' and r['section'] in ('1','8'):
+            transfer['tables'].setdefault(r['annex']+'/'+r['section'],{})[r['region']]=[
+                int(r[k]) if r[k] else None for k in ('2026','2027','2028')]+[int(r['line'])]
+    raw=dict(transfer=transfer,filings=filings,profiles=profiles,filingStats=load('filings'),priority=priority,citationReview=review,ages=table('ages'),ageStats=load('ages'),ageEdits=table('scientist_edits'),
              pensionSources=table('pension_sources'),duplicates=groups,duplicateStats=load('occurrences'),scopeLists=scope,scopeStats=load('scope_lists'),vatNotes={k:proofs[k][0] for k in ('ulytau','kostanay')},titles=names,labels=labels,tips=tips,calendar=load('work_calendar'),questions=questions,
              restrictions=[{k:r[k] for k in ('termId','head','join','alternative','cue','start','parent','alternativeParent')}
                            for r in table('restrictions')],restrictionStats=load('restrictions'),

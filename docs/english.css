@@ -96,4 +96,5 @@ footer>a{flex-shrink:0}
 .line.edition button{flex:0 1 100px;min-height:44px}
 #edResult{display:block;margin:0 0 26px}
 @media(max-width:560px){.line.edition label{flex-basis:100%}.line.edition button{flex:auto}.line.ownerCounts>*{flex:1 1 0}.line.ownerCounts{gap:10px}}
+@media(max-width:560px){.line.transfer>label:first-child{flex:0 0 88px}.line.transfer>label:last-child{flex:1 1 165px}}
 @media(prefers-reduced-motion:no-preference){a,.row,button{transition:background-color .15s,color .15s}}
