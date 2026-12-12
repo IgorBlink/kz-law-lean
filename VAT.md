@@ -37,11 +37,11 @@ The [Ulytau revenue department](https://www.gov.kz/org/kgd-ulytau/press/news/det
 
 ## How the list analysis works
 
-The [extractor](tools/scope_lists.py) revisits 7,651 earlier candidates. It accepts 312 introductory clauses with a single predicate and 2,094 live items across 118 acts, including 344 items in the Tax Code. It leaves [7,339 candidates for review](results/scope_review.csv). The [lead register](results/scope_lists.csv) records the exact verb span and its polarity. The [item register](results/scope_items.csv) retains the entire listed phrase and the source line. The 103 explicit negatives include the VAT exclusions.
+The [extractor](tools/scope_lists.py) revisits 7,650 earlier candidates. It accepts 312 introductory clauses with a single predicate and 2,094 live items across 118 acts, including 344 items in the Tax Code. It leaves [7,338 candidates for review](results/scope_review.csv). The [lead register](results/scope_lists.csv) records the exact verb span and its polarity. The [item register](results/scope_items.csv) retains the entire listed phrase and the source line. The 103 explicit negatives include the VAT exclusions.
 
 [Choose an item](docs/index.html#scopes) and confirm whether the text supports treating it independently in the relevant edition. The [Lean rules](KzLaw/Kernel/ScopeList.lean) test the remaining scope and all qualifications. A fully established case supports the stated predicate, or opposes its positive counterpart when the clause explicitly negates it. A positive statement granting an exemption is about relief. A missed condition supplies no contrary conclusion. A conflict requires two settled opposite results and an independently confirmed match of subject, target, facts and time. No count of legal contradictions follows from the number of negative clauses.
 
-The prior release had 64,803 positions without a direct model. Of those, 1,897 now have a list reading and 24 have a manually checked VAT fragment. Others overlap earlier labels. This leaves 62,882 without a direct model, including 4,143 in the Tax Code. All readings remain partial.
+Before the VAT pass the index had 64,803 positions without a direct model. Of those, 1,897 now have a list reading and 24 have a manually checked VAT fragment. Others overlap earlier labels. That pass left 62,882 without a direct model, including 4,143 in the Tax Code. See the [current totals](README.md#how-much-is-formalised) after the address corrections. All readings remain partial.
 
 ## Verification
 

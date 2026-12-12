@@ -14,6 +14,7 @@ from test_ombudsman import Ombudsman
 from test_percentages import Percentages
 from test_care import Care
 from test_vat import VAT
+from test_occurrences import Occurrences
 
 def table(name):
     with Path('results',name+'.csv').open() as fp:return list(csv.DictReader(fp))
@@ -596,7 +597,7 @@ class Release(unittest.TestCase):
         doc=js('report')
         groups=table('relations');items=table('relation_items');tests=table('conditions')
         stats=doc['summary']['conditions']
-        self.assertEqual([len(groups),len(items),len(tests),len(table('remaining_lists'))],[3290,20403,322,7651])
+        self.assertEqual([len(groups),len(items),len(tests),len(table('remaining_lists'))],[3291,20409,322,7650])
         self.assertEqual(stats['items'],len(items))
         self.assertEqual(stats['signs'],collections.Counter(r['sign'] for r in tests))
         self.assertEqual(stats['kinds'],collections.Counter(groups[int(x['group'])]['kind'] for x in items))
@@ -639,8 +640,8 @@ class Release(unittest.TestCase):
             for k,v in q.items():self.assertEqual(x[k],str(v))
             z=str(i if first else i+len(doc['ruleGroups']))
             self.assertEqual(doc['qualifications'][z][x['child']],[x['sign'],x['words']])
-        self.assertEqual(doc['summary']['coverage']['unmodelled'],62882)
-        self.assertEqual(sum(doc['summary']['coverage'].values()),148715)
+        self.assertEqual(doc['summary']['coverage']['unmodelled'],62906)
+        self.assertEqual(sum(doc['summary']['coverage'].values()),148713)
 
     def test_decisions(self):
         from itertools import product
@@ -682,7 +683,7 @@ class Release(unittest.TestCase):
     def test_sibling_words(self):
         d=js('report')
         self.assertEqual(d['siblings'],table('siblings'))
-        self.assertEqual(d['siblingCounts'],dict(rows=76934,pairs=3))
+        self.assertEqual(d['siblingCounts'],dict(rows=76933,pairs=3))
         for i in range(3):
             data=[x for x in d['siblings'] if x['pair']==str(i)]
             ru,kk,lex=([r for r in data if r['source']==s] for s in ['ru','kk','lex'])
@@ -698,7 +699,7 @@ class Release(unittest.TestCase):
         from siblings import scan
         from conditions import digest
         count,matches=scan()
-        self.assertEqual((count,len(matches)),(76934,3))
+        self.assertEqual((count,len(matches)),(76933,3))
         wanted={}
         groups=table('relations')
         for x in groups+table('relation_items'):
@@ -723,7 +724,7 @@ class Release(unittest.TestCase):
         self.assertEqual(len(catalog),313)
         self.assertEqual(set(view),set(heads))
         self.assertEqual(set(codes),set(view))
-        self.assertEqual(sum(int(x['positions']) for x in catalog),148715)
+        self.assertEqual(sum(int(x['positions']) for x in catalog),148713)
         self.assertEqual(sum(int(x['positions'])==0 for x in catalog),9)
         files={}
         for r in catalog:
@@ -866,8 +867,8 @@ class Release(unittest.TestCase):
         from clauses import dissect,digest,compare
         d=js('report');rs=table('clauses');stats=d['clauseCounts']
         self.assertEqual(stats,json.loads(Path('results/clauses.json').read_text()))
-        self.assertEqual((len(rs),len({r['act'] for r in rs})),(6673,284))
-        self.assertEqual(sum(r['index']!='-1' for r in rs),6362)
+        self.assertEqual((len(rs),len({r['act'] for r in rs})),(6675,284))
+        self.assertEqual(sum(r['index']!='-1' for r in rs),6363)
         self.assertEqual(collections.Counter(r['kind'] for r in rs),stats['kinds'])
         self.assertEqual(collections.Counter(r['sign'] for r in rs),stats['guards'])
         self.assertEqual(collections.Counter(r['reason'] for r in table('clause_skips')),stats['rejected'])
@@ -894,7 +895,7 @@ class Release(unittest.TestCase):
         self.assertEqual({k for k in seen if cov[k]=='clause'},{k for k in cov if cov[k]=='clause'})
         self.assertEqual(list(compare(normalized)),[])
         self.assertEqual(table('clause_pairs'),[])
-        self.assertEqual(d['summary']['coverage']['clause'],6308)
+        self.assertEqual(d['summary']['coverage']['clause'],6309)
 
     @unittest.skipUnless(Path('build/lines.jsonl').exists(),'needs input corpus')
     def test_clause_occurrences(self):
@@ -990,10 +991,10 @@ class Release(unittest.TestCase):
         d=js('report');rows=table('deadlines');stats=d['windows'];matches=table('time_matches')
         self.assertEqual(stats,json.loads(Path('results/deadlines.json').read_text()))
         self.assertEqual(d['clockSources'],json.loads(Path('results/time_matches.json').read_text()))
-        self.assertEqual(len(rows),4155)
+        self.assertEqual(len(rows),4157)
         self.assertEqual(len(set(x['act'] for x in rows)),239)
-        self.assertEqual(len({(x['act'],x['article']) for x in rows}),2256)
-        self.assertEqual(len({x['parsed'] for x in rows}),4048)
+        self.assertEqual(len({(x['act'],x['article']) for x in rows}),2258)
+        self.assertEqual(len({x['parsed'] for x in rows}),4050)
         self.assertEqual(collections.Counter(x['reason'] for x in table('time_skips')),stats['skipped'])
         for key in ['scale','anchor','relation']:self.assertEqual(collections.Counter(x[key] for x in rows),stats[key])
         self.assertEqual(collections.Counter(x['status'] for x in matches),d['clockSources']['cases'])
@@ -1024,11 +1025,11 @@ class Release(unittest.TestCase):
                 lean[mod]=[v.strip().rstrip(',]') for v in s.splitlines() if v.startswith('  ⟨⟨')]
             idx='none' if k<0 else 'some '+str(k)
             self.assertEqual(lean[mod][off],f'⟨⟨KzLaw.Acts.{a}.«a{n}», "{p}", {idx}⟩, {line}, 0x{digest(body)}, {len(body)}, {start}, {stop}, {event}, ⟨.{scale}, {qty}, .{rel}, .{anchor}⟩⟩')
-        self.assertEqual(len(positions),3615)
-        self.assertEqual(sum(k[2]!='-1' for k in positions),3516)
+        self.assertEqual(len(positions),3617)
+        self.assertEqual(sum(k[2]!='-1' for k in positions),3518)
         self.assertEqual([i for i in coverage if coverage[i]=='time-window' and i not in positions],[])
-        self.assertEqual(d['summary']['coverage']['time-window'],3037)
-        self.assertEqual(d['summary']['coverage']['manual-partial'],1245)
+        self.assertEqual(d['summary']['coverage']['time-window'],3039)
+        self.assertEqual(d['summary']['coverage']['manual-partial'],1257)
         self.assertEqual([int(rows[i]['parsed']) for i in [177,178,179,1167,1168,1178,1179,1180,1315,1316]],
                          [11568,11577,11577,42007,42008,42098,42100,42100,47694,47694])
 

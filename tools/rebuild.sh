@@ -16,6 +16,8 @@ python3 tools/catalog.py "$law" "$lex"
 python3 tools/sources.py "$lex" "$law"
 python3 tools/headings.py "$law" "$lex"
 python3 tools/addresses.py "$lex"
+python3 tools/occurrences.py "$law" "$lex"
+python3 tools/occurrence_sources.py "$law"
 python3 tools/powers.py "$law"
 python3 tools/bilingual.py "$law"
 python3 tools/instruments.py "$law"
@@ -79,6 +81,7 @@ python3 tools/check_ombudsman.py
 python3 tools/check_percentages.py
 python3 tools/check_care.py
 python3 tools/check_vat.py
+python3 tools/check_occurrences.py
 python3 tools/constitution.py "$law" "$lex"
 python3 tools/site.py
 python3 tools/english.py

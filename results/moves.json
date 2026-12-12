@@ -3,7 +3,7 @@
  "acts": 313,
  "after_july_1": 7,
  "compared": 186160,
- "exact": 174469,
+ "exact": 174475,
  "no_act": 8489,
  "no_text": 49,
  "outside": 5880,
@@ -11,5 +11,5 @@
  "parsed": 200578,
  "split_word": 1,
  "swaps": 30,
- "unresolved": 11661
+ "unresolved": 11655
 }

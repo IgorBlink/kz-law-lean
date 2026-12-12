@@ -35,7 +35,7 @@ class Grounds(unittest.TestCase):
         self.assertEqual(recover(lines[:2]+[('1',0,'3) сдвиг;',3)]+lines[3:]),'nested-context')
 
     def test_context_registry(self):
-        for book,heads,tot,groups in [('list_items','lists',608,177),('relation_items','relations',748,204)]:
+        for book,heads,tot,groups in [('list_items','lists',608,177),('relation_items','relations',749,205)]:
             seq=rows(book)
             self.assertEqual(sum(x['body'].count('\n') for x in seq),tot)
             multi=[x for x in seq if '\n' in x['body']]

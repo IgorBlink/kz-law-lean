@@ -1,4 +1,5 @@
 import KzLaw.Kernel.Deadlines
+import KzLaw.Acts.K1400000235.S0
 import KzLaw.Acts.Z2600000258.S0
 import KzLaw.Acts.Z910004800_.S0
 import KzLaw.Acts.Z940004000_.S0
@@ -80,7 +81,9 @@ noncomputable def spans : List Span := [
   ⟨⟨KzLaw.Acts.Z910004800_.«a21», "", none⟩, 339, 0xef1f4cd4750678cec1faadebbc51988214b3b23f0931c3322a3aa31d8ee562dd, 396, 101, 136, 144, ⟨.calendar, 30, .upper, .fromDay⟩⟩,
   ⟨⟨KzLaw.Acts.Z940004000_.«a5», "5", some 4⟩, 144, 0x614f6521981341ac804c62521f12c5afced573ae55f64b271c466509c552ab26, 844, 536, 559, 570, ⟨.months, 6, .upper, .fromMoment⟩⟩,
   ⟨⟨KzLaw.Acts.Z940004000_.«a12», "6", some 7⟩, 368, 0xa71ac16012cbe0fe459af4b61855ef6543a44d8e666adc7cd158e2efc2491ca8, 458, 405, 423, 434, ⟨.hours, 24, .upper, .fromMoment⟩⟩,
-  ⟨⟨KzLaw.Acts.Z940004000_.«a12», "7", some 8⟩, 370, 0xf7037477a58373ce9c1f8f315b1616eb080e3eaf770bf615cd3ec4d1e5aedaea, 518, 451, 483, 494, ⟨.hours, 24, .upper, .fromMoment⟩⟩]
+  ⟨⟨KzLaw.Acts.Z940004000_.«a12», "7", some 8⟩, 370, 0xf7037477a58373ce9c1f8f315b1616eb080e3eaf770bf615cd3ec4d1e5aedaea, 518, 451, 483, 494, ⟨.hours, 24, .upper, .fromMoment⟩⟩,
+  ⟨⟨KzLaw.Acts.K1400000235.«a207», "n/2", some 27⟩, 3813, 0xbcf1b6f036b85fc3aaa8eeacf4b8c4a4006177c4555301514274a9691068f205, 380, 212, 241, 269, ⟨.work, 10, .upper, .next⟩⟩,
+  ⟨⟨KzLaw.Acts.K1400000235.«a207-1», "n/3", some 11⟩, 3855, 0xf3ea9c53cf0fdc168439d4d4c7b60ff045c7fc0c54ce255f35e0801be89b5aed, 556, 300, 329, 357, ⟨.work, 10, .upper, .next⟩⟩]
 theorem checked : spans.all Span.valid = true := by decide +kernel
-theorem size : spans.length = 75 := by decide +kernel
+theorem size : spans.length = 77 := by decide +kernel
 end KzLaw.Deadlines.T34

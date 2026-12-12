@@ -156,6 +156,8 @@ def main(root):
                 records.append(dict(act=a,article=n,path=p,index=k,parsed=i,line=pos[0],kind=kind,sign=sign,
                     start=start,first=first,end=end,stop=stop,u=u,v=v,body=t,sha256=digest(t),
                     file=files[a].relative_to(root).as_posix(),module='C'+str(mod),offset=offset,shard=j//300))
+    from recovered import assign
+    assign(records,'clauses','C',120)
     clashes=list(compare(records))
     counts=dict(entries=len(records),acts=len({r['act'] for r in records}),numbered=sum(r['index']>=0 for r in records),
         kinds=dict(Counter(r['kind'] for r in records)),guards=dict(Counter(r['sign'] for r in records)),

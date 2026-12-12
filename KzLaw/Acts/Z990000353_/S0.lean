@@ -106,7 +106,7 @@ noncomputable def «a42» : Art := ⟨"Z990000353_", "42", .inForce, []⟩
 /-- Статья 43. Применение физической силы в местах содержания под стражей -/
 noncomputable def «a43» : Art := ⟨"Z990000353_", "43", .inForce, []⟩
 /-- Статья 44. Применение специальных средств и газового оружия в местах содержания под стражей -/
-noncomputable def «a44» : Art := ⟨"Z990000353_", "44", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("1/5", .inForce), ("1/6", .inForce), ("1/7", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/7", .inForce), ("2/3", .inForce), ("2/4", .inForce), ("2/5", .inForce), ("2/6", .inForce), ("2/7", .inForce), ("3", .inForce)]⟩
+noncomputable def «a44» : Art := ⟨"Z990000353_", "44", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("1/5", .inForce), ("1/6", .inForce), ("1/7", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("2/4", .inForce), ("2/5", .inForce), ("2/6", .inForce), ("2/7", .inForce), ("3", .inForce)]⟩
 /-- Статья 45. Применение огнестрельного оружия в местах содержания под стражей -/
 noncomputable def «a45» : Art := ⟨"Z990000353_", "45", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("1/5", .inForce), ("1/6", .inForce), ("1/7", .inForce), ("1/8", .inForce), ("1/9", .inForce), ("1/10", .inForce), ("1/11", .inForce), ("2", .inForce), ("3", .inForce)]⟩
 /-- Статья 46. Режим особых условий в местах содержания под стражей -/

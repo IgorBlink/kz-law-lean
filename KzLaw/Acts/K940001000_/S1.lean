@@ -3,6 +3,8 @@ import KzLaw.Kernel.Basic
 namespace KzLaw.Acts.K940001000_
 open KzLaw
 
+/-- Статья 288. Исполнение субсидиарного обязательства -/
+noncomputable def «a288» : Art := ⟨"K940001000_", "288", .inForce, []⟩
 /-- Статья 289. Регрессные требования -/
 noncomputable def «a289» : Art := ⟨"K940001000_", "289", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce)]⟩
 /-- Статья 290. Удостоверение исполнения обязательства -/

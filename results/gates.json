@@ -27,7 +27,7 @@
   "scope": 127,
   "continuation": 2459,
   "treaty-other": 655,
-  "sentence": 2761,
+  "sentence": 2763,
   "comma": 3976,
   "subpoint": 6610,
   "nested": 1106,
@@ -40,7 +40,6 @@
   "prior-verb": 18,
   "length": 13,
   "unfinished": 3,
-  "ambiguous": 2,
   "default": 9
  }
 }

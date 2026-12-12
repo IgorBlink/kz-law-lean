@@ -1,16 +1,16 @@
 {
- "ambiguous-path": 1281,
- "clause": 6308,
- "dependency": 12499,
+ "ambiguous-path": 1233,
+ "clause": 6309,
+ "dependency": 12504,
  "excluded": 5499,
- "fragment": 9753,
+ "fragment": 9749,
  "gate": 2693,
  "list-rule": 14385,
- "manual-partial": 1245,
+ "manual-partial": 1257,
  "percentage": 290,
- "relation": 22279,
+ "relation": 22285,
  "sanction": 2744,
  "subject": 3820,
- "time-window": 3037,
- "unmodelled": 62882
+ "time-window": 3039,
+ "unmodelled": 62906
 }

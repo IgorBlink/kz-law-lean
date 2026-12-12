@@ -26,7 +26,7 @@ A September 1 payment in this example is one calendar day late under the second 
 
 ## What the sweep measures
 
-[1,886 working-day upper bounds](results/work_windows.csv) in 167 acts have 26 distinct lengths. Each was tested from each day of 2026 for two schedules. The hypothetical comparison always starts counting the next day. For five-day schedules, 24,001 of the clause and start-date combinations have two known but different endpoints. For six-day schedules there are 20,057. Multiple clauses can encode the same duration. The model makes no claim that the Labour Code determines the calendar for other acts.
+[1,888 working-day upper bounds](results/work_windows.csv) in 167 acts have 26 distinct lengths. Each was tested from each day of 2026 for two schedules. The hypothetical comparison always starts counting the next day. For five-day schedules, 24,029 of the clause and start-date combinations have two known but different endpoints. For six-day schedules there are 20,081. Multiple clauses can encode the same duration. The model makes no claim that the Labour Code determines the calendar for other acts.
 
 Each `outside` column counts cases where at least one endpoint requires data beyond the supplied year. Each `largest` column measures the biggest difference in calendar days among known endpoints. [Daily states](results/work_days.csv) include the most recent working day on or before each date, where available.
 

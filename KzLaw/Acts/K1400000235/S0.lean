@@ -284,7 +284,7 @@ noncomputable def «a127-1» : Art := ⟨"K1400000235", "127-1", .inForce, [("1"
 /-- Статья 127-2. Травля (буллинг, кибербуллинг) несовершеннолетнего -/
 noncomputable def «a127-2» : Art := ⟨"K1400000235", "127-2", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce)]⟩
 /-- Статья 127-3. Нарушение законодательства Республики Казахстан в области защиты прав детей -/
-noncomputable def «a127-3» : Art := ⟨"K1400000235", "127-3", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("3", .inForce), ("3/1", .inForce), ("3/2", .inForce), ("3/3", .inForce), ("4", .inForce), ("5", .inForce), ("5/1", .inForce), ("5/2", .inForce), ("5/3", .inForce), ("5/4", .inForce), ("5/5", .inForce), ("5/6", .inForce), ("6", .inForce), ("n/1", .inForce), ("n/2", .inForce), ("n/1", .inForce), ("n/2", .inForce), ("n/3", .inForce)]⟩
+noncomputable def «a127-3» : Art := ⟨"K1400000235", "127-3", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("3", .inForce), ("3/1", .inForce), ("3/2", .inForce), ("3/3", .inForce), ("4", .inForce), ("5", .inForce), ("5/1", .inForce), ("5/2", .inForce), ("5/3", .inForce), ("5/4", .inForce), ("5/5", .inForce), ("5/6", .inForce), ("6", .inForce), ("n/1", .inForce), ("n/2", .inForce), ("n/2/1", .inForce), ("n/2/2", .inForce), ("n/2/3", .inForce)]⟩
 /-- Статья 128. Вовлечение несовершеннолетнего в совершение административного правонарушения -/
 noncomputable def «a128» : Art := ⟨"K1400000235", "128", .inForce, [("1", .inForce), ("2", .inForce)]⟩
 /-- Статья 129. Невыполнение должностными лицами местных исполнительных органов и (или) законными представителями ребенка обязанности по -/
@@ -368,9 +368,9 @@ noncomputable def «a163-1» : Art := ⟨"K1400000235", "163-1", .inForce, [("1"
 /-- Статья 164. Нарушение законодательства Республики Казахстан о естественных монополиях -/
 noncomputable def «a164» : Art := ⟨"K1400000235", "164", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce)]⟩
 /-- Статья 165. Нарушение порядка реализации (продажи)электрической энергии -/
-noncomputable def «a165» : Art := ⟨"K1400000235", "165", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("n/1", .inForce), ("n/1", .inForce), ("n/2", .inForce), ("n/2", .inForce)]⟩
+noncomputable def «a165» : Art := ⟨"K1400000235", "165", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("n/1", .inForce), ("n/1/1", .inForce), ("n/1/2", .inForce), ("n/2", .inForce)]⟩
 /-- Статья 166. Нарушение обязанностей субъектом общественно значимого рынка -/
-noncomputable def «a166» : Art := ⟨"K1400000235", "166", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("n/1", .inForce), ("n/1", .inForce), ("n/2", .inForce), ("n/3", .inForce), ("n/2", .inForce)]⟩
+noncomputable def «a166» : Art := ⟨"K1400000235", "166", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("n/1", .inForce), ("n/1/1", .inForce), ("n/1/2", .inForce), ("n/1/3", .inForce), ("n/2", .inForce)]⟩
 /-- Статья 167. Несоблюдение субъектом общественно значимого рынка порядка ценообразования -/
 noncomputable def «a167» : Art := ⟨"K1400000235", "167", .inForce, []⟩
 /-- Статья 168. Неисполнение энергопроизводящей или энергопередающей организацией инвестиционной программы -/
@@ -466,11 +466,11 @@ noncomputable def «a204-4» : Art := ⟨"K1400000235", "204-4", .inForce, [("1"
 /-- Статья 205. Несвоевременная или неполная уплата неналоговых платежей и поступлений от продажи основного капитала в бюджет, за исключ -/
 noncomputable def «a205» : Art := ⟨"K1400000235", "205", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce)]⟩
 /-- Статья 206. Отказ в приеме банкнот и монет национальной валюты -/
-noncomputable def «a206» : Art := ⟨"K1400000235", "206", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("n/1", .inForce), ("n/1", .inForce), ("n/2", .inForce), ("n/2", .inForce), ("n/3", .inForce)]⟩
+noncomputable def «a206» : Art := ⟨"K1400000235", "206", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("n/1", .inForce), ("n/1/1", .inForce), ("n/1/2", .inForce), ("n/2", .inForce), ("n/3", .inForce)]⟩
 /-- Статья 207. Нарушение законодательства Республики Казахстан о государственных закупках -/
-noncomputable def «a207» : Art := ⟨"K1400000235", "207", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce), ("7", .inForce), ("8", .inForce), ("9", .inForce), ("10", .inForce), ("10-1", .inForce), ("10-2", .inForce), ("11", .inForce), ("12", .inForce), ("13", .inForce), ("14", .inForce), ("15", .inForce), ("16", .inForce), ("17", .inForce), ("18", .inForce), ("n/1", .inForce), ("n/1", .inForce), ("n/2", .inForce), ("n/3", .inForce), ("n/4", .inForce), ("n/5", .inForce), ("n/6", .inForce), ("n/2", .inForce)]⟩
+noncomputable def «a207» : Art := ⟨"K1400000235", "207", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce), ("7", .inForce), ("8", .inForce), ("9", .inForce), ("10", .inForce), ("10-1", .inForce), ("10-2", .inForce), ("11", .inForce), ("12", .inForce), ("13", .inForce), ("14", .inForce), ("15", .inForce), ("16", .inForce), ("17", .inForce), ("18", .inForce), ("n/1", .inForce), ("n/1/1", .inForce), ("n/1/2", .inForce), ("n/1/3", .inForce), ("n/1/4", .inForce), ("n/1/5", .inForce), ("n/1/6", .inForce), ("n/2", .inForce)]⟩
 /-- Статья 207-1. Нарушение порядка осуществления закупок товаров, работ, услуг национальных управляющих холдингов, национальных холдингов -/
-noncomputable def «a207-1» : Art := ⟨"K1400000235", "207-1", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce), ("n/1", .inForce), ("n/2", .inForce), ("n/1", .inForce), ("n/2", .inForce), ("n/3", .inForce), ("n/3", .inForce)]⟩
+noncomputable def «a207-1» : Art := ⟨"K1400000235", "207-1", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce), ("n/1", .inForce), ("n/2", .inForce), ("n/2/1", .inForce), ("n/2/2", .inForce), ("n/2/3", .inForce), ("n/3", .inForce)]⟩
 /-- Статья 208. Нарушение требований законодательства Республики Казахстан о кредитных бюро и формировании кредитных историй -/
 noncomputable def «a208» : Art := ⟨"K1400000235", "208", .inForce, [("1", .inForce), ("2", .inForce), ("2-1", .inForce), ("3", .inForce)]⟩
 /-- Статья 209. Нарушение законодательства Республики Казахстан о концессиях -/

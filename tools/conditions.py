@@ -99,7 +99,8 @@ def collect(root):
           for j,ar in enumerate(a['arts']) if a['status']==ar['status']=='in-force'}
     groups=[];entries=[];skips=[];guards=[]
     source=None;module=size=0
-    for r in read('list_deferred'):
+    from recovered import order,check
+    for r in order(read('list_deferred'),'relations'):
         act,n,at=r['act'],r['article'],int(r['parsed'])
         shard,art=arts[act,n];lines=by[act,n]
         i=next(i for i,x in enumerate(lines) if x[3]==at)
@@ -130,6 +131,7 @@ def collect(root):
                             guarded=int('\n' in v or bool(CUE.search(text(t+' '+v)))),body=v,sha256=digest(t+'\n'+v)))
                     continue
         skips.append(dict(act=act,article=n,parent=p,index=k,parsed=at,reason=reason))
+    check(groups,'relations')
     for origin,heads,items in [('lists',read('lists'),read('list_items')),('relations',groups,entries)]:
         offset=Counter()
         for row in items:

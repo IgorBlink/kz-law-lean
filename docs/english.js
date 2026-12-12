@@ -45,6 +45,7 @@ function home(){
  ['percent','Social Code · Article 58','A decimal place worth checking','The Russian text reads 0.008% and the Kazakh text reads 0.08%. See how the common cap changes the result.'],
  ['percent/707','Railway Transport Act · Article 5-2','Below 75% or at least 75%?','Test the shareholding after a disposal against both published versions of the prohibition.'],
  ['percent/1033','Gas Supply Act · Article 14','A threshold that flips direction','At 0.1%, the two printed conditions for an exception give opposite answers.'],
+ ['affiliates','Partnerships Act · Article 12-1','Which paragraph 2?','Five passages cite the same number. One paragraph lists affiliates and the other defines control.'],
  ['vat','Tax Code · Articles 99–102','One deal or annual turnover?','Try a ₸1 million deal that crosses the VAT threshold and compare two filing triggers.'],
  ['scopes','List interpretation · 118 acts','What does this list establish?','Check how explicit negation and uncertain evidence affect a listed condition.'],
  ['care','Children’s Rights Act · Article 28-2','Who counts as a mentor?','Compare a definition with the first exclusion and trace an amendment across two archive copies.'],
@@ -109,7 +110,7 @@ function act(a){
 }
 function refs(){
  list(head('Cross-references','75 citations to review','These 75 references come from 41 articles. An omitted level, a different edition or a parsing mistake can explain a flag.')+
- `<div class="callout">${local('ref/24','Start with Article 510 of the Tax Code →')}</div>`,
+ `<div class="callout">${local('ref/24','Start with Article 510 of the Tax Code →')} · ${local('duplicates','Explore 13 separate citations with multiple targets')}</div>`,
  entries(R.hits,r=>[[r.index,r.citing_act,title(r.citing_act),r.citing_article,r.cited_act,title(r.cited_act),r.cited_article,r.words].join(' '),r.verdict]),
  ({item:r})=>row('ref/'+r.index,'#'+r.index,title(r.citing_act),place(r.citing_article,r.citing_unit)+' → '+title(r.cited_act)+' · '+place(r.cited_article,r.cited_unit),E.labels[r.verdict],true),'Act, article or quote',E.labels);
 }
@@ -483,6 +484,70 @@ const T=E.tax;
 const lawTax=(lang,anchor)=>official('K2500000214',lang==='rus'?'Adilet in Russian':'Adilet in Kazakh',lang,'#z'+anchor);
 function sourceTax(ru,kk,rid,kid){
  return '<h3>Compare the sources</h3><p>'+file('ru/kodeksy/K2500000214.md#L'+ru,'Russian snapshot · Sep 10, 2026')+' · '+file('kk/kodekster/K2500000214.md#L'+kk,'Kazakh snapshot · Aug 27, 2026')+'</p><p>'+lawTax('rus',rid)+' · '+lawTax('kaz',kid)+'</p>';
+}
+const kindsOfRepeat={distinctLeads:'Different introductions',points:'Repeated paragraph number',sharedLead:'Shared introduction',incomplete:'Missing context'};
+function duplicates(){
+ const d=E.duplicateStats;
+ list(local('refs','← Citation review')+head('Source structure · '+d.acts+' acts','When a number points to several places',
+  num(d.positions)+' positions share '+d.groups+' addresses. Separate lists often restart at 1. An index counts from zero within each article.')+
+  `<div class="callout">${local('affiliates','Explore the two paragraphs numbered 2')} · ${local('duplicate/224','Try a table reference')}</div>
+  <p>Thirteen citation records target these addresses. Three have extra wording that narrows the choice. Ten remain open. This review is separate from the 75 flagged citations.</p>`,
+  entries(E.duplicates,g=>[[title(g.act),g.act,g.article,g.path,...g.places.map(p=>p.text+' '+p.lead)].join(' '),g.kind,g.links.length?'cited':'uncited']),
+  ({item:g,i})=>row('duplicate/'+i,place(g.article,g.path),title(g.act),kindsOfRepeat[g.kind]+(g.links.length?' · '+g.links.length+' citation records':''),g.count+' positions',g.kind==='points'),
+  'Act, article, number or source words',{cited:'Cited addresses',uncited:'No indexed citation',...kindsOfRepeat});
+}
+function duplicate(id){
+ const g=at(E.duplicates,id);if(!g)return duplicates();
+ const matchText={same:'One exact match',noArticle:'No matched article',different:'No exact match',several:'Multiple exact matches'};
+ const anchor=(g,k,t)=>file(g.file+'#L'+k,t+' '+k);
+ const places=g.places.map((p,i)=>`<section class="box" data-occurrence="${i}">
+  <div class="label">Occurrence ${i+1} · index ${p.index}</div>
+  ${p.lead?`<p>${anchor(g,p.leadLine,'Introduction on line')}</p><p lang="ru">${h(p.lead)}</p>`:''}
+  <blockquote lang="ru">${h(p.text)}</blockquote>
+  ${anchor(g,p.line,'Source line')} ${p.tableRow?' · '+anchor(g,p.tableRow,'Table row 13 on line'):''}
+  <p class="note">Second archive · ${matchText[p.comparison]}</p></section>`).join('');
+ const citations=g.links.map(r=>{
+  const why=r.mode==='open'?'Unresolved. No unique destination under the tested cues.':
+    (r.mode==='table13'?'The citation names row 13 of the adjoining table.':'The citation explicitly names the first part.')+
+    ' This suggests index '+r.suggestion+' if that structural reading holds.';
+  return `<div class="box"><b>${h(title(r.act))} · ${h(place(r.article,r.path))}</b>
+   <p>${h(why)}</p><blockquote lang="ru">${h(r.quote)}</blockquote>
+   <p>${r.lines.map(k=>anchor(r,k,'Line')).join(' · ')}</p></div>`;
+ }).join('');
+ main.innerHTML=local('duplicates','← All repeated addresses')+head(place(g.article,g.path)+' · '+g.act,title(g.act),kindsOfRepeat[g.kind])+
+  (id==='291'?`<p>${local('affiliates','Compare affiliation and control →')}</p>`:'')+
+  `<div class="pair split">${places}</div><h2>Citation records · ${g.links.length}</h2>
+  ${citations||'<p>No citation to this group in the ambiguous-target register.</p>'}
+  <p class="note">These are possible matches. Each source line opens the pinned file. Matching words alone cannot establish which edition applies.</p>`;
+}
+function affiliates(){
+ const a='Z980000220_',g=E.duplicates[291];
+ const scenarios={member:'Participant only',control:'Can determine decisions only',influence:'Can influence decisions only',official:'Public supervisor acting within its powers, with influence',stake:'Holding in an item 6 entity',excluded:'Holding in an item 10 entity only'};
+ main.innerHTML=local('duplicates','← All repeated addresses')+head('Partnerships Act · Article 12-1','Which paragraph 2?',
+  'The first paragraph numbered 2 lists eleven grounds for affiliation. The second defines control. Five passages in two other acts refer to paragraph 2.')+
+  `<div class="line">${field('affCase','Assume these facts',scenarios,'member')}
+  <label id="affAmount" hidden>Qualifying units out of 1,000<input id="affUnits" type="text" inputmode="numeric" maxlength="4" value="100"></label></div>
+  <output id="affResult" aria-live="polite"></output>
+  <p class="note">Each example tests only the stated facts. A negative result means the example supplied no matching ground. A real assessment may involve other parties, rights or laws.</p>
+  <div class="callout">${local('duplicate/291','See both paragraphs and all five source lines →')}</div>
+  <h2>Where the references appear</h2>
+  ${table(['Source','Article and path','Archive lines'],g.links.map(r=>[h(title(r.act)),h(place(r.article,r.path)),r.lines.map(k=>file(r.file+'#L'+k,k)).join(' · ')]))}
+  <p>Two references come from the microfinance law. Three more occur under the same paragraph of the debt collection law, so the reference index groups those three together.</p>
+  <h2>Check each language</h2>
+  <p>${official(a,'Russian list','rus','#z149')} · ${official(a,'Control','rus','#z161')} · ${official(a,'Kazakh list','kaz','#z79')} · ${official(a,'Control','kaz','#z91')}</p>
+  <p>The original amendment also used the number twice. ${official('Z1100000524','First occurrence','rus','#z1265')} · ${official('Z1100000524','Second occurrence','rus','#z1277')}</p>`;
+ function update(){
+  const k=$('#affCase').value,val=$('#affUnits').value.trim(),hold=['stake','excluded'].includes(k),out=$('#affResult');
+  $('#affAmount').hidden=!hold;$('#affAmount').style.display=hold?'':'none';
+  if(hold&&(!/^\d+$/.test(val)||+val>1000)){out.textContent='Enter whole units from 0 through 1,000.';return}
+  const listed=k==='member'||(k==='stake'&&+val>=100),control=k==='control';
+  const card=(label,yes,txt)=>`<div class="box"><div class="label">${label}</div><h2>${yes?'Yes':'No'}</h2>${txt}</div>`;
+  out.innerHTML='<div class="pair split">'+card('First 2 · Listed affiliate',listed,
+    k==='member'?'A participant is listed in item 1.':k==='excluded'?'Item 10 omits entities in its own category.':k==='stake'?'Item 10 requires at least 100 of 1,000 qualifying units.':'No listed role was supplied.')+
+    card('Second 2 · Control',control,control?'This person can determine decisions.':'The example supplies no power to determine decisions.')+'</div>'+
+    '<p>Point 1 · General definition under these assumptions · <b>'+(['influence','control'].includes(k)?'Yes':'No')+'</b></p>';
+ }
+ main.oninput=update;update();
 }
 function vat(){
  const code='K2500000214',cap=43250000n;
@@ -876,8 +941,8 @@ function amnesty(){
 function render(){
  main.oninput=null;
  const [k,a,b,c]=(location.hash.slice(1)||'home').split('/');
- const route={home,vat,scopes:scopeIndex,scope,care,restrictions,restriction,percent,percentage,percentages,ombudsman,ends,openings,amnesty,tax,excise,oil,profit,votes,ballot,commission,deal,company,coverage,act,refs,ref:reference,calendar,labour,lab,budgets,budget,years:()=>fiscal('years'),sums:()=>fiscal('sums'),skips:()=>fiscal('skips'),publications,pub:imprint,browse,entry,catalogue,source,method,land,debt,teachers};
- const current=({vat:'tax',scope:'browse',scopes:'browse',care:'home',restrictions:'browse',restriction:'browse',percent:'home',percentage:'coverage',percentages:'coverage',ombudsman:'home',ends:'coverage',openings:'coverage',amnesty:'coverage',excise:'tax',oil:'tax',profit:'tax',commission:'votes',company:'votes',deal:'votes',ballot:'votes',act:'coverage',ref:'refs',lab:'labour',budget:'budgets',years:'budgets',sums:'budgets',skips:'budgets',pub:'publications',entry:'browse',source:'catalogue',land:'home',debt:'home',teachers:'home'})[k]||k;
+ const route={home,duplicates,duplicate,affiliates,vat,scopes:scopeIndex,scope,care,restrictions,restriction,percent,percentage,percentages,ombudsman,ends,openings,amnesty,tax,excise,oil,profit,votes,ballot,commission,deal,company,coverage,act,refs,ref:reference,calendar,labour,lab,budgets,budget,years:()=>fiscal('years'),sums:()=>fiscal('sums'),skips:()=>fiscal('skips'),publications,pub:imprint,browse,entry,catalogue,source,method,land,debt,teachers};
+ const current=({affiliates:'home',duplicates:'refs',duplicate:'refs',vat:'tax',scope:'browse',scopes:'browse',care:'home',restrictions:'browse',restriction:'browse',percent:'home',percentage:'coverage',percentages:'coverage',ombudsman:'home',ends:'coverage',openings:'coverage',amnesty:'coverage',excise:'tax',oil:'tax',profit:'tax',commission:'votes',company:'votes',deal:'votes',ballot:'votes',act:'coverage',ref:'refs',lab:'labour',budget:'budgets',years:'budgets',sums:'budgets',skips:'budgets',pub:'publications',entry:'browse',source:'catalogue',land:'home',debt:'home',teachers:'home'})[k]||k;
  $('nav').innerHTML=Object.entries(nav).map(([id,text])=>`<a href="#${id}" ${current===id?'aria-current="page"':''}>${text}</a>`).join('');
  (has(route,k)?route[k]:home)(a,b,c);
  window.scrollTo(0,0);$('nav [aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest'});

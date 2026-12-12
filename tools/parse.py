@@ -98,7 +98,11 @@ def parse_articles(body):
         m = CHAPTER.match(line)
         if m:
             chapter = m.group(1)
-            continue
+            # Some archive headings combine a chapter and its first article.
+            # Require an explicit article label with a number and heading.
+            joined = re.search(r'\s[СC]татья\s+\d+(?:-\d+)*\.\s+\S',line[m.end():])
+            if not joined:continue
+            line = "## " + line[m.end()+joined.start():].strip()
         m = ART.match(line) or FOOT_ART.match(line) or PLAIN_ART.match(line)
         if m:
             cur = {"num": m.group(1), "heading": unescape(m.group(2)).strip(), "chapter": chapter, "raw": []}
@@ -135,7 +139,7 @@ def parse_articles(body):
                     a["status"]="excluded"
                     a["evidence"]=(reason,t)
                     break
-        inq, prev = False, ""
+        inq, prev, note_item = False, "", ""
         section = ""
         def local(path):
             return section + path if path else section.rstrip("/")
@@ -156,6 +160,20 @@ def parse_articles(body):
                 continue
             if odd and l.startswith('"') and ANNOUNCES.search(prev):
                 inq = True
+                continue
+            # A quotation of a numbered article can straddle a line break
+            # after a subpoint naming the target. Keep both lines in the
+            # enclosing paragraph without opening a point in the quoting act.
+            if (odd and prev.startswith('"Статья ') and prev.count('"') % 2
+                    and POINT.match(l) and l.endswith(('";','".')) and point not in (None,'n')):
+                record(local(point),l)
+                prev = l
+                continue
+            if (units and SUBPOINT.match(prev) and re.search(r'\d+\),$',prev)
+                    and re.fullmatch(r'\d+\) пункта \d+ настоящей статьи[;.]',l)):
+                # A wrapped reference continues the preceding item.
+                record(units[-1][0],l)
+                prev = l
                 continue
             prev = l
             if a["num"].startswith("annex"):
@@ -180,13 +198,14 @@ def parse_articles(body):
                 record("",l)
                 continue
             if NOTE.match(l):
-                point, run = "n", run + 1
+                point, run, note_item = "n", run + 1, ""
                 record("",l)
                 continue
             m = POINT.match(l)
             if m and point == "n" and not after(m.group(1), last_top):
                 # "1." inside a note numbers the note's own items, not the article's points
-                units.append([local("n/" + m.group(1)), "in-force", run])
+                note_item = m.group(1)
+                units.append([local("n/" + note_item), "in-force", run])
                 record(units[-1][0],l)
                 continue
             if m:
@@ -197,7 +216,8 @@ def parse_articles(body):
                 continue
             m = SUBPOINT.match(l)
             if m:
-                path = f"{point or '0'}/{m.group(1)}"
+                base = "n/" + note_item if point == "n" and note_item else (point or "0")
+                path = f"{base}/{m.group(1)}"
                 st = "excluded" if GONE.match(m.group(2)) else "in-force"
                 if point not in (None, "n") and units[latest[local(point)]][1] == "excluded":
                     st = "excluded"

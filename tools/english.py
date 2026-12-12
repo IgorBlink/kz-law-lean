@@ -72,7 +72,16 @@ def main():
         g['items'].append([r['path'],int(r['index']),int(r['line']),r['body']])
     proofs=json.loads(Path('tools/vat_evidence.json').read_text())
     loadEvidence=json.loads(Path('tools/percentage_evidence.json').read_text())
-    raw=dict(scopeLists=scope,scopeStats=load('scope_lists'),vatNotes={k:proofs[k][0] for k in ('ulytau','kostanay')},titles=names,labels=labels,tips=tips,calendar=load('work_calendar'),questions=questions,
+    groups=table('occurrence_groups')
+    for g in groups:g.update(places=[],links=[])
+    for r in table('occurrences'):
+        groups[int(r['group'])]['places'].append({k:r[k] for k in
+            ('index','line','text','leadLine','lead','tableRow','comparison')})
+    mentions=table('affiliate_mentions')
+    for r in table('occurrence_refs'):
+        r['lines']=[m['line'] for m in mentions if m['reference']==r['reference']] or [r['line']]
+        groups[int(r['group'])]['links'].append(r)
+    raw=dict(duplicates=groups,duplicateStats=load('occurrences'),scopeLists=scope,scopeStats=load('scope_lists'),vatNotes={k:proofs[k][0] for k in ('ulytau','kostanay')},titles=names,labels=labels,tips=tips,calendar=load('work_calendar'),questions=questions,
              restrictions=[{k:r[k] for k in ('termId','head','join','alternative','cue','start','parent','alternativeParent')}
                            for r in table('restrictions')],restrictionStats=load('restrictions'),
              carePublication=json.loads(Path('tools/care_evidence.json').read_text())['publication'],

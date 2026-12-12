@@ -46,11 +46,11 @@ class Percentages(unittest.TestCase):
             self.assertEqual(r[:2],(op,v),s)
 
     def test_row_binding(self):
-        self.assertEqual(len(self.rows),1329)
+        self.assertEqual(len(self.rows),1330)
         self.assertEqual(len({r['act'] for r in self.rows}),138)
-        self.assertEqual(Counter(r['op'] for r in self.rows),dict(ge=591,gt=231,lt=70,le=192,rate=245))
+        self.assertEqual(Counter(r['op'] for r in self.rows),dict(ge=592,gt=231,lt=70,le=192,rate=245))
         self.assertEqual(Counter(r['op'] for r in self.review),dict(literal=731,unread=456))
-        self.assertEqual(len({(r['parsed'],r['first']) for r in self.rows+self.review}),2516)
+        self.assertEqual(len({(r['parsed'],r['first']) for r in self.rows+self.review}),2517)
         for k in range(0,len(self.rows),96):
             mod='P'+str(k//96)
             s=Path(f'KzLaw/PercentageData/{mod}.lean').read_text()
@@ -67,14 +67,14 @@ class Percentages(unittest.TestCase):
     def test_coverage(self):
         def key(r):return r['act'],r['article'],r['index']
         keys=set(map(key,self.rows))
-        self.assertEqual(len(keys),1061)
+        self.assertEqual(len(keys),1062)
         cs=[r for r in table('coverage') if r['index']!='-1']
         covered={key(r) for r in cs if r['reading']=='percentage'}
         self.assertEqual(len(covered),290)
         self.assertTrue(covered<=keys)
         self.assertFalse(keys & {key(r) for r in cs if r['reading'] in ('unmodelled','excluded','ambiguous-path')})
-        self.assertEqual(sum(r['reading']=='unmodelled' for r in cs),62882)
-        self.assertEqual(sum(r['reading']!='excluded' for r in cs),143216)
+        self.assertEqual(sum(r['reading']=='unmodelled' for r in cs),62906)
+        self.assertEqual(sum(r['reading']!='excluded' for r in cs),143214)
 
     def test_pairs(self):
         pairs=table('percentage_pairs')

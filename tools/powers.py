@@ -103,6 +103,8 @@ def collect(law):
                             length=len(t),sha256=digest(t),file=files[a].relative_to(law).as_posix(),
                             module='P'+str(mod),offset=offset,shard=j//300))
                         positions[a,n,k]+=1
+    from recovered import assign
+    assign(records,'dependencies','P',130)
     groups=Counter(x['mode'] for x in records)
     counts=dict(rows=len(records),acts=len({r['act'] for r in records}),articles=len({(r['act'],r['article']) for r in records}),
         modes=dict(groups),targets=dict(Counter(x['target'] for x in records)),

@@ -6,7 +6,10 @@ def main():
     manual=collections.Counter()
     for q in json.load(open('results/labour.json')):
         for n,p,*_ in q['provs']:manual['K1500000414',n,p]+=1
-    checks=set()
+    # Article 12-1. Check point 1 and the eleven listed grounds.
+    # Both printed points 2 remain flagged as ambiguous.
+    checks={('Z980000220_','12-1','1')}
+    checks.update(('Z980000220_','12-1','2/'+str(i)) for i in range(1,12))
     for a,n,paths in [('K2500000214','363',['0/1','0/2','0/3','0/4']),('K2500000214','403',['']),
                       ('Z1500000314','11',['2/1','2/3','2/4']),('Z1500000314','12',['2'])]:
         checks.update((a,n,p) for p in paths)

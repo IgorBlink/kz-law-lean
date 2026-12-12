@@ -4,9 +4,9 @@
   "literal": 731,
   "unread": 456
  },
- "hits": 2516,
+ "hits": 2517,
  "ops": {
-  "ge": 591,
+  "ge": 592,
   "gt": 231,
   "le": 192,
   "lt": 70,
@@ -17,10 +17,10 @@
   "sameNumber": 101,
   "sameTest": 480,
   "several": 281,
-  "unpaired": 457,
+  "unpaired": 458,
   "unread": 3,
   "value": 6
  },
- "positions": 1061,
- "tests": 1329
+ "positions": 1062,
+ "tests": 1330
 }

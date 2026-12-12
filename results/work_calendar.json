@@ -1843,7 +1843,7 @@
   "july-five": 247,
   "july-six": 299
  },
- "upper": 1886,
+ "upper": 1888,
  "acts": 167,
  "lengths": [
   1,
@@ -1874,8 +1874,8 @@
   90
  ],
  "changed": {
-  "five": 24001,
-  "six": 20057
+  "five": 24029,
+  "six": 20081
  },
- "comparisons": 1376780
+ "comparisons": 1378240
 }

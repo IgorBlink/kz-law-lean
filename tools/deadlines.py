@@ -123,6 +123,8 @@ def main(law):
                 records.append(dict(act=a,article=n,path=p,index=idx,line=pos[0],parsed=i,start=start,stop=stop,event=event,
                    scale=scale,qty=qty,relation=relation,anchor=anchor,body=t,sha256=digest(t),
                    file=paths[a].relative_to(law).as_posix(),module='T'+str(mod),offset=offset,shard=j))
+    from recovered import assign
+    assign(records,'deadlines','T',120)
     positions={(r['act'],r['article'],r['index']) for r in records}
     stats=dict(count=len(records),lines=len({r['parsed'] for r in records}),acts=len({r['act'] for r in records}),
          articles=len({(r['act'],r['article']) for r in records}),positions=sum(k>=0 for _,_,k in positions),

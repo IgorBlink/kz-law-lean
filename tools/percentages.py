@@ -214,6 +214,8 @@ def collect(root):
             record['comparison']=('several' if len(parts)>1 else
                                  other(record,second) if item==(line,t) else 'unpaired')
             tests.append(record)
+    from recovered import assign
+    assign(tests,'percentages','P',96)
     write('percentages',tests)
     write('percentage_review',review)
     summary=dict(hits=len(tests)+len(review),tests=len(tests),positions=len({(r['act'],r['article'],r['index']) for r in tests}),

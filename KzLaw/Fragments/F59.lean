@@ -108,7 +108,7 @@ noncomputable def rows : List Row := [
   ⟨⟨KzLaw.Acts.Z990000353_.«a41», "1", some 0⟩, 99785, 155, .modal .must⟩,
   ⟨⟨KzLaw.Acts.Z990000353_.«a42», "", none⟩, 99789, 342, .modal .must⟩,
   ⟨⟨KzLaw.Acts.Z990000353_.«a44», "2/1", some 9⟩, 99800, 156, .modal .may⟩,
-  ⟨⟨KzLaw.Acts.Z990000353_.«a44», "3", some 17⟩, 99808, 3, .modal .mustNot⟩,
+  ⟨⟨KzLaw.Acts.Z990000353_.«a44», "3", some 16⟩, 99808, 3, .modal .mustNot⟩,
   ⟨⟨KzLaw.Acts.Z990000353_.«a45», "2", some 12⟩, 99821, 3, .modal .mustNot⟩,
   ⟨⟨KzLaw.Acts.Z990000353_.«a46», "1", some 0⟩, 99823, 629, .ceiling .day24 30⟩,
   ⟨⟨KzLaw.Acts.Z990000353_.«a46-5», "1", some 0⟩, 99863, 52, .modal .may⟩,

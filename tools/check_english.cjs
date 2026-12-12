@@ -31,6 +31,19 @@ const {pathToFileURL}=require('node:url');
     await page.selectOption('#filter','sentence');await match('#count',/118 of 280/);
     await page.selectOption('#filter','review');await match('#count',/7 of 280/);
     await page.selectOption('#filter','');await match('#count',/280 of 280/);
+    await go('affiliates');await match('h1',/Which paragraph 2/);await match('#affResult',/Yes.*participant/is);
+    assert.equal(await page.locator('tbody a').count(),5);
+    if(process.env.SHOTS)await page.screenshot({path:process.env.SHOTS+'/occ-'+width+'.png'});
+    await page.selectOption('#affCase','stake');await match('#affResult .box:first-child',/Yes/);
+    await page.fill('#affUnits','99');await match('#affResult .box:first-child',/No/);
+    await page.fill('#affUnits','100');await match('#affResult .box:first-child',/Yes/);
+    await page.fill('#affUnits','1001');await match('#affResult',/Enter whole units/);
+    await page.selectOption('#affCase','control');await match('#affResult .box:last-child',/Yes/);
+    await go('duplicates');await page.selectOption('#filter','points');await match('#count',/^1 of 571/);
+    await page.selectOption('#filter','');await match('#count',/^571 of 571/);
+    await go('duplicate/291');await match('main',/Unresolved/);
+    await go('duplicate/224');await match('main',/suggests index 1/);
+    await go('duplicate/259');await match('main',/suggests index 2/);
     await go('vat');await match('#vatOut',/44,000,000/);
     await match('#vatOut',/Five working days after crossing/);await match('#vatOut',/Before the planned deal/);
     await match('#vatDates',/1 Sept?/);await match('#vatDates',/31 Aug/);
@@ -94,8 +107,8 @@ const {pathToFileURL}=require('node:url');
     await go('percentage/306');await match('#pctOut',/amount · 80$/);
     await go('percentage/1033');await match('#pctOut',/not satisfied/);
     await page.fill('#base','1001');await match('#pctOut',/Comparison satisfied/);
-    await go('percentages');await page.selectOption('#filter','');await match('#count',/1,329 of 1,329/);
-    await page.selectOption('#filter','rate');await match('#count',/245 of 1,329/);
+    await go('percentages');await page.selectOption('#filter','');await match('#count',/1,330 of 1,330/);
+    await page.selectOption('#filter','rate');await match('#count',/245 of 1,330/);
     await go('percentages/Z1200000532/14');await match('#rows',/0.1%/);
     await go('ombudsman');await match('#dateResult',/Article 15-30/);
     await match('#dateResult',/Both July and January/);
@@ -212,6 +225,12 @@ const {pathToFileURL}=require('node:url');
         ['Five working days after crossing','Before the planned deal'];
       if(!expected.every(x=>out.includes(x)))throw Error('VAT inputs '+p+' '+d);
     }
+    let totalPlaces=0;
+    for(const g of window.english.duplicates){
+      const page=visit('duplicate/'+g.group);
+      totalPlaces+=page.querySelectorAll('[data-occurrence]').length;
+    }
+    if(totalPlaces!==1233)throw Error('Missing positions '+totalPlaces);
     let votes=0;
     for(const r of window.english.ballots){
       const el=visit('ballot/'+r.id);

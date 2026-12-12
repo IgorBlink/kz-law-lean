@@ -1,44 +1,44 @@
 {
- "entries": 6673,
+ "entries": 6675,
  "acts": 284,
- "numbered": 6362,
+ "numbered": 6363,
  "kinds": {
   "defines": 931,
   "ban": 492,
   "performs": 1346,
-  "deemed": 1273,
+  "deemed": 1274,
   "duty": 1102,
   "applies": 161,
   "claim": 148,
   "notApplies": 99,
   "subjectTo": 218,
-  "may": 580,
+  "may": 581,
   "approves": 154,
   "notDeemed": 50,
   "admit": 93,
   "notSubjectTo": 26
  },
  "guards": {
-  "plain": 6276,
+  "plain": 6278,
   "unless": 47,
   "given": 350
  },
  "rejected": {
-  "punctuation": 4266,
+  "punctuation": 4267,
   "modifier": 574,
-  "scope": 7102,
-  "continuation": 8559,
-  "parent": 6961,
+  "scope": 7103,
+  "continuation": 8558,
+  "parent": 6963,
   "nested": 551,
   "parentheses": 307,
   "complex": 612,
-  "complex-test": 652,
+  "complex-test": 653,
   "several": 740,
   "two-guards": 113,
   "frame": 49,
   "missing-side": 46,
   "duplicate-text": 76,
-  "ambiguous": 7
+  "ambiguous": 2
  },
  "opposite": 0
 }

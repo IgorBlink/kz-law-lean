@@ -1,18 +1,18 @@
 {
- "count": 4155,
- "lines": 4048,
+ "count": 4157,
+ "lines": 4050,
  "acts": 239,
- "articles": 2256,
- "positions": 3516,
+ "articles": 2258,
+ "positions": 3518,
  "withoutNumber": 99,
  "skipped": {
   "pattern": 6598,
   "duplicate": 69,
-  "ambiguous": 15
+  "ambiguous": 13
  },
  "scale": {
   "months": 714,
-  "work": 1960,
+  "work": 1962,
   "years": 433,
   "calendar": 585,
   "days": 178,
@@ -21,7 +21,7 @@
   "weeks": 7
  },
  "relation": {
-  "upper": 3860,
+  "upper": 3862,
   "length": 38,
   "noticeMin": 136,
   "lower": 105,
@@ -33,6 +33,6 @@
   "fromDay": 2137,
   "fromDate": 489,
   "prior": 152,
-  "next": 408
+  "next": 410
  }
 }

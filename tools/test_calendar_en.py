@@ -57,13 +57,13 @@ class CalendarEnglish(unittest.TestCase):
         rows=read('work_windows')
         cases={i:r for i,r in enumerate(self.model['intervals']) if r[8]=='work' and r[10]=='upper'}
         self.assertEqual(list(cases),[int(r['interval']) for r in rows])
-        self.assertEqual(len(rows),1886)
+        self.assertEqual(len(rows),1888)
         self.assertEqual(len(set(r['act'] for r in rows)),167)
         for r in rows:
             x=cases[int(r['interval'])]
             self.assertEqual([x[j] for j in (0,1,2,4,9,11,13,14)],
                 [r['act'],r['article'],r['path'],int(r['line']),int(r['days']),r['anchor'],r['module'],int(r['offset'])])
-        self.assertEqual([sum(int(r['changed'+w]) for r in rows) for w in '56'],[24001,20057])
+        self.assertEqual([sum(int(r['changed'+w]) for r in rows) for w in '56'],[24029,20081])
         self.assertEqual(cases[546][:3],['K1500000414','113','4'])
         self.assertEqual(cases[536][:3],['K1500000414','61','3'])
 
@@ -88,8 +88,8 @@ class CalendarEnglish(unittest.TestCase):
         self.assertEqual(len(rows),3778)
         self.assertEqual({r['identifier'] for r in rows},set(self.model['sources']))
         self.assertEqual(sum(bool(r['shortEnglishLabel']) for r in rows),313)
-        self.assertEqual(sum(int(r['withoutExclusion'] or 0) for r in rows),143216)
-        self.assertEqual(sum(int(r['unmodelled'] or 0) for r in rows),62882)
+        self.assertEqual(sum(int(r['withoutExclusion'] or 0) for r in rows),143214)
+        self.assertEqual(sum(int(r['unmodelled'] or 0) for r in rows),62906)
         for key,n in self.model['summary']['coverage'].items():
             self.assertEqual(sum(int(r[key] or 0) for r in rows),n)
         self.assertEqual(sum(int(r['flaggedReferences'] or 0) for r in rows),75)

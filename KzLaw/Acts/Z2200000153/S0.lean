@@ -46,7 +46,9 @@ noncomputable def «a20» : Art := ⟨"Z2200000153", "20", .inForce, [("1", .inF
 /-- Статья 21. Международное сотрудничество Конституционного Суда -/
 noncomputable def «a21» : Art := ⟨"Z2200000153", "21", .inForce, []⟩
 /-- Статья 22. Удостоверения, нагрудный знак и мантия судей Конституционного Суда, а также официальное издание и иные ресурсы Конституц -/
-noncomputable def «a22» : Art := ⟨"Z2200000153", "22", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("3", .inForce), ("3/1", .inForce), ("3/2", .inForce), ("4", .inForce), ("4/1", .inForce), ("4/2", .inForce), ("4/3", .inForce), ("4/4", .inForce), ("4/5", .inForce), ("5", .inForce)]⟩
+noncomputable def «a22» : Art := ⟨"Z2200000153", "22", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce)]⟩
+/-- Статья 23. Компетенция Конституционного Суда -/
+noncomputable def «a23» : Art := ⟨"Z2200000153", "23", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("3", .inForce), ("3/1", .inForce), ("3/2", .inForce), ("4", .inForce), ("4/1", .inForce), ("4/2", .inForce), ("4/3", .inForce), ("4/4", .inForce), ("4/5", .inForce), ("5", .inForce)]⟩
 /-- Статья 24. Иные полномочия Конституционного Суда -/
 noncomputable def «a24» : Art := ⟨"Z2200000153", "24", .inForce, [("0/1", .inForce), ("0/2", .inForce)]⟩
 /-- Статья 25. Заседания Конституционного Суда -/
@@ -56,7 +58,9 @@ noncomputable def «a26» : Art := ⟨"Z2200000153", "26", .inForce, []⟩
 /-- Статья 27. Полномочия Председателя Конституционного Суда -/
 noncomputable def «a27» : Art := ⟨"Z2200000153", "27", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("1/5", .inForce), ("1/6", .inForce), ("1/7", .inForce), ("1/8", .inForce), ("1/9", .inForce), ("1/10", .inForce), ("1/11", .inForce), ("2", .inForce), ("3", .inForce)]⟩
 /-- Статья 28. Заместитель Председателя Конституционного Суда -/
-noncomputable def «a28» : Art := ⟨"Z2200000153", "28", .inForce, [("1", .inForce), ("2", .inForce)]⟩
+noncomputable def «a28» : Art := ⟨"Z2200000153", "28", .inForce, []⟩
+/-- Статья 29. Конституционное производство и формат его осуществления -/
+noncomputable def «a29» : Art := ⟨"Z2200000153", "29", .inForce, [("1", .inForce), ("2", .inForce)]⟩
 /-- Статья 30. Особенности электронного формата конституционного производства -/
 noncomputable def «a30» : Art := ⟨"Z2200000153", "30", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce)]⟩
 /-- Статья 31. Верховенство Конституции Республики Казахстан -/

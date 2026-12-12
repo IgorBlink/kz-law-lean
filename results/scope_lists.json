@@ -16,17 +16,17 @@
  "negative": 103,
  "reasons": {
   "ambiguous-child": 83,
-  "ambiguous-parent": 2,
+  "ambiguous-parent": 1,
   "attachment": 129,
   "clause": 243,
   "context-end": 3,
   "excluded": 1,
   "multiple": 28,
   "negation": 17,
-  "no-action": 74,
+  "no-action": 77,
   "no-target": 1,
   "open-end": 9,
-  "other": 5946,
+  "other": 5943,
   "out-of-order": 4,
   "position": 102,
   "punctuation": 14,
@@ -37,6 +37,6 @@
   "unattached": 2,
   "unfinished": 105
  },
- "skipped": 7339,
+ "skipped": 7338,
  "taxItems": 344
 }

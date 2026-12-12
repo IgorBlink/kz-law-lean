@@ -600,6 +600,6 @@ noncomputable def «a274» : Art := ⟨"K2000000360", "274", .inForce, [("1", .i
 /-- Статья 275. Ответственность за нарушение законодательства Республики Казахстан в области здравоохранения -/
 noncomputable def «a275» : Art := ⟨"K2000000360", "275", .inForce, []⟩
 /-- Статья 276. Порядок введения в действие настоящего Кодекса -/
-noncomputable def «a276» : Art := ⟨"K2000000360", "276", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("1/5", .inForce), ("1/6", .inForce), ("1/7", .excluded), ("1-1", .inForce), ("2", .excluded), ("3", .excluded), ("4", .inForce), ("4/1", .inForce), ("4/2", .inForce), ("1", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("1/5", .inForce), ("5", .inForce), ("5/1", .inForce), ("5/2", .inForce), ("5/3", .inForce)]⟩
+noncomputable def «a276» : Art := ⟨"K2000000360", "276", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("1/5", .inForce), ("1/6", .inForce), ("1/7", .excluded), ("1-1", .inForce), ("2", .excluded), ("3", .excluded), ("4", .inForce), ("4/1", .inForce), ("4/2", .inForce), ("4/3", .inForce), ("4/4", .inForce), ("4/5", .inForce), ("5", .inForce), ("5/1", .inForce), ("5/2", .inForce), ("5/3", .inForce)]⟩
 
 end KzLaw.Acts.K2000000360

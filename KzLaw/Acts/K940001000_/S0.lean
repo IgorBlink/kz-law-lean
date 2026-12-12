@@ -317,6 +317,8 @@ noncomputable def «a144» : Art := ⟨"K940001000_", "144", .inForce, [("1", .i
 noncomputable def «a145» : Art := ⟨"K940001000_", "145", .inForce, [("1", .inForce), ("2", .inForce)]⟩
 /-- Статья 146. Право на неприкосновенность жилища -/
 noncomputable def «a146» : Art := ⟨"K940001000_", "146", .inForce, []⟩
+/-- Статья 147. Понятие сделки -/
+noncomputable def «a147» : Art := ⟨"K940001000_", "147", .inForce, []⟩
 /-- Статья 148. Односторонние сделки и договоры -/
 noncomputable def «a148» : Art := ⟨"K940001000_", "148", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce)]⟩
 /-- Статья 149. Правовое регулирование односторонних сделок -/
@@ -601,7 +603,5 @@ noncomputable def «a285» : Art := ⟨"K940001000_", "285", .inForce, []⟩
 noncomputable def «a286» : Art := ⟨"K940001000_", "286", .inForce, []⟩
 /-- Статья 287. Исполнение солидарного обязательства -/
 noncomputable def «a287» : Art := ⟨"K940001000_", "287", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce)]⟩
-/-- Статья 288. Исполнение субсидиарного обязательства -/
-noncomputable def «a288» : Art := ⟨"K940001000_", "288", .inForce, []⟩
 
 end KzLaw.Acts.K940001000_

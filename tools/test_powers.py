@@ -12,7 +12,7 @@ class Powers(unittest.TestCase):
     def test_anchors(self):
         rows=pub.rows('dependencies')
         stats=load('dependencies')
-        self.assertEqual(len(rows),22620)
+        self.assertEqual(len(rows),22626)
         self.assertEqual(Counter(r['mode'] for r in rows),stats['modes'])
         self.assertEqual(Counter(r['target'] for r in rows),stats['targets'])
         positions=set()
@@ -22,9 +22,9 @@ class Powers(unittest.TestCase):
             self.assertEqual(len(r['words']),d-a)
             self.assertEqual((r['module'],r['offset']),('P'+str(i//130),str(i%130)))
             if r['index']!='-1':positions.add((r['act'],r['article'],r['index']))
-        self.assertEqual(len(positions),18545)
+        self.assertEqual(len(positions),18551)
         marked={(r['act'],r['article'],r['index']) for r in pub.rows('coverage') if r['reading']=='dependency' and r['index']!='-1'}
-        self.assertEqual(len(marked),12499)
+        self.assertEqual(len(marked),12504)
         self.assertFalse(marked-positions)
 
     @unittest.skipUnless(Path('build/lines.jsonl').exists(),'needs input corpus')

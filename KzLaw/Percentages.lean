@@ -21,7 +21,7 @@ theorem witnesses :
      (feeRu,feeKk),(railRu,railKk),(gasRu,gasKk)] := by decide +kernel
 
 theorem archive_links :
-    allTests.length = 1329 ∧
+    allTests.length = 1330 ∧
     (comparisons.map fun p => allTests[p.archiveRow]?) =
     [some ⟨.lt,30,1⟩,some ⟨.ge,50,1⟩,some ⟨.gt,50,1⟩,some ⟨.gt,50,1⟩,
      some feeRu,some railRu,some gasRu] := by decide +kernel

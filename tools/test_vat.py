@@ -21,11 +21,11 @@ class VAT(unittest.TestCase):
         prior=read('remaining_lists')
         left=read('scope_review')
         ids=lambda rows:{int(r['parsed']) for r in rows}
-        self.assertEqual(len(prior),7651)
+        self.assertEqual(len(prior),7650)
         self.assertFalse(ids(self.groups)&ids(left))
         self.assertEqual(ids(prior),ids(self.groups)|ids(left))
         self.assertEqual(self.stats,dict(groups=312,items=2094,negative=103,acts=118,taxItems=344,batches=24,
-              excluded=137,skipped=7339,kinds=Counter(g['kind'] for g in self.groups),reasons=Counter(r['reason'] for r in left)))
+              excluded=137,skipped=7338,kinds=Counter(g['kind'] for g in self.groups),reasons=Counter(r['reason'] for r in left)))
         self.assertEqual(len(self.groups),312)
         self.assertEqual(len(self.items),2094)
         self.assertEqual(len({r['act'] for r in self.groups}),118)

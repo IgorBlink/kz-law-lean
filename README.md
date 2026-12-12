@@ -12,6 +12,8 @@ Start with [the 75 citations flagged for review](results/review_en.csv), [the co
 
 [Compare the VAT registration triggers](VAT.md). A transaction for ₸1 million can take annual turnover from ₸43 million to ₸44 million. Does the size of the transaction matter, or the total after it? Try the [VAT example](docs/index.html#vat) and explore [2,094 signed list items](docs/index.html#scopes).
 
+[Which paragraph 2?](OCCURRENCES.md) Five passages cite Article 12-1 of the Partnerships Act. The list of affiliates and the definition of control both carry the same number. [Try the examples](docs/index.html#affiliates) or [search all 571 repeated addresses](docs/index.html#duplicates).
+
 ## Three results you can check
 
 ### Where is subpoint 3?
@@ -68,13 +70,15 @@ The archives have different capture dates. Neither the union of their identifier
 | --- | ---: | --- |
 | Archive identifiers | 3,778 | Includes amendments, other versions and secondary-only records |
 | Acts with Lean structures | 313 | Parsed article and provision addresses |
-| Articles | 21,177 | Includes articles marked as excluded |
-| Numbered positions | 148,715 | Of these, 5,499 are marked as excluded |
-| Remaining positions | 143,216 | Denominator for direct coverage |
-| Without a direct model | 62,882 | No direct rule in the current model |
+| Articles | 21,180 | Includes articles marked as excluded |
+| Numbered positions | 148,713 | Of these, 5,499 are marked as excluded |
+| Remaining positions | 143,214 | Denominator for direct coverage |
+| With at least one partial model | 79,075 | Includes the narrower categories below |
+| Repeated addresses | 1,233 | Each occurrence has its own index |
+| Without a direct model | 62,906 | No direct rule in the current model |
 | Definitions with conditions | 3,820 | Includes conditional readings of trailing clauses |
 | Percentage expression only | 290 | Additional positions with a comparison or rate |
-| With a manual model of some part | 1,245 | Includes hand-checked fragments of provisions |
+| With a manual model of some part | 1,257 | Includes hand-checked fragments of provisions |
 
 **A complete formalisation is still open.** A position may have a model for one condition, reference or amount while most of its meaning remains unresolved. The [coverage categories](results/coverage.json) assign one label per numbered position to avoid double counting. Unnumbered paragraphs have no separate place in this denominator.
 
@@ -84,7 +88,7 @@ The archives have different capture dates. Neither the union of their identifier
 | --- | --- |
 | What happens when two employment rules apply together? | [340 questions and 770 rules](results/labour_en.csv), [Lean models](KzLaw/Labour) |
 | Can the same newspaper issue have two publication dates? | [Eight conflicting groups](results/print_conflicts.csv), [how dates are checked](POWERS.md) |
-| Which authority adopts a rule and whose consent is needed? | [22,620 dependencies](results/dependencies.csv), [teacher pay](KzLaw/Teachers.lean) |
+| Which authority adopts a rule and whose consent is needed? | [22,626 dependencies](results/dependencies.csv), [teacher pay](KzLaw/Teachers.lean) |
 | How do two versions of the Constitution affect an amendment? | [Transition and numbering](CONSTITUTION.md) |
 | What happens at the personal bankruptcy threshold? | [A ₸200 discrepancy](GROUNDS.md) |
 | Where are the rule conditions and exceptions? | [Conditions](results/gates.csv), [sanctions](results/sanctions.csv), [time limits](results/deadlines.csv) |
@@ -103,7 +107,7 @@ python3 tools/test.py
 python3 tools/standalone.py Kazakhstan-Law-in-Lean.html
 ```
 
-The tests that need the source archives are skipped when their inputs are absent. The [audit](tools/audit.sh) checks for proof shortcuts and inspects the axiom dependencies of 1,963 theorems. The accepted standard axioms are `propext`, `Classical.choice` and `Quot.sound`. The language parsers, archive capture and legal interpretation remain outside the Lean kernel.
+The tests that need the source archives are skipped when their inputs are absent. The [audit](tools/audit.sh) checks for proof shortcuts and inspects the axiom dependencies of 2,004 theorems. The accepted standard axioms are `propext`, `Classical.choice` and `Quot.sound`. The language parsers, archive capture and legal interpretation remain outside the Lean kernel.
 
 To regenerate the data in a clean checkout, use the exact source revisions below. The archives stay in the ignored `data/` directory. The optional external captures are documented separately in [CALENDAR.md](CALENDAR.md) and [POWERS.md](POWERS.md).
 

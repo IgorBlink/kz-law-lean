@@ -1,13 +1,13 @@
 {
- "rows": 22620,
+ "rows": 22626,
  "acts": 299,
- "articles": 9770,
+ "articles": 9771,
  "modes": {
-  "terms": 1222,
+  "terms": 1223,
   "setBy": 2667,
-  "accord": 11405,
+  "accord": 11409,
   "approve": 810,
-  "procedure": 4692,
+  "procedure": 4693,
   "basis": 730,
   "agree": 854,
   "joint": 184,
@@ -19,13 +19,13 @@
   "treaty": 351,
   "state": 313,
   "legislation": 5281,
-  "pin": 4409,
+  "pin": 4413,
   "government": 481,
   "decision": 108,
   "contract": 710,
-  "regulation": 714,
+  "regulation": 715,
   "judgment": 144,
-  "regulator": 3072,
+  "regulator": 3073,
   "localGov": 36,
   "code": 558,
   "rules": 1212,
@@ -37,13 +37,13 @@
   "council": 38,
   "minister": 14
  },
- "lines": 21258,
- "positions": 19672,
- "numbered": 18545,
+ "lines": 21264,
+ "positions": 19678,
+ "numbered": 18551,
  "multi": 2206,
  "skips": {
   "outsideGrammar": 11100,
   "duplicateOrMissing": 513,
-  "ambiguous": 81
+  "ambiguous": 75
  }
 }

@@ -1,0 +1,30 @@
+{
+ "acts": 78,
+ "articles": 169,
+ "comparison": {
+  "different": 31,
+  "noArticle": 314,
+  "same": 817,
+  "several": 71
+ },
+ "counts": {
+  "2": 501,
+  "3": 55,
+  "4": 9,
+  "5": 6
+ },
+ "groups": 571,
+ "kinds": {
+  "distinctLeads": 562,
+  "incomplete": 2,
+  "points": 1,
+  "sharedLead": 6
+ },
+ "mentions": 5,
+ "positions": 1233,
+ "references": {
+  "firstPart": 1,
+  "open": 10,
+  "table13": 2
+ }
+}

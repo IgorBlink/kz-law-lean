@@ -1,0 +1,776 @@
+[
+ {
+  "act": "K1700000125",
+  "anchor": "z3046",
+  "block": 3359,
+  "file": "ru/kodeksy/K1700000125.md",
+  "language": "rus",
+  "line": 7053,
+  "sha256": "208b670e4f97c2f4de5f0a69d8f2d0d60d6c6dfb569f20fbc2f155b6ebd6a4b6"
+ },
+ {
+  "act": "K1700000125",
+  "anchor": "z43362",
+  "block": 3366,
+  "file": "ru/kodeksy/K1700000125.md",
+  "language": "rus",
+  "line": 7067,
+  "sha256": "ec2f08e9b3f6297063af57224bab4751fd32fdc24a4e4b2a81e1c81fffe400d4"
+ },
+ {
+  "act": "K1700000125",
+  "anchor": "z3227",
+  "block": 3618,
+  "file": "ru/kodeksy/K1700000125.md",
+  "language": "rus",
+  "line": 7481,
+  "sha256": "c7088869d9524ddef9094ca01b8d0fe5b51157d65af31a477f5079929c9bfc90"
+ },
+ {
+  "act": "K1700000125",
+  "anchor": "z3274",
+  "block": 3671,
+  "file": "ru/kodeksy/K1700000125.md",
+  "language": "rus",
+  "line": 7601,
+  "sha256": "bdf568105454e5a75e2efb1d88077cbff17294392167cf0420441f806c042802"
+ },
+ {
+  "act": "K2500000214",
+  "anchor": "z912",
+  "block": 915,
+  "file": "ru/kodeksy/K2500000214.md",
+  "language": "rus",
+  "line": 1859,
+  "sha256": "60a83349fbed292919fbd6deb762c12f61cbcb718ffbe721fafe37b8b9740b84"
+ },
+ {
+  "act": "K2500000214",
+  "anchor": "z916",
+  "block": 919,
+  "file": "ru/kodeksy/K2500000214.md",
+  "language": "rus",
+  "line": 1867,
+  "sha256": "97e7a6a06e0fa2d649d12bcbd2d7f748788d7789ae0f442a6f4d37868a3bd249"
+ },
+ {
+  "act": "K2500000214",
+  "anchor": "z919",
+  "block": 922,
+  "file": "ru/kodeksy/K2500000214.md",
+  "language": "rus",
+  "line": 1873,
+  "sha256": "596968cf51c1b6708b46669da485181e50e2b96e35e5a88731e1a28ac31f79d7"
+ },
+ {
+  "act": "K2500000214",
+  "anchor": "z924",
+  "block": 927,
+  "file": "ru/kodeksy/K2500000214.md",
+  "language": "rus",
+  "line": 1883,
+  "sha256": "cc0fb090a74ed7374758d41a4c7e7ae02ab73a5786020832dcdf546e8c35617c"
+ },
+ {
+  "act": "K2500000214",
+  "anchor": "z5155",
+  "block": 5242,
+  "file": "ru/kodeksy/K2500000214.md",
+  "language": "rus",
+  "line": 10414,
+  "sha256": "28f388ebc4356e90bc5c0a2f287777540d478aef7b2e73ca36b3dc22537b9025"
+ },
+ {
+  "act": "K2500000214",
+  "anchor": "z11222",
+  "block": 14965,
+  "file": "ru/kodeksy/K2500000214.md",
+  "language": "rus",
+  "line": 23777,
+  "sha256": "51c91daa9c2eed221c896d1d22de860165f579942c6ed25fb365426a53804b9e"
+ },
+ {
+  "act": "K2500000214",
+  "anchor": "z11223",
+  "block": 14966,
+  "file": "ru/kodeksy/K2500000214.md",
+  "language": "rus",
+  "line": 23779,
+  "sha256": "840725e9e9581b29146d374664d6bbe395c45aa1682d2593bc495cda5bc68319"
+ },
+ {
+  "act": "K2500000214",
+  "anchor": "z11229",
+  "block": 14972,
+  "file": "ru/kodeksy/K2500000214.md",
+  "language": "rus",
+  "line": 23791,
+  "sha256": "0b1c8a181815efcd27078615e9d1b4af1d9875d2af3d04f5d4698ec994b63e3b"
+ },
+ {
+  "act": "K2500000214",
+  "anchor": "z11230",
+  "block": 14973,
+  "file": "ru/kodeksy/K2500000214.md",
+  "language": "rus",
+  "line": 23793,
+  "sha256": "839206312c3e6d76ea1f3e10464bab23a01c52a1e7fe5d007845f30d3269d8ed"
+ },
+ {
+  "act": "K2500000214",
+  "anchor": "z12301",
+  "block": 16136,
+  "file": "ru/kodeksy/K2500000214.md",
+  "language": "rus",
+  "line": 25969,
+  "sha256": "1774dcda8166fa06535991d7f84ef811d22000bf1a505eae029e5798a52f3363"
+ },
+ {
+  "act": "K2500000214",
+  "anchor": "z12719",
+  "block": 16854,
+  "file": "ru/kodeksy/K2500000214.md",
+  "language": "rus",
+  "line": 26833,
+  "sha256": "92d2004c4dc128460313003480b0195e3069443d943f7bf38e376fce4d900078"
+ },
+ {
+  "act": "K2500000214",
+  "anchor": "z12721",
+  "block": 16962,
+  "file": "ru/kodeksy/K2500000214.md",
+  "language": "rus",
+  "line": 26878,
+  "sha256": "e27907b3c2b555b4b54456a09544b48c68d3f96ea37160d63b0e6c207aef2ad0"
+ },
+ {
+  "act": "K2500000214",
+  "anchor": "z12722",
+  "block": 16984,
+  "file": "ru/kodeksy/K2500000214.md",
+  "language": "rus",
+  "line": 26889,
+  "sha256": "8af6c95bb66a777f3c4bd48bdafb1a7964b0af0c4f5f8fa0bc451f764f497165"
+ },
+ {
+  "act": "K2500000214",
+  "anchor": "z12726",
+  "block": 17054,
+  "file": "ru/kodeksy/K2500000214.md",
+  "language": "rus",
+  "line": 26925,
+  "sha256": "f24e64f79b8384275d12b3ab28180b93a033403fee0be612590975e8f7556cda"
+ },
+ {
+  "act": "K2500000214",
+  "anchor": "z12727",
+  "block": 17055,
+  "file": "ru/kodeksy/K2500000214.md",
+  "language": "rus",
+  "line": 26927,
+  "sha256": "f492240ac3fdc8f5523a7e4775cf8aae0126c2f53281e76b3479b1120cc03bc3"
+ },
+ {
+  "act": "Z1100000524",
+  "anchor": "z1272",
+  "block": 1285,
+  "file": "kk/zandar/2011/Z1100000524.md",
+  "language": "kaz",
+  "line": 2579,
+  "sha256": "f37334dd4dc6536c878404aa469b39bea18dd1688285abd34dda718011b12707"
+ },
+ {
+  "act": "Z1100000524",
+  "anchor": "z1273",
+  "block": 1286,
+  "file": "kk/zandar/2011/Z1100000524.md",
+  "language": "kaz",
+  "line": 2581,
+  "sha256": "932f17a40b2a8c2460edb40eca8c7c711122e73adece0522c7cbe837f7f71d73"
+ },
+ {
+  "act": "Z1100000524",
+  "anchor": "z1274",
+  "block": 1287,
+  "file": "kk/zandar/2011/Z1100000524.md",
+  "language": "kaz",
+  "line": 2583,
+  "sha256": "a66d1ce84c81474f9b80cfa76d03434d7556022c6d24bc8946aba7790f49edb4"
+ },
+ {
+  "act": "Z1100000524",
+  "anchor": "z1275",
+  "block": 1288,
+  "file": "kk/zandar/2011/Z1100000524.md",
+  "language": "kaz",
+  "line": 2585,
+  "sha256": "719eaf63daa31ee395a27f5be52bbe9f3dbe1b4dc1c397a8fd237ffadec05874"
+ },
+ {
+  "act": "Z1100000524",
+  "anchor": "z1276",
+  "block": 1289,
+  "file": "kk/zandar/2011/Z1100000524.md",
+  "language": "kaz",
+  "line": 2587,
+  "sha256": "608e774412c0158a1100d59d681c8cc09bca87f5a3bcc8a99ef579255d5a78d6"
+ },
+ {
+  "act": "Z1100000524",
+  "anchor": "z1277",
+  "block": 1290,
+  "file": "kk/zandar/2011/Z1100000524.md",
+  "language": "kaz",
+  "line": 2589,
+  "sha256": "f950ce8c17f16a973fccbf7dcd9d1d3321058cd919fb82c209a8f20303b08704"
+ },
+ {
+  "act": "Z1100000524",
+  "anchor": "z1278",
+  "block": 1291,
+  "file": "kk/zandar/2011/Z1100000524.md",
+  "language": "kaz",
+  "line": 2591,
+  "sha256": "9df529907177e315ff9b494498ef9c1bb046da4bb7a42b967c1764905b09e9b1"
+ },
+ {
+  "act": "Z1100000524",
+  "anchor": "z1279",
+  "block": 1292,
+  "file": "kk/zandar/2011/Z1100000524.md",
+  "language": "kaz",
+  "line": 2593,
+  "sha256": "00ee529fec928f5c97af4006a828f36b6f412c430f362cfafbc264d3f9a0ceda"
+ },
+ {
+  "act": "Z1100000524",
+  "anchor": "z1280",
+  "block": 1293,
+  "file": "kk/zandar/2011/Z1100000524.md",
+  "language": "kaz",
+  "line": 2595,
+  "sha256": "eb891c9aa70f3548b0326b6bd15669c56d9381a76e5eb74d1c21813004f08882"
+ },
+ {
+  "act": "Z1100000524",
+  "anchor": "z1281",
+  "block": 1294,
+  "file": "kk/zandar/2011/Z1100000524.md",
+  "language": "kaz",
+  "line": 2597,
+  "sha256": "1535018ef21d6b03c3c55f8ff84360c0f7e0871d935596140d5443dfc84e2638"
+ },
+ {
+  "act": "Z1100000524",
+  "anchor": "z1282",
+  "block": 1295,
+  "file": "kk/zandar/2011/Z1100000524.md",
+  "language": "kaz",
+  "line": 2599,
+  "sha256": "5e3e1a7fb6376caeec38ecc919640ba2c30ae1f18466db5690f6208c97f9b680"
+ },
+ {
+  "act": "Z1100000524",
+  "anchor": "z1283",
+  "block": 1296,
+  "file": "kk/zandar/2011/Z1100000524.md",
+  "language": "kaz",
+  "line": 2601,
+  "sha256": "39576000c3f7c9eaaacf4680208337ef49a9f36192fe7967ce869a7ac9487114"
+ },
+ {
+  "act": "Z1100000524",
+  "anchor": "z1284",
+  "block": 1297,
+  "file": "kk/zandar/2011/Z1100000524.md",
+  "language": "kaz",
+  "line": 2603,
+  "sha256": "f1a48fab0b1dd4dc5672b515570d604ea651537101886da774103382029cbe73"
+ },
+ {
+  "act": "Z1100000524",
+  "anchor": "z1265",
+  "block": 1286,
+  "file": "ru/zakony/2011/Z1100000524.md",
+  "language": "rus",
+  "line": 2581,
+  "sha256": "7a07aeb728d9f8ebd894d8607e7db1c1e852067a2540f866d0a1a88a988c822d"
+ },
+ {
+  "act": "Z1100000524",
+  "anchor": "z1266",
+  "block": 1287,
+  "file": "ru/zakony/2011/Z1100000524.md",
+  "language": "rus",
+  "line": 2583,
+  "sha256": "4bd1ad7c837ad377aa7546640a839263acea28f5ff905971024b038b3eb0f67e"
+ },
+ {
+  "act": "Z1100000524",
+  "anchor": "z1267",
+  "block": 1288,
+  "file": "ru/zakony/2011/Z1100000524.md",
+  "language": "rus",
+  "line": 2585,
+  "sha256": "01ddc6c7b79e5eb0ff138b6e3631dd5b0fe94c34dc092ef1957b832c95e43c22"
+ },
+ {
+  "act": "Z1100000524",
+  "anchor": "z1268",
+  "block": 1289,
+  "file": "ru/zakony/2011/Z1100000524.md",
+  "language": "rus",
+  "line": 2587,
+  "sha256": "219076dd46d4c7e06082385f168c6d24afb618771cfbb1d33dcaf6343d4ecfc4"
+ },
+ {
+  "act": "Z1100000524",
+  "anchor": "z1269",
+  "block": 1290,
+  "file": "ru/zakony/2011/Z1100000524.md",
+  "language": "rus",
+  "line": 2589,
+  "sha256": "602a33dea5e49ecf5a7e82339bee2115feb8ade1e3a1b0e08a647e24ad2d759b"
+ },
+ {
+  "act": "Z1100000524",
+  "anchor": "z1270",
+  "block": 1291,
+  "file": "ru/zakony/2011/Z1100000524.md",
+  "language": "rus",
+  "line": 2591,
+  "sha256": "6948fad93b609a0071494866fa9b08d7830d0948875629ca1f90fc6b127c1a17"
+ },
+ {
+  "act": "Z1100000524",
+  "anchor": "z1271",
+  "block": 1292,
+  "file": "ru/zakony/2011/Z1100000524.md",
+  "language": "rus",
+  "line": 2593,
+  "sha256": "33d362619477f055165473fcd055c0c56feee2500875215093025d037747713e"
+ },
+ {
+  "act": "Z1100000524",
+  "anchor": "z1272",
+  "block": 1293,
+  "file": "ru/zakony/2011/Z1100000524.md",
+  "language": "rus",
+  "line": 2595,
+  "sha256": "701d88a5af9fbafbc43c642f1b7f252ac304537a35aa72d7fcc96122799ff4d1"
+ },
+ {
+  "act": "Z1100000524",
+  "anchor": "z1273",
+  "block": 1294,
+  "file": "ru/zakony/2011/Z1100000524.md",
+  "language": "rus",
+  "line": 2597,
+  "sha256": "3a34d6572cbeb1bbe85f3bb5db66f3d385f77e80482954798326ba61c05b0dd6"
+ },
+ {
+  "act": "Z1100000524",
+  "anchor": "z1274",
+  "block": 1295,
+  "file": "ru/zakony/2011/Z1100000524.md",
+  "language": "rus",
+  "line": 2599,
+  "sha256": "47f124f96f923df91d0483bc82b8ecf644c39816fbc54ef3796174ee7bee7f3c"
+ },
+ {
+  "act": "Z1100000524",
+  "anchor": "z1275",
+  "block": 1296,
+  "file": "ru/zakony/2011/Z1100000524.md",
+  "language": "rus",
+  "line": 2601,
+  "sha256": "68662aa91845583ea461262e1a87c4c72e1de27e989c2a7cacdb9ef2ddb1ce7a"
+ },
+ {
+  "act": "Z1100000524",
+  "anchor": "z1276",
+  "block": 1297,
+  "file": "ru/zakony/2011/Z1100000524.md",
+  "language": "rus",
+  "line": 2603,
+  "sha256": "ec3ced77cfdc9f2caa4dcdb17cc4921680082cbfc1b295d59fee5e9d2c7d7f39"
+ },
+ {
+  "act": "Z1100000524",
+  "anchor": "z1277",
+  "block": 1298,
+  "file": "ru/zakony/2011/Z1100000524.md",
+  "language": "rus",
+  "line": 2605,
+  "sha256": "0a76f9fff9c13bb6753eb6f3441667b408aebe56678a26c99e5204c9317fdd4f"
+ },
+ {
+  "act": "Z1200000056",
+  "anchor": "",
+  "block": 252,
+  "file": "kk/zandar/2012/Z1200000056.md",
+  "language": "kaz",
+  "line": 555,
+  "sha256": "b2bffb7e2534ce4aa22f289cee58a2f37245f6893330d428ef20717360f9ba70"
+ },
+ {
+  "act": "Z1200000056",
+  "anchor": "",
+  "block": 253,
+  "file": "kk/zandar/2012/Z1200000056.md",
+  "language": "kaz",
+  "line": 557,
+  "sha256": "9c0cecd64e682a03f72113a112fc4e8fb8b33c1441461107ee29dbd4ad5adc99"
+ },
+ {
+  "act": "Z1200000056",
+  "anchor": "z3206",
+  "block": 254,
+  "file": "ru/zakony/2012/Z1200000056.md",
+  "language": "rus",
+  "line": 555,
+  "sha256": "66c0b6d9d80de7d9cb1d48d77716d4df85c1a7701eb36bdccd1c034cbf7e3abe"
+ },
+ {
+  "act": "Z1200000056",
+  "anchor": "z3207",
+  "block": 255,
+  "file": "ru/zakony/2012/Z1200000056.md",
+  "language": "rus",
+  "line": 557,
+  "sha256": "1a9b08f36d59845493f481d3a37a1b534d01ba765096284c193dbf4ef0655e16"
+ },
+ {
+  "act": "Z1700000062",
+  "anchor": "",
+  "block": 63,
+  "file": "kk/zandar/2017/Z1700000062.md",
+  "language": "kaz",
+  "line": 151,
+  "sha256": "b048b4c5047bb8c0058486e8c694747691cf713f7cca01cdb65e0ef9ef1bb950"
+ },
+ {
+  "act": "Z1700000062",
+  "anchor": "",
+  "block": 64,
+  "file": "kk/zandar/2017/Z1700000062.md",
+  "language": "kaz",
+  "line": 153,
+  "sha256": "8e3cb7a65fe61d4b409e3fce81d8856f0d2c23763ac21383535ce001823dbb06"
+ },
+ {
+  "act": "Z1700000062",
+  "anchor": "",
+  "block": 65,
+  "file": "kk/zandar/2017/Z1700000062.md",
+  "language": "kaz",
+  "line": 155,
+  "sha256": "afe2fe79adf2f2f11fb3b0c8a5e28d330ead310c86bc45732197b800df5aca7d"
+ },
+ {
+  "act": "Z1700000062",
+  "anchor": "z551",
+  "block": 62,
+  "file": "ru/zakony/2017/Z1700000062.md",
+  "language": "rus",
+  "line": 149,
+  "sha256": "df1cd090d58a10b3b67c56428e0c8a0e754e5a5224e43071c30acc6e4ad0806e"
+ },
+ {
+  "act": "Z1700000062",
+  "anchor": "z561",
+  "block": 63,
+  "file": "ru/zakony/2017/Z1700000062.md",
+  "language": "rus",
+  "line": 151,
+  "sha256": "4f94b278c740d30af4dea7ab2aa93547085d7a64ed36162911c563c3a896e290"
+ },
+ {
+  "act": "Z1700000062",
+  "anchor": "z562",
+  "block": 64,
+  "file": "ru/zakony/2017/Z1700000062.md",
+  "language": "rus",
+  "line": 153,
+  "sha256": "941e142a7a9059ed4a97e79c655b4391b537aab7b3d9c2614ccf86bf7765ac0e"
+ },
+ {
+  "act": "Z950002198_",
+  "anchor": "z147",
+  "block": 217,
+  "file": "ru/zakony/1995/Z950002198_.md",
+  "language": "rus",
+  "line": 495,
+  "sha256": "437ba9d0ed88eb38de6d0e225c7231b12d938a504cca1244211ae1fd2c984efd"
+ },
+ {
+  "act": "Z950002198_",
+  "anchor": "z154",
+  "block": 225,
+  "file": "ru/zakony/1995/Z950002198_.md",
+  "language": "rus",
+  "line": 515,
+  "sha256": "564895258ac87a55e0604d0c1b87a25e9cbadbf8736efa17e4b5393c440a1687"
+ },
+ {
+  "act": "Z950002198_",
+  "anchor": "z201",
+  "block": 244,
+  "file": "ru/zakony/1995/Z950002198_.md",
+  "language": "rus",
+  "line": 555,
+  "sha256": "c6e3ddac08cdfaea46706a78ce79b14227e26e791630e4f883e4010f9655ba0b"
+ },
+ {
+  "act": "Z980000220_",
+  "anchor": "z78",
+  "block": 80,
+  "file": "kk/zandar/1998/Z980000220_.md",
+  "language": "kaz",
+  "line": 176,
+  "sha256": "c9310fe012c065946950d43c9bdb10bdf577eaaaac003150dc2b7cfcfd934dff"
+ },
+ {
+  "act": "Z980000220_",
+  "anchor": "z79",
+  "block": 81,
+  "file": "kk/zandar/1998/Z980000220_.md",
+  "language": "kaz",
+  "line": 178,
+  "sha256": "f37334dd4dc6536c878404aa469b39bea18dd1688285abd34dda718011b12707"
+ },
+ {
+  "act": "Z980000220_",
+  "anchor": "z80",
+  "block": 82,
+  "file": "kk/zandar/1998/Z980000220_.md",
+  "language": "kaz",
+  "line": 180,
+  "sha256": "932f17a40b2a8c2460edb40eca8c7c711122e73adece0522c7cbe837f7f71d73"
+ },
+ {
+  "act": "Z980000220_",
+  "anchor": "z81",
+  "block": 83,
+  "file": "kk/zandar/1998/Z980000220_.md",
+  "language": "kaz",
+  "line": 182,
+  "sha256": "a66d1ce84c81474f9b80cfa76d03434d7556022c6d24bc8946aba7790f49edb4"
+ },
+ {
+  "act": "Z980000220_",
+  "anchor": "z82",
+  "block": 84,
+  "file": "kk/zandar/1998/Z980000220_.md",
+  "language": "kaz",
+  "line": 184,
+  "sha256": "719eaf63daa31ee395a27f5be52bbe9f3dbe1b4dc1c397a8fd237ffadec05874"
+ },
+ {
+  "act": "Z980000220_",
+  "anchor": "z83",
+  "block": 85,
+  "file": "kk/zandar/1998/Z980000220_.md",
+  "language": "kaz",
+  "line": 186,
+  "sha256": "608e774412c0158a1100d59d681c8cc09bca87f5a3bcc8a99ef579255d5a78d6"
+ },
+ {
+  "act": "Z980000220_",
+  "anchor": "z84",
+  "block": 86,
+  "file": "kk/zandar/1998/Z980000220_.md",
+  "language": "kaz",
+  "line": 188,
+  "sha256": "f950ce8c17f16a973fccbf7dcd9d1d3321058cd919fb82c209a8f20303b08704"
+ },
+ {
+  "act": "Z980000220_",
+  "anchor": "z85",
+  "block": 87,
+  "file": "kk/zandar/1998/Z980000220_.md",
+  "language": "kaz",
+  "line": 190,
+  "sha256": "9df529907177e315ff9b494498ef9c1bb046da4bb7a42b967c1764905b09e9b1"
+ },
+ {
+  "act": "Z980000220_",
+  "anchor": "z86",
+  "block": 88,
+  "file": "kk/zandar/1998/Z980000220_.md",
+  "language": "kaz",
+  "line": 192,
+  "sha256": "00ee529fec928f5c97af4006a828f36b6f412c430f362cfafbc264d3f9a0ceda"
+ },
+ {
+  "act": "Z980000220_",
+  "anchor": "z87",
+  "block": 89,
+  "file": "kk/zandar/1998/Z980000220_.md",
+  "language": "kaz",
+  "line": 194,
+  "sha256": "eb891c9aa70f3548b0326b6bd15669c56d9381a76e5eb74d1c21813004f08882"
+ },
+ {
+  "act": "Z980000220_",
+  "anchor": "z88",
+  "block": 90,
+  "file": "kk/zandar/1998/Z980000220_.md",
+  "language": "kaz",
+  "line": 196,
+  "sha256": "1535018ef21d6b03c3c55f8ff84360c0f7e0871d935596140d5443dfc84e2638"
+ },
+ {
+  "act": "Z980000220_",
+  "anchor": "z89",
+  "block": 91,
+  "file": "kk/zandar/1998/Z980000220_.md",
+  "language": "kaz",
+  "line": 198,
+  "sha256": "5e3e1a7fb6376caeec38ecc919640ba2c30ae1f18466db5690f6208c97f9b680"
+ },
+ {
+  "act": "Z980000220_",
+  "anchor": "z90",
+  "block": 92,
+  "file": "kk/zandar/1998/Z980000220_.md",
+  "language": "kaz",
+  "line": 200,
+  "sha256": "39576000c3f7c9eaaacf4680208337ef49a9f36192fe7967ce869a7ac9487114"
+ },
+ {
+  "act": "Z980000220_",
+  "anchor": "z91",
+  "block": 93,
+  "file": "kk/zandar/1998/Z980000220_.md",
+  "language": "kaz",
+  "line": 202,
+  "sha256": "f1a48fab0b1dd4dc5672b515570d604ea651537101886da774103382029cbe73"
+ },
+ {
+  "act": "Z980000220_",
+  "anchor": "z147",
+  "block": 80,
+  "file": "ru/zakony/1998/Z980000220_.md",
+  "language": "rus",
+  "line": 177,
+  "sha256": "140fea629fdcf74d40138daa98f22b237bc4fb076a08ac1de3b2f3b4dd8c9b7a"
+ },
+ {
+  "act": "Z980000220_",
+  "anchor": "z149",
+  "block": 81,
+  "file": "ru/zakony/1998/Z980000220_.md",
+  "language": "rus",
+  "line": 179,
+  "sha256": "4ee554bc3d474541c5286dd73cb6bd98d3bea3011600a447c0033215f5a13e9b"
+ },
+ {
+  "act": "Z980000220_",
+  "anchor": "z150",
+  "block": 82,
+  "file": "ru/zakony/1998/Z980000220_.md",
+  "language": "rus",
+  "line": 181,
+  "sha256": "4bd1ad7c837ad377aa7546640a839263acea28f5ff905971024b038b3eb0f67e"
+ },
+ {
+  "act": "Z980000220_",
+  "anchor": "z151",
+  "block": 83,
+  "file": "ru/zakony/1998/Z980000220_.md",
+  "language": "rus",
+  "line": 183,
+  "sha256": "01ddc6c7b79e5eb0ff138b6e3631dd5b0fe94c34dc092ef1957b832c95e43c22"
+ },
+ {
+  "act": "Z980000220_",
+  "anchor": "z152",
+  "block": 84,
+  "file": "ru/zakony/1998/Z980000220_.md",
+  "language": "rus",
+  "line": 185,
+  "sha256": "219076dd46d4c7e06082385f168c6d24afb618771cfbb1d33dcaf6343d4ecfc4"
+ },
+ {
+  "act": "Z980000220_",
+  "anchor": "z153",
+  "block": 85,
+  "file": "ru/zakony/1998/Z980000220_.md",
+  "language": "rus",
+  "line": 187,
+  "sha256": "602a33dea5e49ecf5a7e82339bee2115feb8ade1e3a1b0e08a647e24ad2d759b"
+ },
+ {
+  "act": "Z980000220_",
+  "anchor": "z154",
+  "block": 86,
+  "file": "ru/zakony/1998/Z980000220_.md",
+  "language": "rus",
+  "line": 189,
+  "sha256": "6948fad93b609a0071494866fa9b08d7830d0948875629ca1f90fc6b127c1a17"
+ },
+ {
+  "act": "Z980000220_",
+  "anchor": "z155",
+  "block": 87,
+  "file": "ru/zakony/1998/Z980000220_.md",
+  "language": "rus",
+  "line": 191,
+  "sha256": "33d362619477f055165473fcd055c0c56feee2500875215093025d037747713e"
+ },
+ {
+  "act": "Z980000220_",
+  "anchor": "z156",
+  "block": 88,
+  "file": "ru/zakony/1998/Z980000220_.md",
+  "language": "rus",
+  "line": 193,
+  "sha256": "701d88a5af9fbafbc43c642f1b7f252ac304537a35aa72d7fcc96122799ff4d1"
+ },
+ {
+  "act": "Z980000220_",
+  "anchor": "z157",
+  "block": 89,
+  "file": "ru/zakony/1998/Z980000220_.md",
+  "language": "rus",
+  "line": 195,
+  "sha256": "3a34d6572cbeb1bbe85f3bb5db66f3d385f77e80482954798326ba61c05b0dd6"
+ },
+ {
+  "act": "Z980000220_",
+  "anchor": "z158",
+  "block": 90,
+  "file": "ru/zakony/1998/Z980000220_.md",
+  "language": "rus",
+  "line": 197,
+  "sha256": "47f124f96f923df91d0483bc82b8ecf644c39816fbc54ef3796174ee7bee7f3c"
+ },
+ {
+  "act": "Z980000220_",
+  "anchor": "z159",
+  "block": 91,
+  "file": "ru/zakony/1998/Z980000220_.md",
+  "language": "rus",
+  "line": 199,
+  "sha256": "98ddaec00f21975c0977d49b32a2b5a75c93ff17c0882211a8b2d25e3b07cc58"
+ },
+ {
+  "act": "Z980000220_",
+  "anchor": "z160",
+  "block": 92,
+  "file": "ru/zakony/1998/Z980000220_.md",
+  "language": "rus",
+  "line": 201,
+  "sha256": "607662dfac2e7b892207f614816923dfcc38fff887a8aae0e68201d94503da30"
+ },
+ {
+  "act": "Z980000220_",
+  "anchor": "z161",
+  "block": 93,
+  "file": "ru/zakony/1998/Z980000220_.md",
+  "language": "rus",
+  "line": 203,
+  "sha256": "0a76f9fff9c13bb6753eb6f3441667b408aebe56678a26c99e5204c9317fdd4f"
+ }
+]

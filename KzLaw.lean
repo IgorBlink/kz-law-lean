@@ -52,3 +52,4 @@ import KzLaw.Ombudsman
 import KzLaw.Percentages
 import KzLaw.Care
 import KzLaw.VAT
+import KzLaw.Affiliates

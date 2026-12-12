@@ -1,4 +1,6 @@
 import KzLaw.Kernel.Clauses
+import KzLaw.Acts.K940001000_.S0
+import KzLaw.Acts.Z2200000153.S0
 import KzLaw.Acts.Z2500000245.S0
 import KzLaw.Acts.Z2600000258.S0
 import KzLaw.Acts.Z910004800_.S0
@@ -80,7 +82,9 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.Z940007000_.«a6», "", none⟩, 213, 0x706658643c2f0eac3422470da4523971bb3fc2d9158b97d68d3451f4639f6669, .performs, .plain, 240, 0, 39, 53, 239, 0, 0⟩,
   ⟨⟨KzLaw.Acts.Z940007000_.«a6-1», "1", some 0⟩, 219, 0x053f28f58d57a35b5bad77d7fd5399b800a0d3e40259498eca21984d778909c9, .performs, .plain, 259, 3, 63, 77, 258, 0, 0⟩,
   ⟨⟨KzLaw.Acts.Z940007000_.«a6-2», "6", some 5⟩, 241, 0xeee48609d2f7319f72fb9154d2348996a5c07216c5c736c148bab5a627215c4e, .defines, .plain, 310, 3, 249, 261, 309, 0, 0⟩,
-  ⟨⟨KzLaw.Acts.Z940007000_.«a23-1», "5", some 4⟩, 773, 0x1717686878ccd3a688dc92d76ee35c6ddaf233362f690d94a70ffdb1ad6e3354, .subjectTo, .plain, 366, 3, 26, 34, 365, 0, 0⟩]
+  ⟨⟨KzLaw.Acts.Z940007000_.«a23-1», "5", some 4⟩, 773, 0x1717686878ccd3a688dc92d76ee35c6ddaf233362f690d94a70ffdb1ad6e3354, .subjectTo, .plain, 366, 3, 26, 34, 365, 0, 0⟩,
+  ⟨⟨KzLaw.Acts.K940001000_.«a147», "", none⟩, 2201, 0x121d8cc077d974019bab6bd7099539c81daa39651070d0247ab623b9350e978a, .deemed, .plain, 144, 0, 9, 19, 143, 0, 0⟩,
+  ⟨⟨KzLaw.Acts.Z2200000153.«a22», "4", some 3⟩, 285, 0xf0936f90f5795fcf2ec8c2e57e77dfcbfa02e4aa4c98e8ce1d922d032e23c098, .may, .plain, 98, 3, 23, 29, 97, 0, 0⟩]
 theorem verified : entries.all Entry.valid = true := by decide +kernel
-theorem size : entries.length = 73 := by decide +kernel
+theorem size : entries.length = 75 := by decide +kernel
 end KzLaw.Clauses.C55
