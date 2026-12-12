@@ -121,7 +121,7 @@ def main():
     for r in table('parent_items'):
         g=parents[int(r['id'])]
         g['slots'].append([r['path'],int(r['index']),int(r['line']),int(r['live']),extra.get((r['id'],r['index']),'')])
-    raw=dict(parents=parents,parentStats=load('parents'),mci=mci,mciStats=load('mci'),mciRates=[r for r in table('mci_rates') if r['language']=='ru'],
+    raw=dict(editions=table('edition_groups'),series=table('series'),parents=parents,parentStats=load('parents'),mci=mci,mciStats=load('mci'),mciRates=[r for r in table('mci_rates') if r['language']=='ru'],
              carFees=[r for r in table('plate_fees') if r['language']=='ru'],
              zoneRates={r['row']:r for r in table('zone_rates') if r['language']=='ru'},
              mciSources=table('mci_sources'),transfer=transfer,filings=filings,profiles=profiles,filingStats=load('filings'),priority=priority,citationReview=review,ages=table('ages'),ageStats=load('ages'),ageEdits=table('scientist_edits'),

@@ -99422,7 +99422,7 @@ Z030000423_,4,2-1,26,live,fragment,0,0,1
 Z030000423_,4,3,27,live,unmodelled,0,0,0
 Z030000423_,4,4,28,live,unmodelled,0,0,0
 Z030000423_,4-1,,-1,live,unmodelled,0,0,0
-Z030000423_,4-1,1,0,live,fragment,0,1,1
+Z030000423_,4-1,1,0,live,manual-partial,0,1,1
 Z030000423_,4-1,1/1,1,live,relation,0,0,0
 Z030000423_,4-1,1/2,2,live,relation,0,0,0
 Z030000423_,4-1,1/3,3,live,relation,0,0,0
@@ -102646,10 +102646,10 @@ Z030000474_,9-5,8/3,16,live,relation,0,0,0
 Z030000474_,9-5,8/4,17,live,relation,0,0,0
 Z030000474_,9-5,8/5,18,live,relation,0,0,0
 Z030000474_,9-5,8/6,19,live,relation,0,0,0
-Z030000474_,9-5,8/7,20,live,relation,0,0,0
+Z030000474_,9-5,8/7,20,live,manual-partial,0,0,0
 Z030000474_,9-5,9,21,live,time-window,0,0,5
 Z030000474_,9-5,9/1,22,live,unmodelled,0,0,0
-Z030000474_,9-5,9/2,23,live,unmodelled,0,0,0
+Z030000474_,9-5,9/2,23,live,manual-partial,0,0,0
 Z030000474_,9-5,9/3,24,live,unmodelled,0,0,0
 Z030000474_,9-5,9/4,25,live,unmodelled,0,0,0
 Z030000474_,9-5,9/5,26,live,dependency,0,0,0
@@ -102657,7 +102657,7 @@ Z030000474_,9-5,10,27,live,list-rule,0,0,0
 Z030000474_,9-5,10/1,28,live,relation,0,0,0
 Z030000474_,9-5,10/2,29,live,relation,0,0,0
 Z030000474_,9-5,10/3,30,live,relation,0,0,0
-Z030000474_,9-5,10/4,31,live,relation,0,0,0
+Z030000474_,9-5,10/4,31,live,manual-partial,0,0,0
 Z030000474_,9-5,10/5,32,live,relation,0,0,0
 Z030000474_,9-5,10/6,33,live,relation,0,0,0
 Z030000474_,9-5,10/7,34,live,list-rule,0,0,0
@@ -102669,7 +102669,7 @@ Z030000474_,9-5,11/4,39,live,relation,0,0,0
 Z030000474_,9-5,12,40,live,percentage,0,0,0
 Z030000474_,9-5,12/1,41,live,list-rule,0,0,0
 Z030000474_,9-5,12/2,42,live,list-rule,0,0,0
-Z030000474_,9-5,13,43,live,dependency,0,0,0
+Z030000474_,9-5,13,43,live,manual-partial,0,0,0
 Z030000474_,9-5,14,44,live,dependency,0,0,0
 Z030000474_,9-5,15,45,live,time-window,0,0,2
 Z030000474_,9-5,16,46,live,time-window,0,0,0

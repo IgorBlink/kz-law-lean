@@ -1,0 +1,1266 @@
+{
+ "groups": [
+  {
+   "id": "611",
+   "act": "K1700000123",
+   "article": "287",
+   "parent": "10",
+   "archiveDate": "2026-09-01",
+   "archivedHash": "3aa33c0196db1622b914a12727f978e3ab04cc51c8a7a37fa2b193dd9025a716",
+   "status": "matched",
+   "rusHash": "3aa33c0196db1622b914a12727f978e3ab04cc51c8a7a37fa2b193dd9025a716",
+   "rusAnchor": "z4336",
+   "kazHash": "bcbb7650afcdb702e032ef88bc537ee868b39279f290626ac88ffd48a13034d6",
+   "kazAnchor": "z4333"
+  },
+  {
+   "id": "618",
+   "act": "K1700000123",
+   "article": "296",
+   "parent": "7",
+   "archiveDate": "2026-09-01",
+   "archivedHash": "0c85eb0bdc97381568ff0b8577792064b590cd4696bd7a44480a23b2127bb4ef",
+   "status": "matched",
+   "rusHash": "0c85eb0bdc97381568ff0b8577792064b590cd4696bd7a44480a23b2127bb4ef",
+   "rusAnchor": "z4566",
+   "kazHash": "2f8dd3bda3d68ce48649a6b58d7700a499738c22242f2974abaae16931a6bbb7",
+   "kazAnchor": "z4563"
+  },
+  {
+   "id": "1263",
+   "act": "K2500000171",
+   "article": "90",
+   "parent": "2",
+   "archiveDate": "2026-08-25",
+   "archivedHash": "f44b224418a7bd6d214c16384bb210a77661283e03ce51f9c4e657b7689d2192",
+   "status": "matched",
+   "rusHash": "f44b224418a7bd6d214c16384bb210a77661283e03ce51f9c4e657b7689d2192",
+   "rusAnchor": "z2252",
+   "kazHash": "8e25793ca83cf050bb10e0f914ffa78beda76ac2d7dc766a5fcaaaed6f6744a8",
+   "kazAnchor": "z2252"
+  },
+  {
+   "id": "1264",
+   "act": "K2500000171",
+   "article": "91",
+   "parent": "2",
+   "archiveDate": "2026-08-25",
+   "archivedHash": "52f5b6e820ed3fff2f91b5dd8e694fc6e4b1824488fbdf0ff7d70b52abb31c07",
+   "status": "matched",
+   "rusHash": "52f5b6e820ed3fff2f91b5dd8e694fc6e4b1824488fbdf0ff7d70b52abb31c07",
+   "rusAnchor": "z2297",
+   "kazHash": "3e316e147621660e0f053a06103d51b6df756872d03e4c85fadf95847ba83321",
+   "kazAnchor": "z2296"
+  },
+  {
+   "id": "1273",
+   "act": "K2500000171",
+   "article": "121",
+   "parent": "4",
+   "archiveDate": "2026-08-25",
+   "archivedHash": "0740c857696d6755ec2246b0bb36519526fc96e785fa9defbc26175421e5d450",
+   "status": "matched",
+   "rusHash": "0740c857696d6755ec2246b0bb36519526fc96e785fa9defbc26175421e5d450",
+   "rusAnchor": "z2875",
+   "kazHash": "779ab5473b1f4736c95a18c8350331ce5cf7b7d1a2c278706745f291a4442feb",
+   "kazAnchor": "z2874"
+  },
+  {
+   "id": "1274",
+   "act": "K2500000171",
+   "article": "121",
+   "parent": "5",
+   "archiveDate": "2026-08-25",
+   "archivedHash": "b5741b8560ae66900892d1e2e671f742f90057d0880491cac58a78f03b1aacaf",
+   "status": "matched",
+   "rusHash": "b5741b8560ae66900892d1e2e671f742f90057d0880491cac58a78f03b1aacaf",
+   "rusAnchor": "z2912",
+   "kazHash": "b500d2d8378c6a49a2a210d4bc0df2b49202bbb750a01c8076bc5a6ae77267b3",
+   "kazAnchor": "z2911"
+  },
+  {
+   "id": "1278",
+   "act": "K2500000171",
+   "article": "137",
+   "parent": "1",
+   "archiveDate": "2026-08-25",
+   "archivedHash": "3870e92a7c0b6965f1de16457db8c4c5179f36a0de39752bd1efe9244d22b0c0",
+   "status": "matched",
+   "rusHash": "3870e92a7c0b6965f1de16457db8c4c5179f36a0de39752bd1efe9244d22b0c0",
+   "rusAnchor": "z3107",
+   "kazHash": "ae2793d125072885efe2d4c2b3b970724eecde5bee11b3903a7b90dba076e897",
+   "kazAnchor": "z3105"
+  },
+  {
+   "id": "1360",
+   "act": "K2500000214",
+   "article": "55",
+   "parent": "2",
+   "archiveDate": "2026-09-10",
+   "archivedHash": "90976b140669abb75836eba2abead223850063069b433abd36e6f250b8239800",
+   "status": "matched",
+   "rusHash": "90976b140669abb75836eba2abead223850063069b433abd36e6f250b8239800",
+   "rusAnchor": "z799",
+   "kazHash": "c4ac98d9ebfabfa36c63c9d56de3567e7e1cd0a021a99edc0663747ee8ff74b3",
+   "kazAnchor": "z799"
+  },
+  {
+   "id": "1445",
+   "act": "K2500000214",
+   "article": "242",
+   "parent": "1",
+   "archiveDate": "2026-09-10",
+   "archivedHash": "97030d62d4d898141855d49ce8bcf84dfafb78e69c2a6aa85339a91ab0aa22b6",
+   "status": "matched",
+   "rusHash": "97030d62d4d898141855d49ce8bcf84dfafb78e69c2a6aa85339a91ab0aa22b6",
+   "rusAnchor": "z4219",
+   "kazHash": "84758b557cc0ba7375b00532230e8b25c8bf836ff62b1ce57aadc6b97120c7b9",
+   "kazAnchor": "z4217"
+  },
+  {
+   "id": "1467",
+   "act": "K2500000214",
+   "article": "335",
+   "parent": "12",
+   "archiveDate": "2026-09-10",
+   "archivedHash": "2c425ba0753175531838b97fb18f9bebc762318d309fa54cbc6005625094a346",
+   "status": "matched",
+   "rusHash": "2c425ba0753175531838b97fb18f9bebc762318d309fa54cbc6005625094a346",
+   "rusAnchor": "z5868",
+   "kazHash": "64c8ab762de7b9eb1153d644bec588e2d05bfa0060f77208922d64afa30b85ac",
+   "kazAnchor": "z5870"
+  },
+  {
+   "id": "1497",
+   "act": "K2500000214",
+   "article": "459",
+   "parent": "2",
+   "archiveDate": "2026-09-10",
+   "archivedHash": "bb3f66cbf68d5b82cea259386785a116201b4593a96fde42b78be2080768f0fa",
+   "status": "matched",
+   "rusHash": "bb3f66cbf68d5b82cea259386785a116201b4593a96fde42b78be2080768f0fa",
+   "rusAnchor": "z7658",
+   "kazHash": "a3b71a0925c311160dacdf53f2f3c62ec9f4a378dc6e563bc5b4977ba9882b4a",
+   "kazAnchor": "z7660"
+  },
+  {
+   "id": "1504",
+   "act": "K2500000214",
+   "article": "479",
+   "parent": "1",
+   "archiveDate": "2026-09-10",
+   "archivedHash": "73e8283cd452935ed348bd8a9b075c92113df7734326a81fca96b81123e98896",
+   "status": "matched",
+   "rusHash": "73e8283cd452935ed348bd8a9b075c92113df7734326a81fca96b81123e98896",
+   "rusAnchor": "z8130",
+   "kazHash": "caee132321fb2c9e3c96098d3662552ed321be15f412e3c3371daa9d13b8c6ac",
+   "kazAnchor": "z8132"
+  },
+  {
+   "id": "1506",
+   "act": "K2500000214",
+   "article": "484",
+   "parent": "2",
+   "archiveDate": "2026-09-10",
+   "archivedHash": "0822e0bbe0895965d89ba52b9d85a593a515bfd4f5336c85ce84446a5461882c",
+   "status": "matched",
+   "rusHash": "0822e0bbe0895965d89ba52b9d85a593a515bfd4f5336c85ce84446a5461882c",
+   "rusAnchor": "z8251",
+   "kazHash": "83056518f64235fa199310775d1e5fe249ea8a27e2999c1943f4866abf581f33",
+   "kazAnchor": "z8253"
+  },
+  {
+   "id": "1565",
+   "act": "K2500000214",
+   "article": "774",
+   "parent": "2",
+   "archiveDate": "2026-09-10",
+   "archivedHash": "6f7ea7a6fb6b98472c2e9f674e77115737af0c1b21654b6b07a004f63d52c960",
+   "status": "matched",
+   "rusHash": "6f7ea7a6fb6b98472c2e9f674e77115737af0c1b21654b6b07a004f63d52c960",
+   "rusAnchor": "z12514",
+   "kazHash": "54028cfe53d3a044c4b42a2fe3436334ac673868b2a3ee4e63c0fb3080df510a",
+   "kazAnchor": "z12514"
+  },
+  {
+   "id": "1799",
+   "act": "Z950002444_",
+   "article": "11-1",
+   "parent": "4",
+   "archiveDate": "2026-09-04",
+   "archivedHash": "6d2298f3a4d7405a07e06e27c7943024a3287252fa340776e30913fd31f02267",
+   "status": "notes",
+   "rusHash": "79422967656c5a95e25cceec33369d0badcced4cbcc3c0c6ede05e9e96cd8100",
+   "rusAnchor": "z485",
+   "kazHash": "29a423eb8fd9e557b702449b6b74c2fe4177c16d7dd653bd71c60d55c6707d7e",
+   "kazAnchor": "z201"
+  },
+  {
+   "id": "1813",
+   "act": "Z950002444_",
+   "article": "19",
+   "parent": "3",
+   "archiveDate": "2026-09-04",
+   "archivedHash": "1413b4dd1e6810885004d36fcbe17f52a99677b2fb9002100e73c5631c2422a6",
+   "status": "matched",
+   "rusHash": "1413b4dd1e6810885004d36fcbe17f52a99677b2fb9002100e73c5631c2422a6",
+   "rusAnchor": "z163",
+   "kazHash": "64e25792739f82c66153ff19660d3395adc7e68a357fa4fa1a374f0dd64d340d",
+   "kazAnchor": "z298"
+  },
+  {
+   "id": "1814",
+   "act": "Z950002444_",
+   "article": "20",
+   "parent": "8",
+   "archiveDate": "2026-09-04",
+   "archivedHash": "7eed6c53eb00a47ec8c24e203f3bf1c211fb75a9c01c7c46b718c71c943b19fa",
+   "status": "notes",
+   "rusHash": "2d4f2b550d95126fd09daca5532f19cd3449b09bb876f0dc0411bdd6017c6fb1",
+   "rusAnchor": "z608",
+   "kazHash": "f8a1bdd7e3a66a6b7e9ee93f78ba17a01d69fac790b2e4681f0704bfe2574453",
+   "kazAnchor": "z1085"
+  },
+  {
+   "id": "2383",
+   "act": "Z020000344_",
+   "article": "15",
+   "parent": "1",
+   "archiveDate": "2026-03-09",
+   "archivedHash": "cc5bf8c749c7c538dc22088da9dd1b32b348da1c2c84624dcb7eb60d496a10f8",
+   "status": "changed",
+   "rusHash": "551bc925537a411e8f8c3573051eba3f97441cb87263c24416d1b0e1ce893342",
+   "rusAnchor": "",
+   "kazHash": "6faea74bf967bea24dbf0207f2090bfd19b4508c5b0e30e30bdaa7ba2537d128",
+   "kazAnchor": ""
+  },
+  {
+   "id": "2450",
+   "act": "Z030000415_",
+   "article": "13",
+   "parent": "4",
+   "archiveDate": "2026-08-12",
+   "archivedHash": "ce8f481d0bab0884e02aeec7d32962b690bbccbf44799f94d3a2138ba502c00c",
+   "status": "matched",
+   "rusHash": "ce8f481d0bab0884e02aeec7d32962b690bbccbf44799f94d3a2138ba502c00c",
+   "rusAnchor": "z244",
+   "kazHash": "6a0173f0360aab049e06956b09ae47a86d9f2e748d76ef576721ec29c2bef527",
+   "kazAnchor": "z206"
+  },
+  {
+   "id": "2483",
+   "act": "Z030000423_",
+   "article": "4-1",
+   "parent": "4",
+   "archiveDate": "2026-03-16",
+   "archivedHash": "ad86f35273eb936b123e981293f27311ba0c594778ac5e67ed8d57c13a3ab7c1",
+   "status": "replaced",
+   "rusHash": "bda4320d5fb578378e04c33cc92e39b29a57a02828f0b653bf12a371f597e1c1",
+   "rusAnchor": "z1794",
+   "kazHash": "494a9ede4661e711df3bf4bca42099cfc9cd833041a9cd692cc409eb858fe24d",
+   "kazAnchor": "z451"
+  },
+  {
+   "id": "2602",
+   "act": "Z030000474_",
+   "article": "9-4",
+   "parent": "14",
+   "archiveDate": "2026-09-09",
+   "archivedHash": "8778d55e72f4d76904ee3911f56d6720fd85566eae73b30d71c5adcd0c4507e0",
+   "status": "matched",
+   "rusHash": "8778d55e72f4d76904ee3911f56d6720fd85566eae73b30d71c5adcd0c4507e0",
+   "rusAnchor": "z2951",
+   "kazHash": "946ed6b30164c01bc62d9045d765cd3d5bb910394395e38390c3b10109f8c18b",
+   "kazAnchor": "z2630"
+  },
+  {
+   "id": "2606",
+   "act": "Z030000474_",
+   "article": "9-5",
+   "parent": "10",
+   "archiveDate": "2026-09-09",
+   "archivedHash": "7e96fac103b3f325dfb6cab84a5b3acd5f08fdea09678825a2d248c535c41187",
+   "status": "changed",
+   "rusHash": "928d1264f12ecfbdb612c38708fc59e951a47eb42613ce1ada2a0ec1d361e712",
+   "rusAnchor": "z3049",
+   "kazHash": "c668c6773ae94840d31cb4a5c789e1af120a86bee66ee60c37d097f732167e7e",
+   "kazAnchor": "z2669"
+  },
+  {
+   "id": "2609",
+   "act": "Z030000474_",
+   "article": "9-5",
+   "parent": "16",
+   "archiveDate": "2026-09-09",
+   "archivedHash": "571924a3ef17fbb46507d0c4cb76b2888d4a6ab7f3687f159600bd19917de9f1",
+   "status": "matched",
+   "rusHash": "571924a3ef17fbb46507d0c4cb76b2888d4a6ab7f3687f159600bd19917de9f1",
+   "rusAnchor": "z3081",
+   "kazHash": "782daaed1b144581d6385f21bd987c4f4df2cddf279ddc94c417840cabce31b4",
+   "kazAnchor": "z2675"
+  },
+  {
+   "id": "2805",
+   "act": "Z040000588_",
+   "article": "13",
+   "parent": "3-2",
+   "archiveDate": "2026-08-16",
+   "archivedHash": "c29fe6f642126079da38e5d764522713307e624f2d0b831225d1862bf5995c6a",
+   "status": "changed",
+   "rusHash": "07d9089c4e888ddbfc1393c9b4aea0d6fb83c78c435506a4ad562b088a2bb345",
+   "rusAnchor": "z92",
+   "kazHash": "66080aef9209f2a524f31c668abc808494e4571c9d8494f60c95c688089e89b6",
+   "kazAnchor": "z294"
+  },
+  {
+   "id": "4150",
+   "act": "Z1800000204",
+   "article": "26",
+   "parent": "2",
+   "archiveDate": "2026-08-19",
+   "archivedHash": "287bb534fc877156206033ac41d2fd8392047555d5d7a7960ccc2d33ddc177c8",
+   "status": "matched",
+   "rusHash": "287bb534fc877156206033ac41d2fd8392047555d5d7a7960ccc2d33ddc177c8",
+   "rusAnchor": "z542",
+   "kazHash": "b69dbf16ba2a342ae1cdbcb23dcc43eb4b2080d2c9f091a2dd4c0ea41bbdc0b5",
+   "kazAnchor": "z202"
+  },
+  {
+   "id": "4441",
+   "act": "Z2400000106",
+   "article": "16",
+   "parent": "3",
+   "archiveDate": "2026-07-20",
+   "archivedHash": "9b09b3b46b418283f7f1057921e7d505ce4b7350511066132e620be8dac344dd",
+   "status": "changed",
+   "rusHash": "81861ae1a1363d1909d3d41deab3f2f936f22667891d093e88c58abf5e7d5e9d",
+   "rusAnchor": "z300",
+   "kazHash": "eb55ad61cbbbedef8b83cb825c2bc5a18776780ef699fc0514dcc1c209bfcd39",
+   "kazAnchor": "z297"
+  },
+  {
+   "id": "4568",
+   "act": "Z2600000258",
+   "article": "10",
+   "parent": "3",
+   "archiveDate": "2026-02-10",
+   "archivedHash": "e7d7c9a8a43c870622da3b09360e89ce44be41023db5c84a5b5cd453deeadf74",
+   "status": "matched",
+   "rusHash": "e7d7c9a8a43c870622da3b09360e89ce44be41023db5c84a5b5cd453deeadf74",
+   "rusAnchor": "z236",
+   "kazHash": "1f48d9e199039c8a290d709cdec08a6b9e870989c3f742ad4c5695b27f9f716a",
+   "kazAnchor": "z238"
+  },
+  {
+   "id": "4569",
+   "act": "Z2600000258",
+   "article": "11",
+   "parent": "1",
+   "archiveDate": "2026-02-10",
+   "archivedHash": "a406e591aa4f42c8bea98e6bd210a20c7fed38d13deb0878bb9595a6f5836322",
+   "status": "matched",
+   "rusHash": "a406e591aa4f42c8bea98e6bd210a20c7fed38d13deb0878bb9595a6f5836322",
+   "rusAnchor": "z263",
+   "kazHash": "e4185f234978ef0aa975cb2fffdbd22ab4cdd8ded29920ff7ea2850c0cf23b96",
+   "kazAnchor": "z265"
+  }
+ ],
+ "evidence": [
+  {
+   "language": "rus",
+   "role": "training",
+   "act": "Z030000423_",
+   "line": 234,
+   "anchor": "",
+   "sha256": "6a3ba5822138779722d2289e59b87ae082f9275fdb2254b1b9fbe3475180d5f6"
+  },
+  {
+   "language": "rus",
+   "role": "archive 8/7",
+   "act": "Z030000474_",
+   "line": 868,
+   "anchor": "",
+   "sha256": "c0b38e8acfd276fbda4abc08b0eab090decccadb4fd96ed8a1b73652e51534b1"
+  },
+  {
+   "language": "rus",
+   "role": "archive gateway",
+   "act": "Z030000474_",
+   "line": 872,
+   "anchor": "",
+   "sha256": "08d004720a3f8f3350a3afccf9640efbfed167f1a1228a0eaae3bf62b7a499ee"
+  },
+  {
+   "language": "rus",
+   "role": "archive 9/2",
+   "act": "Z030000474_",
+   "line": 880,
+   "anchor": "",
+   "sha256": "2e7324111dc9079debcdcf750753f433fbc697776809340e137713a7fbc51578"
+  },
+  {
+   "language": "rus",
+   "role": "archive 10/4",
+   "act": "Z030000474_",
+   "line": 906,
+   "anchor": "",
+   "sha256": "988479f6fbf0228854b941b04b009042db6aea9dc21a772a7f46a9ef2b04c822"
+  },
+  {
+   "language": "rus",
+   "role": "archive 13",
+   "act": "Z030000474_",
+   "line": 950,
+   "anchor": "",
+   "sha256": "7a65714aed78cf0de7869f1e7a64fd52160ea41aabacde5dbd00d957c30bfd56"
+  },
+  {
+   "language": "rus",
+   "role": "edit 145",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z141",
+   "sha256": "e1830ceae142fbef4135e0fe4e5a655059e6f3792626a30ea08c28c55473639d"
+  },
+  {
+   "language": "rus",
+   "role": "edit 172",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z168",
+   "sha256": "6b77e43ee195cd69cd69f1f5a6afc9b47a7f1fdeb1e5ed33b8c99f89db671cd5"
+  },
+  {
+   "language": "rus",
+   "role": "edit 173",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z169",
+   "sha256": "81acac93b7e5524fbe658807e5e704a16fb6f0278ae051b21fe2b799d15fd216"
+  },
+  {
+   "language": "rus",
+   "role": "edit 174",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z170",
+   "sha256": "bbb4ee257a53e09cb03924c047439b272db19d0a01954b129c285895ce478192"
+  },
+  {
+   "language": "rus",
+   "role": "edit 175",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z171",
+   "sha256": "b639d3b27f2114045b2295fcb3f51ac1a3a76287be199c771a995bbfb89a7340"
+  },
+  {
+   "language": "rus",
+   "role": "edit 176",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z172",
+   "sha256": "82a46b39cded8dbdb62af8ca3cfd1c66362e118a591b0a43db3c343fe4c54c68"
+  },
+  {
+   "language": "rus",
+   "role": "edit 177",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z173",
+   "sha256": "402a9c0cbd54e3e26375227838ea2ed1e8b2b6c07373e2126143619b1de31606"
+  },
+  {
+   "language": "rus",
+   "role": "edit 178",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z174",
+   "sha256": "dc7eda4e749ffdcc23bca0a75a432cda6abed2df9c519e68c3775db98105c38b"
+  },
+  {
+   "language": "rus",
+   "role": "edit 179",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z175",
+   "sha256": "b592eabac84b26ca24da1d5eecf45c986db41a4239497282c43f2e423bf55bb2"
+  },
+  {
+   "language": "rus",
+   "role": "edit 180",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z176",
+   "sha256": "3936d85ee87e7d4e3a911f03690b4cc6fd5908e0f7e2dde707690dee1e77b0fc"
+  },
+  {
+   "language": "rus",
+   "role": "edit 181",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z177",
+   "sha256": "95508b01bcfb0f8b5f76f26abd8fc4327fb09ef33f4fb25a1b4ddf5f56270646"
+  },
+  {
+   "language": "rus",
+   "role": "edit 182",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z178",
+   "sha256": "4f5e1fb277dca003f4da22a6503b0e6b33d57d692ae2db0682af96aa872d5512"
+  },
+  {
+   "language": "rus",
+   "role": "edit 183",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z179",
+   "sha256": "6b814466b8d94c57c2b6b9abf4a01564449661f35f64f69d04c755881d6559e2"
+  },
+  {
+   "language": "rus",
+   "role": "edit 184",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z180",
+   "sha256": "a7173ac561f7f166dd0d1d9bd8ceb85d55b62fb8ffe42a7da8c4ec6bf075eaf7"
+  },
+  {
+   "language": "rus",
+   "role": "edit 185",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z181",
+   "sha256": "7a71afc1629263285f0f317a598888c43dc198ff162825f46d5881ac6e2ebb79"
+  },
+  {
+   "language": "rus",
+   "role": "edit 186",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z182",
+   "sha256": "0da45a9d75d0c477f794289a845e8446eac06e306eaf3d366cef0f7cedd81b71"
+  },
+  {
+   "language": "rus",
+   "role": "edit 187",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z183",
+   "sha256": "1a9094fc19a1af52d8016e989380e750b83aa09d8e169d2bac82a0e822f1e605"
+  },
+  {
+   "language": "rus",
+   "role": "edit 188",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z184",
+   "sha256": "fde50835c4d36930db1811c0c8030d1970c880e809f6f9e2412fe24c933c3a38"
+  },
+  {
+   "language": "rus",
+   "role": "edit 766",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z756",
+   "sha256": "6c44fe678177211387a9f6e13f99be786d5a6adaa21ab88a13d5da72e326a07d"
+  },
+  {
+   "language": "rus",
+   "role": "edit 767",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z757",
+   "sha256": "9bcbda014c4ab996549d256798335424dc73ba224d1006767273ffe847bbb051"
+  },
+  {
+   "language": "rus",
+   "role": "edit 768",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z758",
+   "sha256": "0f32e61c3deb1ab0e48419f9294b7e5bbfcec31b2e5c36a430ae4c7997f35dcd"
+  },
+  {
+   "language": "rus",
+   "role": "edit 769",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z759",
+   "sha256": "c96bb4b4612fbca58353908d6d7bf50f4e145461530d599b977152953b0d3e40"
+  },
+  {
+   "language": "rus",
+   "role": "edit 770",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z760",
+   "sha256": "07e9ed0c905b5a2540c9cb982c42c9876d3ebab3bc923d93b8d42a2e8f48949a"
+  },
+  {
+   "language": "rus",
+   "role": "edit 771",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z761",
+   "sha256": "2e3ac2923b16bebfeac103c816c0fed6f9cdf92ac89856c7cfbb58fdd0eaf7d8"
+  },
+  {
+   "language": "rus",
+   "role": "edit 772",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z762",
+   "sha256": "28752ed45cd6e995d8854b16ca5885c3170a746fec4b3d320b33b2a817fc8a3e"
+  },
+  {
+   "language": "rus",
+   "role": "edit 773",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z763",
+   "sha256": "6753f8efceaa3295766ff9d5f628c41debdfa513d1b5a39e5fd05cc3ca1acade"
+  },
+  {
+   "language": "rus",
+   "role": "edit 774",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z764",
+   "sha256": "5a38206c617d3b4bd17e606c9f56ceed90f9b6c1d175feed9b8576463dd08085"
+  },
+  {
+   "language": "rus",
+   "role": "edit 775",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z765",
+   "sha256": "30a21b1d7f3018a86bc17bfd690011e6ff8dd0fc360254d98564df5ccf62189c"
+  },
+  {
+   "language": "rus",
+   "role": "edit 776",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z766",
+   "sha256": "c506d1350af4f5b9f4b4f8c3850f905914d1fd80fe0228ef1cfd720fbfd4ac14"
+  },
+  {
+   "language": "rus",
+   "role": "edit 777",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z767",
+   "sha256": "29e6c5add87aec5a2dccc2b4e28b9606fc968662f181ee4dcf024ab9a173893d"
+  },
+  {
+   "language": "rus",
+   "role": "publication",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "",
+   "sha256": "ae73b8176a55866a1275dd9e774e28e844f5bea1da4b535f5009a85a6d62aa97"
+  },
+  {
+   "language": "rus",
+   "role": "exclusion",
+   "act": "Z030000474_",
+   "line": 0,
+   "anchor": "z3023",
+   "sha256": "58c6a0ee78dcb2e021ac1606546997edee665889a7f12a98d200634cb1474b44"
+  },
+  {
+   "language": "rus",
+   "role": "amended 8 line 0",
+   "act": "Z030000474_",
+   "line": 0,
+   "anchor": "z3023",
+   "sha256": "20d81e55e899b558946e8dad64e644313eeb831be5a3581b47f8b620e318f5b0"
+  },
+  {
+   "language": "rus",
+   "role": "amended 8 line 1",
+   "act": "Z030000474_",
+   "line": 0,
+   "anchor": "z3024",
+   "sha256": "a464ccb6675fc6f03fb19b0874c7e9823aa1c8dd029747fe3f3d14aee3ef4666"
+  },
+  {
+   "language": "rus",
+   "role": "amended 8 line 2",
+   "act": "Z030000474_",
+   "line": 0,
+   "anchor": "z3025",
+   "sha256": "3ad914efe93565d4def41760e28014ce786c6dba6360712939cc3fef682f853e"
+  },
+  {
+   "language": "rus",
+   "role": "amended 8 line 3",
+   "act": "Z030000474_",
+   "line": 0,
+   "anchor": "z3026",
+   "sha256": "0f516fcafbae8e6f469eef3eb2f500eb134bbe58b9a9ab5cdaf1ef0fc400019c"
+  },
+  {
+   "language": "rus",
+   "role": "amended 8 line 4",
+   "act": "Z030000474_",
+   "line": 0,
+   "anchor": "z3027",
+   "sha256": "4f40cbd14eb8960609615b21eae501325e71cdcb36bba3d322b94c79b71185c4"
+  },
+  {
+   "language": "rus",
+   "role": "amended 8 line 5",
+   "act": "Z030000474_",
+   "line": 0,
+   "anchor": "z3028",
+   "sha256": "76f86436345f8ac1414c89ad0980f0f4bbe866ba415aed2a8006dcf686552611"
+  },
+  {
+   "language": "rus",
+   "role": "amended 8 line 6",
+   "act": "Z030000474_",
+   "line": 0,
+   "anchor": "z3029",
+   "sha256": "f815f56df05790e793a46189cc6a84db4e4a245081e5d107c8b7f281f8b2a9d7"
+  },
+  {
+   "language": "rus",
+   "role": "amended 8 line 7",
+   "act": "Z030000474_",
+   "line": 0,
+   "anchor": "z3030",
+   "sha256": "5ce7e0b5e3e57eb38a3acce750b2312162e2d3bda4527d0a3a6f594d75fe9d72"
+  },
+  {
+   "language": "rus",
+   "role": "amended 8 line 8",
+   "act": "Z030000474_",
+   "line": 0,
+   "anchor": "z3031",
+   "sha256": "c73dc2e55048021b00cdaa2268e4da9645f4c8d6e189238168e3940fcffed08f"
+  },
+  {
+   "language": "rus",
+   "role": "amended 8 line 9",
+   "act": "Z030000474_",
+   "line": 0,
+   "anchor": "z3032",
+   "sha256": "4345d4305f5bb1cdaecdf9596d5b62ffdf5c6ef4ed12f3dcf963c9c7cb457eca"
+  },
+  {
+   "language": "rus",
+   "role": "amended 8 line 10",
+   "act": "Z030000474_",
+   "line": 0,
+   "anchor": "z3033",
+   "sha256": "838ae109536e4421848c6e0931fdd73e23cc57f8db6b8e30cbab79090cfed329"
+  },
+  {
+   "language": "rus",
+   "role": "amended 8 line 11",
+   "act": "Z030000474_",
+   "line": 0,
+   "anchor": "z3035",
+   "sha256": "f4539bfeb81738c818e1e3f1426f5ed49fec77763b0dd6c6a4a117fab1c103ce"
+  },
+  {
+   "language": "rus",
+   "role": "amended 8 line 12",
+   "act": "Z030000474_",
+   "line": 0,
+   "anchor": "z3036",
+   "sha256": "84b02ed5df26e17d7fa18ecf23baef140a6120e9ce63abad7d6100225afc75e3"
+  },
+  {
+   "language": "rus",
+   "role": "amended 8 line 13",
+   "act": "Z030000474_",
+   "line": 0,
+   "anchor": "z3037",
+   "sha256": "c7db734b7e0a015767d0c16eabe2d1fcf00b4c5928580863f83c01106c32e2d5"
+  },
+  {
+   "language": "rus",
+   "role": "amended gateway",
+   "act": "Z030000474_",
+   "line": 0,
+   "anchor": "z3036",
+   "sha256": "84b02ed5df26e17d7fa18ecf23baef140a6120e9ce63abad7d6100225afc75e3"
+  },
+  {
+   "language": "rus",
+   "role": "amended 9/2",
+   "act": "Z030000474_",
+   "line": 0,
+   "anchor": "z3040",
+   "sha256": "20f3e190c0d2459848c7e27d01622961a01f54ff7daa0c75509e0abb10fc933e"
+  },
+  {
+   "language": "rus",
+   "role": "amended 10/4",
+   "act": "Z030000474_",
+   "line": 0,
+   "anchor": "z3053",
+   "sha256": "7046314aade674e8503d1a92238bca82db9b096270b83376ccfbc35c0ecbae50"
+  },
+  {
+   "language": "rus",
+   "role": "amended 13",
+   "act": "Z030000474_",
+   "line": 0,
+   "anchor": "z3073",
+   "sha256": "981e475ae339d904037ce940b330071542a0a86bfbbc04d0b6664b690bf38922"
+  },
+  {
+   "language": "kaz",
+   "role": "training",
+   "act": "Z030000423_",
+   "line": 232,
+   "anchor": "",
+   "sha256": "5b24208e7a62825bd390420c7042131d11cf57e0cef6d79ef653d86e6352ce5c"
+  },
+  {
+   "language": "kaz",
+   "role": "archive 8/7",
+   "act": "Z030000474_",
+   "line": 816,
+   "anchor": "",
+   "sha256": "f661453eed55daca708d713cb8d9bfea46af97dfbcb3615833a2ded025472e2c"
+  },
+  {
+   "language": "kaz",
+   "role": "archive gateway",
+   "act": "Z030000474_",
+   "line": 820,
+   "anchor": "",
+   "sha256": "0452ddd3fb53c269810597a17a4865d787e9ce09b74c71bd5e1e15c2fd572cd5"
+  },
+  {
+   "language": "kaz",
+   "role": "archive 9/2",
+   "act": "Z030000474_",
+   "line": 828,
+   "anchor": "",
+   "sha256": "2e3cd87166eedb8ed35dd23eca6d62f75e9b23b3d44f5d6d35be5d44bd55e98e"
+  },
+  {
+   "language": "kaz",
+   "role": "archive 10/4",
+   "act": "Z030000474_",
+   "line": 854,
+   "anchor": "",
+   "sha256": "a30c3ba7aded34b93d18b3b9db288478f34b1b87969c4907c80536a399a522ad"
+  },
+  {
+   "language": "kaz",
+   "role": "archive 13",
+   "act": "Z030000474_",
+   "line": 894,
+   "anchor": "",
+   "sha256": "83258e002f9c73a9c4d5642059df8644625e84f8ae399e87f7dc5f442249282a"
+  },
+  {
+   "language": "kaz",
+   "role": "edit 145",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z144",
+   "sha256": "b1aca5c7e99d2d97650030fe32691586e7599ec4069b73bef1db9e9218474083"
+  },
+  {
+   "language": "kaz",
+   "role": "edit 172",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z171",
+   "sha256": "b84b05a2b6026dfbc0aa181c395db2d4eda123405e8bc52f2623a0d748070761"
+  },
+  {
+   "language": "kaz",
+   "role": "edit 173",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z172",
+   "sha256": "615c4bacd432e3572ce369c21f70f09a28ebbb4539c22d11c88aee6dd9dafa86"
+  },
+  {
+   "language": "kaz",
+   "role": "edit 174",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z173",
+   "sha256": "7e041222a82e181eae9345cec9bb807ccc94317ed6be1eefcd2f852c26a557d8"
+  },
+  {
+   "language": "kaz",
+   "role": "edit 175",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z174",
+   "sha256": "ac237f2e2c0da4cfae0aa6ab939e29af97e88601c8532d0d48b146687c8fe68e"
+  },
+  {
+   "language": "kaz",
+   "role": "edit 176",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z175",
+   "sha256": "e00777ddbc060cd6c679c70a36ae2f0cc228821fd98028c3a40bbb044ff0c9b6"
+  },
+  {
+   "language": "kaz",
+   "role": "edit 177",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z176",
+   "sha256": "97197058c51bd1059b38cfee95778b550e535efda4ef83ac5be5abcccb262d65"
+  },
+  {
+   "language": "kaz",
+   "role": "edit 178",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z177",
+   "sha256": "f371bdef66abfc044e88b47055bcb73489966990b6217bbda4aafeb429cb720d"
+  },
+  {
+   "language": "kaz",
+   "role": "edit 179",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z178",
+   "sha256": "a1d8979dbbe3123212845e081afafde39eed8199039d23b71204ea127f9222ae"
+  },
+  {
+   "language": "kaz",
+   "role": "edit 180",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z179",
+   "sha256": "acc25f20aa14ac98a86a9e0c2f91e6d01ec94f460dd4c165804af144e35d654a"
+  },
+  {
+   "language": "kaz",
+   "role": "edit 181",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z180",
+   "sha256": "de4ccc99e8303d4505f6f76b0db4f136b0aacf752572ef347f5fe9b9130d4ce3"
+  },
+  {
+   "language": "kaz",
+   "role": "edit 182",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z181",
+   "sha256": "dbb2009787272533976de84c22f933e795f7b7154100f33afbb47c1511e6f6b6"
+  },
+  {
+   "language": "kaz",
+   "role": "edit 183",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z182",
+   "sha256": "f68a9ab31b94880588ec1e0a957dc73153b7996fb9f59bfacdd633b597102444"
+  },
+  {
+   "language": "kaz",
+   "role": "edit 184",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z183",
+   "sha256": "15026b02dfc6314d8ede4abb66981fcaa45ff0109177ea1d3e026d542ac9c700"
+  },
+  {
+   "language": "kaz",
+   "role": "edit 185",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z184",
+   "sha256": "1e07fb5fa0d44494b036c247349056c3b2aedfca19650c613841ac77c8726d96"
+  },
+  {
+   "language": "kaz",
+   "role": "edit 186",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z185",
+   "sha256": "30025a4fc083bfa7ac7e0d2cac075d7d84e4a8115687679ffb10aa28db9b866b"
+  },
+  {
+   "language": "kaz",
+   "role": "edit 187",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z186",
+   "sha256": "74dd1d3a35678489863634cae10e42f7f18a1957b71bb8b8a42da39567d2ccea"
+  },
+  {
+   "language": "kaz",
+   "role": "edit 188",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z187",
+   "sha256": "0a9211434754120214b572f6fbb4a1ac1993fe7a279c489539dc6ba917bcfba7"
+  },
+  {
+   "language": "kaz",
+   "role": "edit 766",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z760",
+   "sha256": "b62445bfc994466f772b066b918e497028d83d2d623039d2d635fdab975e9a27"
+  },
+  {
+   "language": "kaz",
+   "role": "edit 767",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z761",
+   "sha256": "d782255b269655e221ffa956a04c99f6fff91145405e2beb125eb074b3eddfb2"
+  },
+  {
+   "language": "kaz",
+   "role": "edit 768",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z762",
+   "sha256": "fb855224cddbcde1f4bfead104e29707352bdb263ad2c37c74a737f086243be0"
+  },
+  {
+   "language": "kaz",
+   "role": "edit 769",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z763",
+   "sha256": "10c65b7465604e25ae98f9d2c79ee17d2bcd6a301933fc313b5f85e79c919e63"
+  },
+  {
+   "language": "kaz",
+   "role": "edit 770",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z764",
+   "sha256": "bb23ad0abb7a4945383cafe78b1ced572b0004b36a5090802ffa90c50045e86e"
+  },
+  {
+   "language": "kaz",
+   "role": "edit 771",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z765",
+   "sha256": "f37334dd4dc6536c878404aa469b39bea18dd1688285abd34dda718011b12707"
+  },
+  {
+   "language": "kaz",
+   "role": "edit 772",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z766",
+   "sha256": "d46b8cbaa01f396c141075e254179fb798341eedcad7c0df85cb6aaa922d8076"
+  },
+  {
+   "language": "kaz",
+   "role": "edit 773",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z767",
+   "sha256": "a8cf3b44fb12df9720c8870edc2d37c4476bee1c219975a1d605f50690ed7a5f"
+  },
+  {
+   "language": "kaz",
+   "role": "edit 774",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z768",
+   "sha256": "73d1a237e689e134641985a517780a73353a7e0070bbc17f1d5a56e3e49e5354"
+  },
+  {
+   "language": "kaz",
+   "role": "edit 775",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z769",
+   "sha256": "e23798f0a29c716e7daa3cbe1a46de1fb733aef42308da8646d5c9a6dce98bc6"
+  },
+  {
+   "language": "kaz",
+   "role": "edit 776",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z770",
+   "sha256": "2d9dd948d66da7990c349df13842763912bb5b67edb8f02919f55cfb52457e1b"
+  },
+  {
+   "language": "kaz",
+   "role": "edit 777",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "z771",
+   "sha256": "1be7ee415834e42be1155e6843b1c45ba5868526e0eace76414ef5b3171a025a"
+  },
+  {
+   "language": "kaz",
+   "role": "publication",
+   "act": "Z2600000352",
+   "line": 0,
+   "anchor": "",
+   "sha256": "fd55fdb5e8110481ccfb0d0cc3fdfa5bc6ec8a72f4807decf003e1d4ea43bc6e"
+  },
+  {
+   "language": "kaz",
+   "role": "exclusion",
+   "act": "Z030000474_",
+   "line": 0,
+   "anchor": "z2667",
+   "sha256": "d8e5eb92f55280ce6ef08fc068f172bfe885fd68d6c4f64a190669d8c2fd187f"
+  },
+  {
+   "language": "kaz",
+   "role": "amended 8 line 0",
+   "act": "Z030000474_",
+   "line": 0,
+   "anchor": "z2667",
+   "sha256": "bd982d503e4b58de00bdb6a28001a9b9a17e48588ce7aee3f529d32df9a14f79"
+  },
+  {
+   "language": "kaz",
+   "role": "amended 8 line 1",
+   "act": "Z030000474_",
+   "line": 0,
+   "anchor": "z2667",
+   "sha256": "b3158b122458f0c3725d6c8fc2645c91ee1056c366eefad8f1031c321b6a64aa"
+  },
+  {
+   "language": "kaz",
+   "role": "amended 8 line 2",
+   "act": "Z030000474_",
+   "line": 0,
+   "anchor": "z2667",
+   "sha256": "d72339e5db1566dc128638f4846b6f6294bbda586d67a31f9fd980c540843645"
+  },
+  {
+   "language": "kaz",
+   "role": "amended 8 line 3",
+   "act": "Z030000474_",
+   "line": 0,
+   "anchor": "z2667",
+   "sha256": "5141b48e482f9fe37d2fece7bcfa61c42d09450292423b0cdd49c6e56d0ad67c"
+  },
+  {
+   "language": "kaz",
+   "role": "amended 8 line 4",
+   "act": "Z030000474_",
+   "line": 0,
+   "anchor": "z2667",
+   "sha256": "f31f78a68b5830557ce375b55e32f3a0baa72c6fb72518d06c856040f1eb25fc"
+  },
+  {
+   "language": "kaz",
+   "role": "amended 8 line 5",
+   "act": "Z030000474_",
+   "line": 0,
+   "anchor": "z2667",
+   "sha256": "7eab7f7356cea994a7032a501e578fe542925211b732d68bb96c9a5ce4e6186f"
+  },
+  {
+   "language": "kaz",
+   "role": "amended 8 line 6",
+   "act": "Z030000474_",
+   "line": 0,
+   "anchor": "z2667",
+   "sha256": "18c915dd403f2d290bf812994a90dd84c7785d94646798f95dc9a1c1905210db"
+  },
+  {
+   "language": "kaz",
+   "role": "amended 8 line 7",
+   "act": "Z030000474_",
+   "line": 0,
+   "anchor": "z2667",
+   "sha256": "f0184b5293da23baadee97aa049c469d1e74f64a3627a32ccbf056b3f617abe8"
+  },
+  {
+   "language": "kaz",
+   "role": "amended 8 line 8",
+   "act": "Z030000474_",
+   "line": 0,
+   "anchor": "z2667",
+   "sha256": "4869d87e61e312b784719cb3b9f200c93c053c0d37365e79297144d5632c53d3"
+  },
+  {
+   "language": "kaz",
+   "role": "amended 8 line 9",
+   "act": "Z030000474_",
+   "line": 0,
+   "anchor": "z2667",
+   "sha256": "97de77f5371e9b5fe6ccd9737e428966a67063843937d25ce8e5ffce39ba0484"
+  },
+  {
+   "language": "kaz",
+   "role": "amended 8 line 10",
+   "act": "Z030000474_",
+   "line": 0,
+   "anchor": "z2667",
+   "sha256": "9908580b78eb4d6b3e550fbe90f6519a33e3672b18e8138b27524e0aceff3423"
+  },
+  {
+   "language": "kaz",
+   "role": "amended 8 line 11",
+   "act": "Z030000474_",
+   "line": 0,
+   "anchor": "z2667",
+   "sha256": "f0263188cd4dfedf577def47ab75209a257d19b39d25dd752e9a025247a72131"
+  },
+  {
+   "language": "kaz",
+   "role": "amended 8 line 12",
+   "act": "Z030000474_",
+   "line": 0,
+   "anchor": "z2667",
+   "sha256": "2b8c2913d7758f1107e41fc4853b1ce9b67e80a435a57a7c9cd49fe57a5c5dbe"
+  },
+  {
+   "language": "kaz",
+   "role": "amended 8 line 13",
+   "act": "Z030000474_",
+   "line": 0,
+   "anchor": "z2667",
+   "sha256": "85c97398ed0359094e49eb5d717d5e8161ce8f2fe9fd7f0169a51321ff63e6a4"
+  },
+  {
+   "language": "kaz",
+   "role": "amended gateway",
+   "act": "Z030000474_",
+   "line": 0,
+   "anchor": "z2667",
+   "sha256": "2b8c2913d7758f1107e41fc4853b1ce9b67e80a435a57a7c9cd49fe57a5c5dbe"
+  },
+  {
+   "language": "kaz",
+   "role": "amended 9/2",
+   "act": "Z030000474_",
+   "line": 0,
+   "anchor": "z2668",
+   "sha256": "b7e333e0bb46a365d04ee735dd3182f98c41f6d7e048153ed091fab411ff0732"
+  },
+  {
+   "language": "kaz",
+   "role": "amended 10/4",
+   "act": "Z030000474_",
+   "line": 0,
+   "anchor": "z2669",
+   "sha256": "519e187128e2b44a9f4aabafdcfc60ecf0d9c6d40984dd7fe232b4b1ec69e945"
+  },
+  {
+   "language": "kaz",
+   "role": "amended 13",
+   "act": "Z030000474_",
+   "line": 0,
+   "anchor": "z2672",
+   "sha256": "d7cc2d9e3b7f242bb6d6142442de8cfdacd2bfd8ec1fcb711fa615a7c998d032"
+  }
+ ]
+}

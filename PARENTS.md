@@ -2,6 +2,10 @@
 
 [Compare the bank reporting criteria](docs/index.html#reporting) · [View all 25 numbered bank duties](docs/index.html#bound/1360) · [Search 4,650 lists](docs/index.html#parents)
 
+## Check the edition first
+
+[Compare the 28 repaired lists](EDITIONS.md). One paragraph has been replaced and four have different wording in the compared text. The viewer labels these tests as historical.
+
 ## A list that resumes after an exception
 
 In [Tax Code Article 55(2)](https://old.adilet.zan.kz/rus/docs/K2500000214#z799), the first numbered item addresses notification of account changes. A short unnumbered heading introduces six paragraphs of exceptions. Item 2 resumes the numbered list. The previous extraction stopped at the internal heading and returned one of 25 items. The new model checks the numbered run through 25, with the additional prose visible in source order. The [Kazakh version](https://old.adilet.zan.kz/kaz/docs/K2500000214#z799) has the same numbered sequence.

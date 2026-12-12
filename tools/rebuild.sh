@@ -64,6 +64,8 @@ python3 tools/mci.py "$law" "$lex"
 python3 tools/mci_sources.py "$law"
 python3 tools/parents.py "$law"
 python3 tools/parent_sources.py "$law"
+python3 tools/series.py "$law"
+python3 tools/editions.py "$law"
 python3 tools/coverage.py
 python3 tools/atlas.py
 lake build
@@ -101,6 +103,7 @@ python3 tools/check_filings.py
 python3 tools/check_transfers.py
 python3 tools/check_mci.py
 python3 tools/check_parents.py
+python3 tools/check_editions.py
 python3 tools/constitution.py "$law" "$lex"
 python3 tools/site.py
 python3 tools/english.py

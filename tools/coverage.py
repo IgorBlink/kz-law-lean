@@ -172,6 +172,10 @@ def main():
     # The parent-level direction and the newly recovered items are separate
     # from earlier individual tests. Preserve every earlier automatic label.
     checks.update(('K2500000214','55',p) for p in ('2','2/1','2/24'))
+    # Article 9-5 references before and after Act 352. Keep the automatic
+    # grouped-citation supplement outside the semantic coverage count.
+    checks.update(('Z030000474_','9-5',p) for p in ('8/7','9/2','10/4','13'))
+    checks.add(('Z030000423_','4-1','1'))
     parent_groups=set()
     for name in ('parents','parent_items'):
         with open('results/'+name+'.csv') as f:

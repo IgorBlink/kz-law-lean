@@ -39,6 +39,27 @@ const {pathToFileURL}=require('node:url');
     await page.fill('#pa2','');await match('#parBank',/nonnegative/);
     await go('parents');await page.selectOption('#filter','');await match('#count',/4,650 of 4,650/);
     await page.selectOption('#filter','repaired');await match('#count',/28 of 4,650/);
+    await go('editions');await match('#edResult',/Item removed/);
+    await match('#edResult',/10\/7/);await match('#edTraining',/Threshold missed/);
+    assert.equal(await page.locator('main table').last().locator('tbody tr').count(),16);
+    await page.fill('#edWhen','2026-10-20');await match('#edResult',/Copy required/);
+    await match('#edResult',/3 of 3/);await page.selectOption('#edGateway','u');
+    await match('#edResult',/unresolved/);await page.selectOption('#edManager','y');
+    await match('#edResult',/Copy excused/);
+    await page.fill('#edWhen','2026-09-08');await match('#edResult',/Choose a date/);
+    await page.fill('#edWhen','2026-10-21');await match('#edResult',/0 of 3/);
+    await page.selectOption('#edDoc2','y');await match('#edTraining',/Threshold met/);
+    await page.fill('#edCount2','12');await match('#edTraining',/Enter a positive/);
+    await page.fill('#edCount2','5');await match('#edTraining',/Threshold missed/);
+    await page.fill('#edTotal','10');await match('#edTraining',/Threshold met/);
+    if(process.env.SHOTS)await page.screenshot({path:process.env.SHOTS+'/editions-'+width+'.png'});
+    for(const id of [2383,2483,2605,2606,2805,4441]){
+      await go('bound/'+id);await match('#editionNote',/Archive only/);
+      assert.equal(await page.locator('#parScope option[value=yes]').count(),0);
+      await match('#parOut',/historical/);await page.selectOption('#parScope','archive');
+      await match('#parOut',/^Archive only/);
+    }
+    await go('bound/1799');await match('#editionNote',/editorial notes/);
     await go('bound/1360');await match('main',/after 1 of 25/);
     assert.equal(await page.locator('[id^=parItem]').count(),25);
     await page.selectOption('#parScope','yes');await match('#parOut',/incomplete/);

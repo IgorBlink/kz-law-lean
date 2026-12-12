@@ -60,3 +60,4 @@ import KzLaw.FilingCases
 import KzLaw.TransferCases
 import KzLaw.MciCases
 import KzLaw.ParentCases
+import KzLaw.EditionCases

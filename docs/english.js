@@ -41,6 +41,7 @@ const entries=(items,describe)=>items.map((item,i)=>{
 });
 function home(){
  const cards=[
+ ['editions','Financial Market Act · Article 9-5','Which item 7 disappeared?','Three references to one document were removed. See which item 7 stayed and check the effective date.'],
  ['reporting','Tax Code · Article 55','One reporting rule, two thresholds','Compare the 2026 bank reporting criteria and see why the same commencement rule is numbered 4 in Russian and 3 in Kazakh.'],
  ['parents','4,650 lists · 274 acts','What happens after an exception?','A heading inside one item interrupted 28 lists. Follow the restored numbering and test which conditions apply.'],
  ['plates','Tax Code · Article 667','What makes 777 so expensive?','Try any three digits. The same 118 numbers appear on two exclusion lists, and matching letters add exactly 57 index units to every listed price.'],
@@ -134,6 +135,7 @@ const bankRows=new Map(E.priority.bank.map(([n,p,i,k])=>[n+'/'+i,k]));
 const mcLinks=new Map();
 E.mci.forEach(r=>{const key=[r.act,r.article,r.index].join(':');if(!mcLinks.has(key))mcLinks.set(key,r.id)});
 function priorNote(a,n,i){
+ if(edBySite.has([a,n,i].join(':'))||a===edMarket&&n==='9-5'&&[20,23,31,43].includes(+i)||a===edFund&&n==='4-1'&&+i===0)return '<p>'+local('editions','Compare editions and references')+'</p>';
  const parentId=parMap.get([a,n,i].join(':'));
  if(parentId!==undefined)return '<p>'+local('bound/'+parentId,'Check the entire numbered list')+'</p>';
  if(a==='K2500000214'&&n==='667'&&[38,45].includes(+i))return '<p>'+local('plates','Compare the car registration fees')+'</p>';
@@ -1507,6 +1509,75 @@ function zones(){
  });
 }
 
+const edGroups=new Map(E.editions.map(r=>[r.id,r]));
+const edBySite=new Map(E.series.map(r=>[[r.act,r.article,r.index].join(':'),r]));
+const edChange={
+ '2383':'The candidate list and names of representative bodies differ.',
+ '2483':'The compared edition ends Article 4-1 at paragraph 2. It refers to Article 9-4 of the Financial Market Act. Paragraph 4 below belongs to the archive.',
+ '2605':'Item 7 in the archive requires a copy of a payment document in specified cases. The compared text marks that item as excluded.',
+ '2606':'Item 4 now points to three document items in paragraph 8. The archive points to four.',
+ '2805':'The compared wording adds an exception referring to Article 19-2.',
+ '4441':'The wording for rating agencies and digital systems differs.'
+};
+const edMarket='Z030000474_',edFund='Z030000423_',edAct='Z2600000352';
+const edLink=(act,l,z,s)=>z?sourceAt(act,l,z,s):official(act,s,l);
+const edLinks=r=>edLink(r.act,'rus',r.rusAnchor,'Russian')+' · '+edLink(r.act,'kaz',r.kazAnchor,'Kazakh');
+function editionNote(p){
+ const r=edGroups.get(p.id),desc=edChange[p.id];
+ if(!desc&&!r)return '';
+ const refs=r?edLinks(r):sourceAt(edMarket,'rus','z3034','Russian')+' · '+sourceAt(edMarket,'kaz','z2667','Kazakh');
+ const message=desc||(r.status==='notes'?'Exclusion notices appear as editorial notes in both versions.':'The normalized Russian paragraphs match. The Kazakh item numbers agree.');
+ return '<p class="callout" id="editionNote"><b>'+(desc?'Archive only. ':'Source comparison. ')+'</b>'+h(message)+' '+refs+' · '+local('editions','Explore changes')+'</p>';
+}
+function editions(){
+ const series=E.series,holding=series.find(r=>r.act===edMarket&&r.article==='9-5'&&r.path==='13');
+ const cases=[['9(2)','8/3 8/4 8/5 8/6 8/7','z3040','z2668'],
+  ['10(4)','8/1 8/3 8/4 8/7','z3053','z2669'],['13',holding.targets,'z3073','z2672']];
+ const changed=E.editions.filter(r=>['changed','replaced'].includes(r.status));
+ const tri={u:'Unknown',y:'Yes',n:'No'};
+ main.innerHTML=local('home','← Findings')+head('Financial Market Act · Article 9-5','Which item 7 disappeared?',
+ 'Three clauses pointed to a copy of the fee payment document in item 8/7. Under the amendment they all drop that reference. Item 10/7, about authority to file, stays in paragraph 13.')+
+ '<div class="line">'+dateField('edWhen','Compare on this date','2026-10-21')+
+ field('edGateway','Paid through the government gateway',tri,'n')+field('edManager','Portfolio manager case under paragraph 8',tri,'n')+'</div>'+
+ '<div id="edResult" aria-live="polite"></div>'+
+ '<p>Act 352 was first published on 21 August 2026 according to the '+link('https://old.adilet.zan.kz/rus/docs/Z2600000352/info','publication record')+
+ '. Sixty full calendar days end on 20 October. The immediate exception covers lines 15 to 17 of the amendment to Article 9-5. The document edits fall in lines 10 to 14.</p>'+
+ '<p>'+sourceAt(edAct,'rus','z177','Russian amendment')+' · '+sourceAt(edAct,'kaz','z180','Kazakh amendment')+' · '+
+ sourceAt(edAct,'rus','z757','Commencement')+' · '+local('bound/2605','Archived paragraph 8')+' · '+local('bound/2606','Archived paragraph 10')+'</p>'+
+ '<p class="note">This comparison isolates one amendment. The questions about exceptions concern the document copy in paragraph 8 alone. The calculation leaves fee liability, other documents, later edits and transitional cases open.</p>'+
+ '<h2>One person must reach half</h2><p>Article 4-1(1) of the Insurance Payments Guarantee Fund Act requires evidence for at least one executive body member. Try a complete two-member example. Each count refers to courses attended in the same minimum programme.</p>'+
+ '<div class="line"><label>Total courses<input id="edTotal" type="number" min="1" value="11"></label>'+
+ [1,2].map(i=>'<label>Member '+i+' · courses<input id="edCount'+i+'" type="number" min="0" value="'+(4+i)+'"></label>'+field('edDoc'+i,'Member '+i+' · documented',{y:'Yes',n:'No'},i===1?'y':'n')).join('')+'</div>'+
+ '<p class="callout" id="edTraining" aria-live="polite"></p>'+
+ '<p>'+file('ru/zakony/2003/Z030000423_.md#L234','Archived training rule')+' · '+sourceAt(edFund,'kaz','z450','Kazakh version')+' · '+local('bound/2483','Replaced paragraph 4')+'</p>'+
+ '<h2>Five lists need an edition check</h2><p>Of 28 repaired lists, 21 matched the normalized Russian text. Two more had seven exclusion notices outside the paragraph tags. Four had different wording and one paragraph was replaced. These comparisons use saved Adilet pages. Matching labels alone cannot establish equivalence.</p>'+
+ table(['Archived position','Difference','Compared text'],changed.map(r=>[local('bound/'+r.id,place(r.article,r.parent))+'<br>'+h(title(r.act)),h(edChange[r.id]),edLinks(r)]))+
+ '<h2>What the parser missed</h2><p>In 16 citations across nine acts, several groups share the ending “of this article”. The original pass kept 30 targets. Reading each group recovered another 41. Lean checks the positions of all 71 in the archive.</p>'+
+ table(['Source','All targets in the archive','Recovered'],series.map(r=>[file(r.file+'#L'+r.line,place(r.article,r.path))+'<br>'+h(title(r.act)),h(r.targets),h(r.additional)]))+
+ '<p class="note">The slash separates a paragraph from its numbered item. Existence in the archive leaves legal effect and interpretation open.</p>';
+ $('#edWhen').min='2026-09-09';
+ function refresh(){
+   const day=$('#edWhen').value,amended=day>='2026-10-21';
+   const facts=[$('#edGateway').value,$('#edManager').value];
+   const copy=amended?'Item removed':facts.includes('y')?'Copy excused':facts.includes('u')?'Exception unresolved':'Copy required';
+   $('#edResult').innerHTML=day<'2026-09-09'||day>'2026-12-31'||!C.days.includes(day)?
+    '<p class="callout">Choose a date from 9 September through 31 December 2026.</p>':
+    '<div class="pair">'+ageBox('Document copy · 8/7',copy,amended?'After the change in Act 352':'Before the change in Act 352')+
+    ageBox('References to 8/7',amended?'0 of 3':'3 of 3','The separate item 10/7 remains.')+'</div>'+
+    table(['Clause','Referenced items on this date','Compared text'],cases.map(([p,refs,ru,kk])=>[h(p),
+      h(refs.split(' ').filter(x=>!amended||x!=='8/7').join(' · ')),sourceAt(edMarket,'rus',ru,'Russian')+' · '+sourceAt(edMarket,'kaz',kk,'Kazakh')]));
+   const [total,a,b]=['edTotal','edCount1','edCount2'].map(id=>{
+     const s=$('#'+id).value;return /^\d+$/.test(s)&&Number.isSafeInteger(+s)?+s:NaN;
+   });
+   const minimum=Math.ceil(total/2);
+   $('#edTraining').textContent=![total,a,b].every(Number.isSafeInteger)||!total||Math.max(a,b)>total?
+    'Enter a positive total and whole course counts within it.':
+    ([a,b].some((v,i)=>v>=minimum&&$('#edDoc'+(i+1)).value==='y')?'Threshold met':'Threshold missed')+
+     ' · One member needs documentation for at least '+num(minimum)+' courses. Counts stay separate.';
+ }
+ main.oninput=refresh;refresh();
+}
+
 const parModes={every:'All applicable items',someOf:'At least one',one:'Exactly one',noneOf:'Prohibited acts',witness:'Listed basis',exceptionAt:'Exception or negative rule'};
 const parHead=g=>({lists:R.ruleGroups,relations:R.relations,scope_lists:E.scopeLists,filings:E.filings})[g.source][g.group];
 const parMap=new Map();
@@ -1537,6 +1608,7 @@ function parVerdict(mode,xs){
 }
 function bound(id){
  const p=at(E.parents,id);if(!p)return parentList();
+ const archiveOnly=has(edChange,p.id);
  const g=parHead(p),isBank=id==='1360',base=['lists','relations'].includes(p.source);
  const old=new Map(g.items.map(x=>[+x[base?4:1],x[3]]));
  const active=p.slots.filter(x=>x[3]);
@@ -1544,10 +1616,11 @@ function bound(id){
  const options={u:'Unknown',p:labels[0],a:labels[1],e:'Does not apply',d:'Disputed'};
  main.innerHTML=local('parents','← All numbered lists')+head(place(p.article,p.parent)+' · '+title(p.act),parModes[p.mode],
   p.live+' active items and '+p.excluded+' excluded. '+(p.mode==='witness'?'A match identifies a listed basis. Other grounds may exist.':'Test the selected list in isolation.'))+
+  editionNote(p)+
   (+p.live>+p.prior?'<p class="callout">The earlier parser stopped after '+p.prior+' of '+p.live+' active items. The restored list keeps the intervening text with its source positions.</p>':'')+
   (isBank?'<p>Notice exceptions under item 1 leave the reporting test in item 24 open. '+local('reporting','Compare two editions →')+'</p>':'')+
   '<details><summary>Read the introductory clause</summary><blockquote lang="ru">'+h(g.lead)+'</blockquote></details>'+
-  '<div class="line">'+field('parScope','Edition, purpose, conditions and context',{no:'Unconfirmed',yes:'Assume confirmed'},'no')+
+  '<div class="line">'+field('parScope',archiveOnly?'Test the archived wording only':'Edition, purpose, conditions and context',archiveOnly?{no:'Unconfirmed',archive:'Use the archive and assume context'}:{no:'Unconfirmed',yes:'Assume confirmed'},'no')+
   '<label>Set all active items<select id="parAll"><option value="">Choose a preset</option>'+Object.entries(options).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select></label></div>'+
   '<output id="parOut" class="callout" aria-live="polite"></output>'+
   '<p class="note">Each input covers a whole subpoint. Check the linked source for any additional conditions. This test alone cannot establish a right or a legal violation.</p>'+
@@ -1561,8 +1634,8 @@ function bound(id){
   ' · <code>ParentData.'+h(p.module)+' · '+h(p.offset)+'</code></p>';
  const update=()=>{
    const xs=active.map(x=>$('#parItem'+x[1]).value);
-   $('#parOut').textContent=$('#parScope').value!=='yes'?'Confirm scope before running the test.':
-     parAnswers[parVerdict(p.mode,xs)]+' · '+xs.filter(v=>v==='u').length+' unknown · '+xs.filter(v=>v==='e').length+' outside scope';
+   $('#parOut').textContent=$('#parScope').value!==(archiveOnly?'archive':'yes')?(archiveOnly?'Archived rule. Confirm the historical scenario to run this test.':'Confirm scope before running the test.'):
+     (archiveOnly?'Archive only · ':'')+parAnswers[parVerdict(p.mode,xs)]+' · '+xs.filter(v=>v==='u').length+' unknown · '+xs.filter(v=>v==='e').length+' outside scope';
  };
  $('#parAll').onchange=()=>{
    if(!$('#parAll').value)return;
@@ -1600,8 +1673,8 @@ function reporting(){
 function render(){
  main.oninput=null;
  const [k,a,b,c]=(location.hash.slice(1)||'home').split('/');
- const route={home,parents:parentList,bound,reporting,indices,plates,mci,mcis:mciIndex,zones,spending,transfers,identity,filings,filing,priority,bank,housing,revision,ages,age,scientist,pensions,duplicates,duplicate,affiliates,vat,scopes:scopeIndex,scope,care,restrictions,restriction,percent,percentage,percentages,ombudsman,ends,openings,amnesty,tax,excise,oil,profit,votes,ballot,commission,deal,company,coverage,act,refs,ref:reference,calendar,labour,lab,budgets,budget,years:()=>fiscal('years'),sums:()=>fiscal('sums'),skips:()=>fiscal('skips'),publications,pub:imprint,browse,entry,catalogue,source,method,land,debt,teachers};
- const current=({reporting:'home',parents:'browse',bound:'browse',indices:'budgets',plates:'tax',mci:'coverage',mcis:'coverage',zones:'home',spending:'budgets',transfers:'budgets',identity:'home',filing:'browse',filings:'browse',priority:'home',bank:'coverage',housing:'refs',revision:'refs',ages:'coverage',age:'coverage',scientist:'home',pensions:'home',affiliates:'home',duplicates:'refs',duplicate:'refs',vat:'tax',scope:'browse',scopes:'browse',care:'home',restrictions:'browse',restriction:'browse',percent:'home',percentage:'coverage',percentages:'coverage',ombudsman:'home',ends:'coverage',openings:'coverage',amnesty:'coverage',excise:'tax',oil:'tax',profit:'tax',commission:'votes',company:'votes',deal:'votes',ballot:'votes',act:'coverage',ref:'refs',lab:'labour',budget:'budgets',years:'budgets',sums:'budgets',skips:'budgets',pub:'publications',entry:'browse',source:'catalogue',land:'home',debt:'home',teachers:'home'})[k]||k;
+ const route={home,editions,parents:parentList,bound,reporting,indices,plates,mci,mcis:mciIndex,zones,spending,transfers,identity,filings,filing,priority,bank,housing,revision,ages,age,scientist,pensions,duplicates,duplicate,affiliates,vat,scopes:scopeIndex,scope,care,restrictions,restriction,percent,percentage,percentages,ombudsman,ends,openings,amnesty,tax,excise,oil,profit,votes,ballot,commission,deal,company,coverage,act,refs,ref:reference,calendar,labour,lab,budgets,budget,years:()=>fiscal('years'),sums:()=>fiscal('sums'),skips:()=>fiscal('skips'),publications,pub:imprint,browse,entry,catalogue,source,method,land,debt,teachers};
+ const current=({editions:'home',reporting:'home',parents:'browse',bound:'browse',indices:'budgets',plates:'tax',mci:'coverage',mcis:'coverage',zones:'home',spending:'budgets',transfers:'budgets',identity:'home',filing:'browse',filings:'browse',priority:'home',bank:'coverage',housing:'refs',revision:'refs',ages:'coverage',age:'coverage',scientist:'home',pensions:'home',affiliates:'home',duplicates:'refs',duplicate:'refs',vat:'tax',scope:'browse',scopes:'browse',care:'home',restrictions:'browse',restriction:'browse',percent:'home',percentage:'coverage',percentages:'coverage',ombudsman:'home',ends:'coverage',openings:'coverage',amnesty:'coverage',excise:'tax',oil:'tax',profit:'tax',commission:'votes',company:'votes',deal:'votes',ballot:'votes',act:'coverage',ref:'refs',lab:'labour',budget:'budgets',years:'budgets',sums:'budgets',skips:'budgets',pub:'publications',entry:'browse',source:'catalogue',land:'home',debt:'home',teachers:'home'})[k]||k;
  $('nav').innerHTML=Object.entries(nav).map(([id,text])=>`<a href="#${id}" ${current===id?'aria-current="page"':''}>${text}</a>`).join('');
  (has(route,k)?route[k]:home)(a,b,c);
  window.scrollTo(0,0);$('nav [aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest'});
