@@ -41,6 +41,7 @@ const entries=(items,describe)=>items.map((item,i)=>{
 });
 function home(){
  const cards=[
+ ['starts','219 acts · 239 special targets','When does a law actually start?','Check different start dates in the same act and see how the choice of publication changes the calculation.'],
  ['editions','Financial Market Act · Article 9-5','Which item 7 disappeared?','Three references to one document were removed. See which item 7 stayed and check the effective date.'],
  ['reporting','Tax Code · Article 55','One reporting rule, two thresholds','Compare the 2026 bank reporting criteria and see why the same commencement rule is numbered 4 in Russian and 3 in Kazakh.'],
  ['parents','4,650 lists · 274 acts','What happens after an exception?','A heading inside one item interrupted 28 lists. Follow the restored numbering and test which conditions apply.'],
@@ -96,7 +97,7 @@ function home(){
  <div class="cards">${cards.map(([path,label,t,d],i)=>`<a href="#${path}"><div class="index">0${i+1} · ${label}</div><h3>${t} ↗</h3><p>${d}</p></a>`).join('')}</div>
  <p>Lean checks statements about the encoded data and assumptions. The model is incomplete. A discrepancy between editions or two incompatible model outputs needs a separate legal review.</p>`;
 }
-const tags=['Excluded in snapshot','Repeated address','Manually modelled in part','List rule','List relationship','Isolated phrase','No direct model','Sentence rule','Time limit','Sanction','Condition or exception','Definition with a condition','Source or authority','Percentage expression','Age condition'];
+const tags=['Excluded in snapshot','Repeated address','Manually modelled in part','List rule','List relationship','Isolated phrase','No direct model','Sentence rule','Time limit or start','Sanction','Condition or exception','Definition with a condition','Source or authority','Percentage expression','Age condition'];
 const tagName=Object.fromEntries(R.tags.map((t,i)=>[t,tags[i]]));
 function bars(c){
  const total=R.tags.slice(1).reduce((s,k)=>s+(c[k]||0),0);
@@ -121,7 +122,7 @@ function act(a){
    const words=paths.split(' ');
    for(let i=0;i<kinds.length;i++)data.push([n,words[i],R.tags[parseInt(kinds[i],16)],i,labels.get(n)||'']);
  }
- const intro=local('coverage','← Coverage')+head(a,title(a))+
+ const intro=local('coverage','← Coverage')+head(a,title(a))+startLink(a)+
  (a==='Z950002444_'?'<p class="callout">Historical text. Repeal dates vary by provision. '+local('bank','Check individual dates →')+'</p>':'')+
  `<p>${official(a)} · ${official(a,'Kazakh source','kaz')} · ${local('source/'+a,'Archive record')} · ${local('browse/intervals/'+a,'Time limits')}</p><details><summary>Source title and coverage by category</summary><p lang="ru">${h(R.catalog[a][0])}</p>${bars(R.direct[a]||{})}<p><code>KzLaw.Coverage.${mod}.ok_${a}</code></p></details><p class="note">The search below covers numbered positions. Article headings are quoted in their source language. The index distinguishes repeated numbers within an article.</p>`;
  list(intro,entries(data,([n,p,t,i,s])=>[[n,p,t,tagName[t],s].join(' '),t]),({item:[n,p,t,i,s]})=>
@@ -135,6 +136,7 @@ const bankRows=new Map(E.priority.bank.map(([n,p,i,k])=>[n+'/'+i,k]));
 const mcLinks=new Map();
 E.mci.forEach(r=>{const key=[r.act,r.article,r.index].join(':');if(!mcLinks.has(key))mcLinks.set(key,r.id)});
 function priorNote(a,n,i){
+ const dateId=startPaths.get([a,n,i].join(':'));if(dateId!==undefined)return '<p>'+local('start/'+dateId,'Check the start rule')+'</p>';
  if(edBySite.has([a,n,i].join(':'))||a===edMarket&&n==='9-5'&&[20,23,31,43].includes(+i)||a===edFund&&n==='4-1'&&+i===0)return '<p>'+local('editions','Compare editions and references')+'</p>';
  const parentId=parMap.get([a,n,i].join(':'));
  if(parentId!==undefined)return '<p>'+local('bound/'+parentId,'Check the entire numbered list')+'</p>';
@@ -457,7 +459,7 @@ function publications(){
      table(['Publication','Act ID','Dated','Official record'],g.map(x=>[x.day,local('pub/'+x.act,x.act),x.header||'Unknown',official(x.act,'Record','rus','/info')]))+'</details>';
  }).join('');
  const intro=head('Metadata review','Two dates for one issue','The record for Act 257 gives 3 December 2014. Act 259 gives 25 November for the very same issue, three days before the date of that law. The original newspaper would help establish which entry is correct.')+
- detail+'<h2 class="split">Publication records</h2><p>For 802 acts the general rule allows a hypothetical date. In 357 cases the choice of publication changes the result. A newspaper date alone does not establish first official publication.</p>';
+ detail+'<p>'+local('starts','Test 458 start rules')+'</p><h2 class="split">Publication records</h2><p>For 802 acts the general rule allows a hypothetical date. In 357 cases the choice of publication changes the result. A newspaper date alone does not establish first official publication.</p>';
  const filters={before:'Predates the act',change:'Different hypothetical results',different:'Newspaper dates differ',equal:'Newspaper dates match',partial:'Incomplete pair',absent:'No imprint line'};
  list(intro,entries(R.publication,p=>[p.slice(0,6).join(' ')+' '+title(p[0]),p[6],p[7]?'before':'',new Set(p.slice(11).filter(Boolean)).size>1?'change':'']),
  ({item:p})=>row('pub/'+p[0],p[0],title(p[0]),'Newspapers · '+(p[3]||'—')+' / '+(p[4]||'—'),filters[p[7]?'before':p[6]],!!p[7]),'Search by act ID, title or date',filters);
@@ -1509,6 +1511,95 @@ function zones(){
  });
 }
 
+const startActs=new Map(E.startInventory.map(r=>[r.act,r]));
+const startPaths=new Map(E.starts.map(r=>[[r.act,r.article,r.index].join(':'),r.id]).reverse());
+const startTitle=r=>r.target?place(r.target,r.targetPath):'General start';
+const stMode=r=>({fixed:'Fixed date · '+r.argument,afterDays:r.argument+' full days after publication',publication:'On publication',afterMonths:r.argument+' months after publication'})[r.kind];
+function startLink(a){
+ const x=startActs.get(a);
+ if(!x)return '';
+ if(x.general==='')return '<p class="note">'+(x.form==='fromDateReview'?'Counting from the publication day needs a separate review.':'No general start linked for this act.')+'</p>';
+ return '<p>'+local('start/'+x.general,'Check the general start')+' · '+h(x.special)+' special targets modeled</p>';
+}
+function starts(){
+ const intro=head('219 general clauses · 239 specific targets','When does a provision start?',
+ 'Ask about one date rule. The archive supplies a general start for 219 of 313 acts. Of those, 80 have qualifications. Some provisions start months or years apart.')+
+ '<p>'+local('start/281','Three dates for the Constitutional Court')+' · '+local('start/39','Tax Code dates')+' · '+local('start/111','Two newspapers, one day apart')+' · '+local('petition','Article 66(3)')+'</p>'+
+ '<details><summary>What is still open?</summary><p>Six acts use a different convention for counting from a date. Another 88 lack a matched general clause. The 72 passages left for review include conditions and references to unnumbered text. A missing exception can change a result.</p></details>';
+ list(intro,entries(E.starts,r=>[[r.act,title(r.act),r.article,r.path,r.target,r.targetPath,stMode(r)].join(' '),r.target?'specific':'general',r.kind,r.qualified==='1'?'qualified':'']),
+ ({item:r})=>row('start/'+r.id,startTitle(r),title(r.act),stMode(r)+' · Source '+place(r.article,r.path),r.target?'Specific':'General'),
+ 'Act, source article, target or date',{specific:'Special targets',general:'General starts',qualified:'With qualifications',fixed:'Fixed date',publication:'On publication',afterDays:'After full days',afterMonths:'After months'});
+}
+const stInput=(id,label,d='')=>'<label>'+h(label)+'<input type="date" id="'+id+'" min="0001-01-01" max="9999-12-31" value="'+h(d)+'"></label>';
+function stNext(s,n){
+ if(!s||!/^\d{4}-\d\d-\d\d$/.test(s)||s.slice(0,4)==='0000')return '';
+ const d=new Date(s+'T00:00:00Z');
+ if(!Number.isFinite(+d)||d.toISOString().slice(0,10)!==s)return '';
+ d.setUTCDate(d.getUTCDate()+n);
+ return d.getUTCFullYear()<=9999?d.toISOString().slice(0,10):'';
+}
+function stResult(r,day,pub,end,reviewed){
+ if(!reviewed)return 'Review the edition, conditions and exceptions first.';
+ if(!stNext(day,0))return 'Choose a valid test date.';
+ let start=r.argument;
+ if(r.kind!=='fixed'){
+   if(!stNext(pub,0))return 'Supply a publication date for the hypothetical calculation.';
+   if(r.kind==='afterMonths'){
+     if(!stNext(end,0)||end<=pub)return 'Supply a confirmed last day of the '+r.argument+'-month period after publication.';
+     start=stNext(end,1);
+   }else start=stNext(pub,r.kind==='publication'?0:+r.argument+1);
+ }
+ if(!start)return 'Date outside the supported calendar.';
+ return (day<start?'Before the start':'Start reached')+' · '+start+' · '+startTitle(r);
+}
+function startCase(id){
+ const r=at(E.starts,id);if(!r)return starts();
+ const a=r.act,g=startActs.get(a),opts=E.starts.filter(x=>x.act===a),news=R.publication.find(x=>x[0]===a),
+ court=a==='Z2200000153',tax=a==='K2500000214',energy=a==='Z090000165_',month=r.kind==='afterMonths';
+ const day=energy?'2009-07-26':court?'2023-01-01':tax?'2026-07-01':r.kind==='fixed'?r.argument:'';
+ const printed=news?[news[3],news[4],news[5]]:[];
+ main.innerHTML=local('starts','← Start rules')+head(place(r.article,r.path)+' · '+a,title(a),stMode(r))+
+ (court?'<p>Article 67 gives a general start and two special dates. Chapter 10 ends at Article 65. Section 3 starts with Article 66. Compare items 6 and 7 under 44(4), then '+local('petition','check the new paragraph in Article 66')+'.</p>':'')+
+ (tax?'<p>The general start is 1 January 2026. Article 189 has a July date. Article 92 and the eight articles in Chapter 90 follow in 2027.</p>':'')+
+ (energy?'<p>The two newspapers carry different publication dates. Try both below for 26 July 2009. The arithmetic cannot select the controlling publication.</p>':'')+
+ '<div class="line">'+field('stAddress','Which rule?',Object.fromEntries(opts.map(x=>[x.id,startTitle(x)])),r.id)+stInput('stDay','Test date',day)+'</div>'+
+ (r.kind==='fixed'?'':'<div class="line">'+stInput('stPub','Assumed publication',court?'2022-11-07':'')+
+ (month?stInput('stEnd','Last day of the '+r.argument+'-month period'):'')+'</div>'+
+ '<div class="line">'+printed.map((s,i)=>s?'<button type="button" data-print="'+h(s)+'">'+['Kazakhstanskaya Pravda','Egemen Qazaqstan','Electronic register'][i]+' · '+h(s)+'</button>':'').join('')+'</div>')+
+ '<div class="line">'+field('stReview','Edition, scope and exceptions',{n:'Unconfirmed',y:'Assume reviewed for this example'},'n')+'</div>'+
+ '<p id="stAnswer" class="callout" aria-live="polite"></p>'+
+ '<p class="note">This tests one opening date. Repeals, suspensions and later amendments remain separate. Changing the selected rule resets your assumptions.</p>'+
+ (g.qualified==='1'?'<p>Qualifications appear in this clause. There are '+h(g.special)+' modeled special targets and '+h(g.unresolved)+' passages flagged for further review. Other conditions may also apply.</p>':'')+
+ '<p>'+file(r.file+'#L'+r.line+(r.form==='split'?'-L'+(+r.line+2):''),'Archived clause')+' · '+official(a)+' · '+official(a,'Kazakh text','kaz')+' · '+official(a,'Publication record','rus','/info')+' · '+local('act/'+a,'Coverage')+'</p>'+
+ '<p><code>KzLaw.StartData.r'+h(r.id)+'</code></p>'+
+ (opts.length>1?'<details><summary>All linked starts in this act</summary>'+table(['Target','Trigger','From'],opts.map(x=>[local('start/'+x.id,startTitle(x)),h(stMode(x)),h(place(x.article,x.path))]))+'</details>':'');
+ function update(){
+  $('#stAnswer').textContent=stResult(r,$('#stDay').value,$('#stPub')?.value,$('#stEnd')?.value,$('#stReview').value==='y');
+ }
+ $('#stAddress').onchange=()=>{location.hash='start/'+$('#stAddress').value};
+ for(const btn of main.querySelectorAll('[data-print]'))btn.onclick=()=>{
+  $('#stPub').value=btn.dataset.print;if(month)$('#stEnd').value='';update();
+ };
+ if(month)$('#stPub').oninput=()=>{$('#stEnd').value=''};
+ main.oninput=update;update();
+}
+function petition(){
+ const a='Z2200000153',b='Z2600000305';
+ const yes={u:'Unknown',y:'Yes',n:'No'};
+ main.innerHTML=local('start/281','← Constitutional Court dates')+head('Constitutional Court · Article 66(3)','Why did one archive lack a paragraph?',
+ 'The Russian capture is dated 13 November 2025. The Kazakh capture is dated 18 August 2026. Act 305 added paragraph 3 between the two dates. Both compared Adilet texts contain the addition.')+
+ '<p>For petitions pending on 1 July 2026, the added paragraph describes consideration after the applicants bring them into conformity with the Constitution. Test only the order of these events.</p>'+
+ '<div class="line">'+stInput('ccDate','Consideration date','2026-07-01')+field('ccPending','Pending on 1 July 2026',yes,'u')+field('ccAligned','Applicant completed alignment before consideration',yes,'u')+'</div>'+
+ '<p class="callout" id="ccResult" aria-live="polite"></p>'+
+ '<p class="note">The result leaves the actual merits, validity of the submission and procedural outcome open.</p>'+
+ '<p>'+sourceAt(a,'rus','z574','Russian text')+' · '+sourceAt(a,'kaz','z557','Kazakh text')+' · '+sourceAt(b,'rus','z696','Amendment')+' · '+sourceAt(b,'kaz','z700','Kazakh amendment')+'</p>';
+ function update(){
+   const day=$('#ccDate').value,p=$('#ccPending').value,x=$('#ccAligned').value;
+   $('#ccResult').textContent=!stNext(day,0)?'Choose a valid date.':day<'2026-07-01'?'Before the addition':p==='n'?'Outside this transition':p==='u'||x==='u'?'Evidence incomplete':x==='n'?'Alignment still required':'Sequence satisfied';
+ }
+ main.oninput=update;update();
+}
+
 const edGroups=new Map(E.editions.map(r=>[r.id,r]));
 const edBySite=new Map(E.series.map(r=>[[r.act,r.article,r.index].join(':'),r]));
 const edChange={
@@ -1673,8 +1764,8 @@ function reporting(){
 function render(){
  main.oninput=null;
  const [k,a,b,c]=(location.hash.slice(1)||'home').split('/');
- const route={home,editions,parents:parentList,bound,reporting,indices,plates,mci,mcis:mciIndex,zones,spending,transfers,identity,filings,filing,priority,bank,housing,revision,ages,age,scientist,pensions,duplicates,duplicate,affiliates,vat,scopes:scopeIndex,scope,care,restrictions,restriction,percent,percentage,percentages,ombudsman,ends,openings,amnesty,tax,excise,oil,profit,votes,ballot,commission,deal,company,coverage,act,refs,ref:reference,calendar,labour,lab,budgets,budget,years:()=>fiscal('years'),sums:()=>fiscal('sums'),skips:()=>fiscal('skips'),publications,pub:imprint,browse,entry,catalogue,source,method,land,debt,teachers};
- const current=({editions:'home',reporting:'home',parents:'browse',bound:'browse',indices:'budgets',plates:'tax',mci:'coverage',mcis:'coverage',zones:'home',spending:'budgets',transfers:'budgets',identity:'home',filing:'browse',filings:'browse',priority:'home',bank:'coverage',housing:'refs',revision:'refs',ages:'coverage',age:'coverage',scientist:'home',pensions:'home',affiliates:'home',duplicates:'refs',duplicate:'refs',vat:'tax',scope:'browse',scopes:'browse',care:'home',restrictions:'browse',restriction:'browse',percent:'home',percentage:'coverage',percentages:'coverage',ombudsman:'home',ends:'coverage',openings:'coverage',amnesty:'coverage',excise:'tax',oil:'tax',profit:'tax',commission:'votes',company:'votes',deal:'votes',ballot:'votes',act:'coverage',ref:'refs',lab:'labour',budget:'budgets',years:'budgets',sums:'budgets',skips:'budgets',pub:'publications',entry:'browse',source:'catalogue',land:'home',debt:'home',teachers:'home'})[k]||k;
+ const route={home,starts,start:startCase,petition,editions,parents:parentList,bound,reporting,indices,plates,mci,mcis:mciIndex,zones,spending,transfers,identity,filings,filing,priority,bank,housing,revision,ages,age,scientist,pensions,duplicates,duplicate,affiliates,vat,scopes:scopeIndex,scope,care,restrictions,restriction,percent,percentage,percentages,ombudsman,ends,openings,amnesty,tax,excise,oil,profit,votes,ballot,commission,deal,company,coverage,act,refs,ref:reference,calendar,labour,lab,budgets,budget,years:()=>fiscal('years'),sums:()=>fiscal('sums'),skips:()=>fiscal('skips'),publications,pub:imprint,browse,entry,catalogue,source,method,land,debt,teachers};
+ const current=({starts:'publications',start:'publications',petition:'publications',editions:'home',reporting:'home',parents:'browse',bound:'browse',indices:'budgets',plates:'tax',mci:'coverage',mcis:'coverage',zones:'home',spending:'budgets',transfers:'budgets',identity:'home',filing:'browse',filings:'browse',priority:'home',bank:'coverage',housing:'refs',revision:'refs',ages:'coverage',age:'coverage',scientist:'home',pensions:'home',affiliates:'home',duplicates:'refs',duplicate:'refs',vat:'tax',scope:'browse',scopes:'browse',care:'home',restrictions:'browse',restriction:'browse',percent:'home',percentage:'coverage',percentages:'coverage',ombudsman:'home',ends:'coverage',openings:'coverage',amnesty:'coverage',excise:'tax',oil:'tax',profit:'tax',commission:'votes',company:'votes',deal:'votes',ballot:'votes',act:'coverage',ref:'refs',lab:'labour',budget:'budgets',years:'budgets',sums:'budgets',skips:'budgets',pub:'publications',entry:'browse',source:'catalogue',land:'home',debt:'home',teachers:'home'})[k]||k;
  $('nav').innerHTML=Object.entries(nav).map(([id,text])=>`<a href="#${id}" ${current===id?'aria-current="page"':''}>${text}</a>`).join('');
  (has(route,k)?route[k]:home)(a,b,c);
  window.scrollTo(0,0);$('nav [aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest'});

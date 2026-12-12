@@ -95,6 +95,11 @@ def parse_articles(body):
         if cur and cur["num"].startswith("annex") and SECTION.match(line):
             cur["raw"].append(line)
             continue
+        # A new section can go directly to an article. The preceding
+        # chapter stops here even if no new chapter heading follows.
+        if SECTION.match(line):
+            chapter = ""
+            continue
         m = CHAPTER.match(line)
         if m:
             chapter = m.group(1)

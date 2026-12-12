@@ -71,7 +71,7 @@ def rows_Z010000266_ : List Nat := [
   0xf77, 0xf, 0xf]
 theorem ok_Z010000266_ : check KzLaw.Acts.Z010000266_.act.arts rows_Z010000266_ = true := by decide +kernel
 def rows_Z010000267_ : List Nat := [
-  0xf, 0xf, 0xf, 0xf, 0xf, 0xf66]
+  0xf, 0xf, 0xf, 0xf, 0xf, 0xf68]
 theorem ok_Z010000267_ : check KzLaw.Acts.Z010000267_.act.arts rows_Z010000267_ = true := by decide +kernel
 def rows_Z010000268_ : List Nat := [
   0xf, 0xf]

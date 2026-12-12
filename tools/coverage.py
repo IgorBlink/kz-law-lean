@@ -176,6 +176,10 @@ def main():
     # grouped-citation supplement outside the semantic coverage count.
     checks.update(('Z030000474_','9-5',p) for p in ('8/7','9/2','10/4','13'))
     checks.add(('Z030000423_','4-1','1'))
+    # Attribute the computation to the commencement clause itself. No
+    # legal rule gains coverage simply because another clause dates it.
+    with open('results/starts.csv') as f:
+        openings={(r['act'],r['article'],int(r['index'])) for r in csv.DictReader(f)}
     parent_groups=set()
     for name in ('parents','parent_items'):
         with open('results/'+name+'.csv') as f:
@@ -240,6 +244,7 @@ def main():
                     elif position in filings:scope='list-rule'
                     elif position in mci:scope='fragment'
                     elif position in parent_groups:scope='list-rule'
+                    elif position in openings:scope='time-window'
                     else:scope='unmodelled'
                     exact=live and counts[p]<=1
                     add([a,n,p,idx,'live' if live else 'excluded',scope,
