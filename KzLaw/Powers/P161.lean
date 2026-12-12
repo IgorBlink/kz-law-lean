@@ -1,5 +1,4 @@
 import KzLaw.Kernel.Powers
-import KzLaw.Acts.Z2000000396.S0
 import KzLaw.Acts.Z2100000047.S0
 import KzLaw.Acts.Z2100000057.S0
 import KzLaw.Acts.Z2100000081.S0
@@ -7,7 +6,6 @@ import KzLaw.Acts.Z2100000086.S0
 namespace KzLaw.Powers.P161
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.Z2000000396.«a47», "2", some 1⟩, 1181, 0x1d2df45fae7514c14d8a02d1525ef345ab2efa8a526ef50e555c9dfb8fa12067, .accord, .legislation, 281, 213, 229, 230, 280⟩,
   ⟨⟨KzLaw.Acts.Z2100000047.«a1», "2/5", some 6⟩, 45, 0xe7a0c65b205d86416ef90717cb26829aed02b033b981d729871811133422b0d2, .accord, .treaty, 262, 55, 71, 72, 97⟩,
   ⟨⟨KzLaw.Acts.Z2100000047.«a1», "2/6", some 7⟩, 47, 0xcc0ec44e59d78ece3167ec911add826363f946411bb1a40bfa4d8a6fc9a31724, .accord, .legislation, 1625, 246, 262, 263, 301⟩,
   ⟨⟨KzLaw.Acts.Z2100000047.«a1», "2/12", some 13⟩, 59, 0x1cf04f234e3dbe32068548c6708733580f7c2ccc2acc68f878da2c2391a86ff9, .accord, .legislation, 295, 229, 245, 246, 294⟩,
@@ -136,7 +134,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.Z2100000086.«a51-3», "6", some 8⟩, 1499, 0x661771b6356bb1d84112ecb51107b2921eb9ea65e2ac9ea9a84f0e1ad1623018, .accord, .laws, 303, 154, 170, 171, 199⟩,
   ⟨⟨KzLaw.Acts.Z2100000086.«a51-5», "2", some 1⟩, 1523, 0x90e8d522bbeeaa0d5679afa0ad329ce42e7cf777d49a6f24b6df9f45459c2e56, .approve, .regulator, 141, 48, 60, 61, 83⟩,
   ⟨⟨KzLaw.Acts.Z2100000086.«a51-6», "", none⟩, 1557, 0x5f463d54856f607a9ef597b3c6b6b4a2e599c2e10adca36c0c70894d1cf32d2d, .accord, .legislation, 270, 38, 54, 55, 93⟩,
-  ⟨⟨KzLaw.Acts.Z2100000086.«a51-6», "", none⟩, 1561, 0xc129f66781084e2c36d639a22adb7715d84b4bf5a2b468336f93e193ea4a350a, .accord, .pin, 167, 118, 135, 136, 148⟩]
+  ⟨⟨KzLaw.Acts.Z2100000086.«a51-6», "", none⟩, 1561, 0xc129f66781084e2c36d639a22adb7715d84b4bf5a2b468336f93e193ea4a350a, .accord, .pin, 167, 118, 135, 136, 148⟩,
+  ⟨⟨KzLaw.Acts.Z2100000086.«a51-7», "3", some 2⟩, 1577, 0x72624746e0abf24abd5b6c0751b5b7b523267e59b5d7da34665a57540449d40b, .approve, .regulator, 236, 87, 99, 100, 122⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P161

@@ -1,4 +1,4 @@
-import KzLaw.Powers.P159
+import KzLaw.CaseSites
 import KzLaw.Acts.Z1900000293
 
 /-! Conditional fragments of Law 293 art. 8 and order 191 rules 9, 13, 35.
@@ -17,21 +17,22 @@ def matchesRole (e : Entry) (m : Mode) : Bool :=
   e.mode == m && e.target == .regulator
 
 theorem gates :
-    (P159.entries[122]?.map fun e => matchesRole e .approve) = some true ∧
-    (P159.entries[123]?.map fun e => matchesRole e .agree) = some true := by decide +kernel
+    (CaseSites.education.map fun e => matchesRole e .approve) = some true ∧
+    (CaseSites.labour.map fun e => matchesRole e .agree) = some true := by decide +kernel
 
 /-- For the same instrument, after checking the identity and competence
 of the education and labour bodies, respectively. No historical inference. -/
+-- Local action identifiers remain independent of the generated row order.
 def actions (educationApproval labourConsent : Fact) : Fact :=
-  required [122,123] [
-    (122, check yes yes yes .approve (fun _ => educationApproval)),
-    (123, check yes yes yes .agree (fun _ => labourConsent))]
+  required [0,1] [
+    (0, check yes yes yes .approve (fun _ => educationApproval)),
+    (1, check yes yes yes .agree (fun _ => labourConsent))]
 
 theorem both (x y : Fact) : actions x y = yes ↔ x = yes ∧ y = yes := by
   cases x <;> cases y <;> decide +kernel
 
 theorem separate : actions yes missing = missing ∧ actions yes no = no ∧
-    required [122,123] [(122,.supported),(122,.supported)] = missing := by decide +kernel
+    required [0,1] [(0,.supported),(0,.supported)] = missing := by decide +kernel
 
 /-- Reader supplies the applicable category, including the role of an
 educator in the last two subpoints. No implicit priority for overlapping roles. -/

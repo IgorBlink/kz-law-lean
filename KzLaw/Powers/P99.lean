@@ -7,7 +7,6 @@ import KzLaw.Acts.Z020000304_.S0
 namespace KzLaw.Powers.P99
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.Z020000284_.«a107», "2", some 1⟩, 2533, 0xbf6484bcfd9791007d94cf776252c639abc74093805b36688a032cbf14e30d62, .accord, .rules, 359, 268, 284, 285, 294⟩,
   ⟨⟨KzLaw.Acts.Z020000284_.«a110», "", none⟩, 2551, 0xff9605cb6dcc1b3d28f929bc0486ae40beefccb11799c6d00ef4150ef1a97fcd, .setBy, .rules, 234, 139, 154, 155, 164⟩,
   ⟨⟨KzLaw.Acts.Z020000284_.«a114», "5", some 11⟩, 2615, 0x9a20b59a7192afeb067c4881e6a333311df64f4991e9fb5d75a5208419f5694d, .procedure, .regulator, 103, 56, 79, 80, 102⟩,
   ⟨⟨KzLaw.Acts.Z020000284_.«a117», "2", some 1⟩, 2641, 0x5c60fd34d4bf54ed8c2b9d6b19c629c0acf8ceb2ff981f2a9e11629d6e0cb449, .procedure, .legislation, 132, 56, 80, 81, 131⟩,
@@ -136,7 +135,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.Z020000304_.«a7», "2/4", some 5⟩, 134, 0x6126aa2cb064f22fad4b1d9f17eacb94b9fa6d4a231d9ec9e6c6e692f4bd623f, .accord, .legislation, 126, 70, 86, 87, 125⟩,
   ⟨⟨KzLaw.Acts.Z020000304_.«a12», "1", some 0⟩, 172, 0x18058dc3ac83868ef60e342dca7ff1e591ef2cbf25bcff38259ebee6fb2a1813, .accord, .legislation, 353, 129, 145, 146, 184⟩,
   ⟨⟨KzLaw.Acts.Z020000304_.«a13», "1", some 0⟩, 188, 0xa590c7f8fd35f0a1b30192526f525b600d7669a9c91b6ab940253209ef7180a2, .terms, .present, 369, 3, 29, 30, 47⟩,
-  ⟨⟨KzLaw.Acts.Z020000304_.«a13», "1", some 0⟩, 188, 0xa590c7f8fd35f0a1b30192526f525b600d7669a9c91b6ab940253209ef7180a2, .accord, .legislation, 369, 283, 299, 300, 338⟩]
+  ⟨⟨KzLaw.Acts.Z020000304_.«a13», "1", some 0⟩, 188, 0xa590c7f8fd35f0a1b30192526f525b600d7669a9c91b6ab940253209ef7180a2, .accord, .legislation, 369, 283, 299, 300, 338⟩,
+  ⟨⟨KzLaw.Acts.Z020000304_.«a14», "1/2", some 2⟩, 202, 0x947a67718c5cd036bdf239cb0bce27572afa8c2b6bb7680ddb7189b0b0feef77, .accord, .pin, 255, 194, 211, 212, 221⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P99

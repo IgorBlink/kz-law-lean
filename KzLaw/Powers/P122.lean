@@ -4,7 +4,6 @@ import KzLaw.Acts.Z080000061_.S0
 namespace KzLaw.Powers.P122
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.Z070000319_.«a43-1», "2/2", some 19⟩, 2463, 0x36d46913c3c4371b796ff9ded6b157ab7c763dfc6c9753cc23a378f11b082325, .accord, .legislation, 180, 124, 140, 141, 179⟩,
   ⟨⟨KzLaw.Acts.Z070000319_.«a43-1», "2/10", some 28⟩, 2481, 0x8971118c0b1bc905ddfbba66d2d6b06e2b34407a15f579dfd51333257411029c, .accord, .rules, 179, 74, 90, 91, 109⟩,
   ⟨⟨KzLaw.Acts.Z070000319_.«a43-1», "2/15", some 33⟩, 2491, 0xb2095c76e0602ad2f216b06109b7763330c3b714195b224946a33e60055beb0e, .accord, .rules, 200, 95, 111, 112, 130⟩,
   ⟨⟨KzLaw.Acts.Z070000319_.«a43-1», "2/16", some 34⟩, 2493, 0xe4d8b619aa320f484896dc7114eb705fe838abb3d1f9b3d4feb0c3a4d12d46c5, .procedure, .legislation, 127, 63, 87, 88, 126⟩,
@@ -133,7 +132,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.Z080000061_.«a11», "1", some 0⟩, 364, 0x3c9b676171fb147ad8aa003e60e8fb1078730de5a5954bfad329d81585906da4, .accord, .present, 167, 132, 148, 149, 166⟩,
   ⟨⟨KzLaw.Acts.Z080000061_.«a15», "2", some 8⟩, 438, 0x2ec7a63585a307378bbdd329701563c5bc0d7132234d9396a26e4dfe9fb6ffce, .setBy, .regulator, 137, 98, 113, 114, 136⟩,
   ⟨⟨KzLaw.Acts.Z080000061_.«a16», "3", some 6⟩, 458, 0xa7913dbf670a709b5712d0eaaa9ba9ea9cfc79d46c9420ec7877e2d73a019c99, .approve, .regulator, 76, 40, 52, 53, 75⟩,
-  ⟨⟨KzLaw.Acts.Z080000061_.«a16», "4/2", some 9⟩, 464, 0xa49f4181227dc4d400864a66f588c5c368783ea0323ee20b850901452a65b8ca, .accord, .legislation, 92, 24, 40, 41, 91⟩]
+  ⟨⟨KzLaw.Acts.Z080000061_.«a16», "4/2", some 9⟩, 464, 0xa49f4181227dc4d400864a66f588c5c368783ea0323ee20b850901452a65b8ca, .accord, .legislation, 92, 24, 40, 41, 91⟩,
+  ⟨⟨KzLaw.Acts.Z080000061_.«a20», "3", some 8⟩, 568, 0xe964341d84cd4948b79a8d3d69aa16f7af2f66c232645c8100579a3813cd95c7, .approve, .regulator, 76, 40, 52, 53, 75⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P122

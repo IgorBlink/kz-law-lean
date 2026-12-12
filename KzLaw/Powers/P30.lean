@@ -3,7 +3,6 @@ import KzLaw.Acts.K1700000123.S1
 namespace KzLaw.Powers.P30
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.K1700000123.«a409», "1/6", some 6⟩, 12941, 0x445819435683013128b14e4a86536c0cfb77076b8a0ab23632e0387ffcb4d285, .accord, .present, 149, 70, 86, 87, 105⟩,
   ⟨⟨KzLaw.Acts.K1700000123.«a409», "2", some 7⟩, 12943, 0xcfbe496cc4d1d231adeee25e7a803f1f26240b26f12913e4218e4c2403f9fa35, .accord, .present, 714, 506, 522, 523, 541⟩,
   ⟨⟨KzLaw.Acts.K1700000123.«a409», "5", some 10⟩, 12949, 0x3f2b0e2be12e5f63c7a45c137723aee85a5c88944d4ee02b9ce69ab2dd9bdb8d, .procedure, .pin, 404, 348, 372, 373, 384⟩,
   ⟨⟨KzLaw.Acts.K1700000123.«a409», "8", some 13⟩, 12955, 0xd4237d2bc683410d90179def86d1d73a7f1a67e67198628c6e5e3f5634b50456, .accord, .pin, 367, 318, 335, 336, 347⟩,
@@ -132,7 +131,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.K1700000123.«a429», "7", some 8⟩, 14117, 0xd423ed4ed690fd8ac1c2995d425838388ed7a6e68e61546f0b6235100be2b0be, .setBy, .regulator, 177, 141, 153, 154, 176⟩,
   ⟨⟨KzLaw.Acts.K1700000123.«a429», "8", some 9⟩, 14119, 0xcbfaa653080c600c96c797f92e9276f90f382d49d760fda74baf8efde35648d7, .setBy, .treaty, 261, 181, 193, 194, 217⟩,
   ⟨⟨KzLaw.Acts.K1700000123.«a429», "9", some 10⟩, 14121, 0x59581ec45cb69c4081b0b213dd8bbcba608e8590ab21896638e7c8fde5f55e2d, .accord, .treaty, 431, 347, 363, 364, 387⟩,
-  ⟨⟨KzLaw.Acts.K1700000123.«a430», "2", some 1⟩, 14127, 0xe946f91e364ed461f50866e8195b4ae417ca40c4991ed01ab2bf09d8d874e3f0, .accord, .present, 381, 194, 210, 211, 229⟩]
+  ⟨⟨KzLaw.Acts.K1700000123.«a430», "2", some 1⟩, 14127, 0xe946f91e364ed461f50866e8195b4ae417ca40c4991ed01ab2bf09d8d874e3f0, .accord, .present, 381, 194, 210, 211, 229⟩,
+  ⟨⟨KzLaw.Acts.K1700000123.«a430», "7", some 6⟩, 14139, 0xc70a7514f64e45a6bb0f36d57c2d2cd383e6e11e06605b46da58a09c72a7f1a3, .accord, .present, 388, 164, 180, 181, 199⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P30

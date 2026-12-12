@@ -4,7 +4,6 @@ import KzLaw.Acts.Z070000319_.S0
 namespace KzLaw.Powers.P121
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.Z070000310_.«a36», "2", some 1⟩, 923, 0x967884192cb8484dd3bdb273f2a0cff261e4faa9cf3b16bfdd237b8964a690c1, .procedure, .regulator, 245, 197, 221, 222, 244⟩,
   ⟨⟨KzLaw.Acts.Z070000310_.«a37», "3", some 2⟩, 935, 0xbba6d29e021e51389eff2d6334934d15e55509d3deaaade6ca07a49f06b4c199, .terms, .pin, 493, 35, 61, 62, 72⟩,
   ⟨⟨KzLaw.Acts.Z070000310_.«a38», "3", some 2⟩, 947, 0x8aab975d57157ceb6687457a9c3a81fb535ad9387fbbd3b31cd537943285e97e, .terms, .code, 499, 432, 458, 459, 498⟩,
   ⟨⟨KzLaw.Acts.Z070000310_.«a39», "1", some 0⟩, 955, 0x85fcb234f32efec5c3a28336cc65431c40eb6fed72b7fcab2c70be57d4617663, .accord, .laws, 179, 109, 125, 126, 154⟩,
@@ -133,7 +132,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.Z070000319_.«a43», "3/11", some 21⟩, 2343, 0x2cb0bf4f73b47bdab0c6f6b560c3299e9e5c1fcc88b6296df11aca03dddd3178, .agree, .regulator, 260, 106, 123, 124, 146⟩,
   ⟨⟨KzLaw.Acts.Z070000319_.«a43», "3/15", some 30⟩, 2361, 0x7a90617b77cf8c84704d4b27c73f7f6d5fd4effb62b077053e891e236d3479bf, .procedure, .legislation, 104, 40, 64, 65, 103⟩,
   ⟨⟨KzLaw.Acts.Z070000319_.«a43», "6/2", some 42⟩, 2397, 0xa46469715a3aae5ba3cd3221ffca1db4b7fe98fc6f25abee471371ea4a532448, .accord, .legislation, 198, 142, 158, 159, 197⟩,
-  ⟨⟨KzLaw.Acts.Z070000319_.«a43», "6-1", some 49⟩, 2411, 0xa985c3cd78dea583cfa8a93645f83c69c6c5a8689374f94cdab548555a60bbfe, .procedure, .regulator, 220, 151, 174, 175, 197⟩]
+  ⟨⟨KzLaw.Acts.Z070000319_.«a43», "6-1", some 49⟩, 2411, 0xa985c3cd78dea583cfa8a93645f83c69c6c5a8689374f94cdab548555a60bbfe, .procedure, .regulator, 220, 151, 174, 175, 197⟩,
+  ⟨⟨KzLaw.Acts.Z070000319_.«a43-1», "2/2", some 19⟩, 2463, 0x36d46913c3c4371b796ff9ded6b157ab7c763dfc6c9753cc23a378f11b082325, .accord, .legislation, 180, 124, 140, 141, 179⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P121

@@ -4,7 +4,6 @@ import KzLaw.Acts.Z2600000258.S0
 namespace KzLaw.Powers.P170
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.Z2500000245.«a47», "3", some 8⟩, 1119, 0x9d6aa39522dfab35e7625f68461c613d0f403a8c9f0f778d72d12ea681d5e3f2, .setBy, .state, 79, 32, 44, 45, 78⟩,
   ⟨⟨KzLaw.Acts.Z2500000245.«a48», "2", some 1⟩, 1127, 0xc1fe6c0596bd61e0ee788ad6c81bde0c14b1df0a22eb7632272983cc53ff3c44, .accord, .present, 208, 173, 189, 190, 207⟩,
   ⟨⟨KzLaw.Acts.Z2500000245.«a48», "4", some 21⟩, 1167, 0x92f778e1ba49f9236b5a0505b591c420822721058cacc156ba1f41bf925d5e20, .procedure, .laws, 176, 121, 145, 146, 175⟩,
   ⟨⟨KzLaw.Acts.Z2500000245.«a48», "6", some 23⟩, 1171, 0x4b1c11eab5037d8a6c513a9150bebbce80d7038960f6b2fe5f223a838c34c029, .accord, .present, 152, 79, 95, 96, 113⟩,
@@ -133,7 +132,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.Z2600000258.«a34», "1/1", some 1⟩, 1653, 0x280c191492c6c1de6b773041d594378069a23306469651ed7d3cc639d71fba29, .setBy, .regulation, 172, 106, 121, 122, 148⟩,
   ⟨⟨KzLaw.Acts.Z2600000258.«a37», "2", some 1⟩, 1705, 0xeb6b90b99126717a6b181df3440fa1f91f2a07ceef6e21bfeaf354fbfb704a94, .procedure, .legislation, 308, 232, 256, 257, 307⟩,
   ⟨⟨KzLaw.Acts.Z2600000258.«a38», "2", some 1⟩, 1715, 0x02e19460ca4895f9f68c185302d45447c9458fe734b4ea15687963dd1e2b427c, .procedure, .contract, 398, 334, 360, 361, 370⟩,
-  ⟨⟨KzLaw.Acts.Z2600000258.«a40», "1", some 0⟩, 1781, 0xf919280fb74cb81631ca0fbd6175c292a7af32dadce13581567dcf617e0390c0, .basis, .contract, 360, 260, 272, 273, 281⟩]
+  ⟨⟨KzLaw.Acts.Z2600000258.«a40», "1", some 0⟩, 1781, 0xf919280fb74cb81631ca0fbd6175c292a7af32dadce13581567dcf617e0390c0, .basis, .contract, 360, 260, 272, 273, 281⟩,
+  ⟨⟨KzLaw.Acts.Z2600000258.«a41», "2/7", some 8⟩, 1837, 0x78838823787eb5ed153791bac54080bab003ef5a46a59642079027139ae47e9a, .accord, .code, 227, 170, 186, 187, 226⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P170

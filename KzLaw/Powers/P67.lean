@@ -4,7 +4,6 @@ import KzLaw.Acts.K2600000253.S0
 namespace KzLaw.Powers.P67
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.K2500000214.«a758», "3", some 2⟩, 26127, 0xbdee6197d5fc469b2f9019f71e502dd431e2fdd239483158aafbe9fddc2f1192, .accord, .pin, 295, 193, 209, 210, 220⟩,
   ⟨⟨KzLaw.Acts.K2500000214.«a758», "4", some 3⟩, 26131, 0xbc9360e4d77c2b2d6e9837fdcc659dc397309e6809a9cccc933f621524fc26ac, .accord, .pin, 603, 540, 556, 557, 567⟩,
   ⟨⟨KzLaw.Acts.K2500000214.«a758», "5", some 4⟩, 26133, 0xd679a68089ee16f9e7261a5dd50dd653cf4721842015319ebfc77f57e1f66217, .accord, .pin, 361, 173, 189, 190, 200⟩,
   ⟨⟨KzLaw.Acts.K2500000214.«a758», "6", some 5⟩, 26137, 0x14776b6be8109642db5028693f4ab54a111dd22fd39f2480db51b81cd106d5f7, .accord, .pin, 412, 363, 380, 381, 392⟩,
@@ -133,7 +132,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.K2600000253.«a1», "0/68", some 67⟩, 225, 0x9dc5c66e230a7932fd6120adff56ed20a2e39735a917308d81ac84158857ddb9, .accord, .legislation, 210, 90, 106, 107, 145⟩,
   ⟨⟨KzLaw.Acts.K2600000253.«a1», "0/83", some 82⟩, 255, 0x93304dcba07c99e109baca7efd0c3572089022fdf712e0ef7b9f387716459914, .procedure, .present, 268, 63, 87, 88, 106⟩,
   ⟨⟨KzLaw.Acts.K2600000253.«a1», "0/87", some 86⟩, 263, 0xd1515f2846af25b6f3f463e19a99cb4878e1c83a0f278ad9cdc18c8df1a935e6, .accord, .present, 424, 388, 404, 405, 423⟩,
-  ⟨⟨KzLaw.Acts.K2600000253.«a1», "0/99", some 98⟩, 289, 0x7e37f716b312beac6d1335f24428978537f56ce939b5c680f36f2ea9e01a90fe, .accord, .legislation, 288, 76, 92, 93, 131⟩]
+  ⟨⟨KzLaw.Acts.K2600000253.«a1», "0/99", some 98⟩, 289, 0x7e37f716b312beac6d1335f24428978537f56ce939b5c680f36f2ea9e01a90fe, .accord, .legislation, 288, 76, 92, 93, 131⟩,
+  ⟨⟨KzLaw.Acts.K2600000253.«a1», "0/101", some 100⟩, 293, 0x87267e9ca45ff6e546a43a9c7977dea7bcc091712a94a424edf50688bcc91542, .basis, .contract, 261, 123, 135, 136, 144⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P67

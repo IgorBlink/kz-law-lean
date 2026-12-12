@@ -10,7 +10,7 @@ For 802 instruments, the [general commencement clause](results/commencement.csv)
 
 ## Which authority must act?
 
-[The dependency register](results/dependencies.csv) has 22,621 matches in 9,771 articles across 299 acts. It identifies the start of a reference, the type of source or authority and the operation. The [model](KzLaw/Kernel/Powers.lean) requires separate evidence for scope, identity, legal basis or competence, and performance. There are nine tests and three input values for each of four facts, giving 729 combinations. A single supported dependency is insufficient to validate an entire act.
+[The dependency register](results/dependencies.csv) has 22,620 matches in 9,770 articles across 299 acts. It identifies the start of a reference, the type of source or authority and the operation. The [model](KzLaw/Kernel/Powers.lean) requires separate evidence for scope, identity, legal basis or competence, and performance. There are nine tests and three input values for each of four facts, giving 729 combinations. A single supported dependency is insufficient to validate an entire act.
 
 [Article 8 of the law on teachers](https://adilet.zan.kz/rus/docs/Z1900000293) separates approval by the education authority from consent by the labour authority. For temporary substitution at the main place of work, [Order 191, paragraph 9](https://adilet.zan.kz/rus/docs/V2000020622) distinguishes up to two consecutive months from a longer replacement. The latter invokes the general calculation from the first day. [Teachers.lean](KzLaw/Teachers.lean) models the boundary and selected monthly calculations.
 

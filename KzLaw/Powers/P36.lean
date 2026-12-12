@@ -3,7 +3,6 @@ import KzLaw.Acts.K1700000125.S0
 namespace KzLaw.Powers.P36
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.K1700000125.«a221», "5", some 6⟩, 7453, 0xe6335da483e8187713252d8440e64a7e5184a887f59512c566443ed0b42ee89a, .accord, .pin, 134, 90, 106, 107, 116⟩,
   ⟨⟨KzLaw.Acts.K1700000125.«a221», "7", some 8⟩, 7459, 0xf403ea6c84345f4b320f668d301cd48eabe36176189ff1274905681f20dec5de, .procedure, .legislation, 357, 52, 78, 79, 117⟩,
   ⟨⟨KzLaw.Acts.K1700000125.«a221», "9", some 10⟩, 7463, 0x9c07831ee8a3cc84ac5fae077b693c78424a8407583c223549453dcc2654515d, .accord, .present, 241, 37, 53, 54, 71⟩,
   ⟨⟨KzLaw.Acts.K1700000125.«a223», "5", some 6⟩, 7517, 0x92d69caf1625febf93dcaacb55bf9ff48f10ffa919b122206f11ae02e68c431a, .procedure, .pin, 451, 223, 249, 250, 261⟩,
@@ -132,7 +131,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.K1700000125.«a278», "25", some 54⟩, 9161, 0x31bbb5b7aa4c37fe732de00ae0bb56167cde1c6dd41f0bb7cd6373617f59efab, .accord, .present, 245, 38, 54, 55, 72⟩,
   ⟨⟨KzLaw.Acts.K1700000125.«a278», "29", some 58⟩, 9175, 0xd4a97e8ce29d2940cebb3bc1bd1183cbf59a3e8bebe51e84f31d00c73e2d665b, .accord, .present, 456, 242, 258, 259, 277⟩,
   ⟨⟨KzLaw.Acts.K1700000125.«a278», "32", some 64⟩, 9237, 0x7802865740a162227000b91328ecbe31fcd538cf1d4dd9baa7c4f68680f0f4c0, .accord, .present, 226, 138, 154, 155, 172⟩,
-  ⟨⟨KzLaw.Acts.K1700000125.«a278», "33/3", some 80⟩, 9245, 0x223697dcd50472fba073226425a3bd22becb8cb95751e89fb31e5188ccb88dc8, .procedure, .pin, 113, 40, 66, 67, 77⟩]
+  ⟨⟨KzLaw.Acts.K1700000125.«a278», "33/3", some 80⟩, 9245, 0x223697dcd50472fba073226425a3bd22becb8cb95751e89fb31e5188ccb88dc8, .procedure, .pin, 113, 40, 66, 67, 77⟩,
+  ⟨⟨KzLaw.Acts.K1700000125.«a278», "33-1", some 83⟩, 9259, 0x05249fb1055e295d723ccd0cb172181e68f146d8015918b147275e9d9f936a6d, .accord, .pin, 340, 173, 189, 190, 200⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P36

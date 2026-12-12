@@ -4,7 +4,6 @@ import KzLaw.Acts.Z030000474_.S0
 namespace KzLaw.Powers.P107
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.Z030000461_.«a78», "1", some 0⟩, 3591, 0x90f7ce4654f400f682316676f2c00fd84ccb06e315a34055631357365acc89b4, .setBy, .present, 399, 120, 135, 136, 153⟩,
   ⟨⟨KzLaw.Acts.Z030000461_.«a78», "1-1", some 1⟩, 3593, 0x564efe7ba57c0d6b28cb05d3bbcf67268541924d43ad8780ba868bb649dde8f3, .basis, .contract, 203, 29, 41, 42, 50⟩,
   ⟨⟨KzLaw.Acts.Z030000461_.«a78», "2", some 2⟩, 3597, 0x15ef5f05f536cec6662e2dfbb6e825bcd61ea380cf87337a8634eaf4ad113eae, .setBy, .regulation, 279, 216, 228, 229, 255⟩,
   ⟨⟨KzLaw.Acts.Z030000461_.«a78», "3/1", some 4⟩, 3605, 0x0d037a88ed035b275f674dd3ec7d94c48f5f5cc3ca42476a265b9a1ae52f3351, .accord, .legislation, 228, 172, 188, 189, 227⟩,
@@ -133,7 +132,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.Z030000474_.«a13-2», "0/2", some 1⟩, 1412, 0xab0f6bd09a048742bd13d5db98580cd3a270b28bec6f478dcef8b7ee17d0e30f, .agree, .regulator, 529, 17, 34, 35, 73⟩,
   ⟨⟨KzLaw.Acts.Z030000474_.«a13-3», "4", some 8⟩, 1436, 0x6ac8e6125dd4c6e358e864be4d3b4233d3cac374fbd684356e04606f28fe2e3d, .agree, .bank, 213, 154, 171, 172, 212⟩,
   ⟨⟨KzLaw.Acts.Z030000474_.«a13-3», "6", some 10⟩, 1442, 0x9e86cbcbc992640f5fced9fc8fe242216ff7a6231d7035c31eaaa46a239f2fcc, .approve, .regulation, 187, 124, 136, 137, 163⟩,
-  ⟨⟨KzLaw.Acts.Z030000474_.«a13-4», "2", some 1⟩, 1450, 0x31da8de0892ad7b0543332f6fb5f20fc94ed783de5b284b1269bd1ae247a4783, .accord, .contract, 203, 70, 86, 87, 96⟩]
+  ⟨⟨KzLaw.Acts.Z030000474_.«a13-4», "2", some 1⟩, 1450, 0x31da8de0892ad7b0543332f6fb5f20fc94ed783de5b284b1269bd1ae247a4783, .accord, .contract, 203, 70, 86, 87, 96⟩,
+  ⟨⟨KzLaw.Acts.Z030000474_.«a13-4», "2", some 1⟩, 1454, 0x3b9cda0a902afab5697fdd82622f91f6b1a5674746199d133f6be8771a2f4709, .approve, .regulator, 120, 84, 96, 97, 119⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P107

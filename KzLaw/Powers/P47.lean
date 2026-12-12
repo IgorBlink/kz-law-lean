@@ -3,7 +3,6 @@ import KzLaw.Acts.K2300000224.S0
 namespace KzLaw.Powers.P47
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.K2300000224.«a34», "7", some 6⟩, 1495, 0x3f8e7c3e9fdf05400c85765e6b96d478f88dd574790621610005239e6de564f9, .procedure, .laws, 308, 253, 277, 278, 307⟩,
   ⟨⟨KzLaw.Acts.K2300000224.«a34», "8", some 7⟩, 1497, 0x77c2d437fdf2799ce2342a966cb10981299e576a93e4f61e6cb8e1b73b2158f0, .approve, .regulator, 195, 79, 91, 92, 114⟩,
   ⟨⟨KzLaw.Acts.K2300000224.«a35», "1/3", some 3⟩, 1509, 0x51177c2c2ca3c2d827458ad1697fba3e5754db65a0cdc2508b499a17c05a08c9, .procedure, .legislation, 343, 277, 303, 304, 342⟩,
   ⟨⟨KzLaw.Acts.K2300000224.«a35», "2/2", some 11⟩, 1525, 0xfb2fa7acc16ffaf4559f4a8eb79f6304bc2fb3fcd7a1ac20ef6bb0dbdcfccf0d, .accord, .laws, 394, 247, 263, 264, 292⟩,
@@ -132,7 +131,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.K2300000224.«a86», "2/3", some 12⟩, 2853, 0x72344cc73f4380f28222e12b5a59a2e5e136df5d1a38b545c9392267782b7dcd, .terms, .legislation, 301, 71, 95, 96, 150⟩,
   ⟨⟨KzLaw.Acts.K2300000224.«a86», "4/2", some 17⟩, 2863, 0xd628f77d0ea476d673051941e88d0984564ca4b7d246dfc7ab0162484bcda09f, .terms, .legislation, 189, 109, 133, 134, 188⟩,
   ⟨⟨KzLaw.Acts.K2300000224.«a87», "1", some 0⟩, 2879, 0xdb17b3ca732e46b4ede6ef9ea5e7953e459123db6c17bdcef9d5d745582a54ed, .procedure, .regulator, 269, 206, 229, 230, 268⟩,
-  ⟨⟨KzLaw.Acts.K2300000224.«a87», "2", some 1⟩, 2881, 0x40dc87df53f62447b770103a583da64e7c5cfd13576234e8d019731267ec3b06, .accord, .pin, 335, 265, 281, 282, 295⟩]
+  ⟨⟨KzLaw.Acts.K2300000224.«a87», "2", some 1⟩, 2881, 0x40dc87df53f62447b770103a583da64e7c5cfd13576234e8d019731267ec3b06, .accord, .pin, 335, 265, 281, 282, 295⟩,
+  ⟨⟨KzLaw.Acts.K2300000224.«a89», "", none⟩, 2905, 0x896ec807fb65afe0fb2b34f7397998909d75eb52afbb9568bf6f2f124ef125a8, .procedure, .pin, 226, 169, 195, 196, 206⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P47

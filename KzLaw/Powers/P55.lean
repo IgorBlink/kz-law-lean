@@ -4,7 +4,6 @@ import KzLaw.Acts.K2500000214.S0
 namespace KzLaw.Powers.P55
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.K2500000178.«a31», "5", some 15⟩, 1105, 0x1ce3becb767a8e8e874b8d6ed5b5166920047f99b660b742f60c7cce713b305b, .approve, .regulator, 149, 113, 125, 126, 148⟩,
   ⟨⟨KzLaw.Acts.K2500000178.«a36», "6", some 24⟩, 1209, 0xbec3b305a1a26e47ba87ed8870a2554b252323a0a369f5aefcc26513952c5b1d, .approve, .regulator, 118, 82, 94, 95, 117⟩,
   ⟨⟨KzLaw.Acts.K2500000178.«a37», "3", some 11⟩, 1239, 0x5c1cd94d8ab893da39ec00b5f04f999eb78d5a296c23dd84bb3451768ee365c1, .approve, .regulator, 188, 152, 164, 165, 187⟩,
   ⟨⟨KzLaw.Acts.K2500000178.«a37», "4", some 12⟩, 1241, 0x5f51763475c35a15bd980a27359a9ba53ad76327ed2fd401b4782b0e325475f5, .accord, .code, 276, 62, 78, 79, 118⟩,
@@ -133,7 +132,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.K2500000214.«a11», "0/1", some 0⟩, 329, 0x86a16b0238f81d7f80040bbb10fab1cab5990bbd69e58478d134330c3d6f4b15, .accord, .legislation, 153, 68, 84, 85, 123⟩,
   ⟨⟨KzLaw.Acts.K2500000214.«a11», "0/2", some 1⟩, 331, 0x7acde79b600fd0f34f70eb084eb12129a7291ce5cd3e93fa6828f24ce844cb9d, .accord, .legislation, 304, 219, 235, 236, 274⟩,
   ⟨⟨KzLaw.Acts.K2500000214.«a13», "3", some 10⟩, 465, 0xba43317c6f75bacec6535706a84de161144d022d01ef687ae30b3df08561da59, .accord, .legislation, 151, 64, 80, 81, 119⟩,
-  ⟨⟨KzLaw.Acts.K2500000214.«a13», "3", some 10⟩, 473, 0xcf5ccf98f0f9b0baf4c5747f02afe10f24d3ba8967473c1baea167236e41fb63, .accord, .pin, 129, 81, 98, 99, 109⟩]
+  ⟨⟨KzLaw.Acts.K2500000214.«a13», "3", some 10⟩, 473, 0xcf5ccf98f0f9b0baf4c5747f02afe10f24d3ba8967473c1baea167236e41fb63, .accord, .pin, 129, 81, 98, 99, 109⟩,
+  ⟨⟨KzLaw.Acts.K2500000214.«a13», "4", some 13⟩, 491, 0xe1f7cbc724057499e909b995522ce83ab13fa8e5085efb3295efa91436c04fad, .procedure, .present, 477, 363, 386, 387, 405⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P55

@@ -66,6 +66,10 @@ blockquote{font:19px/1.46 var(--serif)}
 .columns{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr)}
 .progress svg{width:100%;height:14px;background:#e3e8e0;fill:var(--green)}
 #comparison{display:block}
+.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:9px 18px;margin:18px 0 22px}
+.pick{flex-direction:row;align-items:center;justify-content:start;gap:10px;cursor:pointer;color:var(--ink)}
+.pick input{width:18px;height:18px;flex:none;accent-color:var(--green)}
+.entry{padding:15px 0;border-top:1px solid var(--line)}.entry p,.entry h3{margin:5px 0}
 #comparison .pair{margin-bottom:20px}
 .bars{display:grid;gap:8px}
 .bar{display:grid;grid-template-columns:minmax(175px,1.5fr) minmax(60px,3fr) 80px;align-items:center;gap:12px;font-size:14px}

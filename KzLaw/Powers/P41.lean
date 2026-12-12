@@ -4,7 +4,6 @@ import KzLaw.Acts.K2100000400.S0
 namespace KzLaw.Powers.P41
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.K2000000360.«a221-1», "1", some 0⟩, 7413, 0x8a13e2147e440cb8ce715bca16b2a06aa0e8f2c704668c5f5f03077d9f40ff39, .approve, .regulator, 154, 118, 130, 131, 153⟩,
   ⟨⟨KzLaw.Acts.K2000000360.«a222», "1", some 0⟩, 7431, 0xc8ac13fc3a1171b8b8db15c7c9002c06146414389864be23d59817ac660014d4, .approve, .regulator, 464, 428, 440, 441, 463⟩,
   ⟨⟨KzLaw.Acts.K2000000360.«a222», "4", some 3⟩, 7443, 0x1a8992b18ab5e23f8e55a2a1bf438abe894ce3c510b9ff83ab9fb4d618e77788, .approve, .regulator, 145, 109, 121, 122, 144⟩,
   ⟨⟨KzLaw.Acts.K2000000360.«a222», "5", some 4⟩, 7451, 0x5f9feda70270c0ef8884f9fb1fab00ab89736b21b80b824a7886e843f4b870db, .approve, .regulator, 97, 61, 73, 74, 96⟩,
@@ -133,7 +132,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.K2100000400.«a29», "7", some 19⟩, 805, 0xd1b419c8247bc638eb06bac3003eec59bcfe1e601abb403b65ccb2f03b71fa25, .accord, .legislation, 662, 244, 260, 261, 299⟩,
   ⟨⟨KzLaw.Acts.K2100000400.«a29», "7", some 19⟩, 805, 0xd1b419c8247bc638eb06bac3003eec59bcfe1e601abb403b65ccb2f03b71fa25, .agree, .regulator, 662, 587, 604, 605, 627⟩,
   ⟨⟨KzLaw.Acts.K2100000400.«a31», "", none⟩, 819, 0xd8b4eb6ea39d5855a79e6db2198c2e3240e95d84ec9c46aa28063f99be4ff2f2, .accord, .present, 342, 306, 322, 323, 341⟩,
-  ⟨⟨KzLaw.Acts.K2100000400.«a34», "1", some 0⟩, 853, 0x1f128267e68f96f61cad9b8c76cb656176b181a610bde7d70caf9d09363ff49c, .accord, .laws, 203, 126, 142, 143, 171⟩]
+  ⟨⟨KzLaw.Acts.K2100000400.«a34», "1", some 0⟩, 853, 0x1f128267e68f96f61cad9b8c76cb656176b181a610bde7d70caf9d09363ff49c, .accord, .laws, 203, 126, 142, 143, 171⟩,
+  ⟨⟨KzLaw.Acts.K2100000400.«a34», "2", some 1⟩, 855, 0x797f50fe7f37129731eae9a7606aed370dbe7e91578130fcc9bbafbff8adcc68, .approve, .regulator, 185, 115, 127, 128, 150⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P41

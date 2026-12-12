@@ -3,7 +3,6 @@ import KzLaw.Acts.K1700000123.S0
 namespace KzLaw.Powers.P22
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.K1700000123.«a188», "7", some 16⟩, 5819, 0x087b15681f068ebaff5c321468210d132dd901b75373c0e1ce4e7ad521f37f19, .accord, .pin, 246, 102, 118, 119, 128⟩,
   ⟨⟨KzLaw.Acts.K1700000123.«a188», "7", some 16⟩, 5819, 0x087b15681f068ebaff5c321468210d132dd901b75373c0e1ce4e7ad521f37f19, .accord, .pin, 246, 189, 205, 206, 215⟩,
   ⟨⟨KzLaw.Acts.K1700000123.«a188», "8", some 17⟩, 5821, 0xed119cf1fa99c42f9e8be97fb79eb23a3de4a5413e2e8213c91896d9017df374, .accord, .present, 121, 86, 102, 103, 120⟩,
   ⟨⟨KzLaw.Acts.K1700000123.«a189», "2", some 4⟩, 5843, 0xd3f4e85e3a3f77a51be9a218ae9f95f0338f6218a1018b314d93a1fb8ae6066c, .accord, .pin, 634, 585, 602, 603, 614⟩,
@@ -132,7 +131,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.K1700000123.«a216», "5", some 20⟩, 6579, 0x2ec35d06dda28c80095a189ebf009038b6c50d595a8b00fe4cc365cff2410167, .accord, .treaty, 1055, 893, 909, 910, 935⟩,
   ⟨⟨KzLaw.Acts.K1700000123.«a216», "6/1", some 22⟩, 6583, 0x1f121dfea843f4014ca5de68bfd1e528f67c650e590736776c810ed40b2e9855, .accord, .pin, 185, 127, 143, 144, 157⟩,
   ⟨⟨KzLaw.Acts.K1700000123.«a216», "6/6", some 27⟩, 6593, 0x9e1852e84d3e10b870ce988f535c2875b27c42321729193f77703ce644444f0a, .procedure, .regulator, 664, 32, 55, 56, 78⟩,
-  ⟨⟨KzLaw.Acts.K1700000123.«a216», "6/6", some 27⟩, 6593, 0x9e1852e84d3e10b870ce988f535c2875b27c42321729193f77703ce644444f0a, .accord, .present, 664, 509, 525, 526, 544⟩]
+  ⟨⟨KzLaw.Acts.K1700000123.«a216», "6/6", some 27⟩, 6593, 0x9e1852e84d3e10b870ce988f535c2875b27c42321729193f77703ce644444f0a, .accord, .present, 664, 509, 525, 526, 544⟩,
+  ⟨⟨KzLaw.Acts.K1700000123.«a216», "6/9", some 30⟩, 6599, 0x01aac15b222caa3a6c21103aaf59559bc9b8461aead6fc13c2cccad201b27f82, .accord, .laws, 112, 65, 81, 82, 111⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P22

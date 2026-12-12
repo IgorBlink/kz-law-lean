@@ -5,7 +5,6 @@ import KzLaw.Acts.Z040000574_.S0
 namespace KzLaw.Powers.P111
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.Z040000567_.«a36-2», "2", some 1⟩, 1634, 0x106fd9e55a65f1d76852499d62c4fbe4789f3aac69aa6fe69372487e3367c5bd, .accord, .rules, 327, 252, 268, 269, 278⟩,
   ⟨⟨KzLaw.Acts.Z040000567_.«a36-2», "7", some 6⟩, 1654, 0x2885d63f4a42b26c00856229d2a57fb0e2911c08403ef5b2dfb3299bf0f3ac1e, .accord, .rules, 839, 764, 780, 781, 790⟩,
   ⟨⟨KzLaw.Acts.Z040000567_.«a38», "3", some 2⟩, 1684, 0x477989cfe005f6d7fe3a34027010ba33f2be74c5eeab72bd2f1f57c674cc0f96, .setBy, .treaty, 107, 47, 59, 60, 85⟩,
   ⟨⟨KzLaw.Acts.Z040000567_.«a39-1», "1", some 0⟩, 1696, 0x91a5a40f01b5a590c021a5ca4202a154ed87a51f6b7c8edb55942d49bbe41d3d, .accord, .legislation, 160, 104, 120, 121, 159⟩,
@@ -134,7 +133,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.Z040000574_.«a33», "4", some 3⟩, 1696, 0x01d8a024577a838d22140437636698dce57b8e7a67de62f4bc5ed6b4e1f783b9, .setBy, .regulator, 143, 104, 119, 120, 142⟩,
   ⟨⟨KzLaw.Acts.Z040000574_.«a34», "3", some 3⟩, 1712, 0x372208b09434418a22dcdb0c0be8238cbdfa76c1abc027a255408e71ec4fc0cb, .setBy, .regulator, 442, 350, 362, 363, 385⟩,
   ⟨⟨KzLaw.Acts.Z040000574_.«a34», "3", some 3⟩, 1712, 0x372208b09434418a22dcdb0c0be8238cbdfa76c1abc027a255408e71ec4fc0cb, .accord, .legislation, 442, 386, 402, 403, 441⟩,
-  ⟨⟨KzLaw.Acts.Z040000574_.«a35», "1", some 0⟩, 1722, 0xf59ebf589463c7c201b51dbf6dc4eb4ec0a737dcb59f63cbf49f88406e2d6370, .setBy, .regulator, 105, 69, 81, 82, 104⟩]
+  ⟨⟨KzLaw.Acts.Z040000574_.«a35», "1", some 0⟩, 1722, 0xf59ebf589463c7c201b51dbf6dc4eb4ec0a737dcb59f63cbf49f88406e2d6370, .setBy, .regulator, 105, 69, 81, 82, 104⟩,
+  ⟨⟨KzLaw.Acts.Z040000574_.«a36», "2/1", some 2⟩, 1740, 0xafbe10343b7f0793e03ee7b20463b406f19aef27f71440ffe9a61119bb5f55b1, .accord, .legislation, 122, 66, 82, 83, 121⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P111

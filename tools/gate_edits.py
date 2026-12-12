@@ -5,6 +5,7 @@ from pathlib import Path
 import json,csv,re,sys
 from rules import digest,save
 from exceptions import TERMS,treaty
+from case_sites import GATES,resolve
 from revised_times import siblings
 
 # publication metadata, governing introduction lines including carve-outs,
@@ -15,16 +16,16 @@ INTRO={
  306:('12.06.2026',3381,3389,'2026-07-01',[10,24,30,33,40,51,52,58,59,71,77,39,5,9,36]),
  343:('09.07.2026',2,2,'2026-09-08',[])}
 
-# Gate index -> act number, point/subpoint, act heading and instruction lines.
+# Source anchor -> act number, point/subpoint, act heading and instruction lines.
 EDITS={
- 1013:(306,'8/1',413,415,415),
- 2171:(343,'3/1',17,18,20),
- 2342:(306,'23/1',1495,1497,1497),
- 2345:(306,'23/1',1495,1497,1497),
- 2347:(306,'23/1',1495,1497,1497),
- 2690:(256,'46/3',747,767,773),
- 2848:(270,'7/1',203,205,207),
- 3367:(256,'93/5',2021,2103,2109)}
+ 'edit1':(306,'8/1',413,415,415),
+ 'edit2':(343,'3/1',17,18,20),
+ 'edit3':(306,'23/1',1495,1497,1497),
+ 'edit4':(306,'23/1',1495,1497,1497),
+ 'edit5':(306,'23/1',1495,1497,1497),
+ 'edit6':(256,'46/3',747,767,773),
+ 'edit7':(270,'7/1',203,205,207),
+ 'edit8':(256,'93/5',2021,2103,2109)}
 
 def read(name):
     with open('results/'+name+'.csv') as f:return list(csv.DictReader(f))
@@ -33,9 +34,11 @@ def build(law,lex):
     src={r['act']:Path(r['file']).parent for r in read('source_index') if r['file']}
     catalog={r['id']:r for r in read('catalog')}
     rs=read('gates');ms=read('gate_matches')
+    edits={j:EDITS[name] for name,_,_,j in resolve(rs,GATES,'kind') if name in EDITS}
+    assert len(edits)==len(EDITS)
     assert {i for i,r in enumerate(rs) if r['kind'] in TERMS and ms[i]['status']=='different'}=={
-        i for i in EDITS if rs[i]['kind'] in TERMS}
-    for j,(num,unit,h,i,k) in EDITS.items():
+        i for i in edits if rs[i]['kind'] in TERMS}
+    for j,(num,unit,h,i,k) in edits.items():
         r=rs[j];a,n,p,t=(r[z] for z in ('act','article','path','body'))
         assert ms[j]['status']=='different'
         key='Z2600000'+str(num);other=num==343

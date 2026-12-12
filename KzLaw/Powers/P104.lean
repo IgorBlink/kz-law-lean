@@ -7,7 +7,6 @@ import KzLaw.Acts.Z030000444_.S0
 namespace KzLaw.Powers.P104
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.Z030000423_.«a8», "1/3", some 3⟩, 616, 0x77faf81187f7759634b30095f07f288aeb499855c9a0d6ba2f40dc1a4f693bbf, .procedure, .present, 180, 83, 106, 107, 124⟩,
   ⟨⟨KzLaw.Acts.Z030000423_.«a8», "2/1", some 5⟩, 620, 0xc98a96e8aae8bfcdbf5de7ffde31dbc4185a343dd8055aa84bcd5767434a8cbb, .accord, .present, 71, 36, 52, 53, 70⟩,
   ⟨⟨KzLaw.Acts.Z030000423_.«a8», "2/4", some 9⟩, 628, 0x2576172f73a40f049d89d83ead480cd3bced92dc7adb27c477110215f4bdead5, .accord, .present, 139, 104, 120, 121, 138⟩,
   ⟨⟨KzLaw.Acts.Z030000423_.«a8», "2/5", some 10⟩, 630, 0x44c6e9516bdf1d8923ee5e15a16a6937404081f99fbc421581fa3547bf31ccd0, .procedure, .legislation, 94, 31, 54, 55, 93⟩,
@@ -136,7 +135,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.Z030000444_.«a13», "2/1", some 10⟩, 330, 0xfb21859ff61df573b75ac27eb1e292cec11fdf9e0af2c767a92b061aac633d34, .accord, .present, 240, 205, 221, 222, 239⟩,
   ⟨⟨KzLaw.Acts.Z030000444_.«a14», "1/1", some 1⟩, 354, 0x1c270367f09dd8713bc5bd74b93330682d2fe7107b0d8fa08d522102ca880a56, .accord, .present, 477, 297, 313, 314, 331⟩,
   ⟨⟨KzLaw.Acts.Z030000444_.«a14», "1/5", some 5⟩, 362, 0x11f3a73f915c7e7c9aea17cdc8f7fb7d57660a90a72005dd096ff449cdb1902d, .terms, .pin, 142, 86, 112, 113, 123⟩,
-  ⟨⟨KzLaw.Acts.Z030000444_.«a14», "2/3", some 10⟩, 374, 0x2d782d87edd8fe53d379b7cf066e1c62ec9ea39822cd49760741d14438e03993, .accord, .regulation, 474, 407, 423, 424, 450⟩]
+  ⟨⟨KzLaw.Acts.Z030000444_.«a14», "2/3", some 10⟩, 374, 0x2d782d87edd8fe53d379b7cf066e1c62ec9ea39822cd49760741d14438e03993, .accord, .regulation, 474, 407, 423, 424, 450⟩,
+  ⟨⟨KzLaw.Acts.Z030000444_.«a15», "2", some 9⟩, 414, 0x355d530786cf3ca506bd1fcd79b5c0c61cc019732ed60d39a1ef0d3f0bc377c9, .terms, .present, 179, 3, 29, 30, 47⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P104

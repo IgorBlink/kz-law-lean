@@ -29,7 +29,7 @@
  },
  "guarded": 7281,
  "deferred": {
-  "syntax": 10824,
+  "syntax": 10823,
   "out-of-order": 2,
   "position": 33,
   "open-end": 4,

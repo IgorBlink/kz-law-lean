@@ -64,7 +64,7 @@ def main():
         src['tests'].append([r[k] for k in ('purpose','base','cut','branch')])
     assert all(len(row['tests'])==int(row['components']) for row in ballots)
     raw=dict(titles=names,labels=labels,tips=tips,calendar=load('work_calendar'),questions=questions,
-             tax=load('tax_tables'),ballots=ballots,ratios=load('ballot_checks')['ratios'])
+             ends=table('article_ends'),headings=table('heading_sources'),tax=load('tax_tables'),ballots=ballots,ratios=load('ballot_checks')['ratios'])
     out=json.dumps(raw,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
     Path('docs/english-data.js').write_text('window.english='+out+';\n')
     print('English act labels',len(names),'archive IDs',len(coverage),'citation review rows',len(checks))

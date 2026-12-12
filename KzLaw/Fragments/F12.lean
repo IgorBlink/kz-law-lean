@@ -94,7 +94,6 @@ noncomputable def rows : List Row := [
   ⟨⟨KzLaw.Acts.K1500000375.«a195-1», "3", some 4⟩, 24080, 28, .modal .may⟩,
   ⟨⟨KzLaw.Acts.K1500000375.«a196», "10", some 27⟩, 24120, 230, .modal .must⟩,
   ⟨⟨KzLaw.Acts.K1500000375.«a196», "12", some 29⟩, 24125, 14, .modal .may⟩,
-  ⟨⟨KzLaw.Acts.K1500000375.«a197», "2", some 1⟩, 24127, 146, .modal .must⟩,
   ⟨⟨KzLaw.Acts.K1500000375.«a198», "4", some 3⟩, 24134, 19, .modal .must⟩,
   ⟨⟨KzLaw.Acts.K1500000375.«a199», "2-1", some 3⟩, 24143, 207, .modal .may⟩,
   ⟨⟨KzLaw.Acts.K1500000375.«a199», "2-1", some 3⟩, 24146, 49, .ceiling .calendarDay 30⟩,
@@ -185,6 +184,7 @@ noncomputable def rows : List Row := [
   ⟨⟨KzLaw.Acts.K1500000375.«a307», "4", some 3⟩, 25000, 61, .modal .mustNot⟩,
   ⟨⟨KzLaw.Acts.K1500000375.«a307», "5", some 4⟩, 25001, 131, .modal .must⟩,
   ⟨⟨KzLaw.Acts.K1500000375.«a307», "5", some 4⟩, 25001, 694, .modal .may⟩,
-  ⟨⟨KzLaw.Acts.K1500000375.«a307», "5", some 4⟩, 25001, 775, .modal .may⟩]
+  ⟨⟨KzLaw.Acts.K1500000375.«a307», "5", some 4⟩, 25001, 775, .modal .may⟩,
+  ⟨⟨KzLaw.Acts.K1500000375.«a310», "1", some 0⟩, 25019, 92, .modal .must⟩]
 theorem sourced : rows.all Row.valid = true := by decide +kernel
 end KzLaw.Fragments.F12

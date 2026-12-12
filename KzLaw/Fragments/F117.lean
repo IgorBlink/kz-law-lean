@@ -10,7 +10,6 @@ namespace KzLaw.Fragments.F117
 open KzLaw.Fragment
 set_option maxHeartbeats 2000000
 noncomputable def rows : List Row := [
-  ⟨⟨KzLaw.Acts.Z2600000258.«a97», "8", some 10⟩, 198695, 17, .modal .must⟩,
   ⟨⟨KzLaw.Acts.Z2600000258.«a97», "11", some 13⟩, 198700, 217, .modal .mustNot⟩,
   ⟨⟨KzLaw.Acts.Z2600000258.«a97», "12", some 18⟩, 198706, 49, .modal .may⟩,
   ⟨⟨KzLaw.Acts.Z2600000258.«a98», "4", some 3⟩, 198713, 22, .modal .mustNot⟩,

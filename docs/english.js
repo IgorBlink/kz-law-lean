@@ -54,6 +54,9 @@ function home(){
  ['lab/329','Labour Code','When two rules disagree','Toggle a seasonal work stoppage and sick leave. See which conditions produce two incompatible answers.'],
  ['debt','Personal bankruptcy','A 200 tenge difference','Compare the statutory threshold with a figure in a public guidance note.'],
  ['teachers','Delegated rules','What changes after two months?','Trace teacher pay from the law to a ministerial order and check when the calculation starts over.'],
+ ['ends','Source review','Nine end dates the parser missed','Compare both source notes, including an article whose historical text is still printed.'],
+ ['openings','Text coverage','When the heading contains a rule','Read 118 sentences without a separate article body.'],
+ ['amnesty','Historical case · 2006','Two dates, two tests','Compare the time served when a law took effect with the remaining term at review.'],
  ['coverage','Research limits','What is still missing?','Inspect every numbered position in the core model. A tagged fragment can leave most of a rule open.'],
  ['browse','Evidence','Follow a clause to its source','Search definitions, conditions, sanctions, time limits and powers by act or article.']];
  main.innerHTML=`<div class="hero"><div><div class="label">Open legal research · Kazakhstan</div>
@@ -75,8 +78,8 @@ function bars(c){
 }
 function coverage(){
  const data=Object.keys(R.atlas).sort((a,b)=>(R.direct[b]?.unmodelled||0)-(R.direct[a]?.unmodelled||0));
- list(head('Core model','What has been formalised?','Of 148,715 numbered positions, 5,494 are marked as excluded. Each of the remaining 143,221 appears in exactly one category below.')+
- `<div class="columns"><div><h2>${num(S.coverage.unmodelled)} still open</h2><p>Each position gets the first matching label. Even a manual model may cover only part of a provision. Article headings and unnumbered paragraphs are outside this count.</p><p>${local('method','How the checks work →')}</p></div>${bars(S.coverage)}</div><h2 class="split">Browse all 313 acts</h2>`,
+ list(head('Core model','What has been formalised?',`Of ${num(S.units)} numbered positions, ${num(S.units_excluded)} are marked as excluded. Each of the remaining ${num(S.units-S.units_excluded)} appears in exactly one category below.`)+
+ `<div class="columns"><div><h2>${num(S.coverage.unmodelled)} still open</h2><p>Each position gets the first matching label. Even a manual model may cover only part of a provision. Article headings and unnumbered paragraphs are outside this count.</p><p>${local('method','How the checks work →')}</p></div>${bars(S.coverage)}</div><p>${local('ends','Nine end dates')} · ${local('openings','280 opening passages')} · ${local('amnesty','A historical example')}</p><h2 class="split">Browse all 313 acts</h2>`,
  entries(data,a=>[[a,title(a),R.catalog[a][0]].join(' '),R.catalog[a][4]]),
  ({item:a})=>row('act/'+a,a,title(a),R.atlas[a][1].length+' articles · RU '+R.catalog[a][2],num(R.direct[a]?.unmodelled||0)+' open'),
  'Act name or ID',{code:'Codes',law:'Laws','constitutional-law':'Constitutional laws',constitution:'Constitution'});
@@ -363,7 +366,7 @@ function source(a){
 }
 function method(){
  main.innerHTML=head('Research notes','What Lean verifies','Lean checks proofs about definitions, numbers and propositions entered into the model. Matching those definitions to the correct legal text is a separate task.')+
- `<h2>What the counts mean</h2><p>The core contains 313 structured acts, including 21,176 articles. The archive index is broader. It includes amendments, other versions and secondary-only entries. The snapshots span different dates.</p>
+ `<h2>What the counts mean</h2><p>The core contains 313 structured acts, including ${num(S.articles)} articles. The archive index is broader. It includes amendments, other versions and secondary-only entries. The snapshots span different dates.</p>
  <p>For citations the checker tests the target article, the numbering path and the status assigned by the parser. For budgets it checks sums and differences. For the Labour Code it compares the outputs of rules with explicit input conditions. No result automatically decides a legal case.</p>
  <h2>How to verify a result</h2><ol><li>Identify the act and the version relevant to the event.</li><li>Read the linked Russian and Kazakh source passages, including exceptions and transitional provisions.</li><li>Check the Lean definition and its inputs. Report the identifier, provision, edition and a small example if something is wrong.</li></ol>
  <p>English short titles and input labels are editorial aids. The model retains source-language passages for verification.</p>
@@ -523,11 +526,61 @@ function profit(){
    return '<div class="pair"><div class="box">Amount over 25%<h2>'+scaled(Math.max(0,n*100-d*25),100)+'</h2></div><div class="box">Calculated tax<h2>'+scaled(total,10000)+'</h2></div></div>'+table(['Level','Allocated','Rate','Tax'],rows);
  });
 }
+function ends(){
+ const form={heading:'Heading only',withBody:'Historical body retained',noteOnly:'Only the Russian end note remains'};
+ main.innerHTML=local('coverage','← Coverage')+head('Source review · Six acts','When does an article stop counting?','Nine articles have the same end date in both languages. Both snapshots were taken after that date. The parser now marks these articles as excluded, even where the body still appears.')+
+ '<p>The earlier index treated eight as active and missed one. Article 197 of the Entrepreneurial Code still has five numbered positions. They remain searchable as historical text.</p>'+
+ table(['Act and article','Printed end date','Evidence','Snapshots'],E.ends.map(r=>[
+   local('act/'+r.act,title(r.act))+' · Art. '+h(r.article),r.end,form[r.form],file(r.ruFile+'#L'+r.ruLine,'RU '+r.ruDate)+'<br>'+file(r.kkFile+'#L'+r.kkLine,'KK '+r.kkDate)]))+
+ '<p>This check leaves the final day itself open. Other wording, exceptions and later amendments can change the interpretation. Read both notices before relying on an address.</p>'+local('openings','Check headings without a body →');
+}
+function openings(){
+ const types={sentence:'Sentence in the heading',opening:'Opening with body',future:'Future date in the note',otherNumber:'Note names another article'};
+ const explanation=head('Source review · 280 openings','When the heading contains a rule','118 articles contain a sentence in the heading and no separate body. Another 156 have body text too. Six headings require a separate reading of the editorial notes.')+
+ '<p>'+local('amnesty','Try a 2006 example')+' · '+local('ends','Compare nine end dates')+'</p>'+
+ '<p>An exact text match means the opening occurs once in that act’s second archive. It does not establish equal legal effect.</p>';
+ list(explanation,entries(E.headings,r=>[[r.act,title(r.act),r.article,types[r.status]].join(' '),r.status,+r.mirrorHits===1?'once':'review']),
+   ({item:r})=>'<section class="entry"><h3>'+h(title(r.act))+' · Article '+h(r.article)+'</h3><p>'+h(types[r.status])+' · '+(+r.mirrorHits===1?'One exact match':+r.mirrorHits===0?'No exact match':'Multiple text matches')+'</p><p>'+
+    file(r.file+'#L'+r.line,'Read the heading')+(r.noteLine?' · '+file(r.file+'#L'+r.noteLine,'Editorial note'):'')+
+    (r.mirror?' · '+link('https://github.com/lexifina/kazakhstan-law/blob/2c50249bf73b75efd94902e7e641f8d0b2831c7b/'+r.mirror+'#L'+r.mirrorLine,'Second archive'):'')+
+    ' · '+local('act/'+r.act,'Act coverage')+'</p></section>',
+   'Act, article or category',{...types,once:'One exact match',review:'No unique match'});
+}
+function amnesty(){
+ const check=(id,text,on=false)=>'<label class="pick"><input type="checkbox" id="'+id+'" '+(on?'checked':'')+'>'+text+'</label>';
+ main.innerHTML=local('openings','← Opening text')+head('Historical case · Act 113 of 2006','Two dates, two tests','For a sentence of 18 months, five months served at entry into force falls short of one third. Try changing the review figure from six to seven months.')+
+ '<p>This example isolates the custodial tests in Articles 1–5. Assume all unrelated exclusions and legal conditions have already been reviewed. It cannot establish eligibility in an actual case.</p>'+
+ '<div class="line">'+field('category','Offence category',{lesser:'Minor or medium gravity',serious:'Serious',other:'Other'},'lesser')+'</div>'+
+ voteInputs([['term','Term in months',18],['opening','Served at entry into force',5],['reviewed','Served at review',6]])+
+ '<output id="comparison" aria-live="polite"></output><div class="pairs">'+check('listed','In a listed Article 1 group')+check('papers','Status documents available')+check('first','First custodial conviction')+
+ check('period','Review within the implementation period',true)+check('object','Person objects')+check('otherOffence','Another offence falls outside the Act')+'</div>'+
+ '<h3>Which date matters?</h3><p>Article 12 fixes the served fractions at the day the Act took effect. Article 5 separately asks whether less than a year remains during the six-month implementation period in Article 19. This model treats the counts as exact whole months.</p>'+
+ '<p>The listed groups include minors, women with qualifying dependants, pregnant women, people in the stated disability groups and people who reached pension age. Articles 11, 13 and 18 supply separate checks for documentation, other offences and objections.</p>'+
+ file('ru/zakony/2006/Z060000113_.md#L22-L40','Opening clauses')+' · '+file('kk/zandar/2006/Z060000113_.md#L22-L38','Kazakh text')+' · '+official('Z060000113_');
+ const yes=id=>$('#'+id).checked;
+ main.oninput=()=>{
+   const inputs=['term','opening','reviewed'].map(id=>$('#'+id)),[t,s,r]=inputs.map(x=>x.valueAsNumber);
+   const out=$('#comparison');
+   if(inputs.some(x=>!x.validity.valid)||!t||s>r||r>t){out.innerHTML='<p>Use a positive term and whole months. The opening count cannot exceed the review count or the full term.</p>';return}
+   const cat=$('#category').value,g=yes('listed');
+   let answer;
+   if(yes('object')||yes('otherOffence'))answer='Blocked by Article 13 or 18';
+   else if(g&&!yes('papers'))answer='Article 11 requires evidence';
+   else if(cat==='lesser'&&g)answer='Article 1 group test met';
+   else if(cat==='lesser'&&3*s>=t)answer='Article 2 threshold met';
+   else if(cat==='serious'&&g&&3*s>=t)answer='Article 3 threshold met';
+   else if(cat==='serious'&&yes('first')&&2*s>=t)answer='Article 4 threshold met';
+   else if(yes('period')&&t-r<12)answer='Article 5 threshold met';
+   else answer='No match in Articles 1–5';
+   out.innerHTML='<div class="box"><div class="label">Selected tests</div><h2>'+answer+'</h2><p>At entry into force · '+num(s)+' of '+num(t)+' months served<br>At review · '+num(t-r)+' months remaining</p></div>';
+ };
+ main.oninput();
+}
 function render(){
  main.oninput=null;
  const [k,a,b,c]=(location.hash.slice(1)||'home').split('/');
- const route={home,tax,excise,oil,profit,votes,ballot,commission,deal,company,coverage,act,refs,ref:reference,calendar,labour,lab,budgets,budget,years:()=>fiscal('years'),sums:()=>fiscal('sums'),skips:()=>fiscal('skips'),publications,pub:imprint,browse,entry,catalogue,source,method,land,debt,teachers};
- const current=({excise:'tax',oil:'tax',profit:'tax',commission:'votes',company:'votes',deal:'votes',ballot:'votes',act:'coverage',ref:'refs',lab:'labour',budget:'budgets',years:'budgets',sums:'budgets',skips:'budgets',pub:'publications',entry:'browse',source:'catalogue',land:'home',debt:'home',teachers:'home'})[k]||k;
+ const route={home,ends,openings,amnesty,tax,excise,oil,profit,votes,ballot,commission,deal,company,coverage,act,refs,ref:reference,calendar,labour,lab,budgets,budget,years:()=>fiscal('years'),sums:()=>fiscal('sums'),skips:()=>fiscal('skips'),publications,pub:imprint,browse,entry,catalogue,source,method,land,debt,teachers};
+ const current=({ends:'coverage',openings:'coverage',amnesty:'coverage',excise:'tax',oil:'tax',profit:'tax',commission:'votes',company:'votes',deal:'votes',ballot:'votes',act:'coverage',ref:'refs',lab:'labour',budget:'budgets',years:'budgets',sums:'budgets',skips:'budgets',pub:'publications',entry:'browse',source:'catalogue',land:'home',debt:'home',teachers:'home'})[k]||k;
  $('nav').innerHTML=Object.entries(nav).map(([id,text])=>`<a href="#${id}" ${current===id?'aria-current="page"':''}>${text}</a>`).join('');
  (has(route,k)?route[k]:home)(a,b,c);
  window.scrollTo(0,0);$('nav [aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest'});

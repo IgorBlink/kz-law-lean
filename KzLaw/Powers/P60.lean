@@ -4,7 +4,6 @@ import KzLaw.Acts.K2500000214.S1
 namespace KzLaw.Powers.P60
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.K2500000214.«a281», "1", some 0⟩, 9988, 0x0b153786516bbdf34a003122d89ef953b3bb473cf5e09ab615dbd1c5ac551d93, .accord, .pin, 169, 60, 76, 77, 87⟩,
   ⟨⟨KzLaw.Acts.K2500000214.«a282», "1", some 0⟩, 10002, 0x8061a9fc4d3dcf1451e16b74bf0863f0281b0a939e0d7cbacd1ae782311642b0, .procedure, .pin, 301, 231, 255, 256, 266⟩,
   ⟨⟨KzLaw.Acts.K2500000214.«a283», "3/5", some 11⟩, 10066, 0xc5dc48eaf587daf8c9c6548e10ab733515654c56dc62162ccab1e8645cc99142, .accord, .legislation, 181, 97, 113, 114, 152⟩,
   ⟨⟨KzLaw.Acts.K2500000214.«a283», "4", some 13⟩, 10080, 0x71a4e7d2d295119b920a97c82a5d73697020f7febd97ceb9ba3e4c94dd0e7fe5, .accord, .pin, 166, 109, 125, 126, 135⟩,
@@ -133,7 +132,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.K2500000214.«a336», "4", some 3⟩, 11978, 0xeeccf8e26170a227162ec6608fa874e8a40059966bfa1499a524161ccd7ffdad, .accord, .treaty, 859, 191, 207, 208, 231⟩,
   ⟨⟨KzLaw.Acts.K2500000214.«a336», "4", some 3⟩, 11978, 0xeeccf8e26170a227162ec6608fa874e8a40059966bfa1499a524161ccd7ffdad, .accord, .present, 859, 531, 547, 548, 565⟩,
   ⟨⟨KzLaw.Acts.K2500000214.«a336», "4/6", some 9⟩, 11990, 0xfb9f8b960622ff3405563ece33e715fd01c65ac657c310a6158ab2b6f9200d13, .accord, .pin, 191, 142, 159, 160, 171⟩,
-  ⟨⟨KzLaw.Acts.K2500000214.«a336», "5", some 10⟩, 11992, 0x218710b410fa39ec9244829a8bf98a4cb4357c74ad5462f866e2e3a83ba52e90, .accord, .pin, 713, 487, 504, 505, 516⟩]
+  ⟨⟨KzLaw.Acts.K2500000214.«a336», "5", some 10⟩, 11992, 0x218710b410fa39ec9244829a8bf98a4cb4357c74ad5462f866e2e3a83ba52e90, .accord, .pin, 713, 487, 504, 505, 516⟩,
+  ⟨⟨KzLaw.Acts.K2500000214.«a336», "8", some 15⟩, 12010, 0xc03c548a1f2863ba77014eeb141a11fd250595177d9e80e4594bf69057ed5f1d, .accord, .present, 647, 19, 35, 36, 52⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P60

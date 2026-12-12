@@ -8,7 +8,6 @@ import KzLaw.Acts.Z1500000316.S0
 namespace KzLaw.Powers.P145
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.Z1400000228.«a15», "5", some 5⟩, 1043, 0xe117487de54ba10e62005bc7e1e3be6e1dcc309e845d54debf0e810ecb679cc0, .agree, .regulator, 608, 545, 562, 563, 585⟩,
   ⟨⟨KzLaw.Acts.Z1400000228.«a15», "6", some 6⟩, 1045, 0x4bc0ba24aa4536ede3ed24a2fe88a38a892b26e0606159a9f2c036c956977104, .procedure, .regulator, 329, 178, 202, 203, 225⟩,
   ⟨⟨KzLaw.Acts.Z1400000228.«a15», "6", some 6⟩, 1045, 0x4bc0ba24aa4536ede3ed24a2fe88a38a892b26e0606159a9f2c036c956977104, .agree, .regulator, 329, 266, 283, 284, 306⟩,
   ⟨⟨KzLaw.Acts.Z1400000228.«a15», "7", some 7⟩, 1047, 0x370023e4db09d2fbc38302a4ac2b6a1b01f87f32d4241524ace2e936a7fda207, .accord, .rules, 209, 78, 94, 95, 104⟩,
@@ -137,7 +136,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.Z1500000314.«a37», "5", some 7⟩, 521, 0x01ac3530571d01e5b7750e47a97a6ed673a84af690770a170cb1444651b44cc9, .terms, .laws, 423, 366, 392, 393, 422⟩,
   ⟨⟨KzLaw.Acts.Z1500000314.«a38», "", none⟩, 529, 0x89e2efac5c95deae40a39294b899edc3019db4dc00e48c31da3dbeeecb3957fe, .accord, .laws, 169, 122, 138, 139, 168⟩,
   ⟨⟨KzLaw.Acts.Z1500000316.«a1», "0/13", some 12⟩, 77, 0xf55b4820a210cde6071a1a7dcf9ff2e5409452f209fc02bfaedef170fa4f8f3f, .accord, .contract, 465, 150, 166, 167, 176⟩,
-  ⟨⟨KzLaw.Acts.Z1500000316.«a1», "0/27", some 26⟩, 105, 0x6329b2d065bb1cfdac36f159f4be04e6f1b479d8d50908fd3cde0981c22dc176, .terms, .legislation, 312, 166, 193, 194, 232⟩]
+  ⟨⟨KzLaw.Acts.Z1500000316.«a1», "0/27", some 26⟩, 105, 0x6329b2d065bb1cfdac36f159f4be04e6f1b479d8d50908fd3cde0981c22dc176, .terms, .legislation, 312, 166, 193, 194, 232⟩,
+  ⟨⟨KzLaw.Acts.Z1500000316.«a6», "", none⟩, 173, 0xe833f0e94388f48ceffcfbe83d5ecfe44f997e059a5ffa2068e23ed2119554cf, .accord, .contract, 221, 160, 176, 177, 186⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P145

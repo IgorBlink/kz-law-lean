@@ -1,11 +1,11 @@
 {
- "rows": 22621,
+ "rows": 22620,
  "acts": 299,
- "articles": 9771,
+ "articles": 9770,
  "modes": {
   "terms": 1222,
   "setBy": 2667,
-  "accord": 11406,
+  "accord": 11405,
   "approve": 810,
   "procedure": 4692,
   "basis": 730,
@@ -18,7 +18,7 @@
   "laws": 2278,
   "treaty": 351,
   "state": 313,
-  "legislation": 5282,
+  "legislation": 5281,
   "pin": 4409,
   "government": 481,
   "decision": 108,
@@ -37,9 +37,9 @@
   "council": 38,
   "minister": 14
  },
- "lines": 21259,
- "positions": 19673,
- "numbered": 18546,
+ "lines": 21258,
+ "positions": 19672,
+ "numbered": 18545,
  "multi": 2206,
  "skips": {
   "outsideGrammar": 11100,

@@ -3,7 +3,6 @@ import KzLaw.Acts.K2500000214.S1
 namespace KzLaw.Powers.P64
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.K2500000214.«a503», "2", some 1⟩, 17473, 0xccdb8320c371db8786d32346d9a5489cdf0046a62df34c393781fe43ac03d18d, .accord, .legislation, 277, 149, 165, 166, 204⟩,
   ⟨⟨KzLaw.Acts.K2500000214.«a503», "2", some 1⟩, 17473, 0xccdb8320c371db8786d32346d9a5489cdf0046a62df34c393781fe43ac03d18d, .setBy, .government, 277, 225, 240, 241, 276⟩,
   ⟨⟨KzLaw.Acts.K2500000214.«a503», "2/2", some 3⟩, 17475, 0xc9e4aace9f0646dd0f3e581eafce650cfb3e7b6a76d85cd7b9e106c76a86bede, .accord, .legislation, 231, 103, 119, 120, 158⟩,
   ⟨⟨KzLaw.Acts.K2500000214.«a503», "4", some 5⟩, 17483, 0xf9ef9dc669d5cd552889866ab984e6a2ba341589c02e1501e9d2daaa3a740cbc, .accord, .pin, 295, 25, 41, 42, 51⟩,
@@ -132,7 +131,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.K2500000214.«a581», "4", some 3⟩, 19813, 0x7815a2c85ad629986a5a1a573737d9c9195319ab624b4439690ef38bd7e26516, .setBy, .regulator, 340, 216, 228, 229, 263⟩,
   ⟨⟨KzLaw.Acts.K2500000214.«a581», "4", some 3⟩, 19813, 0x7815a2c85ad629986a5a1a573737d9c9195319ab624b4439690ef38bd7e26516, .agree, .regulator, 340, 299, 316, 317, 339⟩,
   ⟨⟨KzLaw.Acts.K2500000214.«a582», "1", some 0⟩, 19827, 0x0e9f92cd459ba6e7ad448864fb425964e6dc969b6be029cb9da9f4afab008b46, .accord, .legislation, 340, 96, 112, 113, 161⟩,
-  ⟨⟨KzLaw.Acts.K2500000214.«a582», "2/1", some 2⟩, 19839, 0x00d86525cf1a8894c94f7f4d0fcc7a7c7d5528d4fbc374a6b6fa974c68a0632b, .accord, .code, 112, 54, 70, 71, 111⟩]
+  ⟨⟨KzLaw.Acts.K2500000214.«a582», "2/1", some 2⟩, 19839, 0x00d86525cf1a8894c94f7f4d0fcc7a7c7d5528d4fbc374a6b6fa974c68a0632b, .accord, .code, 112, 54, 70, 71, 111⟩,
+  ⟨⟨KzLaw.Acts.K2500000214.«a582», "3", some 7⟩, 19863, 0x9552115341d40fe95f2348744285c3919d155e6d318d23539e21bee39694c18a, .accord, .code, 103, 36, 52, 53, 102⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P64

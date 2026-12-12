@@ -4,7 +4,6 @@ import KzLaw.Acts.K2300000224.S0
 namespace KzLaw.Powers.P46
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.K2100000400.«a390», "1", some 0⟩, 8763, 0x2597de24551c901c2c57af788991493dc25cdbd2601394ecd674615da64f390d, .accord, .rules, 837, 459, 475, 476, 485⟩,
   ⟨⟨KzLaw.Acts.K2100000400.«a392», "1", some 0⟩, 8785, 0x4df46e7629151d1a20a1ea1648a1f50fa472464c2153ca66e8421529bd7e99aa, .accord, .present, 567, 531, 547, 548, 566⟩,
   ⟨⟨KzLaw.Acts.K2100000400.«a393», "1", some 0⟩, 8795, 0x2326131a850a44ef356675616e97b67fb7f4498cda5b1154d375ec8a984d25af, .accord, .present, 403, 135, 151, 152, 170⟩,
   ⟨⟨KzLaw.Acts.K2100000400.«a394», "1", some 0⟩, 8801, 0x929a7870c77f426aac716913a0e2c366ba67806ee6164b71f3cb6688d39104eb, .accord, .legislation, 193, 73, 89, 90, 128⟩,
@@ -133,7 +132,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.K2300000224.«a34», "6", some 5⟩, 1483, 0x1a5916e0d2760d84f1e035688f68331a02b07b6aaa2352e829dfe936d3c101f2, .setBy, .present, 266, 121, 133, 134, 152⟩,
   ⟨⟨KzLaw.Acts.K2300000224.«a34», "7", some 6⟩, 1487, 0x905427494d9761fc3e79539e24821210c583bae87df297cc4c85abfabc7b23f8, .accord, .laws, 661, 466, 482, 483, 511⟩,
   ⟨⟨KzLaw.Acts.K2300000224.«a34», "7", some 6⟩, 1489, 0xb8a89a18b910fb1c5d1dee348c092e1409a99ff6832017e1c1ae13fd9277affd, .accord, .laws, 550, 403, 419, 420, 448⟩,
-  ⟨⟨KzLaw.Acts.K2300000224.«a34», "7", some 6⟩, 1491, 0x29baad19e4ce4c3c5d6b5b5d405369ab15196f5621cda5ef1cbaf828ae611ce9, .procedure, .government, 454, 394, 417, 418, 453⟩]
+  ⟨⟨KzLaw.Acts.K2300000224.«a34», "7", some 6⟩, 1491, 0x29baad19e4ce4c3c5d6b5b5d405369ab15196f5621cda5ef1cbaf828ae611ce9, .procedure, .government, 454, 394, 417, 418, 453⟩,
+  ⟨⟨KzLaw.Acts.K2300000224.«a34», "7", some 6⟩, 1495, 0x3f8e7c3e9fdf05400c85765e6b96d478f88dd574790621610005239e6de564f9, .procedure, .laws, 308, 253, 277, 278, 307⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P46

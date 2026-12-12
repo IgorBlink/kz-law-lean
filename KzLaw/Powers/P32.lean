@@ -3,7 +3,6 @@ import KzLaw.Acts.K1700000123.S1
 namespace KzLaw.Powers.P32
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.K1700000123.«a499», "2", some 9⟩, 15723, 0x61ad60eb5b99ac045cc66c2d4125039c91ccb2faad84540e9f4e45ea29fb28cd, .accord, .pin, 178, 121, 137, 138, 151⟩,
   ⟨⟨KzLaw.Acts.K1700000123.«a500», "0/3", some 2⟩, 15747, 0xb7fea564f9dd166b31437913d26f53f368d6ff9184429eca00b6ef4f8d113a83, .procedure, .regulator, 302, 255, 278, 279, 301⟩,
   ⟨⟨KzLaw.Acts.K1700000123.«a500», "0/5", some 4⟩, 15751, 0xd35b8f36f9a6fefb3f16f351e9f234250a9592f00be7d3031fe509dc10677d47, .accord, .pin, 364, 116, 133, 134, 146⟩,
   ⟨⟨KzLaw.Acts.K1700000123.«a500», "0/5", some 4⟩, 15751, 0xd35b8f36f9a6fefb3f16f351e9f234250a9592f00be7d3031fe509dc10677d47, .accord, .pin, 364, 263, 279, 280, 289⟩,
@@ -132,7 +131,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.K1700000123.«a540», "3", some 8⟩, 17369, 0xecee794e84e7ea73eb159d20c66ed29f4c0187348bfcfb040e4397ca6a38fb3f, .accord, .pin, 140, 83, 99, 100, 109⟩,
   ⟨⟨KzLaw.Acts.K1700000123.«a541», "1", some 0⟩, 17393, 0xd5303864ff78e23a6c549fa6558b96561985f54531e86476fae13e34b7b7dc97, .accord, .pin, 118, 72, 88, 89, 98⟩,
   ⟨⟨KzLaw.Acts.K1700000123.«a541», "1/2", some 2⟩, 17383, 0xdacf681da1724767a02880c29149cee11ed29928e1755ab99c82725b8b12ee5d, .accord, .pin, 130, 81, 98, 99, 110⟩,
-  ⟨⟨KzLaw.Acts.K1700000123.«a541», "1/4", some 4⟩, 17387, 0x2f4506df8585875af347d840784e3f983d0a94e790d1c32a22631d05331e2f59, .accord, .present, 373, 116, 132, 133, 151⟩]
+  ⟨⟨KzLaw.Acts.K1700000123.«a541», "1/4", some 4⟩, 17387, 0x2f4506df8585875af347d840784e3f983d0a94e790d1c32a22631d05331e2f59, .accord, .present, 373, 116, 132, 133, 151⟩,
+  ⟨⟨KzLaw.Acts.K1700000123.«a541», "1/4", some 4⟩, 17387, 0x2f4506df8585875af347d840784e3f983d0a94e790d1c32a22631d05331e2f59, .accord, .pin, 373, 243, 259, 260, 269⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P32

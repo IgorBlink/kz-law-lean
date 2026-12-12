@@ -43,5 +43,7 @@ noncomputable def «a16» : Art := ⟨"Z1900000212", "16", .inForce, [("1", .inF
 noncomputable def «a17» : Art := ⟨"Z1900000212", "17", .inForce, []⟩
 /-- Статья 18. Порядок введения в действие настоящего Закона -/
 noncomputable def «a18» : Art := ⟨"Z1900000212", "18", .inForce, []⟩
+/-- Статья 15. Статья 15. Действовала до 31.12.2025 в соответствии со статьей 18 настоящего Закона. -/
+noncomputable def «a15» : Art := ⟨"Z1900000212", "15", .excluded, []⟩
 
 end KzLaw.Acts.Z1900000212

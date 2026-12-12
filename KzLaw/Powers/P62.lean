@@ -3,7 +3,6 @@ import KzLaw.Acts.K2500000214.S1
 namespace KzLaw.Powers.P62
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.K2500000214.«a390», "1/6", some 6⟩, 13773, 0xd91897f2136544c1a7043b37a9d1ff3b2a63d0c00972b2998dfa30195a9122d2, .accord, .legislation, 413, 69, 85, 86, 134⟩,
   ⟨⟨KzLaw.Acts.K2500000214.«a390», "1/7", some 7⟩, 13775, 0x62d0620b308ca0a76beef73a57102afa48b05c85412d9dbf35d3d0f95348987e, .accord, .legislation, 400, 118, 134, 135, 173⟩,
   ⟨⟨KzLaw.Acts.K2500000214.«a390», "3", some 9⟩, 13781, 0x703fd9bc52b4a5a3c0b5071515544813bbc784accc443c87ae262ef0495f9f84, .accord, .pin, 111, 62, 79, 80, 91⟩,
   ⟨⟨KzLaw.Acts.K2500000214.«a390», "5", some 11⟩, 13785, 0x92fc8328e72695bb724293ed96578fe965035ac59ad52490d1383b146b8b9c09, .accord, .legislation, 624, 542, 558, 559, 597⟩,
@@ -132,7 +131,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.K2500000214.«a462», "4/1", some 8⟩, 15745, 0x040ec6386879ada6b3cd8f9760303b8803b4d1e7f41858aee80fdadc894ccc6b, .accord, .contract, 299, 153, 169, 170, 179⟩,
   ⟨⟨KzLaw.Acts.K2500000214.«a462», "4/2", some 9⟩, 15747, 0xe30a13e74f4347bff30cf11f5247338278ceacd610cc1f35eb77e12667b4225b, .accord, .contract, 398, 294, 310, 311, 320⟩,
   ⟨⟨KzLaw.Acts.K2500000214.«a462», "8", some 18⟩, 15795, 0xc3b971b0cce459cbe03c01c06b7a5e66d72f2c378521fb93c58c33c49acd5431, .accord, .legislation, 385, 68, 84, 85, 134⟩,
-  ⟨⟨KzLaw.Acts.K2500000214.«a462», "8", some 18⟩, 15795, 0xc3b971b0cce459cbe03c01c06b7a5e66d72f2c378521fb93c58c33c49acd5431, .accord, .pin, 385, 239, 255, 256, 270⟩]
+  ⟨⟨KzLaw.Acts.K2500000214.«a462», "8", some 18⟩, 15795, 0xc3b971b0cce459cbe03c01c06b7a5e66d72f2c378521fb93c58c33c49acd5431, .accord, .pin, 385, 239, 255, 256, 270⟩,
+  ⟨⟨KzLaw.Acts.K2500000214.«a462», "8", some 18⟩, 15797, 0x59a384930f157bd0090c26fbe190c7750811bb25e41f3e7600c30d570092de27, .accord, .legislation, 295, 228, 244, 245, 294⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P62

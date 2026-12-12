@@ -4,7 +4,6 @@ import KzLaw.Acts.K1700000125.S0
 namespace KzLaw.Powers.P33
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.K1700000123.«a541», "1/4", some 4⟩, 17387, 0x2f4506df8585875af347d840784e3f983d0a94e790d1c32a22631d05331e2f59, .accord, .pin, 373, 243, 259, 260, 269⟩,
   ⟨⟨KzLaw.Acts.K1700000123.«a541», "1/5", some 5⟩, 17389, 0x18d9d9b423789fbd358581f9a4477e0828e3a5011da3653e560953b607e4d723, .procedure, .regulator, 177, 130, 153, 154, 176⟩,
   ⟨⟨KzLaw.Acts.K1700000123.«a541», "2", some 7⟩, 17395, 0x9d23964dfd7ebb9ea14193932b68e9c146c745283902b9f8390c702679a9c7d7, .accord, .pin, 366, 275, 291, 292, 305⟩,
   ⟨⟨KzLaw.Acts.K1700000123.«a541», "3/2", some 10⟩, 17401, 0x798ccaab3e6263c71159eed8dd1909a19514970e87d833d6c1f29deaac3e6dfa, .accord, .pin, 169, 36, 52, 53, 62⟩,
@@ -133,7 +132,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.K1700000125.«a63», "0/3-2", some 5⟩, 1660, 0x3c72f6d0d1ea0db6822fbca59927c206e7b2d523669ddfbb0dbec7c599a56f94, .procedure, .regulator, 261, 191, 214, 215, 237⟩,
   ⟨⟨KzLaw.Acts.K1700000125.«a63», "0/7-2", some 11⟩, 1672, 0xb3ac2562cfc45a2c1aa56c34e7a3b4e8754dcb35dee22dc1356c20e385a18597, .joint, .regulator, 331, 240, 251, 252, 276⟩,
   ⟨⟨KzLaw.Acts.K1700000125.«a64», "0/17", some 17⟩, 1740, 0xe017e979cc3a07f41ea37805f5466db1929a4e8a4d9240bb0dc0f657813c8d86, .terms, .present, 190, 106, 132, 133, 151⟩,
-  ⟨⟨KzLaw.Acts.K1700000125.«a65», "0/4", some 3⟩, 1770, 0x6d17b713ab313a5324e2c640b144f2490924216e42404576cb061c78324eeb8d, .accord, .legislation, 198, 105, 121, 122, 170⟩]
+  ⟨⟨KzLaw.Acts.K1700000125.«a65», "0/4", some 3⟩, 1770, 0x6d17b713ab313a5324e2c640b144f2490924216e42404576cb061c78324eeb8d, .accord, .legislation, 198, 105, 121, 122, 170⟩,
+  ⟨⟨KzLaw.Acts.K1700000125.«a65», "0/5", some 4⟩, 1772, 0x9d235592ccc5423e0cd2add9eb6a908c9e14b457b6f179a0111d72d507aef59a, .basis, .contract, 200, 75, 87, 88, 96⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P33

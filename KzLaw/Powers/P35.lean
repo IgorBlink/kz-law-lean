@@ -3,7 +3,6 @@ import KzLaw.Acts.K1700000125.S0
 namespace KzLaw.Powers.P35
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.K1700000125.«a121», "14", some 13⟩, 4142, 0xd3d7be8db9fd8f15cd2eb1501f63d7cdea63af6315257dbfd57cc475ab89d813, .accord, .pin, 323, 278, 294, 295, 305⟩,
   ⟨⟨KzLaw.Acts.K1700000125.«a122», "5", some 20⟩, 4202, 0x0418febd6584d24237e4a6a939a0fc7fa6d89baa93d2abaf1fa0e076dd8f8a4f, .accord, .present, 253, 129, 145, 146, 164⟩,
   ⟨⟨KzLaw.Acts.K1700000125.«a122», "5", some 20⟩, 4202, 0x0418febd6584d24237e4a6a939a0fc7fa6d89baa93d2abaf1fa0e076dd8f8a4f, .setBy, .regulator, 253, 166, 178, 179, 201⟩,
   ⟨⟨KzLaw.Acts.K1700000125.«a126», "2/2", some 3⟩, 4350, 0x340e2ac4a258ee1ccdeaf558444ade248b504f540cd8d1ee29c38210e679bc3f, .procedure, .pin, 159, 101, 127, 128, 139⟩,
@@ -132,7 +131,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.K1700000125.«a218», "2", some 1⟩, 7355, 0x1fc3bd9faf551fe687f169e36adf92a004b352b602dddbdadbbf41f11a563fff, .accord, .pin, 389, 135, 152, 153, 164⟩,
   ⟨⟨KzLaw.Acts.K1700000125.«a218», "3", some 2⟩, 7359, 0x7474236f2ac4e8f05164c2dbf269d3d5f07adca25ec0acc86dd437697176dd4f, .accord, .present, 541, 506, 522, 523, 540⟩,
   ⟨⟨KzLaw.Acts.K1700000125.«a218», "6", some 5⟩, 7369, 0x2091c247ee82f34f163000e8eafb44f72f2706999f04ecebcf1e593ba9d5c612, .accord, .pin, 361, 312, 329, 330, 341⟩,
-  ⟨⟨KzLaw.Acts.K1700000125.«a219», "4", some 3⟩, 7399, 0x2eddd0b30f7c440c2334a383c7ea6fe270e31188f410401d40e5c7164f720170, .procedure, .pin, 520, 246, 272, 273, 282⟩]
+  ⟨⟨KzLaw.Acts.K1700000125.«a219», "4", some 3⟩, 7399, 0x2eddd0b30f7c440c2334a383c7ea6fe270e31188f410401d40e5c7164f720170, .procedure, .pin, 520, 246, 272, 273, 282⟩,
+  ⟨⟨KzLaw.Acts.K1700000125.«a221», "5", some 6⟩, 7453, 0xe6335da483e8187713252d8440e64a7e5184a887f59512c566443ed0b42ee89a, .accord, .pin, 134, 90, 106, 107, 116⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P35

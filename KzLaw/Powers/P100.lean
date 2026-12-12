@@ -6,7 +6,6 @@ import KzLaw.Acts.Z020000339_.S0
 namespace KzLaw.Powers.P100
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.Z020000304_.«a14», "1/2", some 2⟩, 202, 0x947a67718c5cd036bdf239cb0bce27572afa8c2b6bb7680ddb7189b0b0feef77, .accord, .pin, 255, 194, 211, 212, 221⟩,
   ⟨⟨KzLaw.Acts.Z020000304_.«a15», "0/2-3", some 5⟩, 236, 0x548159d8c445fd2106c5133d94ccbce9f1748cc3188b498f4346ef48294cc379, .accord, .laws, 240, 175, 191, 192, 220⟩,
   ⟨⟨KzLaw.Acts.Z020000304_.«a15», "0/4", some 7⟩, 240, 0x31cc88cc05a0aef50d9c56ee4a62fdbde4107b27c3bd1598dfe328f3efd899ba, .joint, .state, 175, 68, 79, 80, 123⟩,
   ⟨⟨KzLaw.Acts.Z020000304_.«a16», "0/1", some 0⟩, 252, 0xcb312359ae51c2f3aa1863ca6746613031b7bd73389f9ee9b3681e43319e6451, .accord, .legislation, 204, 51, 67, 68, 106⟩,
@@ -135,7 +134,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.Z020000339_.«a18», "1", some 0⟩, 1492, 0x7b5df9f97c6b3f86d39188ff48de5714191df00053c9a6cf0c234d77690885e3, .terms, .pin, 430, 115, 141, 142, 152⟩,
   ⟨⟨KzLaw.Acts.Z020000339_.«a18», "1/2", some 3⟩, 1504, 0xfb9ae77c631aa93755b9b8281123678019434ad068b2659aac8689803b47a5c3, .accord, .laws, 192, 145, 161, 162, 191⟩,
   ⟨⟨KzLaw.Acts.Z020000339_.«a18», "2", some 5⟩, 1508, 0xce6acc4a6b7e67d89d65a4a4c0e69cfe3f3b9bd9aac50931dc59b85e5e34e2c5, .approve, .regulator, 90, 54, 66, 67, 89⟩,
-  ⟨⟨KzLaw.Acts.Z020000339_.«a20», "4", some 3⟩, 1528, 0xb5dc5f12f3f49b5571c48aa591d175049c18715d293af7a8b7f66a1fb08323fe, .procedure, .regulator, 341, 294, 317, 318, 340⟩]
+  ⟨⟨KzLaw.Acts.Z020000339_.«a20», "4", some 3⟩, 1528, 0xb5dc5f12f3f49b5571c48aa591d175049c18715d293af7a8b7f66a1fb08323fe, .procedure, .regulator, 341, 294, 317, 318, 340⟩,
+  ⟨⟨KzLaw.Acts.Z020000339_.«a20», "6", some 5⟩, 1534, 0x7e0d60a9ac96ec8790aa8e168148403929b3d2b5c9337c988f3ca21b69b6189e, .approve, .regulator, 262, 146, 158, 159, 181⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P100

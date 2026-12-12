@@ -5,7 +5,6 @@ import KzLaw.Acts.Z030000490_.S0
 namespace KzLaw.Powers.P108
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.Z030000474_.«a13-4», "2", some 1⟩, 1454, 0x3b9cda0a902afab5697fdd82622f91f6b1a5674746199d133f6be8771a2f4709, .approve, .regulator, 120, 84, 96, 97, 119⟩,
   ⟨⟨KzLaw.Acts.Z030000474_.«a13-4», "3", some 2⟩, 1458, 0x5523e950922dc06aa939fa753f5beadf0d6f2a1db48076680849c8ac9e6e8005, .approve, .regulation, 208, 145, 157, 158, 184⟩,
   ⟨⟨KzLaw.Acts.Z030000474_.«a13-4», "7", some 9⟩, 1482, 0xc7f4a2a78cb66bb1d0bd254026f0d0a8d80279f0fd01a8432fd89b4b0e48b5c7, .accord, .laws, 546, 357, 373, 374, 403⟩,
   ⟨⟨KzLaw.Acts.Z030000474_.«a13-4», "8", some 10⟩, 1484, 0x9011cc3f64cb6ac1cb83fa46e6b4c512d5b25ebcce13bb8c26abb869284e2c00, .accord, .laws, 365, 114, 130, 131, 160⟩,
@@ -134,7 +133,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.Z030000476_.«a45», "3", some 2⟩, 1878, 0xc679822fdc2eab160ff908a2dfe149ea180d308a0bc4cd2fc85dc03e85143b03, .setBy, .rules, 385, 263, 278, 279, 288⟩,
   ⟨⟨KzLaw.Acts.Z030000476_.«a45», "5", some 4⟩, 1884, 0x91e1f770795713982986ee5afc01fd896bd1108c1d0ba9ece124cef0311a4822, .setBy, .regulator, 132, 71, 83, 84, 106⟩,
   ⟨⟨KzLaw.Acts.Z030000490_.«a5-1», "", none⟩, 104, 0x99ef5ca6fb3001c457458568743c5e8fe2c444346c072a54eee10f35816ef2a3, .accord, .laws, 141, 79, 95, 96, 140⟩,
-  ⟨⟨KzLaw.Acts.Z030000490_.«a12», "0/2", some 1⟩, 220, 0x85a13ddd904f80538f12302d7442e715ed4c893c7d8472522bbb73900d96923e, .request, .regulator, 245, 3, 19, 20, 42⟩]
+  ⟨⟨KzLaw.Acts.Z030000490_.«a12», "0/2", some 1⟩, 220, 0x85a13ddd904f80538f12302d7442e715ed4c893c7d8472522bbb73900d96923e, .request, .regulator, 245, 3, 19, 20, 42⟩,
+  ⟨⟨KzLaw.Acts.Z030000490_.«a13», "0/12-1", some 13⟩, 266, 0xbd9e8a1536e1ff8a2df4b44c1e41bdfdec95b1e144999b11b39596b7b71a64a0, .accord, .legislation, 145, 71, 87, 88, 126⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P108

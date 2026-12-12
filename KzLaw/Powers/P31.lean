@@ -3,7 +3,6 @@ import KzLaw.Acts.K1700000123.S1
 namespace KzLaw.Powers.P31
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.K1700000123.«a430», "7", some 6⟩, 14139, 0xc70a7514f64e45a6bb0f36d57c2d2cd383e6e11e06605b46da58a09c72a7f1a3, .accord, .present, 388, 164, 180, 181, 199⟩,
   ⟨⟨KzLaw.Acts.K1700000123.«a430», "7", some 6⟩, 14139, 0xc70a7514f64e45a6bb0f36d57c2d2cd383e6e11e06605b46da58a09c72a7f1a3, .setBy, .regulator, 388, 352, 364, 365, 387⟩,
   ⟨⟨KzLaw.Acts.K1700000123.«a431», "1", some 0⟩, 14145, 0x67d1d14996284eff7951341dbff3e496d1010a1c22cb91324f28bba169a85e3e, .procedure, .regulator, 207, 160, 183, 184, 206⟩,
   ⟨⟨KzLaw.Acts.K1700000123.«a431», "2", some 1⟩, 14147, 0x790bd70f3aec9766fb238cda8471162034ef2ee2510ab48866f7b1ee9375e937, .approve, .regulator, 157, 121, 133, 134, 156⟩,
@@ -132,7 +131,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.K1700000123.«a498», "1/5", some 5⟩, 15657, 0x73773134d312fc52c59277059aedb345a5587c91f2e3a61d91aedb1e85c2be38, .accord, .pin, 389, 190, 207, 208, 220⟩,
   ⟨⟨KzLaw.Acts.K1700000123.«a498», "3", some 7⟩, 15673, 0x7d9bd0527ef63128209f34a1e486240e5f8a4bc0e80911ebd66293b690f488ac, .accord, .pin, 178, 121, 137, 138, 151⟩,
   ⟨⟨KzLaw.Acts.K1700000123.«a498», "5", some 9⟩, 15685, 0x14c0aed903b546059f3f18cd0dc623f83640eda26eca11389f9802e400247687, .accord, .pin, 304, 171, 187, 188, 201⟩,
-  ⟨⟨KzLaw.Acts.K1700000123.«a498», "5", some 9⟩, 15687, 0x2e48bdb23424edcfa86f716ec7a62f9289efc33f26404eb1687124c38ecda620, .accord, .pin, 334, 171, 187, 188, 202⟩]
+  ⟨⟨KzLaw.Acts.K1700000123.«a498», "5", some 9⟩, 15687, 0x2e48bdb23424edcfa86f716ec7a62f9289efc33f26404eb1687124c38ecda620, .accord, .pin, 334, 171, 187, 188, 202⟩,
+  ⟨⟨KzLaw.Acts.K1700000123.«a499», "2", some 9⟩, 15723, 0x61ad60eb5b99ac045cc66c2d4125039c91ccb2faad84540e9f4e45ea29fb28cd, .accord, .pin, 178, 121, 137, 138, 151⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P31

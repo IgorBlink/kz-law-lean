@@ -31,6 +31,9 @@ def main():
     for n,paths in [('537',['6/1']), ('778',['1/1','1/2']), ('800',['']),
                     ('807',['2/2','2/3','2/4','2/5']), ('808',[''])]:
         checks.update(('K2500000214',n,p) for p in paths)
+    # The four listed groups and the article-level tests are separate sources.
+    checks.update(('Z060000113_', '1', '0/'+str(i)) for i in range(1,5))
+    checks.update(('Z060000113_', str(n), '') for n in (1,2,3,4,5,11,12,13,14,18,19))
     # Constitution: restrictions, changeover and the separate rule on holidays.
     for art,total in [('41',3),('94',2),('95',6),('96',3)]:
         checks.update(('K2600000000',art,str(i)) for i in range(1,total+1))

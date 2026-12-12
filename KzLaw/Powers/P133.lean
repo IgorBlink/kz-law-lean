@@ -7,7 +7,6 @@ import KzLaw.Acts.Z1200000056.S0
 namespace KzLaw.Powers.P133
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.Z1100000477.«a9», "0/15", some 26⟩, 353, 0x417635fd38b00722ee13f35db6665bb353418fded07404b31257f5d4dc6c55ad, .accord, .laws, 530, 443, 459, 460, 488⟩,
   ⟨⟨KzLaw.Acts.Z1100000477.«a10», "0/4-2", some 6⟩, 381, 0x991aa44a1065841eb60d79a14364d9f138ca11b840ec5a68dc1ab99e4e88b23e, .accord, .legislation, 276, 122, 138, 139, 177⟩,
   ⟨⟨KzLaw.Acts.Z1100000477.«a11», "0/6", some 13⟩, 423, 0xb95147bef83abbdc162f56648a0b74a81d8fe1d40de480bab0c079b5474ce3e7, .accord, .legislation, 100, 44, 60, 61, 99⟩,
   ⟨⟨KzLaw.Acts.Z1100000477.«a11», "0/14-6", some 32⟩, 461, 0xaa71f949e9023f13d1c4fce9015578354a736a047f109c60e30bc07c6a7a751e, .agree, .regulator, 264, 124, 141, 142, 183⟩,
@@ -136,7 +135,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.Z1200000056.«a3-2», "1", some 0⟩, 229, 0xbbd473b339ce04a91f67d55b8bf4ce9b71be869bddf64cc4622e551e1dcb2e3a, .procedure, .regulator, 133, 86, 109, 110, 132⟩,
   ⟨⟨KzLaw.Acts.Z1200000056.«a3-2», "2", some 1⟩, 233, 0xa7929192ac4d0510626ca39e70c80415cd3b4237a4ed70583dc49c26956ed1c3, .setBy, .regulator, 210, 115, 127, 128, 150⟩,
   ⟨⟨KzLaw.Acts.Z1200000056.«a3-2», "2", some 1⟩, 233, 0xa7929192ac4d0510626ca39e70c80415cd3b4237a4ed70583dc49c26956ed1c3, .agree, .bank, 210, 151, 168, 169, 209⟩,
-  ⟨⟨KzLaw.Acts.Z1200000056.«a3-2», "4", some 3⟩, 239, 0x9b496dd4dc80043d5b69299601c4f8cdd205434b6addf4677808f719f4142a35, .accord, .code, 597, 75, 91, 92, 145⟩]
+  ⟨⟨KzLaw.Acts.Z1200000056.«a3-2», "4", some 3⟩, 239, 0x9b496dd4dc80043d5b69299601c4f8cdd205434b6addf4677808f719f4142a35, .accord, .code, 597, 75, 91, 92, 145⟩,
+  ⟨⟨KzLaw.Acts.Z1200000056.«a3-3», "2", some 1⟩, 255, 0x04eadeaceba0f85213c72581f3938afc909585b4e473b774e98df4afdb3e4c4f, .procedure, .regulator, 393, 346, 369, 370, 392⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P133

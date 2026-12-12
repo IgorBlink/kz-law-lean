@@ -3,7 +3,6 @@ import KzLaw.Acts.K2500000214.S0
 namespace KzLaw.Powers.P56
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.K2500000214.«a13», "4", some 13⟩, 491, 0xe1f7cbc724057499e909b995522ce83ab13fa8e5085efb3295efa91436c04fad, .procedure, .present, 477, 363, 386, 387, 405⟩,
   ⟨⟨KzLaw.Acts.K2500000214.«a14», "1/1", some 1⟩, 499, 0x4cb4cadcefc075e73a73a28f9739652a4bda08e6c3d320241f380f52783859fb, .accord, .laws, 105, 58, 74, 75, 104⟩,
   ⟨⟨KzLaw.Acts.K2500000214.«a14», "2", some 10⟩, 521, 0x2f3955cf77f3cafc8a50eca49fd9818b12550306f9b6c26e929c833ac2daf095, .accord, .legislation, 257, 170, 186, 187, 225⟩,
   ⟨⟨KzLaw.Acts.K2500000214.«a15», "2/1", some 2⟩, 529, 0x05209b3d135e08ad138f01115ea29d806b08d20605e7238ddfeed85305612591, .accord, .legislation, 196, 68, 84, 85, 123⟩,
@@ -132,7 +131,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.K2500000214.«a65», "6/3", some 14⟩, 2143, 0x8d245aa7437ffe4215ef169b5c64f9a42cd49e22c2f7ddd807bf13f057fe5f66, .accord, .legislation, 380, 324, 340, 341, 379⟩,
   ⟨⟨KzLaw.Acts.K2500000214.«a65», "7", some 15⟩, 2145, 0x9114c3d73d18d2b1482b0633be51a40b7e2828fd7e8cd264fc2616ba59af6a87, .accord, .pin, 200, 143, 159, 160, 169⟩,
   ⟨⟨KzLaw.Acts.K2500000214.«a65», "8/3", some 19⟩, 2153, 0x744262c097ad2458166cca0d1e1fcd36715061e5936a94ae9c783e728424790d, .basis, .treaty, 218, 140, 152, 153, 176⟩,
-  ⟨⟨KzLaw.Acts.K2500000214.«a65», "8/4", some 20⟩, 2155, 0x57b3aea0070c15867cf9f6193ba0bdb475cf91f3117df8ff7c88efef4fe93d82, .accord, .pin, 141, 92, 109, 110, 121⟩]
+  ⟨⟨KzLaw.Acts.K2500000214.«a65», "8/4", some 20⟩, 2155, 0x57b3aea0070c15867cf9f6193ba0bdb475cf91f3117df8ff7c88efef4fe93d82, .accord, .pin, 141, 92, 109, 110, 121⟩,
+  ⟨⟨KzLaw.Acts.K2500000214.«a66», "1", some 0⟩, 2191, 0x835987ecb548fb22b983df1d4a1e6d8d1150eeff1a1a29c95d86ea58f281367e, .accord, .laws, 362, 39, 55, 56, 100⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P56

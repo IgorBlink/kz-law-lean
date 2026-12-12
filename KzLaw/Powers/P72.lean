@@ -6,7 +6,6 @@ import KzLaw.Acts.K990000409_.S1
 namespace KzLaw.Powers.P72
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.K940001000_.«a235», "2", some 1⟩, 3239, 0xfe2f8d208a8f2a2cbf3b98aca06aef7bbbf2a82a8410897e33a01c89cb69447d, .basis, .contract, 198, 101, 113, 114, 122⟩,
   ⟨⟨KzLaw.Acts.K940001000_.«a235», "5", some 5⟩, 3253, 0xcb06e540da5bb6ddf292d5fbedd0ce45bd8fd6062cade3c73c45c1054e7a852d, .accord, .contract, 543, 155, 171, 172, 181⟩,
   ⟨⟨KzLaw.Acts.K940001000_.«a242», "3", some 2⟩, 3329, 0x5db4d3bc9f168acedffd86f35939d31673dbe9f4fe19761ebab6cd226ce9efd1, .setBy, .government, 178, 129, 141, 142, 177⟩,
   ⟨⟨KzLaw.Acts.K940001000_.«a243», "1", some 0⟩, 3337, 0xcfd5d4148e09820e1c04b7a1671d65d42ba71db0a717a509beb5f7517407d660, .procedure, .pin, 247, 193, 219, 220, 229⟩,
@@ -135,7 +134,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.K990000409_.«a741», "0/8", some 18⟩, 3197, 0x73723b1c0becb145e23a93324a7187d367cd6968be0b00691874b039554fc78b, .accord, .laws, 327, 252, 268, 269, 297⟩,
   ⟨⟨KzLaw.Acts.K990000409_.«a741», "0/9", some 19⟩, 3199, 0x3958759ef4dadea1f584dccba8aaa6b01ac71d59bf76f2114d21a3452352f9be, .accord, .pin, 208, 116, 132, 133, 146⟩,
   ⟨⟨KzLaw.Acts.K990000409_.«a742», "2/3", some 4⟩, 3215, 0x573dfb52ff590e02cc1d9e98e361cf6b0911640889fbd74c8aa85aa245966555, .accord, .laws, 234, 131, 147, 148, 176⟩,
-  ⟨⟨KzLaw.Acts.K990000409_.«a743», "", none⟩, 3231, 0x3692776c4dcc9edd97e62d5e6e79ba40922e18d4f729f8e7274a1dece1f6f604, .procedure, .present, 169, 78, 102, 103, 121⟩]
+  ⟨⟨KzLaw.Acts.K990000409_.«a743», "", none⟩, 3231, 0x3692776c4dcc9edd97e62d5e6e79ba40922e18d4f729f8e7274a1dece1f6f604, .procedure, .present, 169, 78, 102, 103, 121⟩,
+  ⟨⟨KzLaw.Acts.K990000409_.«a746», "", none⟩, 3247, 0x93dd8343e39bf2e6bf2251998e9cb44d76b59c1ae21d3d02479308d1b50cd282, .terms, .laws, 314, 166, 191, 192, 236⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P72

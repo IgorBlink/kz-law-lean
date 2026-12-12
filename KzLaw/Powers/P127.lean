@@ -3,7 +3,6 @@ import KzLaw.Acts.Z100000339_.S0
 namespace KzLaw.Powers.P127
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.Z100000339_.«a16-1», "3/4", some 8⟩, 1421, 0xb965d750b77f48c2f74dd98f4af62ba98748119264018cdff6f352043b652380, .accord, .pin, 182, 133, 150, 151, 163⟩,
   ⟨⟨KzLaw.Acts.Z100000339_.«a16-3», "2/4", some 5⟩, 1461, 0xdfc24d8346ed7fa3b32bb64eb54310f2cdd01eb5ade994cd1a78c903c207ab0b, .accord, .legislation, 330, 136, 152, 153, 191⟩,
   ⟨⟨KzLaw.Acts.Z100000339_.«a16-3», "2/7", some 8⟩, 1467, 0x5d17b117f0eef60ca797ccc44f66e73c441b7890ecd1cf3a95f02216dcf673aa, .accord, .present, 235, 200, 216, 217, 234⟩,
   ⟨⟨KzLaw.Acts.Z100000339_.«a16-6», "3/4", some 12⟩, 1633, 0x25dd4c1559cc01d4c1ffdf8fcf2f59cf49c0d39a2d7516c076a9cf55b3d32a66, .accord, .laws, 325, 58, 74, 75, 104⟩,
@@ -132,7 +131,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.Z100000339_.«a55», "2", some 1⟩, 3167, 0x15ff0ad0f1288e9ce991186949f6459bfd544842ddeb05c24ed4adee584bdf3d, .setBy, .regulator, 172, 105, 120, 121, 143⟩,
   ⟨⟨KzLaw.Acts.Z100000339_.«a56», "1", some 0⟩, 3173, 0xe16c80a1b9acd788791be08ec40dc0c0002b667130d7927c1d5e0981721f11f1, .procedure, .regulator, 325, 75, 99, 100, 122⟩,
   ⟨⟨KzLaw.Acts.Z100000339_.«a56», "1", some 0⟩, 3177, 0xa0de034d553e3082250d70b5463ab0c3c144f6092acbf042448c074bbdf27741, .accord, .pin, 471, 285, 302, 303, 313⟩,
-  ⟨⟨KzLaw.Acts.Z100000339_.«a56», "1", some 0⟩, 3177, 0xa0de034d553e3082250d70b5463ab0c3c144f6092acbf042448c074bbdf27741, .accord, .pin, 471, 424, 441, 442, 452⟩]
+  ⟨⟨KzLaw.Acts.Z100000339_.«a56», "1", some 0⟩, 3177, 0xa0de034d553e3082250d70b5463ab0c3c144f6092acbf042448c074bbdf27741, .accord, .pin, 471, 424, 441, 442, 452⟩,
+  ⟨⟨KzLaw.Acts.Z100000339_.«a58», "2", some 1⟩, 3267, 0x1b3a9123f0ab180212ec787b8166aff68fcc868576537e59a914da0ad4a41de6, .accord, .code, 431, 375, 391, 392, 430⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P127

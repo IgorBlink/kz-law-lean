@@ -46,3 +46,5 @@ import KzLaw.Teachers
 import KzLaw.Wages
 import KzLaw.DealVotes
 import KzLaw.Tax
+import KzLaw.ArticleEnds
+import KzLaw.Amnesty

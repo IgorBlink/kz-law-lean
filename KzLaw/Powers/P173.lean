@@ -8,7 +8,6 @@ import KzLaw.Acts.Z940007000_.S0
 namespace KzLaw.Powers.P173
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.Z2600000258.«a125», "1", some 0⟩, 5615, 0x9b96a99b881dd172eb3ce3623c26ff791318fb62a58a644cc86ef940aaff6e54, .approve, .regulator, 259, 133, 145, 146, 168⟩,
   ⟨⟨KzLaw.Acts.Z2600000258.«a126», "1", some 0⟩, 5627, 0x431742e94f58edc0eae80442fb825911bb6462a5ac4d76380e68cd7345bf542b, .procedure, .present, 282, 239, 263, 264, 281⟩,
   ⟨⟨KzLaw.Acts.Z2600000258.«a126», "2/2", some 5⟩, 5643, 0x21ea4dbdc4197ae7eed046547fe55db478937b9ea157a2fdf2703483b9a69729, .accord, .legislation, 247, 182, 198, 199, 246⟩,
   ⟨⟨KzLaw.Acts.Z2600000258.«a126», "4", some 11⟩, 5655, 0x0a3a7629f1ce3aa96d3838f8dee25514b488235eafd4f41b6d5f65f184c8ca58, .accord, .pin, 199, 118, 134, 135, 145⟩,
@@ -137,7 +136,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.Z940007000_.«a25», "", none⟩, 899, 0x281ae082c55913d5df5a36349e733193122d47ae20c747c7faa58b43f3fc9dca, .agree, .regulator, 176, 96, 113, 114, 148⟩,
   ⟨⟨KzLaw.Acts.Z940007000_.«a25», "", none⟩, 903, 0x981f162674d0851f91f25b682b6e2c73588f995bb0fcd1c39e3829fe1a85d8d4, .accord, .legislation, 267, 211, 227, 228, 266⟩,
   ⟨⟨KzLaw.Acts.Z940007000_.«a25», "", none⟩, 933, 0xb20b41db05b10e30ae9b19dcf5771fc7295925b5749a60fd601db202a4b436a9, .approve, .regulator, 198, 146, 158, 159, 197⟩,
-  ⟨⟨KzLaw.Acts.Z940007000_.«a26», "", none⟩, 947, 0x4dde40ac26f4ff5575da12e6d54c7204fa15e2f7c19d9a839d0ba96e5c6f54dd, .procedure, .legislation, 230, 166, 190, 191, 229⟩]
+  ⟨⟨KzLaw.Acts.Z940007000_.«a26», "", none⟩, 947, 0x4dde40ac26f4ff5575da12e6d54c7204fa15e2f7c19d9a839d0ba96e5c6f54dd, .procedure, .legislation, 230, 166, 190, 191, 229⟩,
+  ⟨⟨KzLaw.Acts.Z940007000_.«a26», "", none⟩, 949, 0x2aba25369be8fc02f258800b17aed3057cbab89c9ab0375e96f1f42cf9de8e65, .accord, .legislation, 242, 18, 34, 35, 85⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P173

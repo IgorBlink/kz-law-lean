@@ -6,7 +6,6 @@ import KzLaw.Acts.Z1200000550.S0
 namespace KzLaw.Powers.P135
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.Z1200000528.«a11», "2", some 3⟩, 325, 0x61d9725c0bc45be3babd382b840b484d5b8d400a5260f43b67feaee8673592d0, .accord, .legislation, 360, 292, 308, 309, 359⟩,
   ⟨⟨KzLaw.Acts.Z1200000528.«a11», "9", some 26⟩, 381, 0x4258392ec955e564149960ce9111175455aee4773b9d8c93de0ee08187163f8e, .procedure, .legislation, 166, 102, 126, 127, 165⟩,
   ⟨⟨KzLaw.Acts.Z1200000528.«a12», "", none⟩, 391, 0x535a2199831acf6c3486b8a3a707988dc7e8661ddc160f69e55e64847e616ece, .accord, .code, 252, 185, 201, 202, 251⟩,
   ⟨⟨KzLaw.Acts.Z1200000528.«a13», "", none⟩, 399, 0xbbeccdb8b3c87914fc9b0259b481f6486587c677a64a60575d59015bc87c44bf, .accord, .legislation, 296, 211, 227, 228, 266⟩,
@@ -135,7 +134,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.Z1200000550.«a24-1», "2", some 1⟩, 607, 0x5c8a8830e140deb20cef437be133f53db8b3a69dbbd316049505fd3d51cb5fdf, .setBy, .government, 172, 123, 135, 136, 171⟩,
   ⟨⟨KzLaw.Acts.Z1200000550.«a24-1», "3/1", some 3⟩, 611, 0x54828dcc851620e2d1bf56d38b20fd32ea03cc2cd420130c43158aa881274d8e, .setBy, .council, 426, 274, 286, 287, 305⟩,
   ⟨⟨KzLaw.Acts.Z1200000550.«a24-1», "3/2", some 4⟩, 613, 0xaf3289991e25839593f4675f8dc33293ec35bccef47b940f06c42e2856ccfe1e, .procedure, .council, 114, 21, 44, 45, 63⟩,
-  ⟨⟨KzLaw.Acts.Z1200000550.«a24-1», "9", some 10⟩, 631, 0xf5a93dd8b9ca715e77c86c7ecd951e038ae4cdefb737b6cf0b50cbbc7e5a0fee, .procedure, .legislation, 155, 91, 115, 116, 154⟩]
+  ⟨⟨KzLaw.Acts.Z1200000550.«a24-1», "9", some 10⟩, 631, 0xf5a93dd8b9ca715e77c86c7ecd951e038ae4cdefb737b6cf0b50cbbc7e5a0fee, .procedure, .legislation, 155, 91, 115, 116, 154⟩,
+  ⟨⟨KzLaw.Acts.Z1200000550.«a24-1», "10", some 11⟩, 633, 0xed0326934aa4e501c017fc23eef2cda918d4b01b2b362b4db08eb6cca83c7f4c, .setBy, .council, 143, 105, 117, 118, 136⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P135

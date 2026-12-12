@@ -8,11 +8,13 @@ lex=${2:?path to lexifina/kazakhstan-law}
 python3 tools/parse.py "$law/ru" build
 python3 tools/refs.py build
 python3 tools/gen_lean.py build .
+python3 tools/article_ends.py
 python3 tools/fragments.py
 python3 tools/schedules.py
 python3 tools/definitions.py
 python3 tools/catalog.py "$law" "$lex"
 python3 tools/sources.py "$lex" "$law"
+python3 tools/headings.py "$law" "$lex"
 python3 tools/addresses.py "$lex"
 python3 tools/powers.py "$law"
 python3 tools/bilingual.py "$law"
@@ -30,6 +32,7 @@ python3 tools/revised_times.py "$law" "$lex"
 python3 tools/siblings.py "$law" "$lex"
 python3 tools/sanctions.py "$law" "$lex"
 python3 tools/exceptions.py "$law"
+python3 tools/case_sites.py
 python3 tools/moves.py "$law" "$lex"
 python3 tools/subjects.py "$law" "$lex"
 python3 tools/budgets.py "$law"
@@ -65,6 +68,7 @@ python3 tools/power_cases.py "$law"
 python3 tools/work_days.py "$law"
 python3 tools/vote_cases.py
 python3 tools/tax_cases.py
+python3 tools/check_amnesty.py
 python3 tools/constitution.py "$law" "$lex"
 python3 tools/site.py
 python3 tools/english.py

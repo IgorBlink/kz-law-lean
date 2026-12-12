@@ -6,7 +6,6 @@ import KzLaw.Acts.Z1100000413.S0
 namespace KzLaw.Powers.P129
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.Z1100000380.«a11», "4", some 3⟩, 457, 0x393f30f9c5ebcd54645dccd54322755558ecacf980362910fdbe2f1abcdc0d4d, .setBy, .government, 242, 193, 205, 206, 241⟩,
   ⟨⟨KzLaw.Acts.Z1100000380.«a11», "7", some 6⟩, 465, 0x01f81b1e98841f0945d3b0c4644e9250f7490bc5191b668112bda2eda9d98f82, .accord, .legislation, 506, 450, 466, 467, 505⟩,
   ⟨⟨KzLaw.Acts.Z1100000380.«a12», "8", some 12⟩, 509, 0xdab05c813fd623a9c570d5136218d39ea45de1020b510addde943fc9b4a7b862, .setBy, .regulation, 186, 102, 114, 115, 144⟩,
   ⟨⟨KzLaw.Acts.Z1100000380.«a13», "4", some 6⟩, 527, 0x48bc004c76c62233c52e9adf2ad0b24c49ee870c90f25968e2b5f00d27428893, .approve, .president, 126, 80, 92, 93, 125⟩,
@@ -135,7 +134,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.Z1100000401.«a27», "7-1", some 7⟩, 599, 0x3844985679adaf0938cd495e10aa1e75a0f5b45152f7b232360188933408d0d7, .accord, .legislation, 277, 221, 237, 238, 276⟩,
   ⟨⟨KzLaw.Acts.Z1100000401.«a27», "9", some 9⟩, 603, 0x4ceb9c8484afbb1251ec795de484519767008c5b230d18f0547c1a6ce60b5a6a, .accord, .rules, 229, 132, 148, 149, 158⟩,
   ⟨⟨KzLaw.Acts.Z1100000413.«a1», "0/12", some 18⟩, 85, 0x367f37a7f8441bec5e01110710ba4eff5c6ff620eb398dc992490062ee2ec035, .basis, .laws, 254, 196, 208, 209, 236⟩,
-  ⟨⟨KzLaw.Acts.Z1100000413.«a1», "0/16", some 22⟩, 93, 0xa8ee79c5264a76487e4ae306f2e9c6ff0be73adef1554926c9a7d000c8a83a1a, .terms, .code, 582, 270, 295, 296, 337⟩]
+  ⟨⟨KzLaw.Acts.Z1100000413.«a1», "0/16", some 22⟩, 93, 0xa8ee79c5264a76487e4ae306f2e9c6ff0be73adef1554926c9a7d000c8a83a1a, .terms, .code, 582, 270, 295, 296, 337⟩,
+  ⟨⟨KzLaw.Acts.Z1100000413.«a1», "0/20", some 27⟩, 103, 0x8b3edf85a8a525ae5946a1f74c227840ca34e64f80d10a25fd6228fd59e3d8be, .accord, .rules, 232, 159, 175, 176, 185⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P129

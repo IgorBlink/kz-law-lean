@@ -54,7 +54,6 @@ noncomputable def entries : List Occurrence := [
   ⟨⟨KzLaw.Acts.K1500000375.«a180», "2", some 1⟩, 5595, 0x2fd4d3132d83cf1e2d84b90e9c21b2692560f019b58980f91c96d9a8f2c0787f, .given, 160, 0, 81, 85, 86, 159, 3, 79⟩,
   ⟨⟨KzLaw.Acts.K1500000375.«a191», "", none⟩, 5639, 0x12ee7f9acfe64aaafc86cc50cfb778fd790583669c73b975514bcdcdb1457768, .absent, 565, 0, 410, 422, 423, 564, 0, 408⟩,
   ⟨⟨KzLaw.Acts.K1500000375.«a192», "7", some 18⟩, 5695, 0xec37d5f2708c15badbb186505d238da94193b6b783943925acd1c2569cc66778, .given, 381, 0, 329, 333, 334, 380, 3, 327⟩,
-  ⟨⟨KzLaw.Acts.K1500000375.«a197», "1", some 0⟩, 5983, 0xda89e3b472d8f6b5e872a851ceadcd2b98c4e5d5e77003dffa4c2dc7ff98ba8f, .excepted, 369, 0, 240, 254, 255, 368, 3, 238⟩,
   ⟨⟨KzLaw.Acts.K1500000375.«a198», "2", some 1⟩, 5997, 0xeee0259324357dcb8c3287d6d11e88ce9e4563690e89c38d740a54147dec1182, .given, 386, 0, 209, 213, 214, 385, 3, 207⟩,
   ⟨⟨KzLaw.Acts.K1500000375.«a201», "1", some 0⟩, 6073, 0x59baf855ed6d9ea519c74db99c040144fe635ad6f6c5d176e24ae01c9e67fca8, .given, 555, 0, 503, 514, 515, 554, 0, 501⟩,
   ⟨⟨KzLaw.Acts.K1500000375.«a201», "7", some 14⟩, 6099, 0xe0013a5112d853b67030048f4a171484c1afc96f4fb23102016f6703d5cf640c, .given, 139, 0, 0, 4, 5, 61, 63, 138⟩,
@@ -96,7 +95,8 @@ noncomputable def entries : List Occurrence := [
   ⟨⟨KzLaw.Acts.K1500000377.«a119», "3", some 2⟩, 1873, 0xe5502580e38d36031c7f8cadd396bfb4e08dea7b45d7615d77bbdd8a0fc6c905, .given, 163, 0, 3, 7, 8, 102, 104, 162⟩,
   ⟨⟨KzLaw.Acts.K1500000377.«a121», "2", some 1⟩, 1899, 0xb99b71ec8f9e61a10c7851f8630b40fa00e079200270dc061fb463cc88307a40, .given, 232, 0, 3, 17, 18, 95, 97, 117⟩,
   ⟨⟨KzLaw.Acts.K1500000377.«a123», "2", some 1⟩, 1911, 0x74fb16a56230623a9ed48d14c11d84f8123c5a5a1fd3c8ab9dd4b7cbb649e672, .given, 237, 0, 81, 85, 86, 188, 193, 236⟩,
-  ⟨⟨KzLaw.Acts.K1500000377.«a123», "5", some 4⟩, 1917, 0x70cdaa609d419ca6b134cb497398696f8d5fea173b009ff6593d8a70bc30d3b3, .given, 331, 0, 138, 142, 143, 296, 301, 330⟩]
+  ⟨⟨KzLaw.Acts.K1500000377.«a123», "5", some 4⟩, 1917, 0x70cdaa609d419ca6b134cb497398696f8d5fea173b009ff6593d8a70bc30d3b3, .given, 331, 0, 138, 142, 143, 296, 301, 330⟩,
+  ⟨⟨KzLaw.Acts.K1500000377.«a123», "6", some 5⟩, 1919, 0x65dd28cb654b42c47b6ff8d0c7550636de7934b2046967fc4d4bc4b0283a3f19, .given, 189, 0, 3, 7, 8, 76, 81, 188⟩]
 theorem checked : entries.all Occurrence.valid = true := by decide +kernel
 theorem size : entries.length = 90 := by decide +kernel
 theorem count : (entries.filter (·.kind.treaty)).length = 2 := by decide +kernel

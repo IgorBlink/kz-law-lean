@@ -4,7 +4,6 @@ import KzLaw.Acts.K2500000214.S2
 namespace KzLaw.Powers.P65
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.K2500000214.«a582», "3", some 7⟩, 19863, 0x9552115341d40fe95f2348744285c3919d155e6d318d23539e21bee39694c18a, .accord, .code, 103, 36, 52, 53, 102⟩,
   ⟨⟨KzLaw.Acts.K2500000214.«a582», "3/6", some 13⟩, 19867, 0x168b3c7bc0b407cb93acd561d9ff7d6db1b1a45aac16c76089f9cc5aead3be69, .accord, .legislation, 231, 65, 81, 82, 132⟩,
   ⟨⟨KzLaw.Acts.K2500000214.«a588», "1/3", some 3⟩, 19955, 0xd9b5b2ba24c341f673fb4ba97c13741bd43f14c31f012d4648d84951b7f43507, .accord, .contract, 147, 110, 126, 127, 136⟩,
   ⟨⟨KzLaw.Acts.K2500000214.«a589», "1", some 0⟩, 19983, 0x6c86d145cab52367144d163145e881f759c25f9ae7bafa64b77a3ff100f83da7, .accord, .pin, 173, 125, 142, 143, 153⟩,
@@ -133,7 +132,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.K2500000214.«a687», "14", some 20⟩, 23835, 0xf25746b67224fc27563ad43ae8e64e2a80ac896c4301d39c04110474e95f738c, .accord, .present, 372, 101, 117, 118, 135⟩,
   ⟨⟨KzLaw.Acts.K2500000214.«a687», "15", some 21⟩, 23841, 0x61eab5def0d7eff60c03fc16c4867318a6fe0b521d530ba41de6f0b1738c6607, .procedure, .pin, 242, 176, 199, 200, 210⟩,
   ⟨⟨KzLaw.Acts.K2500000214.«a687», "15", some 21⟩, 23843, 0x22601cf383b2cd76a26f0d7fa7f612a3f14605d351caa1bda7760b3d8212b384, .setBy, .regulator, 96, 60, 72, 73, 95⟩,
-  ⟨⟨KzLaw.Acts.K2500000214.«a688», "6", some 11⟩, 23877, 0xd6a875825e2d35b88867b063602772807d1f14ddc45ff02142da8ceb38e155f9, .accord, .present, 112, 76, 92, 93, 111⟩]
+  ⟨⟨KzLaw.Acts.K2500000214.«a688», "6", some 11⟩, 23877, 0xd6a875825e2d35b88867b063602772807d1f14ddc45ff02142da8ceb38e155f9, .accord, .present, 112, 76, 92, 93, 111⟩,
+  ⟨⟨KzLaw.Acts.K2500000214.«a689», "1", some 0⟩, 23905, 0x6734daf36d764c8167737328c7d884a859c4dcbedb2312dce514f1ff79734dfa, .accord, .pin, 195, 149, 165, 166, 175⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P65

@@ -3,7 +3,6 @@ import KzLaw.Acts.K2500000214.S0
 namespace KzLaw.Powers.P57
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.K2500000214.«a66», "1", some 0⟩, 2191, 0x835987ecb548fb22b983df1d4a1e6d8d1150eeff1a1a29c95d86ea58f281367e, .accord, .laws, 362, 39, 55, 56, 100⟩,
   ⟨⟨KzLaw.Acts.K2500000214.«a66», "1", some 0⟩, 2199, 0xba3309144e937fc1b54026c8fbc3a6a37523f6bc9231e1d622c482bbbf9a725e, .accord, .legislation, 194, 89, 105, 106, 144⟩,
   ⟨⟨KzLaw.Acts.K2500000214.«a66», "1", some 0⟩, 2201, 0x6e3aae9fdca89813c5b2cdee10e506cd32bc3ea40dc4fb05afe903830c6cb86b, .accord, .legislation, 310, 182, 198, 199, 237⟩,
   ⟨⟨KzLaw.Acts.K2500000214.«a66», "2", some 3⟩, 2203, 0xc20ec910d3b08b90a7c3432f8bc31af69529f1e5f49c43161af1c21f6b80a648, .procedure, .pin, 249, 175, 198, 199, 209⟩,
@@ -132,7 +131,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.K2500000214.«a158», "3", some 4⟩, 5513, 0xfad75d4a45d4a55f4518cfa19c21501802d1268d412495374e63e8043d1704e1, .procedure, .regulator, 304, 257, 280, 281, 303⟩,
   ⟨⟨KzLaw.Acts.K2500000214.«a159», "1/2", some 2⟩, 5521, 0x40da75a6cd70ce137904106e08d8f83ad85e09c361e2821a65385d8f3a0051ef, .accord, .present, 161, 79, 95, 96, 114⟩,
   ⟨⟨KzLaw.Acts.K2500000214.«a160», "1", some 0⟩, 5559, 0x532690ab0559a47fbd10792f1eeced9f96d03de3bcf6f1bc013ac247eaed5c37, .accord, .laws, 411, 364, 380, 381, 410⟩,
-  ⟨⟨KzLaw.Acts.K2500000214.«a160», "1/1", some 1⟩, 5541, 0x0672b18b774108526a4ec14f1f9a7b763e359c3332569efb5f2830f32c930d94, .accord, .legislation, 376, 320, 336, 337, 375⟩]
+  ⟨⟨KzLaw.Acts.K2500000214.«a160», "1/1", some 1⟩, 5541, 0x0672b18b774108526a4ec14f1f9a7b763e359c3332569efb5f2830f32c930d94, .accord, .legislation, 376, 320, 336, 337, 375⟩,
+  ⟨⟨KzLaw.Acts.K2500000214.«a160», "1/2", some 2⟩, 5543, 0xae206d17e27ab38076e52b3210008fa30afa14cb09160ba8a0cb815616405084, .accord, .laws, 250, 203, 219, 220, 249⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P57

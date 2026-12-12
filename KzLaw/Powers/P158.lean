@@ -6,7 +6,6 @@ import KzLaw.Acts.Z1900000242.S0
 namespace KzLaw.Powers.P158
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.Z1800000204.«a33», "2/1", some 4⟩, 1595, 0xdc644b6837fee0bde1725c27b24279880bf68c3547fdf3f2d5159293b1351301, .accord, .present, 71, 36, 52, 53, 70⟩,
   ⟨⟨KzLaw.Acts.Z1800000204.«a34», "", none⟩, 1623, 0x5f0b5abb43225b30f42caafaa2b85ea6e4c5cde597a8919d2200c86762c90507, .accord, .legislation, 459, 391, 407, 408, 458⟩,
   ⟨⟨KzLaw.Acts.Z1800000204.«a35», "", none⟩, 1627, 0xa4fd30c3967486edade495bcbaa99c873eb71859e88e38a88e67c813d5ec3b26, .accord, .legislation, 281, 213, 229, 230, 280⟩,
   ⟨⟨KzLaw.Acts.Z1900000212.«a5», "0/1", some 0⟩, 161, 0xe9eaaf42105f85cf03f8a84f9171fbe292ff6eaea5120a05df80d06e7e8ec73b, .accord, .legislation, 459, 403, 419, 420, 458⟩,
@@ -135,7 +134,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.Z1900000242.«a18», "6", some 26⟩, 699, 0x3b8989b9f48f23f6fdd995c94af66b289510734b2b71b29dd771cda6a66a5196, .accord, .rules, 135, 79, 95, 96, 105⟩,
   ⟨⟨KzLaw.Acts.Z1900000242.«a18», "13", some 33⟩, 749, 0x847b2945486478b15fecf2ca965c83999f69c67b665adfb56b28b2d74565de8f, .procedure, .legislation, 363, 289, 313, 314, 362⟩,
   ⟨⟨KzLaw.Acts.Z1900000242.«a18», "14", some 34⟩, 751, 0xcf0ae5d99c2a188ac2ef4649345fc8f4fe77d6ca281fb751fd7bd658ab57c85d, .procedure, .legislation, 218, 154, 178, 179, 217⟩,
-  ⟨⟨KzLaw.Acts.Z1900000242.«a18», "17", some 45⟩, 811, 0x4e0402228d05a649730d27270f7b57c2e8de0768cc6ae605533d4f7c8b5ee790, .accord, .present, 276, 23, 39, 40, 57⟩]
+  ⟨⟨KzLaw.Acts.Z1900000242.«a18», "17", some 45⟩, 811, 0x4e0402228d05a649730d27270f7b57c2e8de0768cc6ae605533d4f7c8b5ee790, .accord, .present, 276, 23, 39, 40, 57⟩,
+  ⟨⟨KzLaw.Acts.Z1900000242.«a19», "3", some 2⟩, 823, 0xd808830f7bccc5572be6aa0c4980c8c1d3137a1168be1db1ccda46f569cbabcd, .accord, .rules, 267, 132, 148, 149, 158⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P158

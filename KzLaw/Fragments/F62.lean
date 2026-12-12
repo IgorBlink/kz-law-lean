@@ -6,7 +6,6 @@ namespace KzLaw.Fragments.F62
 open KzLaw.Fragment
 set_option maxHeartbeats 2000000
 noncomputable def rows : List Row := [
-  ⟨⟨KzLaw.Acts.Z000000113_.«a18», "2", some 1⟩, 103158, 169, .modal .must⟩,
   ⟨⟨KzLaw.Acts.Z000000113_.«a18», "3", some 2⟩, 103159, 20, .modal .must⟩,
   ⟨⟨KzLaw.Acts.Z000000113_.«a18», "3", some 2⟩, 103160, 17, .modal .must⟩,
   ⟨⟨KzLaw.Acts.Z000000113_.«a18», "4", some 3⟩, 103161, 20, .modal .must⟩,
@@ -185,6 +184,7 @@ noncomputable def rows : List Row := [
   ⟨⟨KzLaw.Acts.Z000000126_.«a33», "14", some 20⟩, 104169, 149, .modal .must⟩,
   ⟨⟨KzLaw.Acts.Z000000126_.«a33», "14", some 20⟩, 104170, 255, .modal .must⟩,
   ⟨⟨KzLaw.Acts.Z000000126_.«a33», "15", some 21⟩, 104171, 332, .modal .must⟩,
-  ⟨⟨KzLaw.Acts.Z000000126_.«a34», "1", some 0⟩, 104180, 95, .modal .must⟩]
+  ⟨⟨KzLaw.Acts.Z000000126_.«a34», "1", some 0⟩, 104180, 95, .modal .must⟩,
+  ⟨⟨KzLaw.Acts.Z000000126_.«a34», "1", some 0⟩, 104180, 152, .floor .percent 50⟩]
 theorem sourced : rows.all Row.valid = true := by decide +kernel
 end KzLaw.Fragments.F62

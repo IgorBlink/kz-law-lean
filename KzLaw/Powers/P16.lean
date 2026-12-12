@@ -4,7 +4,6 @@ import KzLaw.Acts.K1700000123.S0
 namespace KzLaw.Powers.P16
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.K1500000414.«a101», "7", some 12⟩, 2361, 0x146fa9372f4a532e9b461064b8dbd8136f8fea6ab29115dbf0cded792e570d32, .approve, .regulator, 232, 50, 62, 63, 104⟩,
   ⟨⟨KzLaw.Acts.K1500000414.«a101», "7", some 12⟩, 2361, 0x146fa9372f4a532e9b461064b8dbd8136f8fea6ab29115dbf0cded792e570d32, .agree, .regulator, 232, 139, 156, 157, 195⟩,
   ⟨⟨KzLaw.Acts.K1500000414.«a101», "7-1", some 13⟩, 2363, 0x37542a5a6bd21d751710df45dd77d8bd6e9f6600cd1973c43e262e1ee5994d42, .procedure, .regulator, 201, 129, 152, 153, 191⟩,
   ⟨⟨KzLaw.Acts.K1500000414.«a101», "9", some 15⟩, 2371, 0x433412355b3d26e4dd499a9d07305cbc164230d05a7cbb0c63aacbf37dee1e2e, .accord, .legislation, 263, 182, 198, 199, 237⟩,
@@ -133,7 +132,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.K1700000123.«a3», "1/25", some 27⟩, 169, 0x707a957f74aedd3088eb0345b2eab33d2e4599e4730289a0d50937b340f04c76, .accord, .legislation, 512, 341, 357, 358, 396⟩,
   ⟨⟨KzLaw.Acts.K1700000123.«a3», "1/26", some 28⟩, 171, 0x5f665c74d5de9a474f185ff0f715934a1d6878992e2039f089a48ec1b292aaeb, .accord, .present, 216, 90, 106, 107, 125⟩,
   ⟨⟨KzLaw.Acts.K1700000123.«a3», "1/43", some 45⟩, 209, 0x602086f5c7bd89e26787bc652a3dd3a69525cd77d85ab5198848f24158486056, .accord, .legislation, 221, 165, 181, 182, 220⟩,
-  ⟨⟨KzLaw.Acts.K1700000123.«a3», "1/50", some 52⟩, 223, 0x076876d5d4db46970f7764f46af3cb427c0147c8237a3f704fc63ee45bd0b594, .accord, .pin, 721, 199, 216, 217, 227⟩]
+  ⟨⟨KzLaw.Acts.K1700000123.«a3», "1/50", some 52⟩, 223, 0x076876d5d4db46970f7764f46af3cb427c0147c8237a3f704fc63ee45bd0b594, .accord, .pin, 721, 199, 216, 217, 227⟩,
+  ⟨⟨KzLaw.Acts.K1700000123.«a3», "1/52", some 54⟩, 227, 0x47f227750345c9724ac9f987f57d8c584343a07f0861c51a9bfc06569fd1b052, .accord, .present, 350, 279, 295, 296, 314⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P16

@@ -3,7 +3,6 @@ import KzLaw.Acts.K1700000123.S1
 namespace KzLaw.Powers.P26
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.K1700000123.«a304», "7", some 6⟩, 9365, 0xe640306a9b61e60bc1e8476168eabe3f9308851f82fefcc3558296a1b41d4ca0, .accord, .pin, 378, 92, 108, 109, 119⟩,
   ⟨⟨KzLaw.Acts.K1700000123.«a305», "1/1", some 1⟩, 9371, 0x760c4d161954e2ece85ba0efffe4ed0684fba08d22517ff4cb4df74a33d428eb, .accord, .pin, 147, 90, 106, 107, 116⟩,
   ⟨⟨KzLaw.Acts.K1700000123.«a305», "1/2", some 2⟩, 9373, 0x5fc10fb0f6151ae35e72f812b6a2656d47ced0ae23f504852def6f0bc72134ad, .procedure, .regulator, 353, 35, 58, 59, 81⟩,
   ⟨⟨KzLaw.Acts.K1700000123.«a306», "3/1", some 3⟩, 9405, 0x2ef625faf15175a6c7e44f72cdc28557067d601d756bf0a6cad81401a1720c44, .accord, .pin, 431, 71, 87, 88, 98⟩,
@@ -132,7 +131,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.K1700000123.«a341», "5", some 4⟩, 10263, 0x1d101deaf8260652db874b0773bbc6fd3703ce2ca1273b2045b96cd2d7233ccd, .accord, .pin, 343, 297, 313, 314, 323⟩,
   ⟨⟨KzLaw.Acts.K1700000123.«a342», "2", some 1⟩, 10283, 0xa4e61e329cfb77d3e3e9d9549a0dcbe081e6f2f33de8a0b29a9d20a0aef5c1ab, .accord, .legislation, 354, 205, 221, 222, 260⟩,
   ⟨⟨KzLaw.Acts.K1700000123.«a342», "3", some 2⟩, 10285, 0xaef2162cfdd38c4c7f4176a8bf21f648af80b3a28bba37000fa1767acdc7eb3d, .accord, .legislation, 562, 506, 522, 523, 561⟩,
-  ⟨⟨KzLaw.Acts.K1700000123.«a342», "3", some 2⟩, 10287, 0x5b671f1230aed6f46ba7914c899537366692b985518411b91cc430c881a12502, .accord, .legislation, 332, 276, 292, 293, 331⟩]
+  ⟨⟨KzLaw.Acts.K1700000123.«a342», "3", some 2⟩, 10287, 0x5b671f1230aed6f46ba7914c899537366692b985518411b91cc430c881a12502, .accord, .legislation, 332, 276, 292, 293, 331⟩,
+  ⟨⟨KzLaw.Acts.K1700000123.«a342», "4/1", some 4⟩, 10291, 0xd351ff4d21db5f710aba9e6437d3d135906b01bb7edf5ab7f18de1c0285122a2, .accord, .legislation, 541, 485, 501, 502, 540⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P26

@@ -12,7 +12,7 @@ class Powers(unittest.TestCase):
     def test_anchors(self):
         rows=pub.rows('dependencies')
         stats=load('dependencies')
-        self.assertEqual(len(rows),22621)
+        self.assertEqual(len(rows),22620)
         self.assertEqual(Counter(r['mode'] for r in rows),stats['modes'])
         self.assertEqual(Counter(r['target'] for r in rows),stats['targets'])
         positions=set()
@@ -22,9 +22,9 @@ class Powers(unittest.TestCase):
             self.assertEqual(len(r['words']),d-a)
             self.assertEqual((r['module'],r['offset']),('P'+str(i//130),str(i%130)))
             if r['index']!='-1':positions.add((r['act'],r['article'],r['index']))
-        self.assertEqual(len(positions),18546)
+        self.assertEqual(len(positions),18545)
         marked={(r['act'],r['article'],r['index']) for r in pub.rows('coverage') if r['reading']=='dependency' and r['index']!='-1'}
-        self.assertEqual(len(marked),12770)
+        self.assertEqual(len(marked),12769)
         self.assertFalse(marked-positions)
 
     @unittest.skipUnless(Path('build/lines.jsonl').exists(),'needs input corpus')
@@ -60,7 +60,10 @@ class Powers(unittest.TestCase):
 
     def test_teacher(self):
         pair=[r for r in pub.rows('dependencies') if r['act']=='Z1900000293' and r['line']=='179']
-        self.assertEqual([(x['mode'],x['module'],x['offset']) for x in pair],[('approve','P159','122'),('agree','P159','123')])
+        self.assertEqual([r['mode'] for r in pair],['approve','agree'])
+        sites=Path('KzLaw/CaseSites.lean').read_text()
+        for name,r in zip(('education','labour'),pair,strict=True):
+            self.assertIn(f"def {name} := Powers.{r['module']}.entries[{r['offset']}]?",sites)
         roles=load('power_cases')['role']
         self.assertEqual(roles['secondary'],['16','270000'])
         self.assertEqual(roles['additional'],['18','240000'])

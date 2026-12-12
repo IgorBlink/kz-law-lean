@@ -5,7 +5,6 @@ import KzLaw.Acts.Z980000326_.S0
 namespace KzLaw.Powers.P86
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.Z980000279_.«a1», "0/15", some 14⟩, 62, 0x3928c5e4ff39193bee22d5e531db43701c55d841b9e3bb5675251929bc404464, .accord, .legislation, 450, 394, 410, 411, 449⟩,
   ⟨⟨KzLaw.Acts.Z980000279_.«a1», "0/24", some 24⟩, 82, 0x3c9cd904f9f3f06a8b067d0504a08192aa537b89e5c36e8bb965db1855fe3013, .basis, .judgment, 344, 178, 190, 191, 203⟩,
   ⟨⟨KzLaw.Acts.Z980000279_.«a1», "0/31", some 31⟩, 96, 0x14262b4ae5fdefd9ced5b2467db4e8b095b6a50c40778714735a590bc012e993, .accord, .legislation, 487, 264, 280, 281, 319⟩,
   ⟨⟨KzLaw.Acts.Z980000279_.«a1», "0/33", some 33⟩, 100, 0x22689e694b913f7b57bd716b1c90bef14407d60a6192ce5103e879af66810820, .accord, .legislation, 344, 181, 197, 198, 236⟩,
@@ -134,7 +133,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.Z980000304_.«a28», "", none⟩, 899, 0x53de9762a1f134881d47ad18d6a2ab9261eb0bd5cee0f666a8c1a3acd95f4a97, .procedure, .legislation, 186, 122, 146, 147, 185⟩,
   ⟨⟨KzLaw.Acts.Z980000326_.«a1», "0/8", some 8⟩, 55, 0x95be9f0da9a20a58804072042fb60a96572d29ce8cc3f30e0c44e06c01f332c3, .accord, .legislation, 285, 189, 205, 206, 244⟩,
   ⟨⟨KzLaw.Acts.Z980000326_.«a1», "0/9", some 9⟩, 61, 0xa17a130b50f1adc289c7341dbc6ce1830c8948ca473113cfd695eed108950408, .agree, .regulator, 245, 204, 221, 222, 244⟩,
-  ⟨⟨KzLaw.Acts.Z980000326_.«a1», "0/21", some 27⟩, 97, 0x9032a42fce415c36f941d8d7dce669c76ef959c03610cb817540088730e45114, .procedure, .legislation, 174, 110, 134, 135, 173⟩]
+  ⟨⟨KzLaw.Acts.Z980000326_.«a1», "0/21", some 27⟩, 97, 0x9032a42fce415c36f941d8d7dce669c76ef959c03610cb817540088730e45114, .procedure, .legislation, 174, 110, 134, 135, 173⟩,
+  ⟨⟨KzLaw.Acts.Z980000326_.«a1», "0/23-2", some 31⟩, 105, 0x8b07fcad6991fbda340e1099c3cfbcd9d5dcff6dd0024053d779ca5959731ee3, .procedure, .regulator, 204, 156, 180, 181, 203⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P86

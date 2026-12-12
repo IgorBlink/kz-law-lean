@@ -5,7 +5,6 @@ import KzLaw.Acts.K990000409_.S0
 namespace KzLaw.Exceptions.E17
 set_option maxHeartbeats 6000000
 noncomputable def entries : List Occurrence := [
-  ⟨⟨KzLaw.Acts.K940001000_.«a339», "2", some 1⟩, 4445, 0x56e9452e3dd2199e840e23e066046398f4cb20ca20c6c03559dbd4e9a1d26984, .either, 128, 114, 78, 82, 83, 127, 3, 76⟩,
   ⟨⟨KzLaw.Acts.K940001000_.«a339», "3", some 2⟩, 4447, 0x3a3bfccf490c4f9318426ab925d404f825dea585ce0b393a21a6f72a31281e6c, .given, 287, 0, 3, 7, 8, 96, 98, 175⟩,
   ⟨⟨KzLaw.Acts.K940001000_.«a351», "1", some 0⟩, 4545, 0x94b5bf83841888c312002cc8c3921796db5c89a26b6089c6fa4b8109f504c6c4, .given, 143, 0, 3, 7, 8, 87, 92, 142⟩,
   ⟨⟨KzLaw.Acts.K940001000_.«a353», "1", some 0⟩, 4561, 0x47666c6a24e383f0f6144eab4b86126e7bbfdf39ec926d1b88b0f5f0d49a650a, .given, 745, 0, 681, 685, 686, 744, 656, 679⟩,
@@ -94,7 +93,8 @@ noncomputable def entries : List Occurrence := [
   ⟨⟨KzLaw.Acts.K990000409_.«a501», "3", some 2⟩, 917, 0x314ef91ae1ff86a6b43f778be7b21337ce9e727c187f53d77bc2635ba2da7543, .fallback, 196, 0, 90, 94, 95, 195, 3, 88⟩,
   ⟨⟨KzLaw.Acts.K990000409_.«a507», "2", some 1⟩, 959, 0x38ab2a9a5a993ca0a644a25988eda2f94d3036840a914188108715b586cbc951, .given, 229, 0, 3, 7, 8, 51, 53, 112⟩,
   ⟨⟨KzLaw.Acts.K990000409_.«a507», "2", some 1⟩, 959, 0x38ab2a9a5a993ca0a644a25988eda2f94d3036840a914188108715b586cbc951, .given, 229, 0, 114, 129, 130, 161, 163, 228⟩,
-  ⟨⟨KzLaw.Acts.K990000409_.«a508», "1", some 0⟩, 967, 0xc63a4951efd6b5d142d538120c275907241327bbccffada2cfd4ec9400ddc7c5, .excepted, 304, 0, 82, 96, 97, 153, 3, 80⟩]
+  ⟨⟨KzLaw.Acts.K990000409_.«a508», "1", some 0⟩, 967, 0xc63a4951efd6b5d142d538120c275907241327bbccffada2cfd4ec9400ddc7c5, .excepted, 304, 0, 82, 96, 97, 153, 3, 80⟩,
+  ⟨⟨KzLaw.Acts.K990000409_.«a510», "1", some 0⟩, 995, 0x36a2838f3cfb2bd0f7bb8e7aebbae977d5fbce9a4139f0c2711425db6be72fd9, .given, 377, 0, 152, 156, 157, 202, 3, 150⟩]
 theorem checked : entries.all Occurrence.valid = true := by decide +kernel
 theorem size : entries.length = 90 := by decide +kernel
 theorem count : (entries.filter (·.kind.treaty)).length = 0 := by decide +kernel

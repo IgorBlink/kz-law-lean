@@ -3,7 +3,6 @@ import KzLaw.Acts.K2000000360.S0
 namespace KzLaw.Powers.P40
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.K2000000360.«a140», "4", some 7⟩, 5777, 0xf236a409646cc4ec166ca3b8c5376af0b07f0ed1cb0ce743ea44efe01b10676f, .setBy, .rules, 231, 116, 128, 129, 138⟩,
   ⟨⟨KzLaw.Acts.K2000000360.«a142», "2/1", some 2⟩, 5797, 0xeb2c9eb9efa49c41ccfbf4701e74b28b6bb456435f70d90aedaad9a262147f2a, .accord, .present, 102, 66, 82, 83, 101⟩,
   ⟨⟨KzLaw.Acts.K2000000360.«a142», "2/2", some 3⟩, 5799, 0xecdfdc0517f286a0ec6ed01437538a41f82c96888a09e356032cad364a6ccbfc, .accord, .laws, 163, 64, 80, 81, 109⟩,
   ⟨⟨KzLaw.Acts.K2000000360.«a142», "3", some 5⟩, 5803, 0x53da2daa76afdcf7f45e782c628c91841f83e716f09f936f066ddad200fd7f59, .accord, .pin, 169, 47, 63, 64, 78⟩,
@@ -132,7 +131,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.K2000000360.«a221», "2", some 1⟩, 7373, 0x3e66371f28df11955b6b89bdb8b83297bec6af59a50c2bf64fd1d399c2be60c6, .setBy, .regulator, 190, 154, 166, 167, 189⟩,
   ⟨⟨KzLaw.Acts.K2000000360.«a221», "2", some 1⟩, 7381, 0x0651a6b1d9ebcc6d7ffd9554e7f5e3164e48e553841f610cf488e601a15e882d, .procedure, .regulator, 311, 264, 287, 288, 310⟩,
   ⟨⟨KzLaw.Acts.K2000000360.«a221», "6", some 5⟩, 7397, 0x0b35b1f9f2759bf9bba12bbe6085495d4f393eb69275c78013684fa350b4bc02, .approve, .regulator, 401, 365, 377, 378, 400⟩,
-  ⟨⟨KzLaw.Acts.K2000000360.«a221», "6", some 5⟩, 7399, 0xe2d6ea19f937719a64922224b59cfc4fc4c1f44cdfb7911e850df91d98f4bba7, .setBy, .regulator, 429, 393, 405, 406, 428⟩]
+  ⟨⟨KzLaw.Acts.K2000000360.«a221», "6", some 5⟩, 7399, 0xe2d6ea19f937719a64922224b59cfc4fc4c1f44cdfb7911e850df91d98f4bba7, .setBy, .regulator, 429, 393, 405, 406, 428⟩,
+  ⟨⟨KzLaw.Acts.K2000000360.«a221-1», "1", some 0⟩, 7413, 0x8a13e2147e440cb8ce715bca16b2a06aa0e8f2c704668c5f5f03077d9f40ff39, .approve, .regulator, 154, 118, 130, 131, 153⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P40

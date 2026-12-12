@@ -51,6 +51,7 @@ CHAPTER = re.compile(r"^#+\s*Глава\s+(\d+(?:-\d+)*)")
 POINT = re.compile(r"^(\d+(?:-\d+)*)\\?\.\s*(.*)$")
 SUBPOINT = re.compile(r"^(\d+(?:-\d+)*)\\?\)\s*(.*)$")
 from status_words import GONE,FOOT_UNIT,removal
+import article_ends
 FOOT_ART = re.compile(r"^>\s*Статья\s+(\d+(?:-\d+)*)\s*\.\s*((?:И\w{0,4}ключена\b|Утратила\s+силу).*)$")
 REPEALED = re.compile(r"^(?:> )?.{0,40}(?:Утратил[аио]?\s+силу|утрачивает\s+силу|Утративший\s+силу).*$", re.M)
 NOTE = re.compile(r"^Примечани[ея]")
@@ -216,6 +217,12 @@ def parse_articles(body):
 
 
 acts, n_lines, indices, changes = [], 0, [], []
+ends=[]
+counterparts={}
+for path in sorted((SRC.parent/'kk').rglob('*.md')):
+    if path.stem in counterparts:
+        raise ValueError('Ambiguous Kazakh source for '+path.stem)
+    counterparts[path.stem]=path
 with open(OUT / "lines.jsonl", "w", encoding="utf-8") as fl:
     for f in sorted(SRC.glob("**/*.md")):
         text = f.read_text(encoding="utf-8")
@@ -249,6 +256,8 @@ with open(OUT / "lines.jsonl", "w", encoding="utf-8") as fl:
             # Numbered points without articles. 'body' is a synthetic location, never article 1.
             parsed = parse_articles("## Статья 0. Текст без разбивки на статьи\n" + body)
             parsed[0]["num"] = "body"
+        ends.extend(article_ends.collect(act,parsed,f.relative_to(SRC.parent).as_posix(),text,
+                                         counterparts.get(act['id'])))
         if len({a["num"] for a in parsed}) != len(parsed):
             raise ValueError("Duplicate article or appendix in "+act["id"])
         for a in parsed:
@@ -269,6 +278,7 @@ with open(OUT / "lines.jsonl", "w", encoding="utf-8") as fl:
             act["arts"].append(a)
         acts.append(act)
 
+(OUT / "article_ends.json").write_text(json.dumps(ends,indent=2)+'\n')
 (OUT / "indices.json").write_text(json.dumps(indices))
 (OUT / "acts.json").write_text(json.dumps(acts, ensure_ascii=False), encoding="utf-8")
 live = [a for a in acts if a["status"] == "in-force"]

@@ -3,7 +3,6 @@ import KzLaw.Acts.K2500000214.S0
 namespace KzLaw.Powers.P58
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.K2500000214.«a160», "1/2", some 2⟩, 5543, 0xae206d17e27ab38076e52b3210008fa30afa14cb09160ba8a0cb815616405084, .accord, .laws, 250, 203, 219, 220, 249⟩,
   ⟨⟨KzLaw.Acts.K2500000214.«a160», "1/8", some 8⟩, 5563, 0xf06f129a6e6d65c5db6148d94abbdc710a9566a5b755fe1149c1513221e9bff8, .procedure, .present, 146, 103, 126, 127, 145⟩,
   ⟨⟨KzLaw.Acts.K2500000214.«a160», "1/9", some 9⟩, 5565, 0x314414fcbbee0145c188c9d287463ba57260fd51b2c1b273bbc4298c2ab3d83b, .accord, .present, 95, 27, 43, 44, 62⟩,
   ⟨⟨KzLaw.Acts.K2500000214.«a161», "1", some 0⟩, 5597, 0xfe7af2eb985aec21cf792d9b0f67876582105f182704305da6a70e6d15952877, .setBy, .regulator, 113, 74, 89, 90, 112⟩,
@@ -132,7 +131,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.K2500000214.«a237», "2/25", some 28⟩, 8249, 0x51558018cfdbce74d926e88f421ab35b8df7a144f5bf451f9ad5dcb07f1eb9b0, .accord, .pin, 174, 125, 142, 143, 154⟩,
   ⟨⟨KzLaw.Acts.K2500000214.«a237», "3", some 35⟩, 8269, 0xde0cd2133fc89668ef66854e4b2c5b7916a210a79984ef17ac8426892a56c56c, .accord, .present, 399, 269, 285, 286, 304⟩,
   ⟨⟨KzLaw.Acts.K2500000214.«a237», "3", some 35⟩, 8269, 0xde0cd2133fc89668ef66854e4b2c5b7916a210a79984ef17ac8426892a56c56c, .procedure, .present, 399, 356, 379, 380, 398⟩,
-  ⟨⟨KzLaw.Acts.K2500000214.«a237», "4", some 36⟩, 8271, 0xc4273762b06f78b144df65813e114d3f614d50df13be88a0fc1a722841606f49, .accord, .legislation, 426, 33, 49, 50, 88⟩]
+  ⟨⟨KzLaw.Acts.K2500000214.«a237», "4", some 36⟩, 8271, 0xc4273762b06f78b144df65813e114d3f614d50df13be88a0fc1a722841606f49, .accord, .legislation, 426, 33, 49, 50, 88⟩,
+  ⟨⟨KzLaw.Acts.K2500000214.«a237», "6", some 43⟩, 8285, 0x7bff828f3a317ce3a25a42361bd58f616909f166e677687c0688aa653c93d099, .accord, .pin, 231, 40, 57, 58, 69⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P58

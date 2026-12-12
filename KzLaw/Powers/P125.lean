@@ -4,7 +4,6 @@ import KzLaw.Acts.Z100000261_.S0
 namespace KzLaw.Powers.P125
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.Z100000257_.«a8», "5", some 13⟩, 231, 0x79c292517e03ef56fe4b3c3e430167c8ac2a8c3647b0ecd851b5ced9355ff844, .accord, .legislation, 358, 169, 185, 186, 224⟩,
   ⟨⟨KzLaw.Acts.Z100000257_.«a8», "5", some 13⟩, 233, 0x2eea0709684dabe68e0cf93d28d5f65495dab6cd824e464aff3724d32cbebaf8, .accord, .legislation, 295, 201, 217, 218, 256⟩,
   ⟨⟨KzLaw.Acts.Z100000257_.«a8», "5", some 13⟩, 235, 0xa26d81125da6eb2d5ecb02b18e031823b5478f81d682682374f676d434c0e4df, .accord, .legislation, 554, 365, 381, 382, 420⟩,
   ⟨⟨KzLaw.Acts.Z100000257_.«a8», "6", some 14⟩, 237, 0x38ae470edc8e24818c7a921fbcabbc1cc9254cfa95775a35f35721bdca39d1a6, .procedure, .regulator, 252, 128, 152, 153, 175⟩,
@@ -133,7 +132,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.Z100000261_.«a99», "1", some 0⟩, 2123, 0x69c4dab14ee2745174a8ea158c0926444fe48cffd33c7e05573d46276ffd1f28, .accord, .pin, 450, 249, 266, 267, 277⟩,
   ⟨⟨KzLaw.Acts.Z100000261_.«a99», "1", some 0⟩, 2123, 0x69c4dab14ee2745174a8ea158c0926444fe48cffd33c7e05573d46276ffd1f28, .accord, .pin, 450, 403, 420, 421, 431⟩,
   ⟨⟨KzLaw.Acts.Z100000261_.«a99», "4", some 4⟩, 2139, 0x624b1e29ce3b1a775fb66d5f7e1a278eb9062a7e481ac783feef918440a6be68, .accord, .pin, 240, 141, 157, 158, 167⟩,
-  ⟨⟨KzLaw.Acts.Z100000261_.«a103», "", none⟩, 2173, 0xe0779d1e9ceceb7a7997bb8683c436d3f5bb40d56cbd7a0c2def96a5a161e137, .setBy, .legislation, 219, 139, 151, 152, 190⟩]
+  ⟨⟨KzLaw.Acts.Z100000261_.«a103», "", none⟩, 2173, 0xe0779d1e9ceceb7a7997bb8683c436d3f5bb40d56cbd7a0c2def96a5a161e137, .setBy, .legislation, 219, 139, 151, 152, 190⟩,
+  ⟨⟨KzLaw.Acts.Z100000261_.«a103-1», "4", some 3⟩, 2187, 0xb64cceb279fd63f554bbcbe393cf2548c9f80d70d84698c9a82ad9d61e8b6d72, .approve, .regulator, 343, 262, 274, 275, 297⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P125

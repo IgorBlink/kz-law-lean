@@ -4,7 +4,6 @@ import KzLaw.Acts.Z040000593_.S0
 namespace KzLaw.Powers.P114
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.Z040000588_.«a15-4», "5-1", some 6⟩, 2507, 0xbe3f9835912db816245b30ee4bf96b8e2b0cdaa99ef97d326ac22a9315d31914, .procedure, .regulator, 255, 208, 231, 232, 254⟩,
   ⟨⟨KzLaw.Acts.Z040000588_.«a15-4», "10", some 12⟩, 2529, 0xc9b99ab26b8b79aa54fa125ff8310c57b8315705ee3b1a77fc0baf00909a5af0, .procedure, .regulator, 598, 550, 574, 575, 597⟩,
   ⟨⟨KzLaw.Acts.Z040000588_.«a15-5», "6", some 7⟩, 2553, 0xf5e1b79b107c20a23000e7b8952230f0edbb22de9b7e8c8c2832dc978be528c8, .procedure, .regulator, 529, 113, 136, 137, 159⟩,
   ⟨⟨KzLaw.Acts.Z040000588_.«a15-5», "7", some 12⟩, 2563, 0x983f23dc9e3c545000bca84dc2fc76cbabf14571e38b23553b0693465aba34c6, .accord, .rules, 493, 351, 367, 368, 377⟩,
@@ -133,7 +132,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.Z040000593_.«a27», "2", some 11⟩, 1306, 0xc7f83b8efa9fa462beefce3c72bd27d5f15a6be63eb72e4d319b741ca2e7cd6e, .procedure, .laws, 306, 222, 245, 246, 274⟩,
   ⟨⟨KzLaw.Acts.Z040000593_.«a27», "2/2", some 13⟩, 1246, 0x0efa0c0605bf9607e1e5e539fd883095ec21d7cc2ac17ff12f4d588e3119eb8c, .procedure, .legislation, 134, 60, 84, 85, 133⟩,
   ⟨⟨KzLaw.Acts.Z040000593_.«a27», "2/7", some 18⟩, 1256, 0xa950063477e67a5b8b293c3a4340443c6963c7f41a3470c47808fce50318fe58, .procedure, .legislation, 203, 139, 163, 164, 202⟩,
-  ⟨⟨KzLaw.Acts.Z040000593_.«a27», "2/7-1", some 19⟩, 1258, 0xc536cac965547699d1e94ec30bef237faaa915515ee32271fd04ef24a152fcf6, .agree, .regulator, 223, 87, 104, 105, 127⟩]
+  ⟨⟨KzLaw.Acts.Z040000593_.«a27», "2/7-1", some 19⟩, 1258, 0xc536cac965547699d1e94ec30bef237faaa915515ee32271fd04ef24a152fcf6, .agree, .regulator, 223, 87, 104, 105, 127⟩,
+  ⟨⟨KzLaw.Acts.Z040000593_.«a27», "2/7-2", some 20⟩, 1260, 0xf6be7f5a9bc7d6714ef58fd1433b1941d43af3e963525ce441809b5934a6c534, .agree, .regulator, 251, 115, 132, 133, 155⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P114

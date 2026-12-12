@@ -5,7 +5,6 @@ import KzLaw.Acts.Z020000284_.S0
 namespace KzLaw.Powers.P98
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.Z010000266_.«a88-2», "2", some 1⟩, 2006, 0xa9ccc9b17cff022f6c4bc0d67e7bac92078e435cc6aefd809753bbdc90322d8f, .accord, .code, 173, 86, 102, 103, 152⟩,
   ⟨⟨KzLaw.Acts.Z010000266_.«a88-4», "0/4-1", some 4⟩, 2036, 0xd3674a4c6770ec82ef09c82275d07205311659e4125cc92c1cbb419e21a3119c, .procedure, .regulator, 199, 152, 175, 176, 198⟩,
   ⟨⟨KzLaw.Acts.Z010000266_.«a88-4», "0/5", some 5⟩, 2038, 0x9a9240c7a8ed0551aa16a1eac66199ad6279faf717235b0f42004a6c7dc93a2b, .accord, .legislation, 188, 96, 112, 113, 151⟩,
   ⟨⟨KzLaw.Acts.Z010000266_.«a88-5», "", none⟩, 2056, 0xcc17ac63797ef0da2dcc5845490f0ab4c137804534f79c93802ceaa20d47a7b6, .setBy, .regulator, 248, 209, 224, 225, 247⟩,
@@ -134,7 +133,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.Z020000284_.«a104», "3", some 2⟩, 2507, 0x0959aa2bcbbeddfb1773be45a52ddef4c6d59c5fc7d408c14e0029a52b6f2feb, .accord, .pin, 290, 51, 67, 68, 78⟩,
   ⟨⟨KzLaw.Acts.Z020000284_.«a104», "3", some 2⟩, 2507, 0x0959aa2bcbbeddfb1773be45a52ddef4c6d59c5fc7d408c14e0029a52b6f2feb, .accord, .pin, 290, 170, 186, 187, 196⟩,
   ⟨⟨KzLaw.Acts.Z020000284_.«a106», "2", some 1⟩, 2521, 0xe484df3a513fae3045244e21fc1335d21ae10c34b6e27955dce1950e4a85b637, .accord, .rules, 199, 59, 75, 76, 85⟩,
-  ⟨⟨KzLaw.Acts.Z020000284_.«a106», "3", some 2⟩, 2523, 0x74e0011e6806e3c274944f255459c01b46f7f3bc5cd42646406762f424a5d608, .accord, .present, 307, 163, 179, 180, 196⟩]
+  ⟨⟨KzLaw.Acts.Z020000284_.«a106», "3", some 2⟩, 2523, 0x74e0011e6806e3c274944f255459c01b46f7f3bc5cd42646406762f424a5d608, .accord, .present, 307, 163, 179, 180, 196⟩,
+  ⟨⟨KzLaw.Acts.Z020000284_.«a107», "2", some 1⟩, 2533, 0xbf6484bcfd9791007d94cf776252c639abc74093805b36688a032cbf14e30d62, .accord, .rules, 359, 268, 284, 285, 294⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P98

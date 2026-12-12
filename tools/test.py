@@ -9,6 +9,7 @@ from test_powers import Powers
 from test_calendar_en import CalendarEnglish
 from test_votes import Votes
 from test_tax import TaxTables
+from test_history import History
 
 def table(name):
     with Path('results',name+'.csv').open() as fp:return list(csv.DictReader(fp))
@@ -591,7 +592,7 @@ class Release(unittest.TestCase):
         doc=js('report')
         groups=table('relations');items=table('relation_items');tests=table('conditions')
         stats=doc['summary']['conditions']
-        self.assertEqual([len(groups),len(items),len(tests),len(table('remaining_lists'))],[3290,20403,322,7652])
+        self.assertEqual([len(groups),len(items),len(tests),len(table('remaining_lists'))],[3290,20403,322,7651])
         self.assertEqual(stats['items'],len(items))
         self.assertEqual(stats['signs'],collections.Counter(r['sign'] for r in tests))
         self.assertEqual(stats['kinds'],collections.Counter(groups[int(x['group'])]['kind'] for x in items))
@@ -634,7 +635,7 @@ class Release(unittest.TestCase):
             for k,v in q.items():self.assertEqual(x[k],str(v))
             z=str(i if first else i+len(doc['ruleGroups']))
             self.assertEqual(doc['qualifications'][z][x['child']],[x['sign'],x['words']])
-        self.assertEqual(doc['summary']['coverage']['unmodelled'],66220)
+        self.assertEqual(doc['summary']['coverage']['unmodelled'],66214)
         self.assertEqual(sum(doc['summary']['coverage'].values()),148715)
 
     def test_decisions(self):
@@ -677,7 +678,7 @@ class Release(unittest.TestCase):
     def test_sibling_words(self):
         d=js('report')
         self.assertEqual(d['siblings'],table('siblings'))
-        self.assertEqual(d['siblingCounts'],dict(rows=76937,pairs=3))
+        self.assertEqual(d['siblingCounts'],dict(rows=76934,pairs=3))
         for i in range(3):
             data=[x for x in d['siblings'] if x['pair']==str(i)]
             ru,kk,lex=([r for r in data if r['source']==s] for s in ['ru','kk','lex'])
@@ -693,7 +694,7 @@ class Release(unittest.TestCase):
         from siblings import scan
         from conditions import digest
         count,matches=scan()
-        self.assertEqual((count,len(matches)),(76937,3))
+        self.assertEqual((count,len(matches)),(76934,3))
         wanted={}
         groups=table('relations')
         for x in groups+table('relation_items'):
@@ -1023,7 +1024,7 @@ class Release(unittest.TestCase):
         self.assertEqual(sum(k[2]!='-1' for k in positions),3516)
         self.assertEqual([i for i in coverage if coverage[i]=='time-window' and i not in positions],[])
         self.assertEqual(d['summary']['coverage']['time-window'],3041)
-        self.assertEqual(d['summary']['coverage']['manual-partial'],1195)
+        self.assertEqual(d['summary']['coverage']['manual-partial'],1199)
         self.assertEqual([int(rows[i]['parsed']) for i in [177,178,179,1167,1168,1178,1179,1180,1315,1316]],
                          [11568,11577,11577,42007,42008,42098,42100,42100,47694,47694])
 
@@ -1232,7 +1233,7 @@ class Release(unittest.TestCase):
             self.assertTrue(r['file'].endswith('/'+a+'.md'))
             self.assertGreater(int(r['line']),0)
             self.assertRegex(r['sha256'],r'^[0-9a-f]{64}$')
-        self.assertEqual(js('report')['summary']['articles_excluded'],673)
+        self.assertEqual(js('report')['summary']['articles_excluded'],682)
         for n in ['73-1','73-2','404','408-1','452','467']:
             self.assertEqual(live['K1400000235',n],0)
         self.assertEqual(live['Z950002710_','15'],1)
@@ -1378,7 +1379,7 @@ class Release(unittest.TestCase):
         report=js('report');stats=report['gateStats'];cases=report['gateCases']
         self.assertEqual(stats,json.loads(Path('results/gates.json').read_text()))
         self.assertEqual(cases,json.loads(Path('results/gate_cases.json').read_text()))
-        self.assertEqual(len(rows),3736)
+        self.assertEqual(len(rows),3735)
         self.assertEqual(stats['count'],len(rows))
         self.assertEqual(stats['lines'],len({x['parsed'] for x in rows}))
         self.assertEqual(stats['articles'],len({(x['act'],x['article']) for x in rows}))
@@ -1386,12 +1387,12 @@ class Release(unittest.TestCase):
         self.assertEqual(stats['kinds'],collections.Counter(x['kind'] for x in rows))
         self.assertEqual(stats['other'],collections.Counter(x['reason'] for x in table('gate_skips')))
         self.assertEqual(cases['matches'],collections.Counter(x['status'] for x in matches))
-        self.assertEqual(cases['matches'],{'matched':3599,'different':69,'notIndexed':68})
+        self.assertEqual(cases['matches'],{'matched':3598,'different':69,'notIndexed':68})
         addresses=collections.Counter((x['act'],x['article'],x['index']) for x in rows if x['index']!='-1')
-        self.assertEqual((len(addresses),sum(n>1 for n in addresses.values())),(3304,141))
-        self.assertEqual((stats['numbered'],stats['repeated']),(3304,141))
+        self.assertEqual((len(addresses),sum(n>1 for n in addresses.values())),(3303,141))
+        self.assertEqual((stats['numbered'],stats['repeated']),(3303,141))
         gates={(x['act'],x['article'],x['index']) for x in table('coverage') if x['reading']=='gate' and x['index']!='-1'}
-        self.assertEqual(len(gates),2694)
+        self.assertEqual(len(gates),2693)
         self.assertFalse(gates-addresses.keys())
         texts={};batch=collections.defaultdict(list);treaties=[];acts=set()
         for j,(r,m,web) in enumerate(zip(rows,matches,report['gates'],strict=True)):
@@ -1470,8 +1471,11 @@ class Release(unittest.TestCase):
                           x['kind'] in TERMS},
                          {int(r['row']) for r in edits if r['earlier'] in ['differ','selectDirect']})
         dates=[];lean=Path('KzLaw/GateEdits.lean').read_text()
-        for x in edits:
+        sites=Path('KzLaw/CaseSites.lean').read_text()
+        for order,x in enumerate(edits,1):
             j=int(x['row']);r=report['gates'][j]
+            self.assertIn(f'def edit{order}Row : Nat := {j}',sites)
+            self.assertIn(f"def edit{order} := Exceptions.{r['module']}.entries[{r['offset']}]?",sites)
             self.assertEqual([x[f] for f in ['act','article','path','before','earlier']],
                              [r[f] for f in ['act','article','path','sha256','kind']])
             self.assertEqual(r['match'],'different')
@@ -1482,10 +1486,10 @@ class Release(unittest.TestCase):
             if cap>=start:dates.append((j,(cap-start).days))
             day=lambda d:f'day {d.month} {d.day}'
             code=int(x['law'][-4:])
-            self.assertIn(f"""⟨{j},{code},{day(start)},{day(cap)},.{x['earlier']},.{x['later']}⟩""",lean)
-            self.assertIn(f"""link {r['module']}.entries {r['offset']} "{r['act']}" "{r['article']}" "{r['path']}" {r['line']} .{r['kind']}""",lean)
-        self.assertEqual(dates,[(1013,15)])
-        self.assertEqual([x['row'] for x in edits if x['earlier']!=x['later']],['2690','2848','3367'])
+            self.assertIn(f"""⟨CaseSites.edit{order}Row,{code},{day(start)},{day(cap)},.{x['earlier']},.{x['later']}⟩""",lean)
+            self.assertIn(f"""link CaseSites.edit{order} "{r['act']}" "{r['article']}" "{r['path']}" {r['line']} .{r['kind']}""",lean)
+        self.assertEqual(dates,[(int(edits[0]['row']),15)])
+        self.assertEqual([x['act'] for x in edits if x['earlier']!=x['later']],['Z040000567_','Z060000175_','Z1500000418'])
 
     def test_gate_examples(self):
         rows=table('gate_examples')

@@ -4,7 +4,6 @@ import KzLaw.Acts.Z1200000561.S0
 namespace KzLaw.Powers.P137
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.Z1200000552.«a83», "2", some 1⟩, 2579, 0x40710d42b71703d57484dc17238af51fe4e9bbfe799f5b27cd720b6aa811346c, .setBy, .regulation, 253, 174, 186, 187, 216⟩,
   ⟨⟨KzLaw.Acts.Z1200000552.«a84», "4", some 3⟩, 2595, 0xf04733c654f29a459c05fe733eaa9fb8109e1b0047ffedd1c680b1332cc1dfbe, .setBy, .government, 226, 177, 189, 190, 225⟩,
   ⟨⟨KzLaw.Acts.Z1200000552.«a84», "4", some 3⟩, 2597, 0x50a62a5852e4687731b364c83fc4d2a69613d7f5618302f95954c469b88fd40e, .agree, .regulator, 215, 135, 152, 153, 187⟩,
   ⟨⟨KzLaw.Acts.Z1200000552.«a84», "5", some 4⟩, 2599, 0x5dbc74d123c5c0c737e699d83d20986c5007e070ce3aefdf57b6bc6211243451, .procedure, .government, 258, 197, 221, 222, 257⟩,
@@ -133,7 +132,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.Z1200000561.«a41», "7", some 14⟩, 2091, 0x95310fd543c0fa7de6f097cd4d90426c6d828fec22ddc39ee2e5b600e7f4fb52, .setBy, .minister, 378, 326, 338, 339, 377⟩,
   ⟨⟨KzLaw.Acts.Z1200000561.«a44», "1", some 0⟩, 2141, 0x847cbe58eaf1c8c7bdb29c24448aae1e6d0fac5c053655b81f01f9d834c6d4c0, .agree, .president, 381, 330, 347, 348, 380⟩,
   ⟨⟨KzLaw.Acts.Z1200000561.«a44», "1", some 0⟩, 2167, 0x292330272c056c0bd885239d1a132736cd2c466bfe7ac623fc4a7bb4c48f0b32, .accord, .pin, 248, 43, 59, 60, 73⟩,
-  ⟨⟨KzLaw.Acts.Z1200000561.«a44», "1", some 0⟩, 2169, 0xd1559cf2a47ed889c9e3d77e04d660596e557ef9a14c25852dab33fff368e0d7, .setBy, .regulator, 104, 63, 78, 79, 103⟩]
+  ⟨⟨KzLaw.Acts.Z1200000561.«a44», "1", some 0⟩, 2169, 0xd1559cf2a47ed889c9e3d77e04d660596e557ef9a14c25852dab33fff368e0d7, .setBy, .regulator, 104, 63, 78, 79, 103⟩,
+  ⟨⟨KzLaw.Acts.Z1200000561.«a44», "1/4", some 7⟩, 2165, 0xdec6bb6da1315f62971569bd666e0d225fe095c68249ca952f8ab4da6fbb8621, .terms, .legislation, 69, 3, 29, 30, 68⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P137

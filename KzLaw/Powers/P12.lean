@@ -120,7 +120,6 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.K1500000375.«a194», "8", some 33⟩, 5851, 0x244a08ef2b5eebaf234e170cbecc81f667ef915a19a53f64e4e2624dbd38e512, .agree, .bank, 152, 93, 110, 111, 151⟩,
   ⟨⟨KzLaw.Acts.K1500000375.«a196», "2/2", some 6⟩, 5915, 0x900447035ed61eb7d7dd18e97734d07d71e8068b25b11af926f70547c0e1a6f4, .agree, .regulator, 196, 32, 49, 50, 72⟩,
   ⟨⟨KzLaw.Acts.K1500000375.«a196», "12", some 29⟩, 5971, 0x037290ae19841fdef61e81395d929b447a4befd67055e1f5f5d9aefc6363343f, .accord, .pin, 311, 267, 283, 284, 293⟩,
-  ⟨⟨KzLaw.Acts.K1500000375.«a197», "2/1", some 2⟩, 5987, 0x933d631046fd3fb7c4e5994993d842650799735be0c7dcc78b38de4411b3fee4, .accord, .legislation, 241, 102, 118, 119, 157⟩,
   ⟨⟨KzLaw.Acts.K1500000375.«a200», "2", some 1⟩, 6041, 0xb78f498c1df5a8ffac5c517afeee6de90919d6f185841cf8e48f6e2f22f26159, .procedure, .present, 309, 263, 289, 290, 308⟩,
   ⟨⟨KzLaw.Acts.K1500000375.«a200», "3", some 2⟩, 6043, 0x08a0f517e00a0db4c3ad478e7457777635788c6617d43e32be145bd5e7ba99b8, .procedure, .present, 286, 240, 266, 267, 285⟩,
   ⟨⟨KzLaw.Acts.K1500000375.«a200», "5", some 4⟩, 6047, 0xbd0795ca6a102be4268c6657e24e05ff9d75a9b170537948d8981e15bfafbe5d, .terms, .pin, 287, 94, 120, 121, 135⟩,
@@ -132,7 +131,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.K1500000375.«a208», "8", some 16⟩, 6357, 0x82ffbb841de63a7949b355dae2c8d85881c9a264a8e97f7db67487c8e0177f98, .procedure, .present, 207, 163, 187, 188, 206⟩,
   ⟨⟨KzLaw.Acts.K1500000375.«a210-1», "11", some 18⟩, 6433, 0x5cb668c1656b2e9891b48a0725bdddac5bbe566ae06051db91e9d6df48477274, .accord, .contract, 99, 72, 88, 89, 98⟩,
   ⟨⟨KzLaw.Acts.K1500000375.«a216», "1", some 0⟩, 6451, 0x69ab6be9dc765f8e9ea9a5e6a1ade303377c84446d2a401b5754f7a95febb68b, .procedure, .present, 276, 230, 256, 257, 275⟩,
-  ⟨⟨KzLaw.Acts.K1500000375.«a217», "3", some 8⟩, 6493, 0xdf2cb7fac9d9c7746b9e70a0da20fc27577a8b87d8f39c391f4e2144afc7347b, .procedure, .pin, 349, 291, 317, 318, 329⟩]
+  ⟨⟨KzLaw.Acts.K1500000375.«a217», "3", some 8⟩, 6493, 0xdf2cb7fac9d9c7746b9e70a0da20fc27577a8b87d8f39c391f4e2144afc7347b, .procedure, .pin, 349, 291, 317, 318, 329⟩,
+  ⟨⟨KzLaw.Acts.K1500000375.«a221», "", none⟩, 6601, 0x9a7e0570b8123c7f91eec1d63f13b39a709bcd7d75ec20ea2d193db18a79e49b, .accord, .pin, 111, 62, 79, 80, 91⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P12

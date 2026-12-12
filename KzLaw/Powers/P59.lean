@@ -3,7 +3,6 @@ import KzLaw.Acts.K2500000214.S0
 namespace KzLaw.Powers.P59
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.K2500000214.«a237», "6", some 43⟩, 8285, 0x7bff828f3a317ce3a25a42361bd58f616909f166e677687c0688aa653c93d099, .accord, .pin, 231, 40, 57, 58, 69⟩,
   ⟨⟨KzLaw.Acts.K2500000214.«a237», "6", some 43⟩, 8285, 0x7bff828f3a317ce3a25a42361bd58f616909f166e677687c0688aa653c93d099, .accord, .pin, 231, 147, 164, 165, 176⟩,
   ⟨⟨KzLaw.Acts.K2500000214.«a238», "1", some 0⟩, 8307, 0xa84d99f46a248d7c07937660d89e33b42df7db3ef06ae9a7b3d52caff4bf9201, .procedure, .pin, 477, 378, 404, 405, 414⟩,
   ⟨⟨KzLaw.Acts.K2500000214.«a238», "1", some 0⟩, 8335, 0xed89679529f40e0ce82b2adc294b1788612866e3e2a2248f0d0481abd412c9f5, .accord, .legislation, 172, 24, 40, 41, 91⟩,
@@ -132,7 +131,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.K2500000214.«a279», "8", some 17⟩, 9876, 0x746770cbaf0395cca32481fe01ac2c1344592b9390d0dbecc1c182b4a1650140, .accord, .legislation, 198, 130, 146, 147, 197⟩,
   ⟨⟨KzLaw.Acts.K2500000214.«a279», "12/1", some 24⟩, 9894, 0xade8bc911d1bc0203d2a163ef7dddd55cebbf130272240b24812fad64265bf93, .accord, .contract, 179, 95, 111, 112, 121⟩,
   ⟨⟨KzLaw.Acts.K2500000214.«a280», "1", some 0⟩, 9938, 0x0936455614401011bb08f083caee0aaa42dcb953a7bf7da05990a9d45785f472, .accord, .present, 119, 84, 100, 101, 118⟩,
-  ⟨⟨KzLaw.Acts.K2500000214.«a280», "4", some 6⟩, 9962, 0x9cfc676320be699cd352f06da8331ddc463787020d388a8c9026ca1ca67fabcd, .accord, .present, 525, 138, 154, 155, 172⟩]
+  ⟨⟨KzLaw.Acts.K2500000214.«a280», "4", some 6⟩, 9962, 0x9cfc676320be699cd352f06da8331ddc463787020d388a8c9026ca1ca67fabcd, .accord, .present, 525, 138, 154, 155, 172⟩,
+  ⟨⟨KzLaw.Acts.K2500000214.«a281», "1", some 0⟩, 9988, 0x0b153786516bbdf34a003122d89ef953b3bb473cf5e09ab615dbd1c5ac551d93, .accord, .pin, 169, 60, 76, 77, 87⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P59

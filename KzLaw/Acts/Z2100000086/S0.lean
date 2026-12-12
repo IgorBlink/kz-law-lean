@@ -112,7 +112,7 @@ noncomputable def «a49» : Art := ⟨"Z2100000086", "49", .inForce, [("1", .inF
 /-- Статья 50. Регулируемые закупки промышленной продукции -/
 noncomputable def «a50» : Art := ⟨"Z2100000086", "50", .inForce, [("1", .inForce), ("2", .inForce)]⟩
 /-- Статья 51. База данных товаров, работ, услуг и их поставщиков -/
-noncomputable def «a51» : Art := ⟨"Z2100000086", "51", .inForce, []⟩
+noncomputable def «a51» : Art := ⟨"Z2100000086", "51", .excluded, []⟩
 /-- Статья 51-1. Порядок формирования реестра казахстанских товаропроизводителей -/
 noncomputable def «a51-1» : Art := ⟨"Z2100000086", "51-1", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("1/4", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce), ("2/4", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce), ("6", .inForce), ("7", .inForce), ("8", .inForce), ("9", .inForce), ("10", .inForce)]⟩
 /-- Статья 51-2. Порядок включения и исключения производителей программного обеспечения из реестра -/

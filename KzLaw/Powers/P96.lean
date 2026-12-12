@@ -4,7 +4,6 @@ import KzLaw.Acts.Z010000245_.S0
 namespace KzLaw.Powers.P96
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.Z010000242_.«a31-3», "6", some 10⟩, 1925, 0xf8b660d40da889a86a2145f9c4d356d44d3af37aea63850f8f8d07184bfef415, .accord, .pin, 189, 109, 126, 127, 138⟩,
   ⟨⟨KzLaw.Acts.Z010000242_.«a31-3», "12", some 16⟩, 1943, 0x80efdcbff2f8fbb946123d8c85950b06507a542acdd47cf991e807e2f9525058, .procedure, .laws, 296, 241, 265, 266, 295⟩,
   ⟨⟨KzLaw.Acts.Z010000242_.«a31-3», "14", some 18⟩, 1951, 0x2610dc4dc7584a2d06cc91c6bdfb1bf0aa1c7ef36efdc673031a83eaabf71edb, .procedure, .pin, 215, 52, 78, 79, 88⟩,
   ⟨⟨KzLaw.Acts.Z010000242_.«a31-3», "14", some 18⟩, 1951, 0x2610dc4dc7584a2d06cc91c6bdfb1bf0aa1c7ef36efdc673031a83eaabf71edb, .procedure, .legislation, 215, 151, 175, 176, 214⟩,
@@ -133,7 +132,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.Z010000245_.«a15», "2", some 1⟩, 692, 0x5e3448baa35e824c44f2f3471de441b28f528c04a036c61bf1517b39d02240e6, .accord, .legislation, 605, 549, 565, 566, 604⟩,
   ⟨⟨KzLaw.Acts.Z010000245_.«a16», "1", some 0⟩, 700, 0xecacda4a4d763c883243f27e0458b2f1a4c9b7017efcb2c4358b940156a6a155, .accord, .legislation, 140, 55, 71, 72, 110⟩,
   ⟨⟨KzLaw.Acts.Z010000245_.«a17», "1-1", some 1⟩, 710, 0x5d43a87b37926a3c28379bb5b0ea3828a39a39c6a86ff12233f01ce7e71d9476, .accord, .legislation, 208, 106, 122, 123, 161⟩,
-  ⟨⟨KzLaw.Acts.Z010000245_.«a18», "1", some 0⟩, 724, 0x110ce048f5b90201a41803fa6263c3e6b5e4c7c04669540a86d1e31a0a972dc6, .joint, .regulator, 669, 18, 29, 30, 52⟩]
+  ⟨⟨KzLaw.Acts.Z010000245_.«a18», "1", some 0⟩, 724, 0x110ce048f5b90201a41803fa6263c3e6b5e4c7c04669540a86d1e31a0a972dc6, .joint, .regulator, 669, 18, 29, 30, 52⟩,
+  ⟨⟨KzLaw.Acts.Z010000245_.«a19», "0/2", some 1⟩, 738, 0x4e27945ebe9c4388f8e1ca1ea00020e552c66cfbb82b4d94432f0d5b09b90664, .accord, .laws, 223, 161, 177, 178, 222⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P96

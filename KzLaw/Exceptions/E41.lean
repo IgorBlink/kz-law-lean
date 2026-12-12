@@ -8,7 +8,6 @@ import KzLaw.Acts.Z940007000_.S0
 namespace KzLaw.Exceptions.E41
 set_option maxHeartbeats 6000000
 noncomputable def entries : List Occurrence := [
-  ⟨⟨KzLaw.Acts.Z2600000258.«a28», "2", some 4⟩, 1419, 0x5e31e380801ce45c496e02ff971bb8511f92bb551a6b184a300a88740a561c44, .given, 391, 0, 0, 8, 9, 106, 108, 390⟩,
   ⟨⟨KzLaw.Acts.Z2600000258.«a36», "4", some 3⟩, 1693, 0x4b527d6b4342e9b73706e714ef8fc8985a24feee0a89a970a1c92fded1778239, .present, 496, 0, 323, 334, 335, 495, 3, 321⟩,
   ⟨⟨KzLaw.Acts.Z2600000258.«a38», "1", some 0⟩, 1713, 0xf1b2c2debfe033bd95e3a5c9ca809485cf3617e83ac227ebb6473f8e42017d1b, .excepted, 134, 0, 86, 100, 101, 133, 0, 84⟩,
   ⟨⟨KzLaw.Acts.Z2600000258.«a38», "4", some 3⟩, 1737, 0x00a75951b923da2f3d9db8161ce1458a31cf241f7c6bbdf13487b599996f9eed, .given, 385, 0, 259, 275, 276, 384, 3, 257⟩,
@@ -55,6 +54,6 @@ noncomputable def entries : List Occurrence := [
   ⟨⟨KzLaw.Acts.Z940007000_.«a18», "", none⟩, 679, 0x87e50edc2be1767e7f48f30c49d15bb3319c0b8e0ddcb5a707ec8c3e32309eec, .fallback, 278, 0, 183, 187, 188, 277, 0, 181⟩,
   ⟨⟨KzLaw.Acts.Z940007000_.«a22-1», "", none⟩, 737, 0x8cc16c06ed3ca67ae4e177437574519e76fb90b7448c39800573636f172c9e98, .excepted, 476, 0, 395, 409, 410, 475, 0, 393⟩]
 theorem checked : entries.all Occurrence.valid = true := by decide +kernel
-theorem size : entries.length = 46 := by decide +kernel
+theorem size : entries.length = 45 := by decide +kernel
 theorem count : (entries.filter (·.kind.treaty)).length = 3 := by decide +kernel
 end KzLaw.Exceptions.E41

@@ -3,7 +3,6 @@ import KzLaw.Acts.K2000000360.S0
 namespace KzLaw.Powers.P39
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.K2000000360.«a54», "1/2", some 2⟩, 3415, 0xdeabfe842d640dfc93520aadd2f8bc33b6213bbd123c5e16fe98391646e4d21e, .accord, .legislation, 137, 81, 97, 98, 136⟩,
   ⟨⟨KzLaw.Acts.K2000000360.«a54», "2", some 6⟩, 3437, 0xaf32b6f139c43967d8a708519903b88b99f7cbecd1970bff0559e8589a09ec64, .accord, .laws, 210, 163, 179, 180, 209⟩,
   ⟨⟨KzLaw.Acts.K2000000360.«a55», "4", some 3⟩, 3461, 0x7a04b97e9a0d8a7663ed11356a018140743c73acf5c2451b5214cd8241114559, .setBy, .state, 395, 293, 308, 309, 332⟩,
   ⟨⟨KzLaw.Acts.K2000000360.«a56», "1", some 0⟩, 3499, 0x3b61caabd45b1cc355ac38d3e5138da84f54e520651cf0eef29da4295620a7f2, .procedure, .state, 180, 70, 93, 94, 117⟩,
@@ -132,7 +131,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.K2000000360.«a138», "3", some 9⟩, 5733, 0x629768fabb2bf83900d585c439da3eb604f59c99d68adfb419dc4d4aa51676e1, .approve, .regulator, 89, 53, 65, 66, 88⟩,
   ⟨⟨KzLaw.Acts.K2000000360.«a139», "2", some 1⟩, 5745, 0x2be5ad1b42cf6e2ef2907b62250f7361aede33a0c8f6f33cc5d1c6cba887fb2f, .accord, .legislation, 448, 392, 408, 409, 447⟩,
   ⟨⟨KzLaw.Acts.K2000000360.«a139», "3", some 2⟩, 5749, 0x583cdef2500daac0cdeecee30a87caa4e9bb26645445c07382ac60b95801067c, .approve, .state, 322, 267, 279, 280, 303⟩,
-  ⟨⟨KzLaw.Acts.K2000000360.«a139», "4", some 3⟩, 5751, 0xd7baf0259a8ea5e43dd0866171d43064e8f16f925e704a047b0bd17c614a8c21, .accord, .legislation, 304, 248, 264, 265, 303⟩]
+  ⟨⟨KzLaw.Acts.K2000000360.«a139», "4", some 3⟩, 5751, 0xd7baf0259a8ea5e43dd0866171d43064e8f16f925e704a047b0bd17c614a8c21, .accord, .legislation, 304, 248, 264, 265, 303⟩,
+  ⟨⟨KzLaw.Acts.K2000000360.«a140», "4", some 7⟩, 5777, 0xf236a409646cc4ec166ca3b8c5376af0b07f0ed1cb0ce743ea44efe01b10676f, .setBy, .rules, 231, 116, 128, 129, 138⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P39

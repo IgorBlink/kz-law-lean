@@ -3,7 +3,6 @@ import KzLaw.Acts.K1700000123.S0
 namespace KzLaw.Powers.P21
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.K1700000123.«a153», "4", some 3⟩, 4431, 0xcec5e36d4becab7e05efb951da547b7be82b99fe12b1d5263612a1b47f7bfea7, .accord, .pin, 286, 240, 256, 257, 266⟩,
   ⟨⟨KzLaw.Acts.K1700000123.«a154», "4", some 5⟩, 4453, 0x8fcb7b73e8443a3ba96618745c341e04e809bd12563e0c74b0ae9514cb0d630e, .procedure, .regulator, 184, 137, 160, 161, 183⟩,
   ⟨⟨KzLaw.Acts.K1700000123.«a154», "5/2", some 8⟩, 4459, 0x6adc4fb393b1f0dbdf8a71e1803328f7f7a7d837f3eb28f9755bd99ea0512a67, .procedure, .pin, 139, 87, 111, 112, 121⟩,
   ⟨⟨KzLaw.Acts.K1700000123.«a154», "7/1", some 14⟩, 4473, 0xbdeb925d24107e032db5ff678d39b5aef99d3772de6045cc1226d2173db14557, .accord, .pin, 171, 20, 36, 37, 46⟩,
@@ -132,7 +131,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.K1700000123.«a188», "4", some 9⟩, 5805, 0x6b7524f22fd516a9e56f82d43bc14e4127364df15fe630bca611dca8591fb9ec, .accord, .pin, 480, 121, 138, 139, 150⟩,
   ⟨⟨KzLaw.Acts.K1700000123.«a188», "5", some 12⟩, 5811, 0x0f575e42c75092d3ac0f7d50bce0946f00d6b83a9b0e461f8ab30ddab89b60e1, .accord, .present, 617, 140, 156, 157, 174⟩,
   ⟨⟨KzLaw.Acts.K1700000123.«a188», "6", some 13⟩, 5813, 0x5fd9517a3274eb0263d8387d112e7e1ae304df162c79295284cd60c1cc8703c6, .accord, .present, 349, 78, 94, 95, 112⟩,
-  ⟨⟨KzLaw.Acts.K1700000123.«a188», "6", some 13⟩, 5813, 0x5fd9517a3274eb0263d8387d112e7e1ae304df162c79295284cd60c1cc8703c6, .accord, .pin, 349, 135, 151, 152, 161⟩]
+  ⟨⟨KzLaw.Acts.K1700000123.«a188», "6", some 13⟩, 5813, 0x5fd9517a3274eb0263d8387d112e7e1ae304df162c79295284cd60c1cc8703c6, .accord, .pin, 349, 135, 151, 152, 161⟩,
+  ⟨⟨KzLaw.Acts.K1700000123.«a188», "7", some 16⟩, 5819, 0x087b15681f068ebaff5c321468210d132dd901b75373c0e1ce4e7ad521f37f19, .accord, .pin, 246, 102, 118, 119, 128⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P21

@@ -4,7 +4,6 @@ import KzLaw.Acts.Z030000423_.S0
 namespace KzLaw.Powers.P103
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.Z030000415_.«a8», "2", some 1⟩, 251, 0x3f21a7aadab03716f94ce2cc1d35bcdc26201aacdd80c18c9c3d7102c9113163, .accord, .legislation, 287, 109, 125, 126, 164⟩,
   ⟨⟨KzLaw.Acts.Z030000415_.«a9», "1", some 0⟩, 255, 0x595e3539d4f9fd2db8340f3eaab44818d049b86063f6d5d7f61ff80bcc01438b, .procedure, .legislation, 565, 331, 357, 358, 396⟩,
   ⟨⟨KzLaw.Acts.Z030000415_.«a9», "2/10", some 13⟩, 287, 0xe3921d2bf770e6862e806b2de900a1a22137c1970b29578f7d954c9928d8a7d5, .accord, .present, 107, 19, 35, 36, 53⟩,
   ⟨⟨KzLaw.Acts.Z030000415_.«a9», "5", some 16⟩, 293, 0x9ec59109fbb4efce2a886a5c4ee18ad2360443dcb6058f31db025e0c24ace8be, .accord, .legislation, 382, 205, 221, 222, 260⟩,
@@ -133,7 +132,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.Z030000423_.«a7», "2-1/1", some 5⟩, 586, 0xf17f83dbbb31a9ff4a1920fcba2406fef183cc05f9c84d8736d2665a4403bc17, .setBy, .laws, 391, 251, 266, 267, 296⟩,
   ⟨⟨KzLaw.Acts.Z030000423_.«a7», "2-2", some 7⟩, 596, 0x4265fa74b60c6411c823cd8f472e4d30155ebf5d4736cc9b21f1595225cb3baf, .setBy, .regulation, 182, 119, 131, 132, 158⟩,
   ⟨⟨KzLaw.Acts.Z030000423_.«a7», "3", some 8⟩, 598, 0x0c53e584b93daefbbfbe3af2179244690efa9629c985c2807aa1db69bd2aa2f1, .terms, .pin, 221, 144, 170, 171, 184⟩,
-  ⟨⟨KzLaw.Acts.Z030000423_.«a8», "1/2", some 2⟩, 614, 0x2b0998b44e4ed05493ca6e441b9d1bd7fe86cc55f9c30ea954f70e5379618c9b, .terms, .present, 188, 143, 169, 170, 187⟩]
+  ⟨⟨KzLaw.Acts.Z030000423_.«a8», "1/2", some 2⟩, 614, 0x2b0998b44e4ed05493ca6e441b9d1bd7fe86cc55f9c30ea954f70e5379618c9b, .terms, .present, 188, 143, 169, 170, 187⟩,
+  ⟨⟨KzLaw.Acts.Z030000423_.«a8», "1/3", some 3⟩, 616, 0x77faf81187f7759634b30095f07f288aeb499855c9a0d6ba2f40dc1a4f693bbf, .procedure, .present, 180, 83, 106, 107, 124⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P103

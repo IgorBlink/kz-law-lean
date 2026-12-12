@@ -3,7 +3,6 @@ import KzLaw.Acts.Z950002444_.S0
 namespace KzLaw.Powers.P79
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.Z950002444_.«a11-1», "14/3", some 58⟩, 801, 0x1941a88d6829ddcee56ae7d6a62d57c7ba3eeb3e59aecd8c359a55cc9d7edcd0, .procedure, .legislation, 262, 199, 222, 223, 261⟩,
   ⟨⟨KzLaw.Acts.Z950002444_.«a11-2», "1", some 0⟩, 819, 0xb5d680c2fde7eb38ef8578962ba31ca97be6f012494bc4c85c7b4ed2fba118cb, .setBy, .regulation, 216, 153, 165, 166, 192⟩,
   ⟨⟨KzLaw.Acts.Z950002444_.«a11-2», "3", some 3⟩, 831, 0xa0ea399377a3aecffd1d47a29ddd3c71583ed1525e6ef3c46363190481bc5d59, .setBy, .regulation, 380, 314, 329, 330, 356⟩,
   ⟨⟨KzLaw.Acts.Z950002444_.«a11-2», "4-1/2", some 12⟩, 867, 0x60593ce5a56f3ea95e21b2cbad08d2ec1393d907692fb3e1cb606ed92ed6ae58, .accord, .contract, 439, 153, 169, 170, 179⟩,
@@ -132,7 +131,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.Z950002444_.«a38», "2", some 3⟩, 2909, 0xf1cdb4aff3d1a7af60f163f124fc74b032c75ff2055c043b19a341b64c38b3aa, .accord, .legislation, 200, 94, 110, 111, 149⟩,
   ⟨⟨KzLaw.Acts.Z950002444_.«a39», "2", some 1⟩, 2923, 0x99cea50cf7e0402fe38c920e6001f1537ddc67ea230e67d348beb3acce6eeaaa, .terms, .regulation, 826, 41, 67, 68, 94⟩,
   ⟨⟨KzLaw.Acts.Z950002444_.«a39», "2", some 1⟩, 2931, 0x2c0cf125327fab236b6666d676dafba7e00d29a4a639d34b9db8d7ecead0be44, .procedure, .pin, 325, 271, 295, 296, 306⟩,
-  ⟨⟨KzLaw.Acts.Z950002444_.«a39», "2", some 1⟩, 2939, 0xf329bacb2f4194cdc79f5dde69ffa87552fc4e3583000698ee919dc73b280126, .setBy, .regulation, 132, 69, 81, 82, 108⟩]
+  ⟨⟨KzLaw.Acts.Z950002444_.«a39», "2", some 1⟩, 2939, 0xf329bacb2f4194cdc79f5dde69ffa87552fc4e3583000698ee919dc73b280126, .setBy, .regulation, 132, 69, 81, 82, 108⟩,
+  ⟨⟨KzLaw.Acts.Z950002444_.«a39», "3", some 2⟩, 2947, 0xdc070ed613a73489633142a1855667cd9e10396fd41c1c0b6f7a3e97479b8d0f, .approve, .regulation, 181, 118, 130, 131, 157⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P79

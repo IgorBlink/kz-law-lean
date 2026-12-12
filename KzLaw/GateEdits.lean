@@ -8,14 +8,14 @@ namespace KzLaw.GateEdits
 open KzLaw.Exceptions KzLaw.GateCases KzLaw.Effect
 
 theorem sites :
-    link E11.entries 23 "K2100000400" "2" "3" 63 .selectDirect = true ∧
-    link E24.entries 11 "Z970000155_" "104" "1" 2119 .differ = true ∧
-    link E26.entries 2 "Z010000142_" "20" "1" 307 .fallback = true ∧
-    link E26.entries 5 "Z010000142_" "23" "1" 385 .fallback = true ∧
-    link E26.entries 7 "Z010000142_" "28" "1" 471 .given = true ∧
-    link E29.entries 80 "Z040000567_" "3" "2" 334 .differ = true ∧
-    link E31.entries 58 "Z060000175_" "2" "4" 106 .differ = true ∧
-    link E37.entries 37 "Z1500000418" "2" "2" 321 .differ = true := by decide +kernel
+    link CaseSites.edit1 "K2100000400" "2" "3" 63 .selectDirect = true ∧
+    link CaseSites.edit2 "Z970000155_" "104" "1" 2119 .differ = true ∧
+    link CaseSites.edit3 "Z010000142_" "20" "1" 307 .fallback = true ∧
+    link CaseSites.edit4 "Z010000142_" "23" "1" 385 .fallback = true ∧
+    link CaseSites.edit5 "Z010000142_" "28" "1" 471 .given = true ∧
+    link CaseSites.edit6 "Z040000567_" "3" "2" 334 .differ = true ∧
+    link CaseSites.edit7 "Z060000175_" "2" "4" 106 .differ = true ∧
+    link CaseSites.edit8 "Z1500000418" "2" "2" 321 .differ = true := by decide +kernel
 
 def day (m d : Nat) := Date.ordinal ⟨2026,m,d⟩
 
@@ -37,14 +37,14 @@ structure Edit where
   revised : Kind
 
 def edits : List Edit := [
-  ⟨1013,306,day 7 1,day 7 16,.selectDirect,.selectDirect⟩,
-  ⟨2171,343,day 9 8,day 5 17,.differ,.differ⟩,
-  ⟨2342,306,day 7 1,day 2 9,.fallback,.fallback⟩,
-  ⟨2345,306,day 7 1,day 2 9,.fallback,.fallback⟩,
-  ⟨2347,306,day 7 1,day 2 9,.given,.given⟩,
-  ⟨2690,256,day 7 11,day 4 13,.differ,.priority⟩,
-  ⟨2848,270,day 5 17,day 5 16,.differ,.priority⟩,
-  ⟨3367,256,day 7 11,day 1 16,.differ,.priority⟩]
+  ⟨CaseSites.edit1Row,306,day 7 1,day 7 16,.selectDirect,.selectDirect⟩,
+  ⟨CaseSites.edit2Row,343,day 9 8,day 5 17,.differ,.differ⟩,
+  ⟨CaseSites.edit3Row,306,day 7 1,day 2 9,.fallback,.fallback⟩,
+  ⟨CaseSites.edit4Row,306,day 7 1,day 2 9,.fallback,.fallback⟩,
+  ⟨CaseSites.edit5Row,306,day 7 1,day 2 9,.given,.given⟩,
+  ⟨CaseSites.edit6Row,256,day 7 11,day 4 13,.differ,.priority⟩,
+  ⟨CaseSites.edit7Row,270,day 5 17,day 5 16,.differ,.priority⟩,
+  ⟨CaseSites.edit8Row,256,day 7 11,day 1 16,.differ,.priority⟩]
 
 def wording (e : Edit) (whenDay : Nat) := if whenDay < e.start then e.old else e.revised
 
@@ -59,9 +59,9 @@ theorem unchanged_operator (e : Edit) (h : e.old = e.revised) (d : Nat) :
 /-- Of the eight exact changes, three change the extracted logical
 operator. One old wording occurs in a capture after the opening day. -/
 theorem timings :
-    ((edits.filter (fun x => x.captured ≥ x.start)).map Edit.gate) = [1013] ∧
+    ((edits.filter (fun x => x.captured ≥ x.start)).map Edit.gate) = [CaseSites.edit1Row] ∧
     day 7 16 - day 7 1 = 15 ∧
-    ((edits.filter (fun x => x.old != x.revised)).map Edit.gate) = [2690,2848,3367] := by
+    ((edits.filter (fun x => x.old != x.revised)).map Edit.gate) = [CaseSites.edit6Row,CaseSites.edit7Row,CaseSites.edit8Row] := by
   decide +kernel
 
 theorem without_difference :

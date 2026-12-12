@@ -3,7 +3,6 @@ import KzLaw.Acts.Z1100000413.S0
 namespace KzLaw.Powers.P131
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.Z1100000413.«a82», "1", some 0⟩, 2025, 0xa9e62baf2437a16701a4876f5363799a5f673df37066d5e059ebb9ae29337ff4, .approve, .regulator, 407, 50, 62, 63, 87⟩,
   ⟨⟨KzLaw.Acts.Z1100000413.«a82», "1", some 0⟩, 2025, 0xa9e62baf2437a16701a4876f5363799a5f673df37066d5e059ebb9ae29337ff4, .agree, .regulator, 407, 113, 130, 131, 165⟩,
   ⟨⟨KzLaw.Acts.Z1100000413.«a82», "1", some 0⟩, 2025, 0xa9e62baf2437a16701a4876f5363799a5f673df37066d5e059ebb9ae29337ff4, .accord, .laws, 407, 312, 328, 329, 358⟩,
   ⟨⟨KzLaw.Acts.Z1100000413.«a90», "", none⟩, 2113, 0xa93b3b2d3df59d0b22ec7a4d87ed5971736661caa1c11913d04b5bd571515179, .accord, .legislation, 327, 216, 232, 233, 271⟩,
@@ -132,7 +131,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.Z1100000413.«a182-1», "3", some 2⟩, 4087, 0x8aef7dc1ee00fd3eedff14d5923b0737986df758cb23ba75ceb333a7e43f4f63, .approve, .regulator, 322, 241, 253, 254, 288⟩,
   ⟨⟨KzLaw.Acts.Z1100000413.«a182-1», "9", some 8⟩, 4103, 0x368245889807a45128f833b3880f5830ddcb5aa898b59bd1ddf4d08ca71392c0, .accord, .laws, 412, 365, 381, 382, 411⟩,
   ⟨⟨KzLaw.Acts.Z1100000413.«a183», "1", some 0⟩, 4165, 0x867f61da6de3f98a7e8002e4e1a949da7c913775fad42501487bd7c9f7e9f2ae, .accord, .decision, 417, 266, 282, 283, 305⟩,
-  ⟨⟨KzLaw.Acts.Z1100000413.«a184», "2", some 1⟩, 4191, 0x10ddacc2250e2fe3947045e5d6126c5b2c7b05fd50caab5d781d9f88ea720fa0, .approve, .government, 188, 139, 151, 152, 187⟩]
+  ⟨⟨KzLaw.Acts.Z1100000413.«a184», "2", some 1⟩, 4191, 0x10ddacc2250e2fe3947045e5d6126c5b2c7b05fd50caab5d781d9f88ea720fa0, .approve, .government, 188, 139, 151, 152, 187⟩,
+  ⟨⟨KzLaw.Acts.Z1100000413.«a184», "6", some 9⟩, 4205, 0x518e4260ad0b44e625345298a3f03312ff21cb0299ee83778a60a171949cb31f, .setBy, .regulator, 353, 284, 296, 297, 319⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P131

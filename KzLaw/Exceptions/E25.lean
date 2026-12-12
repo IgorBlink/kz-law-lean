@@ -7,7 +7,6 @@ import KzLaw.Acts.Z000000110_.S0
 import KzLaw.Acts.Z000000113_.S0
 import KzLaw.Acts.Z000000126_.S0
 import KzLaw.Acts.Z010000142_.S0
-import KzLaw.Acts.Z990000422_.S0
 import KzLaw.Acts.Z990000427_.S0
 import KzLaw.Acts.Z990000429_.S0
 import KzLaw.Acts.Z990000456_.S0
@@ -15,7 +14,6 @@ import KzLaw.Acts.Z990000456_.S0
 namespace KzLaw.Exceptions.E25
 set_option maxHeartbeats 6000000
 noncomputable def entries : List Occurrence := [
-  ⟨⟨KzLaw.Acts.Z990000422_.«a29», "", none⟩, 938, 0x1bf4257c312a2c9cee965cfc875c5051f64f5ad514eed3b0aa9a824f5e0d5118, .differ, 192, 0, 0, 0, 0, 0, 0, 192⟩,
   ⟨⟨KzLaw.Acts.Z990000427_.«a3», "2", some 1⟩, 73, 0x1d1e657e8d2a42a5aa18a4787ad9245b80cd24d122ad0f03fad856f4ced0cd67, .differ, 193, 0, 3, 3, 3, 3, 3, 193⟩,
   ⟨⟨KzLaw.Acts.Z990000427_.«a6», "1", some 0⟩, 179, 0x4a8dad6c99a1c31bbe287168f2804b973fd85cd3fc1a165d0517ae31bb22834a, .given, 78, 0, 28, 32, 33, 77, 0, 26⟩,
   ⟨⟨KzLaw.Acts.Z990000427_.«a6», "1", some 0⟩, 181, 0xf6a66f31d317126d01025f8c298990cf1e5bbaa3b60dd8a8b53c7f529d3db01e, .given, 124, 0, 44, 48, 49, 123, 0, 42⟩,
@@ -104,8 +102,9 @@ noncomputable def entries : List Occurrence := [
   ⟨⟨KzLaw.Acts.Z000000126_.«a86», "5", some 12⟩, 4883, 0xd0395826b9bff755c3e546971e4814c4938b20839d7f8474e27e604f358c28b3, .given, 265, 0, 113, 117, 118, 264, 3, 111⟩,
   ⟨⟨KzLaw.Acts.Z010000142_.«a3», "4", some 3⟩, 45, 0x1d3d80ad5c834fc5e974e57d20c8ddd58d041bb6e858cde3eed302d1c06925f3, .priority, 297, 0, 3, 3, 3, 3, 3, 297⟩,
   ⟨⟨KzLaw.Acts.Z010000142_.«a18», "4", some 3⟩, 267, 0x3a64345ada058e2f09bb170c5ee5f181bfba3a97540a223dfd70e5192b7aba48, .fallback, 372, 0, 65, 69, 70, 150, 3, 63⟩,
-  ⟨⟨KzLaw.Acts.Z010000142_.«a18», "4", some 3⟩, 267, 0x3a64345ada058e2f09bb170c5ee5f181bfba3a97540a223dfd70e5192b7aba48, .fallback, 372, 0, 317, 321, 322, 371, 152, 315⟩]
+  ⟨⟨KzLaw.Acts.Z010000142_.«a18», "4", some 3⟩, 267, 0x3a64345ada058e2f09bb170c5ee5f181bfba3a97540a223dfd70e5192b7aba48, .fallback, 372, 0, 317, 321, 322, 371, 152, 315⟩,
+  ⟨⟨KzLaw.Acts.Z010000142_.«a18», "5", some 4⟩, 269, 0xf6e79ff4e1724795395455a7d0b08fedf57c3a4bda44a6bda283b5c906847c62, .given, 370, 0, 115, 119, 120, 168, 3, 113⟩]
 theorem checked : entries.all Occurrence.valid = true := by decide +kernel
 theorem size : entries.length = 90 := by decide +kernel
-theorem count : (entries.filter (·.kind.treaty)).length = 11 := by decide +kernel
+theorem count : (entries.filter (·.kind.treaty)).length = 10 := by decide +kernel
 end KzLaw.Exceptions.E25

@@ -4,7 +4,6 @@ import KzLaw.Acts.K2500000178.S0
 namespace KzLaw.Powers.P54
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.K2500000171.«a147», "2", some 1⟩, 7035, 0x64197dcd56904d8a6b02cf28652f66df5ba67cf8ad8ee36e04cb773d0f528d93, .approve, .regulator, 244, 174, 186, 187, 221⟩,
   ⟨⟨KzLaw.Acts.K2500000171.«a147», "3", some 2⟩, 7039, 0xf11cc9a78558ccdd42dc9e8768ec5763cdf68a84edfd4fe495aabcfe88a922a6, .procedure, .regulator, 236, 155, 178, 179, 213⟩,
   ⟨⟨KzLaw.Acts.K2500000171.«a147», "5", some 4⟩, 7045, 0x25d9837a4d3c0b75dc5573ebde03fe25413e3117e0ba02a5c130df8b1f8e86d2, .procedure, .regulator, 255, 173, 197, 198, 232⟩,
   ⟨⟨KzLaw.Acts.K2500000171.«a147», "7", some 6⟩, 7049, 0xa3873c13b9e739dae166625cab019da1d48a0df3626e0f4ce03a816a1063c407, .accord, .pin, 332, 284, 301, 302, 312⟩,
@@ -133,7 +132,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.K2500000178.«a26», "1/6", some 6⟩, 893, 0xb092a20e06335516752e38f773c17346b3bbb8c9fbd81b5e2746fc5516843699, .accord, .legislation, 158, 16, 32, 33, 71⟩,
   ⟨⟨KzLaw.Acts.K2500000178.«a27», "1/24", some 24⟩, 949, 0x6a137ed3110f51effd4dc3c681a99330d559e2e79af839877287f46669d2ab41, .agree, .regulator, 100, 59, 76, 77, 99⟩,
   ⟨⟨KzLaw.Acts.K2500000178.«a28», "4", some 11⟩, 999, 0x3b3ac8002cfd7ec465f9031bd56642ca33c3a4ed0722171f829a6f0f29407391, .accord, .rules, 261, 155, 171, 172, 181⟩,
-  ⟨⟨KzLaw.Acts.K2500000178.«a30», "4", some 8⟩, 1071, 0x4f5afe9c7ea8525ee7cecbba74fd557059cab22be4eab363608e2bb515e53517, .approve, .government, 161, 112, 124, 125, 160⟩]
+  ⟨⟨KzLaw.Acts.K2500000178.«a30», "4", some 8⟩, 1071, 0x4f5afe9c7ea8525ee7cecbba74fd557059cab22be4eab363608e2bb515e53517, .approve, .government, 161, 112, 124, 125, 160⟩,
+  ⟨⟨KzLaw.Acts.K2500000178.«a31», "5", some 15⟩, 1105, 0x1ce3becb767a8e8e874b8d6ed5b5166920047f99b660b742f60c7cce713b305b, .approve, .regulator, 149, 113, 125, 126, 148⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P54

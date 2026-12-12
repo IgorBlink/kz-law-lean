@@ -3,7 +3,6 @@ import KzLaw.Acts.K2100000400.S0
 namespace KzLaw.Powers.P43
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.K2100000400.«a115», "6", some 10⟩, 3129, 0x7d547be41026dd595209633c89f63ffc282853a84c847b184313631ddf90ef85, .procedure, .pin, 188, 131, 157, 158, 168⟩,
   ⟨⟨KzLaw.Acts.K2100000400.«a117», "2/3", some 4⟩, 3147, 0xe70b293a5ce91d56e862617be6407c125f3acfdf7670adb69c6b02e716500b49, .procedure, .pin, 205, 147, 173, 174, 185⟩,
   ⟨⟨KzLaw.Acts.K2100000400.«a117», "5", some 7⟩, 3153, 0xef951f3bb78dc4830ee38a1a95303e9598842dc771e5c7def9e80cb9ec5ad547, .accord, .laws, 282, 142, 158, 159, 188⟩,
   ⟨⟨KzLaw.Acts.K2100000400.«a118», "1/1", some 1⟩, 3159, 0xc4769b46b32d892d51bfa790e429d69785f7d61a331b8da6735b4f4c9b8874a3, .accord, .pin, 227, 152, 168, 169, 183⟩,
@@ -132,7 +131,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.K2100000400.«a190», "2", some 1⟩, 4735, 0xb068c42970c54acc098f7f43572b31f2710f7c26cdd4a48fd1a47649c5d6d687, .accord, .legislation, 478, 176, 192, 193, 231⟩,
   ⟨⟨KzLaw.Acts.K2100000400.«a190», "3", some 2⟩, 4737, 0x03774cb37a495d3030400f0a9f770cd65b2c93b358873033f275ac7175ebc66b, .accord, .present, 339, 250, 266, 267, 285⟩,
   ⟨⟨KzLaw.Acts.K2100000400.«a190», "4", some 3⟩, 4741, 0xbcac5163783c57b8ee4cc16841ce86e1be0f2caab82f31b30c34bc379f09c200, .accord, .present, 405, 316, 332, 333, 351⟩,
-  ⟨⟨KzLaw.Acts.K2100000400.«a190», "5", some 4⟩, 4743, 0x71334b9889f097c5e1a5b8a7726bc479c07e2cb610f8db39d9471fdad077a3dc, .setBy, .present, 194, 60, 72, 73, 91⟩]
+  ⟨⟨KzLaw.Acts.K2100000400.«a190», "5", some 4⟩, 4743, 0x71334b9889f097c5e1a5b8a7726bc479c07e2cb610f8db39d9471fdad077a3dc, .setBy, .present, 194, 60, 72, 73, 91⟩,
+  ⟨⟨KzLaw.Acts.K2100000400.«a190», "8", some 10⟩, 4755, 0xd71415cf023a75e07adc3191ffd4074086a6b52dbce4e5edb5e28e5c2ee11a77, .accord, .laws, 175, 102, 118, 119, 147⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P43

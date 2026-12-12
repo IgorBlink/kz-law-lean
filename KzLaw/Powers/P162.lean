@@ -8,7 +8,6 @@ import KzLaw.Acts.Z2200000172.S0
 namespace KzLaw.Powers.P162
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.Z2100000086.«a51-7», "3", some 2⟩, 1577, 0x72624746e0abf24abd5b6c0751b5b7b523267e59b5d7da34665a57540449d40b, .approve, .regulator, 236, 87, 99, 100, 122⟩,
   ⟨⟨KzLaw.Acts.Z2100000086.«a52», "", none⟩, 1589, 0xe304ed464268c7149d90296dfeb4826b7a968eeb7e746f06a60d5e665b2aaae2, .accord, .legislation, 298, 37, 53, 54, 92⟩,
   ⟨⟨KzLaw.Acts.Z2100000086.«a53», "", none⟩, 1597, 0x580c5b8f483d5b8946ae079cd8d6a778bc367d7eb3f63536726183606c8f8da7, .accord, .laws, 137, 51, 67, 68, 96⟩,
   ⟨⟨KzLaw.Acts.Z2100000086.«a54», "", none⟩, 1613, 0xbe96c3e458785ca8cc5de2e0ccd2149d38bf797d465b475e834a7caf72f9f80c, .accord, .present, 185, 150, 166, 167, 184⟩,
@@ -137,7 +136,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.Z2200000166.«a30», "6", some 7⟩, 629, 0x4b0c406397716e5c4853c126364e79221af0917da51f094b3bc083b5071fb2af, .accord, .legislation, 208, 152, 168, 169, 207⟩,
   ⟨⟨KzLaw.Acts.Z2200000172.«a1», "0/19", some 18⟩, 73, 0xe1b6db10b72046d1a6abafe5b1a728e0ba6667a66c10de455e18ce55a47f85bf, .accord, .present, 163, 128, 144, 145, 162⟩,
   ⟨⟨KzLaw.Acts.Z2200000172.«a1», "0/22", some 21⟩, 79, 0xda8cd8f99a2967dddfe489e024f0c1e5dbdee3029e86b3d1779d1ea218aebfa9, .terms, .legislation, 250, 154, 181, 182, 220⟩,
-  ⟨⟨KzLaw.Acts.Z2200000172.«a4», "2/4", some 9⟩, 121, 0x5294259655252e319356010460bdc00b80d6f762ee4c3b3aa12decd8fbf1d1ad, .accord, .legislation, 120, 64, 80, 81, 119⟩]
+  ⟨⟨KzLaw.Acts.Z2200000172.«a4», "2/4", some 9⟩, 121, 0x5294259655252e319356010460bdc00b80d6f762ee4c3b3aa12decd8fbf1d1ad, .accord, .legislation, 120, 64, 80, 81, 119⟩,
+  ⟨⟨KzLaw.Acts.Z2200000172.«a8», "0/2", some 1⟩, 179, 0x8f556f6665982c3231df9ca0f42ef93cfa5e74475b6d8ed8d9dc28278c5b94a2, .accord, .present, 235, 200, 216, 217, 234⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P162

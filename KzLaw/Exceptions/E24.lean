@@ -17,7 +17,6 @@ import KzLaw.Acts.Z990000422_.S0
 namespace KzLaw.Exceptions.E24
 set_option maxHeartbeats 6000000
 noncomputable def entries : List Occurrence := [
-  ⟨⟨KzLaw.Acts.Z970000155_.«a21-1», "3", some 4⟩, 675, 0x63427b41127dea49b3baf05c188d9e89c0f50fe72a8668ac172f9e3b0c72d3b0, .given, 182, 0, 3, 17, 18, 80, 82, 181⟩,
   ⟨⟨KzLaw.Acts.Z970000155_.«a24-2», "3", some 2⟩, 779, 0x8ae474f7e466486dbdb115c3cb200df439b1fdeab9ede09098a9c1efcd808cd2, .given, 143, 0, 93, 97, 98, 142, 0, 91⟩,
   ⟨⟨KzLaw.Acts.Z970000155_.«a26», "5", some 4⟩, 815, 0x3a64f2b3750fa4b940ed160b0b0a04270c6b5203f1bd8b65b6558075acd6c6ba, .excepted, 200, 0, 127, 132, 133, 199, 3, 125⟩,
   ⟨⟨KzLaw.Acts.Z970000155_.«a41», "3", some 4⟩, 1517, 0x9efba51f32172b4f9d0261e085a999ab9d5f7ed39e6ecfde7e1958db602cfa16, .given, 367, 0, 235, 239, 240, 321, 323, 366⟩,
@@ -106,8 +105,9 @@ noncomputable def entries : List Occurrence := [
   ⟨⟨KzLaw.Acts.Z990000422_.«a18», "2", some 1⟩, 506, 0x09c1683feb071da1efe2f529efd78856a22675bf71e3896994ea7398cb7336a7, .given, 161, 0, 110, 114, 115, 160, 0, 108⟩,
   ⟨⟨KzLaw.Acts.Z990000422_.«a18», "2", some 1⟩, 514, 0x12bbc7342a31ea0cb4233a6efce4329f93129f97e4da53e51a0b44bba182f197, .given, 366, 0, 316, 320, 321, 365, 239, 314⟩,
   ⟨⟨KzLaw.Acts.Z990000422_.«a20», "1", some 0⟩, 534, 0x58c10579c34bdf03bdd1336c87ed40ca86e0b6cf4f0edc5294924e0485f6012d, .given, 792, 0, 263, 267, 268, 459, 3, 261⟩,
-  ⟨⟨KzLaw.Acts.Z990000422_.«a22-5», "3", some 8⟩, 800, 0x256485a97215385efa82d7088476a860b5685f8273d1c6e901ce1967865217a9, .given, 241, 0, 3, 7, 8, 52, 57, 240⟩]
+  ⟨⟨KzLaw.Acts.Z990000422_.«a22-5», "3", some 8⟩, 800, 0x256485a97215385efa82d7088476a860b5685f8273d1c6e901ce1967865217a9, .given, 241, 0, 3, 7, 8, 52, 57, 240⟩,
+  ⟨⟨KzLaw.Acts.Z990000422_.«a29», "", none⟩, 938, 0x1bf4257c312a2c9cee965cfc875c5051f64f5ad514eed3b0aa9a824f5e0d5118, .differ, 192, 0, 0, 0, 0, 0, 0, 192⟩]
 theorem checked : entries.all Occurrence.valid = true := by decide +kernel
 theorem size : entries.length = 90 := by decide +kernel
-theorem count : (entries.filter (·.kind.treaty)).length = 11 := by decide +kernel
+theorem count : (entries.filter (·.kind.treaty)).length = 12 := by decide +kernel
 end KzLaw.Exceptions.E24

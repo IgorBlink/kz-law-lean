@@ -436,7 +436,7 @@ noncomputable def «a172» : Art := ⟨"K1500000375", "172", .inForce, [("1", .i
 /-- Статья 172-1. Конгломерат -/
 noncomputable def «a172-1» : Art := ⟨"K1500000375", "172-1", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce)]⟩
 /-- Статья 173. Формирование и ведение государственного реестра субъектов рынка, занимающих доминирующее или монопольное положение на ре -/
-noncomputable def «a173» : Art := ⟨"K1500000375", "173", .inForce, []⟩
+noncomputable def «a173» : Art := ⟨"K1500000375", "173", .excluded, []⟩
 /-- Статья 174. Злоупотребление доминирующим или монопольным положением -/
 noncomputable def «a174» : Art := ⟨"K1500000375", "174", .inForce, [("0/1", .inForce), ("0/2", .inForce), ("0/3", .inForce), ("0/4", .inForce), ("0/5", .inForce), ("0/6", .inForce), ("0/7", .inForce), ("0/8", .inForce), ("0/9", .inForce), ("0/10", .inForce), ("0/11", .inForce), ("0/12", .inForce), ("0/13", .inForce)]⟩
 /-- Статья 175. Монопольно высокая и монопольно низкая цена товара -/
@@ -490,7 +490,7 @@ noncomputable def «a195-1» : Art := ⟨"K1500000375", "195-1", .inForce, [("1"
 /-- Статья 196. Анализ состояния конкуренции на товарных рынках -/
 noncomputable def «a196» : Art := ⟨"K1500000375", "196", .inForce, [("1", .inForce), ("1/1", .inForce), ("1/2", .inForce), ("1/3", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("3", .inForce), ("3/1", .inForce), ("3/2", .inForce), ("3/3", .inForce), ("3/4", .inForce), ("3/5", .inForce), ("3/6", .inForce), ("3/7", .inForce), ("3/8", .inForce), ("4", .inForce), ("5", .inForce), ("5/1", .inForce), ("5/2", .inForce), ("5/3", .inForce), ("5/4", .inForce), ("5/5", .inForce), ("6", .excluded), ("7", .inForce), ("8", .inForce), ("9", .inForce), ("10", .inForce), ("11", .inForce), ("12", .inForce)]⟩
 /-- Статья 197. Мониторинг деятельности субъектов рынка, занимающих доминирующее или монопольное положение на регулируемых рынках -/
-noncomputable def «a197» : Art := ⟨"K1500000375", "197", .inForce, [("1", .inForce), ("2", .inForce), ("2/1", .inForce), ("2/2", .inForce), ("2/3", .inForce)]⟩
+noncomputable def «a197» : Art := ⟨"K1500000375", "197", .excluded, [("1", .excluded), ("2", .excluded), ("2/1", .excluded), ("2/2", .excluded), ("2/3", .excluded)]⟩
 /-- Статья 198. Предостережение о недопустимости нарушения законодательства Республики Казахстан в области защиты конкуренции -/
 noncomputable def «a198» : Art := ⟨"K1500000375", "198", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("4/1", .inForce), ("4/2", .inForce)]⟩
 /-- Статья 199. Уведомление о наличии в действиях (бездействии) признаков нарушения законодательства Республики Казахстан в области защи -/

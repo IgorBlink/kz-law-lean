@@ -8,7 +8,6 @@ import KzLaw.Acts.Z970000094_.S0
 namespace KzLaw.Powers.P82
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.Z950002710_.«a13-1», "", none⟩, 440, 0x6a2f8dec22b419dba91d40098d41d0cf53aa65fd13355bcb645b8ec49ba37aee, .procedure, .laws, 157, 102, 126, 127, 156⟩,
   ⟨⟨KzLaw.Acts.Z950002710_.«a15-3», "3", some 13⟩, 510, 0xaa3b2b9acda91bb43485c5d7c5b35bfa74b63d610d7f48ec64862f89d7822f0e, .approve, .government, 131, 82, 94, 95, 130⟩,
   ⟨⟨KzLaw.Acts.Z950002710_.«a15-4», "5", some 16⟩, 548, 0x97fd4133746792f003c2442695190cc231c1cc93f7e809f4ce8365a66ae33f15, .approve, .government, 183, 134, 146, 147, 182⟩,
   ⟨⟨KzLaw.Acts.Z950002710_.«a16», "3", some 2⟩, 560, 0x16d039bb8070050564eb8c0e21cf414365a82a39845bf9e55198349784adfe86, .approve, .president, 174, 63, 75, 76, 108⟩,
@@ -137,7 +136,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.Z970000094_.«a23», "4", some 4⟩, 1031, 0x57e8caa12f6d8ca080afbeccc549690f68aee2d8e89b2b82dd8610bccc43d337, .accord, .legislation, 397, 39, 55, 56, 94⟩,
   ⟨⟨KzLaw.Acts.Z970000094_.«a23», "4", some 4⟩, 1031, 0x57e8caa12f6d8ca080afbeccc549690f68aee2d8e89b2b82dd8610bccc43d337, .procedure, .regulator, 397, 350, 373, 374, 396⟩,
   ⟨⟨KzLaw.Acts.Z970000094_.«a24», "3-1", some 3⟩, 1045, 0x57cc1e189de5dbc2d46ab3c21c19c56dce7f2045ccc83d778288f535d286f20c, .procedure, .legislation, 162, 98, 122, 123, 161⟩,
-  ⟨⟨KzLaw.Acts.Z970000094_.«a24», "5", some 5⟩, 1053, 0x39ea79a4c62040a40e264a467b7692cb9390b68ede5eca1fc65b3c64af627362, .basis, .judgment, 455, 395, 407, 408, 420⟩]
+  ⟨⟨KzLaw.Acts.Z970000094_.«a24», "5", some 5⟩, 1053, 0x39ea79a4c62040a40e264a467b7692cb9390b68ede5eca1fc65b3c64af627362, .basis, .judgment, 455, 395, 407, 408, 420⟩,
+  ⟨⟨KzLaw.Acts.Z970000094_.«a24», "7", some 7⟩, 1061, 0x098ce37fa98ad399ddaac39c8e37e07563f92cd57e4ba69e76a6cce4dcb5caf4, .accord, .pin, 78, 31, 48, 49, 59⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P82

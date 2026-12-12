@@ -3,7 +3,6 @@ import KzLaw.Acts.K1700000123.S1
 namespace KzLaw.Powers.P28
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.K1700000123.«a358», "13", some 22⟩, 11147, 0xb4046655ed3a333be286afffc664545605d489e74d86b97b78e950bf72ac3ae1, .setBy, .regulator, 191, 93, 105, 106, 128⟩,
   ⟨⟨KzLaw.Acts.K1700000123.«a358», "13", some 22⟩, 11147, 0xb4046655ed3a333be286afffc664545605d489e74d86b97b78e950bf72ac3ae1, .agree, .regulator, 191, 129, 146, 147, 169⟩,
   ⟨⟨KzLaw.Acts.K1700000123.«a359», "2", some 1⟩, 11153, 0xb29bd81964623fff2fe5da7fe5ce27186ac1f1b276834939a2ccbd58abf438ae, .accord, .pin, 610, 420, 436, 437, 450⟩,
   ⟨⟨KzLaw.Acts.K1700000123.«a359», "6", some 5⟩, 11161, 0xd47cb48128adfe3a532b111fdead2db7e4408c84e07b0c34d1a722faf46b9773, .accord, .pin, 411, 202, 218, 219, 232⟩,
@@ -132,7 +131,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.K1700000123.«a387», "15", some 23⟩, 12087, 0x98a62527a561fc4396599ef1d5cbbb03fb21c31845b76cbd7016af5101a2e12b, .accord, .pin, 810, 624, 641, 642, 653⟩,
   ⟨⟨KzLaw.Acts.K1700000123.«a388», "4", some 7⟩, 12109, 0xc6c0992b8c44171aa418943df7723da9af5d011b9bf495fa28238929bd943c95, .accord, .pin, 212, 163, 180, 181, 192⟩,
   ⟨⟨KzLaw.Acts.K1700000123.«a388», "5", some 8⟩, 12111, 0x118fcf4704e094ed84fe100cfd9ab3673614c6fb94b6618f0b1289566ed9155a, .accord, .pin, 581, 395, 412, 413, 424⟩,
-  ⟨⟨KzLaw.Acts.K1700000123.«a389», "2", some 3⟩, 12123, 0x85c2742ada057a4b143b71434cf6ecc73f0c0d6eea1b18251f983a5d6cb669cb, .accord, .present, 216, 150, 166, 167, 184⟩]
+  ⟨⟨KzLaw.Acts.K1700000123.«a389», "2", some 3⟩, 12123, 0x85c2742ada057a4b143b71434cf6ecc73f0c0d6eea1b18251f983a5d6cb669cb, .accord, .present, 216, 150, 166, 167, 184⟩,
+  ⟨⟨KzLaw.Acts.K1700000123.«a389», "5", some 8⟩, 12133, 0x4054061cbbea8373e3a86eef538d950888c0505c6679d64065e7eb0bd5ce2371, .accord, .pin, 212, 163, 180, 181, 192⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P28

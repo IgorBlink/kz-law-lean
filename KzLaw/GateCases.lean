@@ -1,3 +1,4 @@
+import KzLaw.CaseSites
 import KzLaw.Exceptions
 import KzLaw.Acts.K940001000_.S1
 import KzLaw.Acts.K2600000000.S0
@@ -10,20 +11,20 @@ namespace KzLaw.GateCases
 open KzLaw.Exceptions KzLaw.Acts
 set_option maxHeartbeats 2000000
 
-def link (xs : List Occurrence) (i : Nat) (act art path : String) (line : Nat) (kind : Kind) : Bool :=
-  match xs[i]? with
+def link (entry : Option Occurrence) (act art path : String) (line : Nat) (kind : Kind) : Bool :=
+  match entry with
   | some x => x.site.art.act == act && x.site.art.num == art && x.site.path == path &&
        x.line == line && x.kind == kind && x.valid
   | none => false
 
 theorem treaties :
     K2600000000.a5.live "3" = true ∧
-    link E37.entries 85 "Z1600000480" "6" "2" 205 .both = true ∧
-    link E31.entries 17 "Z050000054_" "20-1" "" 442 .both = true ∧
-    link E6.entries 67 "K1500000414" "2" "3" 253 .differ = true ∧
-    link E6.entries 68 "K1500000414" "2" "3" 255 .direct = true ∧
-    link E4.entries 50 "K1400000235" "1" "4" 73 .combined = true ∧
-    link E27.entries 73 "Z020000345_" "3" "2" 118 .selectExcept = true := by decide +kernel
+    link CaseSites.legalActs "Z1600000480" "6" "2" 205 .both = true ∧
+    link CaseSites.agreements "Z050000054_" "20-1" "" 442 .both = true ∧
+    link CaseSites.priority "K1500000414" "2" "3" 253 .differ = true ∧
+    link CaseSites.direct "K1500000414" "2" "3" 255 .direct = true ∧
+    link CaseSites.combined "K1400000235" "1" "4" 73 .combined = true ∧
+    link CaseSites.exception "Z020000345_" "3" "2" 118 .selectExcept = true := by decide +kernel
 
 /-- The two sentences are both attached to article 2(3) of the Labour Code.
 Selecting the treaty rule and applying it directly need different evidence. -/
@@ -48,8 +49,8 @@ theorem civil :
     ["1","2","3","4"].all K940001000_.a339.live = true ∧
     K940001000_.a340.status = .inForce ∧ K940001000_.a342.live "1" = true ∧
     ["1","2"].all K940001000_.a345.live = true ∧ K940001000_.a348.live "1" = true ∧
-    link E17.entries 0 "K940001000_" "339" "2" 4445 .either = true ∧
-    link E17.entries 1 "K940001000_" "339" "3" 4447 .given = true := by decide +kernel
+    link CaseSites.transfer "K940001000_" "339" "2" 4445 .either = true ∧
+    link CaseSites.notification "K940001000_" "339" "3" 4447 .given = true := by decide +kernel
 
 /-- Scope excludes recourse and requires checking special rules (339.1, 4).
 A personal claim (340) is distinct from the importance of the identity of

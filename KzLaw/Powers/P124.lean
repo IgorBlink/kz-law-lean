@@ -7,7 +7,6 @@ import KzLaw.Acts.Z100000257_.S0
 namespace KzLaw.Powers.P124
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.Z090000191_.«a1», "0/8", some 17⟩, 93, 0xc7fdbc7b3726c9a9375bb72a90293202a058fd559334f41f02c0b17a56149eb7, .accord, .present, 225, 157, 173, 174, 191⟩,
   ⟨⟨KzLaw.Acts.Z090000191_.«a1», "0/8-1", some 18⟩, 95, 0x2069300ef207d6af111be641ee68bbd220d26b79d3b2b0c7837388c146a78cf2, .accord, .present, 162, 127, 143, 144, 161⟩,
   ⟨⟨KzLaw.Acts.Z090000191_.«a1», "0/11-1", some 22⟩, 103, 0x1abda048b8002dac941980c4ab481d55be867d641ab6dd474a6d1483f93d7e84, .accord, .present, 428, 393, 409, 410, 427⟩,
   ⟨⟨KzLaw.Acts.Z090000191_.«a1», "0/11-3", some 24⟩, 107, 0xa629595caf55a8460a9e6acd0c4c847a12173b0de1469f05a4040c6eab882191, .accord, .present, 480, 177, 193, 194, 211⟩,
@@ -136,7 +135,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.Z1000000351.«a19», "1", some 0⟩, 327, 0xa3b18295bca8959b6df8df839288d4194c267490d6618948b5eac677de9cdff0, .accord, .code, 252, 185, 201, 202, 251⟩,
   ⟨⟨KzLaw.Acts.Z100000257_.«a1», "0/2", some 3⟩, 49, 0x9e7f130496961a4ce6cfbd8d5cf64bfff75c9ffe025274330ceb3a9b1ad3013b, .accord, .legislation, 517, 417, 433, 434, 472⟩,
   ⟨⟨KzLaw.Acts.Z100000257_.«a1», "0/4-3", some 12⟩, 69, 0xea69889ec2079936bdecc682b6dc15b246bb0231d368cef5dd292dcf8140e71e, .accord, .legislation, 151, 95, 111, 112, 150⟩,
-  ⟨⟨KzLaw.Acts.Z100000257_.«a8», "4/7", some 12⟩, 227, 0xe1ad48ea0b66a5ccdfbdc085e9cecfe74ec7c90fa88899fd441554de9e654c85, .accord, .code, 125, 42, 58, 59, 108⟩]
+  ⟨⟨KzLaw.Acts.Z100000257_.«a8», "4/7", some 12⟩, 227, 0xe1ad48ea0b66a5ccdfbdc085e9cecfe74ec7c90fa88899fd441554de9e654c85, .accord, .code, 125, 42, 58, 59, 108⟩,
+  ⟨⟨KzLaw.Acts.Z100000257_.«a8», "5", some 13⟩, 231, 0x79c292517e03ef56fe4b3c3e430167c8ac2a8c3647b0ecd851b5ced9355ff844, .accord, .legislation, 358, 169, 185, 186, 224⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P124

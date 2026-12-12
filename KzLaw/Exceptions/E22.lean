@@ -9,13 +9,11 @@ import KzLaw.Acts.Z950002483_.S0
 import KzLaw.Acts.Z950002486_.S0
 import KzLaw.Acts.Z950002676_.S0
 import KzLaw.Acts.Z950002710_.S0
-import KzLaw.Acts.Z950002733_.S0
 import KzLaw.Acts.Z960000003_.S0
 
 namespace KzLaw.Exceptions.E22
 set_option maxHeartbeats 6000000
 noncomputable def entries : List Occurrence := [
-  ⟨⟨KzLaw.Acts.Z950002733_.«a36», "", none⟩, 604, 0x2bf312a1e1589c85b66a9c4c287966cc1799b7dbc9224f8d0a157d7d0ed539e6, .excepted, 187, 0, 130, 144, 145, 186, 0, 128⟩,
   ⟨⟨KzLaw.Acts.K2600000000.«a14», "1", some 0⟩, 174, 0x89bf4a95f69daa217e552d7c5ab9bd48d1f42bac14f0939b8d0a528c5347db6d, .fallback, 152, 0, 80, 84, 85, 151, 3, 78⟩,
   ⟨⟨KzLaw.Acts.K2600000000.«a24», "1", some 0⟩, 264, 0x18722e51af1e33f4d8c2a45e80f72492950c2dc3aa163abc72458da6b124165c, .excepted, 213, 0, 176, 181, 182, 212, 3, 174⟩,
   ⟨⟨KzLaw.Acts.K2600000000.«a29», "3", some 2⟩, 302, 0x45738ed37db93e5b4a6cc780b62ffa811e05d7461e2443780467e07c32d389a5, .given, 238, 0, 198, 209, 210, 237, 74, 196⟩,
@@ -104,7 +102,8 @@ noncomputable def entries : List Occurrence := [
   ⟨⟨KzLaw.Acts.Z960000003_.«a11», "", none⟩, 158, 0xd71e0ae4b8ec27e7254da0443982f1f6eb44bcd90e25ace0d09480298c3a8e56, .given, 202, 0, 0, 8, 9, 149, 151, 201⟩,
   ⟨⟨KzLaw.Acts.Z960000003_.«a21», "", none⟩, 290, 0x9c692e7c5bee63aeb0ad7a39aed23ea4b174440fd98939a021831de6644ab0bf, .fallback, 502, 0, 136, 140, 141, 221, 0, 134⟩,
   ⟨⟨KzLaw.Acts.Z960000003_.«a21», "", none⟩, 290, 0x9c692e7c5bee63aeb0ad7a39aed23ea4b174440fd98939a021831de6644ab0bf, .fallback, 502, 0, 416, 420, 421, 501, 223, 414⟩,
-  ⟨⟨KzLaw.Acts.Z960000003_.«a23», "", none⟩, 312, 0xf858a5819d5cc22df6b6ca974e37538064decf2a98beac4a8e00ed7233e4b88d, .given, 583, 0, 0, 4, 5, 166, 171, 259⟩]
+  ⟨⟨KzLaw.Acts.Z960000003_.«a23», "", none⟩, 312, 0xf858a5819d5cc22df6b6ca974e37538064decf2a98beac4a8e00ed7233e4b88d, .given, 583, 0, 0, 4, 5, 166, 171, 259⟩,
+  ⟨⟨KzLaw.Acts.Z960000003_.«a24», "", none⟩, 320, 0x39f3371945190099c095ee9ccda39425f573cd38e3942e9fe1de881ad25a9a01, .excepted, 284, 0, 257, 271, 272, 283, 0, 255⟩]
 theorem checked : entries.all Occurrence.valid = true := by decide +kernel
 theorem size : entries.length = 90 := by decide +kernel
 theorem count : (entries.filter (·.kind.treaty)).length = 3 := by decide +kernel

@@ -48,6 +48,10 @@ The same report compares two voting bases in Article 73 of the Joint-Stock Compa
 
 [247 threshold tests](results/ballot_rules.csv) cover portions of 227 passages in 57 acts. The [review file](results/ballot_sources.csv) also records the 73 search hits left without a threshold.
 
+## When does an article stop counting?
+
+Nine articles have matching end dates in both language snapshots. The old parser classified eight as active and missed the ninth. The new [source review](HISTORY.md) also traces 118 sentences stored as headings with no separate body. Try the [historical example](docs/index.html#amnesty) locally to see why the choice of measurement date matters.
+
 ## How much is formalised?
 
 The archives have different capture dates. Neither the union of their identifiers nor the core set is a census of all law in force.
@@ -56,11 +60,11 @@ The archives have different capture dates. Neither the union of their identifier
 | --- | ---: | --- |
 | Archive identifiers | 3,778 | Includes amendments, other versions and secondary-only records |
 | Acts with Lean structures | 313 | Parsed article and provision addresses |
-| Articles | 21,176 | Includes articles marked as excluded |
-| Numbered positions | 148,715 | Of these, 5,494 are marked as excluded |
-| Remaining positions | 143,221 | Denominator for direct coverage |
-| Without a direct model | 66,220 | No category below applies |
-| With a manual model of some part | 1,195 | Includes hand-checked fragments of provisions |
+| Articles | 21,177 | Includes articles marked as excluded |
+| Numbered positions | 148,715 | Of these, 5,499 are marked as excluded |
+| Remaining positions | 143,216 | Denominator for direct coverage |
+| Without a direct model | 66,214 | No category below applies |
+| With a manual model of some part | 1,199 | Includes hand-checked fragments of provisions |
 
 **A complete formalisation is still open.** A position may have a model for one condition, reference or amount while most of its meaning remains unresolved. The [coverage categories](results/coverage.json) assign one label per numbered position to avoid double counting. Unnumbered paragraphs have no separate place in this denominator.
 
@@ -70,7 +74,7 @@ The archives have different capture dates. Neither the union of their identifier
 | --- | --- |
 | What happens when two employment rules apply together? | [340 questions and 770 rules](results/labour_en.csv), [Lean models](KzLaw/Labour) |
 | Can the same newspaper issue have two publication dates? | [Eight conflicting groups](results/print_conflicts.csv), [how dates are checked](POWERS.md) |
-| Which authority adopts a rule and whose consent is needed? | [22,621 dependencies](results/dependencies.csv), [teacher pay](KzLaw/Teachers.lean) |
+| Which authority adopts a rule and whose consent is needed? | [22,620 dependencies](results/dependencies.csv), [teacher pay](KzLaw/Teachers.lean) |
 | How do two versions of the Constitution affect an amendment? | [Transition and numbering](CONSTITUTION.md) |
 | What happens at the personal bankruptcy threshold? | [A ₸200 discrepancy](GROUNDS.md) |
 | Where are the rule conditions and exceptions? | [Conditions](results/gates.csv), [sanctions](results/sanctions.csv), [time limits](results/deadlines.csv) |
@@ -89,7 +93,7 @@ python3 tools/test.py
 python3 tools/standalone.py Kazakhstan-Law-in-Lean.html
 ```
 
-The tests that need the source archives are skipped when their inputs are absent. The [audit](tools/audit.sh) checks for proof shortcuts and inspects the axiom dependencies of 1,758 theorems. The accepted standard axioms are `propext`, `Classical.choice` and `Quot.sound`. The language parsers, archive capture and legal interpretation remain outside the Lean kernel.
+The tests that need the source archives are skipped when their inputs are absent. The [audit](tools/audit.sh) checks for proof shortcuts and inspects the axiom dependencies of 1,780 theorems. The accepted standard axioms are `propext`, `Classical.choice` and `Quot.sound`. The language parsers, archive capture and legal interpretation remain outside the Lean kernel.
 
 To regenerate the data in a clean checkout, use the exact source revisions below. The archives stay in the ignored `data/` directory. The optional external captures are documented separately in [CALENDAR.md](CALENDAR.md) and [POWERS.md](POWERS.md).
 

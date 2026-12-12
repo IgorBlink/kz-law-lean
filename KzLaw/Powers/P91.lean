@@ -3,7 +3,6 @@ import KzLaw.Acts.Z000000126_.S0
 namespace KzLaw.Powers.P91
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.Z000000126_.«a3», "0/28", some 46⟩, 227, 0xe7bfe40356a425ea419fc4e7ab7eaf9fd1d081997c024ecb60cf640f4a0584f2, .accord, .contract, 314, 152, 168, 169, 178⟩,
   ⟨⟨KzLaw.Acts.Z000000126_.«a3», "0/29-2", some 49⟩, 239, 0xb99f3aacbcf261371c934831f9f55a97f0a87b33f0d85ec860056a9435a91ca5, .terms, .regulator, 467, 249, 273, 274, 296⟩,
   ⟨⟨KzLaw.Acts.Z000000126_.«a4», "2", some 1⟩, 273, 0x8a955a2ba909f1f0012801ef4d19e173a4498c21bea9488171dcf711328fb343, .accord, .laws, 594, 523, 539, 540, 568⟩,
   ⟨⟨KzLaw.Acts.Z000000126_.«a5-1», "2", some 1⟩, 301, 0xcea53e00ac2f2c6c6f31d092ddabe9b8f7223d7d0578b9d590c703569215be0d, .accord, .pin, 239, 19, 35, 36, 49⟩,
@@ -132,7 +131,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.Z000000126_.«a37-1», "1/1", some 1⟩, 2593, 0x735ed63212d79e4e57ec1590f9c73aae7fc04df711eb927ca7a1e4dfc3f49bea, .accord, .laws, 495, 71, 87, 88, 116⟩,
   ⟨⟨KzLaw.Acts.Z000000126_.«a37-1», "5", some 6⟩, 2607, 0x59e49b7b750c472a05a7f8e2366718d5e8ca5e2061c18a9e27ec6ed73314f5ea, .setBy, .regulation, 103, 40, 52, 53, 79⟩,
   ⟨⟨KzLaw.Acts.Z000000126_.«a38», "1/6", some 6⟩, 2627, 0xa07b239988801241c6e517cd420e69894db0eb01f96b93d03e0ae45f359cea32, .accord, .pin, 307, 227, 243, 244, 253⟩,
-  ⟨⟨KzLaw.Acts.Z000000126_.«a38-1», "3/1", some 5⟩, 2655, 0xa24b955d857ee74df0a4762bf6692bc3562372866d609b528749cd5c41a17e28, .procedure, .pin, 322, 264, 290, 291, 303⟩]
+  ⟨⟨KzLaw.Acts.Z000000126_.«a38-1», "3/1", some 5⟩, 2655, 0xa24b955d857ee74df0a4762bf6692bc3562372866d609b528749cd5c41a17e28, .procedure, .pin, 322, 264, 290, 291, 303⟩,
+  ⟨⟨KzLaw.Acts.Z000000126_.«a38-1», "7", some 11⟩, 2669, 0x2c17b6b6e3339796a0731af61afaba81e7b011955806e0ab216ddbc16417da42, .procedure, .pin, 379, 313, 339, 340, 353⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P91

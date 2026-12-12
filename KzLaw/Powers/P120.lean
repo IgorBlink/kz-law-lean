@@ -9,7 +9,6 @@ import KzLaw.Acts.Z070000310_.S0
 namespace KzLaw.Powers.P120
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.Z070000234_.«a10», "2", some 1⟩, 250, 0x534bc5c5154b9ce3ed2c21e0d35f711523b5c0253a5b3b7025ad4745d8df3b79, .accord, .legislation, 269, 213, 229, 230, 268⟩,
   ⟨⟨KzLaw.Acts.Z070000234_.«a12», "1", some 0⟩, 258, 0x02aea82756c176f4afd540401e1fd2ef5553adb5a3cdb15773f51815a42de4c7, .accord, .laws, 339, 292, 308, 309, 338⟩,
   ⟨⟨KzLaw.Acts.Z070000234_.«a12», "2", some 1⟩, 260, 0x26a413ff7ff54dc811366307a3b11622e987f8e2bd40328632771c52afceb932, .accord, .laws, 334, 287, 303, 304, 333⟩,
   ⟨⟨KzLaw.Acts.Z070000234_.«a15», "3", some 7⟩, 306, 0x5c4a3f2b10adbd2903062b473c9d46b2603758dbd3adaad04d4f44559db31b68, .setBy, .legislation, 315, 250, 265, 266, 314⟩,
@@ -138,7 +137,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.Z070000310_.«a32», "2", some 1⟩, 881, 0x42b41a3aa476b5ef0ab0728d484f8b6d63ae3d30f6c85256329a93f20b67bf47, .basis, .judgment, 271, 245, 257, 258, 270⟩,
   ⟨⟨KzLaw.Acts.Z070000310_.«a32», "5", some 4⟩, 887, 0x40e0871978c34f2a8d82025cc426c25a7b57643b2a1fb8068eb0012fd8d82930, .setBy, .regulator, 136, 97, 112, 113, 135⟩,
   ⟨⟨KzLaw.Acts.Z070000310_.«a33», "2", some 2⟩, 897, 0x4a4f3b015a6f3e5f5dd2a8551467f03bd366363a53c6b4446e2efa0243a6d4eb, .setBy, .regulator, 115, 76, 91, 92, 114⟩,
-  ⟨⟨KzLaw.Acts.Z070000310_.«a34», "1-1", some 1⟩, 905, 0x0b144473a42f156b835bcdbbd38d12ab498781cb418a42834d80b4c33b80e8b5, .procedure, .regulator, 273, 226, 249, 250, 272⟩]
+  ⟨⟨KzLaw.Acts.Z070000310_.«a34», "1-1", some 1⟩, 905, 0x0b144473a42f156b835bcdbbd38d12ab498781cb418a42834d80b4c33b80e8b5, .procedure, .regulator, 273, 226, 249, 250, 272⟩,
+  ⟨⟨KzLaw.Acts.Z070000310_.«a36», "2", some 1⟩, 923, 0x967884192cb8484dd3bdb273f2a0cff261e4faa9cf3b16bfdd237b8964a690c1, .procedure, .regulator, 245, 197, 221, 222, 244⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P120

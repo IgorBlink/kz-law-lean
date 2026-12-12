@@ -4,7 +4,6 @@ import KzLaw.Acts.K2500000171.S0
 namespace KzLaw.Powers.P50
 set_option maxHeartbeats 8000000
 noncomputable def entries : List Entry := [
-  ⟨⟨KzLaw.Acts.K2300000224.«a248», "3/1", some 5⟩, 7103, 0xd22c87e9b0cd6d7e7fb54b69d6e715fa30f2d3e9f8251553250b2a9ae8a50456, .accord, .pin, 97, 40, 56, 57, 66⟩,
   ⟨⟨KzLaw.Acts.K2300000224.«a248», "6", some 18⟩, 7133, 0x2a0f3e9c24aa3d76b583e8adad8836504b0e4d44f14fd6d60f04faf560750120, .approve, .government, 264, 215, 227, 228, 263⟩,
   ⟨⟨KzLaw.Acts.K2300000224.«a248», "9", some 27⟩, 7153, 0x69b5833773d737b34492a9c140356d39153024f008f34dad03a258ce3cc15025, .procedure, .government, 256, 196, 219, 220, 255⟩,
   ⟨⟨KzLaw.Acts.K2300000224.«a248», "10", some 37⟩, 7177, 0x645ae6b86650d886f6983d5455daaaa80a7a75946d2da67d5252ac612e81a302, .setBy, .regulator, 867, 507, 519, 520, 558⟩,
@@ -133,7 +132,8 @@ noncomputable def entries : List Entry := [
   ⟨⟨KzLaw.Acts.K2500000171.«a37», "7", some 9⟩, 2551, 0x097a7611754e6c1dbc375bb80e5e01f702a84347bc3a2d2d16eda2a8cc50dac2, .accord, .pin, 674, 305, 322, 323, 333⟩,
   ⟨⟨KzLaw.Acts.K2500000171.«a37», "10", some 16⟩, 2565, 0xb21c0713f647b663608e1eb511cde43c78d31deee961de1d370b8ba513807814, .joint, .state, 538, 233, 244, 245, 270⟩,
   ⟨⟨KzLaw.Acts.K2500000171.«a37», "12", some 18⟩, 2571, 0x6c815adab8624f5337226eea04d6904ab802b53e04172b95067187ede7cc9d5a, .accord, .pin, 177, 129, 146, 147, 157⟩,
-  ⟨⟨KzLaw.Acts.K2500000171.«a37», "13", some 19⟩, 2575, 0x691970dc6fc05b5d3fbdd264e467f4e5c81cc0a617572753e66ed5f0b98903a4, .setBy, .regulator, 283, 202, 214, 215, 249⟩]
+  ⟨⟨KzLaw.Acts.K2500000171.«a37», "13", some 19⟩, 2575, 0x691970dc6fc05b5d3fbdd264e467f4e5c81cc0a617572753e66ed5f0b98903a4, .setBy, .regulator, 283, 202, 214, 215, 249⟩,
+  ⟨⟨KzLaw.Acts.K2500000171.«a37», "14", some 20⟩, 2577, 0x9a70073648922a2ec0e1e2c23855a6a41021a3f112b92e8a848c552d853858b8, .accord, .pin, 269, 221, 238, 239, 249⟩]
 theorem anchored : entries.all Entry.valid = true := by decide +kernel
 theorem size : entries.length = 130 := by decide +kernel
 end KzLaw.Powers.P50
