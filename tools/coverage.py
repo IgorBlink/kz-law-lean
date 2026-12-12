@@ -78,6 +78,13 @@ def main():
         checks.update((a,n,p) for p in paths)
     # Only the five modeled shipping rules count. An amendment match alone earns no credit.
     checks.update(('Z020000284_', '95', str(i)) for i in range(1,6))
+    # These specializations supply separate role, meeting and election tests.
+    checks.update([('Z060000163_','19',k) for k in ('2','3','5')])
+    checks.update([('Z060000163_','20','3'),('Z1800000133','12','2'),('Z1800000133','24','4'),
+                   ('Z1500000383','9','5'),('Z2400000103','15','21')])
+    with open('results/modal_predicates.csv') as f:
+        modal_keys={(r['act'],r['article'],int(r['index'])) for r in csv.DictReader(f)}
+    checks.update([('K2500000214','350','4'),('K2500000214','488','1'),('K2500000214','488','2')])
     # Temporal scope, not a claim about the substantive activity regulated.
     for a,n,paths in [('Z2600000297','60',['1','2','2/1','2/2']),('Z2600000298','23',['1','2']),
                       ('K2600000253','148',['1','1/1','1/2','2','2/1','2/2']),
@@ -251,7 +258,7 @@ def main():
                     elif position in mci:scope='fragment'
                     elif position in parent_groups:scope='list-rule'
                     elif position in openings:scope='time-window'
-                    elif position in pair_keys:scope='fragment'
+                    elif position in pair_keys or position in modal_keys:scope='fragment'
                     else:scope='unmodelled'
                     exact=live and counts[p]<=1
                     add([a,n,p,idx,'live' if live else 'excluded',scope,

@@ -41,6 +41,10 @@ const entries=(items,describe)=>items.map((item,i)=>{
 });
 function home(){
  const cards=[
+ ['signedVAT','Tax Code · 17 amounts','Can the amount be negative?','Compare an adjusted advance payment with a VAT credit and test what happens when there are no sales.'],
+ ['rotation','Three limits · Four offices','Does the first election count?','Compare a ban on consecutive elections, a cap of two elections and a cap of two reelections.'],
+ ['mutual','Mutual insurance · Articles 17–20','Can a nonmember chair the society?','Compare the two membership tests and see how the chair decides a tied board vote.'],
+ ['modalities','4,413 readings · 252 acts','What does “may” allow?','Test whether a provision allows an action, allows omission or bars an action.'],
  ['numbering','Six bilingual checks','Did the amendment add item 1 or 1-1?','Compare the requested number with the printed quotation and follow the two gaps explained by later changes.'],
  ['changes','21,460 amendments · 243 acts','Where did the new wording land?','Find full matches, later texts and one passage that exactly matches another act’s amendment.'],
  ['cargo','Merchant Shipping · Article 95','Who gets the sale proceeds?','Change the sale price and see which costs remain uncovered.'],
@@ -1965,11 +1969,137 @@ function cargo(){
  }
  main.oninput=calculate;calculate();
 }
+const modality=E.modality,forceLabels={mayAct:'May do',barAct:'Cannot do',mayOmit:'May omit',barOmit:'Cannot omit'};
+function modalRefs(section){
+ const links=modality.evidence.filter(r=>r.section===section);
+ return links.map(r=>sourceAt(r.act,r.language,r.anchor,r.language==='rus'?'Russian':'Kazakh')).join(' · ');
+}
+function modalities(){
+ const top=head('4,413 readings · 252 acts','What does “may” allow?',
+ 'A permission to leave something out and a ban on including it give different answers. Review each archived sentence before applying the legal reading. Some describe a practical possibility.')+
+ '<p>'+local('mutual','Compare two membership rules')+' · '+local('rotation','Count elections and reelections')+'</p>'+
+ '<details><summary>How were the passages selected?</summary><p>Of 8,951 occurrences, 4,538 remain outside the model. Reasons include several predicates, a subordinate clause, uncertain scope and a numerical limit. Kazakh links use the same printed address when the numbered lines can be paired. A match in numbering does not establish the same legal meaning.</p></details>';
+ const idx=entries(modality.rules,(r,i)=>[[i,r.act,r.article,r.path,title(r.act),r.word,forceLabels[r.force]].join(' '),r.force,r.kkLine==='0'?'unpaired':'paired']);
+ list(top,idx,({item:r,i})=>row('modalCase/'+i,'#'+i,title(r.act),place(r.article,r.path)+' · line '+r.line,forceLabels[r.force]),
+ 'Act, article, infinitive or record number',{mayAct:'May do',barAct:'Cannot do',mayOmit:'May omit',paired:'Paired numbered lines',unpaired:'No automatic pairing'});
+}
+function modalCase(id){
+ const r=at(modality.rules,id);
+ if(!r)return modalities();
+ const [ru,kk]=modality.paths[r.act];
+ const stories={3266:'outsider',3268:'audit',4112:'expert',4117:'commission'};
+ const selected=has(stories,id)?stories[id]:'';
+ main.innerHTML=head('Reading '+id+' · '+place(r.article,r.path),title(r.act),
+ 'Proposed reading · '+forceLabels[r.force]+'. The test applies only to the exact proposition in the source, with all qualifications preserved.')+
+ '<p>'+file(ru+'#L'+r.line,'Russian line '+r.line)+(r.kkLine!=='0'?' · '+file(kk+'#L'+r.kkLine,'Kazakh line '+r.kkLine):' · No automatic Kazakh pairing')+'</p>'+
+ '<p class="note">Infinitive in the source · <span lang="ru">'+h(r.word)+'</span> · Sentence offsets '+h(r.start)+'–'+h(r.end)+' (end excluded)</p>'+
+ (selected?'<p>'+modalRefs(selected)+' · '+local(+id<4000?'mutual':'rotation','Worked example')+'</p>':'')+
+ '<div class="line">'+field('norm','What does the passage describe?',{unknown:'Unconfirmed',legal:'A rule of law',fact:'A factual possibility'},'unknown')+
+ field('scopeM','Scope and effective date',{unknown:'Unconfirmed',yes:'Both confirmed'},'unknown')+'</div>'+
+ '<div class="line">'+field('secondM','Optional second rule for the same action and facts',{single:'No second rule',...forceLabels},'single')+'</div>'+
+ '<div id="mResult" role="status"></div><p>Use the second rule to test a hypothesis. A clash means no consistent set of permitted outcomes satisfies both assumptions. The test cannot settle legal priority or establish a conflict between laws.</p>'+
+ '<p>'+local('modalities','Back to all readings')+'</p>';
+ function solve(){
+  if($('#norm').value!=='legal'||$('#scopeM').value!=='yes'){
+   $('#mResult').textContent='Withheld. Confirm the legal reading, scope and date first.';return;
+  }
+  const second=$('#secondM').value,selected=[r.force,...(second==='single'?[]:[second])];
+  const cases=[[true,false],[true,true],[false,true]].filter(([a,o])=>
+    selected.every(f=>({mayAct:a,barAct:!a,mayOmit:o,barOmit:!o})[f]));
+  const answer=k=>cases.every(s=>s[k])?'Permitted':cases.every(s=>!s[k])?'Barred':'Undetermined';
+  $('#mResult').innerHTML=cases.length?table(['Doing it','Omitting it'],[[answer(0),answer(1)]]):'<p>Inconsistent assumptions</p>';
+ }
+ main.oninput=solve;solve();
+}
+function signedVAT(){
+ const cite=(id)=>{
+  const links=modality.signs.filter(r=>+r.id===id);
+  return links.map(r=>sourceAt('K2500000214',r.language,r.anchor,r.language==='rus'?'RU':'KK')).join(' · ');
+ };
+ const input=(id,label,v)=>'<label>'+label+'<input id="'+id+'" value="'+v+'" maxlength="24"></label>';
+ const rows=modality.signs.filter(r=>r.language==='rus'&&r.force!=='context');
+ main.innerHTML=head('Tax Code · Articles 350 and 488','Can the amount be negative?',
+ 'The rule for adjusted advance payments says no. The proportional VAT calculation allows negative amounts. The same words refer to different quantities.')+
+ '<p>For Article 488, use nonnegative turnover after any required separate accounting exclusions. This example keeps exact fractions. It does not calculate tax payable.</p>'+
+ '<div class="line">'+input('svX','Adjusted VAT','-120')+input('svT','Taxable turnover','3')+input('svE','Exempt turnover','1')+'</div>'+
+ '<div class="line">'+field('svNone','Sales during the period',{present:'Sales occurred',absent:'No sales confirmed'},'present')+'</div>'+
+ '<div id="svOut" role="status"></div><p class="note">Creditable VAT equals adjusted VAT times the taxable share. The remainder is the difference. With no sales, Article 488(1) assigns the full adjusted amount to the credit.</p>'+
+ '<p>Formula '+cite(6)+' · Exclusions '+cite(11)+' · No sales '+cite(12)+' · Difference '+cite(14)+'</p>'+
+ '<h2>Why eight matches are not eight conflicts</h2><p>Eight passages share the same Russian wording after the modal verb as '+local('modalCase/1586','the advance payment rule')+'. Each has a different opening. Comparing nearby formula definitions adds eight more passages ending in a semicolon.</p>'+
+ table(['Article','Amount','Negative value','Text'],rows.map(r=>[
+   h(r.article)+'('+h(r.path)+')',r.predicate?local('modalCase/'+r.predicate,r.label):h(r.label),
+   r.force==='barAct'?'Barred':'Allowed',cite(+r.id)]))+
+ '<p>'+local('modalities','Explore the full index')+'</p>';
+ function draw(){
+  const s=$('#svX').value.trim(),t=$('#svT').value.trim(),e=$('#svE').value.trim(),none=$('#svNone').value==='absent';
+  const out=$('#svOut');
+  if(!/^-?\d{1,23}$/.test(s)||![t,e].every(v=>/^\d{1,23}$/.test(v))){
+   out.textContent='Enter a signed whole amount and two nonnegative whole turnover amounts.';return;
+  }
+  const x=BigInt(s),a=BigInt(t),b=BigInt(e),d=a+b;
+  if(none&&d!==0n){out.textContent='The no-sales case requires both turnover amounts to be zero.';return;}
+  if(!none&&d===0n){out.textContent='No ratio is available. Zero included turnover alone cannot establish the absence of sales.';return;}
+  const amount=(p,q)=>{
+    let g=p<0n?-p:p,k=q;
+    while(k){const r=g%k;g=k;k=r;}
+    return (p/g).toLocaleString('en-US')+(q===g?'':'/'+(q/g).toLocaleString('en-US'));
+  };
+  out.innerHTML=table(['Creditable VAT','Remainder'],[[none?amount(x,1n):amount(x*a,d),none?'0':amount(x*b,d)]])+
+   '<p>If the input were an adjusted advance payment under Article 350(4), it would '+(x<0n?'fail':'pass')+' the sign test.</p>';
+ }
+ main.oninput=draw;draw();
+}
+function rotation(){
+ main.innerHTML=head('Elections · Four offices','Does the first election count?',
+ 'An election and a reelection are different events. Compare the same uninterrupted history for one person in the same office. A pass means only that this consecutive limit leaves room.')+
+ '<div class="line">'+field('streak','Previous consecutive elections',{unknown:'Unknown',0:'None',1:'One',2:'Two',3:'Three or more'},2)+
+ field('appraiser','Appraiser and commission member?',{unknown:'Unconfirmed',yes:'Yes',no:'No'},'yes')+'</div>'+
+ '<div id="streakResult" role="status"></div>'+
+ '<p>The Valuation Act bars a second consecutive election for two chairs. Its qualification commission also requires a member who is an appraiser. A public council counts elections. The National Academy of Sciences provision counts reelections, so the first election is outside its two-reelection cap.</p>'+
+ '<p>Confirm the identity of the office and any break separately. Other eligibility rules and election procedures are outside this comparison.</p>'+
+ '<p>'+local('modalities','All readings')+' · '+local('mutual','Try a board vote')+'</p>';
+ function draw(){
+  const k=$('#streak').value,qual=$('#appraiser').value;
+  const offices=[['Expert council chair','expert',1],['Qualification commission chair','commission',1],['Public council member','council',2],['Academy presidium member','academy',3]];
+  $('#streakResult').innerHTML=table(['Office','Limit on next election','Source'],offices.map(([label,s,max])=>{
+   const result=k==='unknown'?'Unknown history':Number(k)>=max?'Blocked':'Passes limit';
+   let extra='';
+   if(s==='commission')extra='<br><small>'+(qual==='yes'?'Qualification met':qual==='no'?'Qualification failed':'Qualification unresolved')+'</small>';
+   return [label,result+extra,modalRefs(s)];
+  }));
+ }
+ main.oninput=draw;draw();
+}
+function mutual(){
+ const input=(id,label,v)=>'<label>'+label+'<input inputmode="numeric" id="'+id+'" value="'+v+'" maxlength="6"></label>';
+ main.innerHTML=head('Mutual Insurance Act · Articles 17–20','Can a nonmember chair the society?',
+ 'Article 19(2) lets a chair be a nonmember. Article 20(3) bars members of the executive body from the internal audit service. The two rules concern different memberships.')+
+ table(['Question','Reading','Evidence'],[
+  ['Must the chair belong to the society?','No. Nonmembership is allowed.',modalRefs('outsider')],
+  ['Can an executive body member serve on internal audit?','No. The roles are incompatible.',modalRefs('audit')]])+
+ '<p>Article 17 distinguishes a sole executive from a board. Whether the sole executive counts as a member for the audit restriction needs separate interpretation. The general meeting elects the chair or the board. Board size and term come from the charter.</p>'+
+ '<p>'+local('modalCase/3266','May omit')+' · '+local('modalCase/3268','Cannot do')+' · '+modalRefs('organ')+'</p>'+
+ '<h2>Can this board adopt a resolution?</h2><p>Assume one vote per attending member. Count the chair’s vote once in the totals. The chair decides a tie.</p>'+
+ '<div class="line">'+input('mbTotal','Board size',7)+input('mbPresent','Present',4)+input('mbYes','For',2)+input('mbNo','Against',2)+'</div>'+
+ '<div class="line">'+field('mbChair','Chair’s vote',{yes:'For',no:'Against',unknown:'Unconfirmed or absent'},'yes')+'</div>'+
+ '<p id="mbResult" class="note" role="status"></p><p>Article 19(5) · '+modalRefs('vote')+' · '+local('rotation','Compare election limits')+'</p>';
+ function draw(){
+  const values=['Total','Present','Yes','No'].map(k=>$('#mb'+k).value.trim());
+  const [n,p,y,b]=values.map(Number),c=$('#mbChair').value;
+  const invalid=values.some(x=>!/^[0-9]{1,6}$/.test(x))||!n||p>n||y+b>p||(c==='yes'&&!y)||(c==='no'&&!b);
+  $('#mbResult').textContent=invalid?'Invalid counts. Check attendance and the chair’s vote.':
+   2*p<=n?'No quorum. More than half the board must attend.':
+   y+b!==p?'Unresolved. This test assumes every attendee cast a yes or no vote.':
+   y>b?'Adopted by majority.':b>y?'Rejected by majority.':
+   c==='yes'?'Adopted on the chair’s vote.':c==='no'?'Rejected on the chair’s vote.':'Unresolved. A tie needs the chair’s vote.';
+ }
+ main.oninput=draw;draw();
+}
 function render(){
  main.oninput=null;
  const [k,a,b,c]=(location.hash.slice(1)||'home').split('/');
- const route={home,numbering,changes,edit,cargo,insurance,conjunction,paired,pairTest,sharedText,starts,start:startCase,petition,editions,parents:parentList,bound,reporting,indices,plates,mci,mcis:mciIndex,zones,spending,transfers,identity,filings,filing,priority,bank,housing,revision,ages,age,scientist,pensions,duplicates,duplicate,affiliates,vat,scopes:scopeIndex,scope,care,restrictions,restriction,percent,percentage,percentages,ombudsman,ends,openings,amnesty,tax,excise,oil,profit,votes,ballot,commission,deal,company,coverage,act,refs,ref:reference,calendar,labour,lab,budgets,budget,years:()=>fiscal('years'),sums:()=>fiscal('sums'),skips:()=>fiscal('skips'),publications,pub:imprint,browse,entry,catalogue,source,method,land,debt,teachers};
- const current=({numbering:'home',changes:'home',edit:'home',cargo:'home',insurance:'home',conjunction:'home',paired:'browse',pairTest:'browse',sharedText:'home',starts:'publications',start:'publications',petition:'publications',editions:'home',reporting:'home',parents:'browse',bound:'browse',indices:'budgets',plates:'tax',mci:'coverage',mcis:'coverage',zones:'home',spending:'budgets',transfers:'budgets',identity:'home',filing:'browse',filings:'browse',priority:'home',bank:'coverage',housing:'refs',revision:'refs',ages:'coverage',age:'coverage',scientist:'home',pensions:'home',affiliates:'home',duplicates:'refs',duplicate:'refs',vat:'tax',scope:'browse',scopes:'browse',care:'home',restrictions:'browse',restriction:'browse',percent:'home',percentage:'coverage',percentages:'coverage',ombudsman:'home',ends:'coverage',openings:'coverage',amnesty:'coverage',excise:'tax',oil:'tax',profit:'tax',commission:'votes',company:'votes',deal:'votes',ballot:'votes',act:'coverage',ref:'refs',lab:'labour',budget:'budgets',years:'budgets',sums:'budgets',skips:'budgets',pub:'publications',entry:'browse',source:'catalogue',land:'home',debt:'home',teachers:'home'})[k]||k;
+ const route={home,signedVAT,rotation,mutual,modalities,modalCase,numbering,changes,edit,cargo,insurance,conjunction,paired,pairTest,sharedText,starts,start:startCase,petition,editions,parents:parentList,bound,reporting,indices,plates,mci,mcis:mciIndex,zones,spending,transfers,identity,filings,filing,priority,bank,housing,revision,ages,age,scientist,pensions,duplicates,duplicate,affiliates,vat,scopes:scopeIndex,scope,care,restrictions,restriction,percent,percentage,percentages,ombudsman,ends,openings,amnesty,tax,excise,oil,profit,votes,ballot,commission,deal,company,coverage,act,refs,ref:reference,calendar,labour,lab,budgets,budget,years:()=>fiscal('years'),sums:()=>fiscal('sums'),skips:()=>fiscal('skips'),publications,pub:imprint,browse,entry,catalogue,source,method,land,debt,teachers};
+ const current=({signedVAT:'tax',rotation:'home',mutual:'home',modalities:'browse',modalCase:'browse',numbering:'home',changes:'home',edit:'home',cargo:'home',insurance:'home',conjunction:'home',paired:'browse',pairTest:'browse',sharedText:'home',starts:'publications',start:'publications',petition:'publications',editions:'home',reporting:'home',parents:'browse',bound:'browse',indices:'budgets',plates:'tax',mci:'coverage',mcis:'coverage',zones:'home',spending:'budgets',transfers:'budgets',identity:'home',filing:'browse',filings:'browse',priority:'home',bank:'coverage',housing:'refs',revision:'refs',ages:'coverage',age:'coverage',scientist:'home',pensions:'home',affiliates:'home',duplicates:'refs',duplicate:'refs',vat:'tax',scope:'browse',scopes:'browse',care:'home',restrictions:'browse',restriction:'browse',percent:'home',percentage:'coverage',percentages:'coverage',ombudsman:'home',ends:'coverage',openings:'coverage',amnesty:'coverage',excise:'tax',oil:'tax',profit:'tax',commission:'votes',company:'votes',deal:'votes',ballot:'votes',act:'coverage',ref:'refs',lab:'labour',budget:'budgets',years:'budgets',sums:'budgets',skips:'budgets',pub:'publications',entry:'browse',source:'catalogue',land:'home',debt:'home',teachers:'home'})[k]||k;
  $('nav').innerHTML=Object.entries(nav).map(([id,text])=>`<a href="#${id}" ${current===id?'aria-current="page"':''}>${text}</a>`).join('');
  (has(route,k)?route[k]:home)(a,b,c);
  window.scrollTo(0,0);$('nav [aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest'});

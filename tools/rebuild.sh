@@ -71,6 +71,9 @@ python3 tools/start_sources.py "$law"
 python3 tools/parallel.py "$law"
 python3 tools/insertions.py "$law"
 python3 tools/insertion_sources.py "$law"
+python3 tools/modalities.py "$law"
+python3 tools/modal_sources.py "$law"
+python3 tools/signed_vat.py "$law"
 python3 tools/coverage.py
 python3 tools/atlas.py
 lake build
@@ -112,6 +115,7 @@ python3 tools/check_editions.py
 python3 tools/check_starts.py
 python3 tools/check_parallel.py
 python3 tools/check_insertions.py "$law"
+python3 tools/check_modalities.py "$law"
 python3 tools/constitution.py "$law" "$lex"
 python3 tools/site.py
 python3 tools/english.py

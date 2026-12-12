@@ -64,3 +64,4 @@ import KzLaw.EditionCases
 import KzLaw.StartCases
 import KzLaw.ParallelCases
 import KzLaw.InsertionCases
+import KzLaw.ModalCases
