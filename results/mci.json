@@ -1,0 +1,24 @@
+{
+ "acts": 90,
+ "comparison": {
+  "different": 24,
+  "noArticle": 2016,
+  "same": 1073,
+  "several": 15
+ },
+ "lines": 2952,
+ "mentions": 3286,
+ "ops": {
+  "amount": 2841,
+  "ge": 61,
+  "gt": 111,
+  "le": 99,
+  "lt": 16
+ },
+ "positions": 2509,
+ "skipped": {
+  "noAmount": 154,
+  "repeated": 4
+ },
+ "tests": 3128
+}

@@ -162,6 +162,13 @@ def main():
         checks.update(('Z1300000073',n,p) for p in paths)
     with open('results/filing_items.csv') as f:
         filings={(r['act'],r['article'],int(r['index'])) for r in csv.DictReader(f)}
+    # Residence-year compensation, pay and leave. Vehicle issue rates
+    # sit in unnumbered continuations of 667(3), under item 7.
+    checks.update(('Z920003600_','12','0/'+str(i)) for i in range(1,6))
+    checks.update(('Z920003600_','13',p) for p in ('0/1','0/3'))
+    checks.update(('K2500000214','667',p) for p in ('3','3/7'))
+    with open('results/mci.csv') as f:
+        mci={(r['act'],r['article'],int(r['index'])) for r in csv.DictReader(f)}
     ballots=set()
     for name in ['ballot_rules','meeting_sites']:
         with open('results/'+name+'.csv') as f:
@@ -219,6 +226,7 @@ def main():
                     elif position in percentages:scope='percentage'
                     elif position in ages:scope='age'
                     elif position in filings:scope='list-rule'
+                    elif position in mci:scope='fragment'
                     else:scope='unmodelled'
                     exact=live and counts[p]<=1
                     add([a,n,p,idx,'live' if live else 'excluded',scope,

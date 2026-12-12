@@ -13,7 +13,7 @@ dir=$(mktemp -d)
 trap 'rm -f "$dir/Audit.lean" "$dir/axioms.txt"; rmdir "$dir"' EXIT
 out="$dir/Audit.lean"
 f=$(ls KzLaw/Refs/*/R0.lean | head -1); ns=$(grep -m1 '^namespace ' "$f" | cut -d' ' -f2); m=$(echo "${f%.lean}" | tr / .)
-{ echo "import KzLaw.TransferCases"; echo "import KzLaw.FilingCases"; echo "import KzLaw.PriorityCases"; echo "import KzLaw.CitationCases"; echo "import KzLaw.AgeCases"; echo "import KzLaw.Affiliates"; echo "import KzLaw.VAT"; echo "import KzLaw.Care"; echo "import KzLaw.Percentages"; echo "import KzLaw.Ombudsman"; echo "import KzLaw.Amnesty"; echo "import KzLaw.ArticleEnds"; echo "import KzLaw.Tax"; echo "import KzLaw.DealVotes"; echo "import KzLaw.Wages"; echo "import KzLaw.Teachers"; echo "import KzLaw.Powers"; echo "import KzLaw.Kernel.Publication"; echo "import KzLaw.Constitution"; echo "import KzLaw.ArchiveCases"; echo "import KzLaw.PersonalInsolvency"; echo "import KzLaw.BudgetCases"; echo "import KzLaw.Acts.K1500000414"; echo "import $m"; echo "import KzLaw.Faults.F0"; echo "import KzLaw.Checks"; echo "import KzLaw.Tables"; echo "import KzLaw.Insurance"; echo "import KzLaw.Family"; echo "import KzLaw.Timeline"; echo "import KzLaw.Revisions"; echo "import KzLaw.Screening"; echo "import KzLaw.VersionCases"; echo "import KzLaw.Lists"; echo "import KzLaw.Business"; echo "import KzLaw.Conditions"; echo "import KzLaw.Passenger"; echo "import KzLaw.Repeats"; echo "import KzLaw.Coverage"; echo "import KzLaw.Replacement"; echo "import KzLaw.Clauses"; echo "import KzLaw.Exchange"; echo "import KzLaw.Deadlines"; echo "import KzLaw.TimeCases"; echo "import KzLaw.Sanctions"; echo "import KzLaw.SanctionCases"; echo "import KzLaw.PersonPairs"; echo "import KzLaw.SubjectCases"; echo "import KzLaw.Housing22"; echo "import KzLaw.GateEdits"; echo "import KzLaw.OperatingDay"; echo "import KzLaw.RevisedTimes"; echo "import KzLaw.Definitions.D0"; echo "import KzLaw.Fragments.F0"
+{ echo "import KzLaw.MciCases"; echo "import KzLaw.TransferCases"; echo "import KzLaw.FilingCases"; echo "import KzLaw.PriorityCases"; echo "import KzLaw.CitationCases"; echo "import KzLaw.AgeCases"; echo "import KzLaw.Affiliates"; echo "import KzLaw.VAT"; echo "import KzLaw.Care"; echo "import KzLaw.Percentages"; echo "import KzLaw.Ombudsman"; echo "import KzLaw.Amnesty"; echo "import KzLaw.ArticleEnds"; echo "import KzLaw.Tax"; echo "import KzLaw.DealVotes"; echo "import KzLaw.Wages"; echo "import KzLaw.Teachers"; echo "import KzLaw.Powers"; echo "import KzLaw.Kernel.Publication"; echo "import KzLaw.Constitution"; echo "import KzLaw.ArchiveCases"; echo "import KzLaw.PersonalInsolvency"; echo "import KzLaw.BudgetCases"; echo "import KzLaw.Acts.K1500000414"; echo "import $m"; echo "import KzLaw.Faults.F0"; echo "import KzLaw.Checks"; echo "import KzLaw.Tables"; echo "import KzLaw.Insurance"; echo "import KzLaw.Family"; echo "import KzLaw.Timeline"; echo "import KzLaw.Revisions"; echo "import KzLaw.Screening"; echo "import KzLaw.VersionCases"; echo "import KzLaw.Lists"; echo "import KzLaw.Business"; echo "import KzLaw.Conditions"; echo "import KzLaw.Passenger"; echo "import KzLaw.Repeats"; echo "import KzLaw.Coverage"; echo "import KzLaw.Replacement"; echo "import KzLaw.Clauses"; echo "import KzLaw.Exchange"; echo "import KzLaw.Deadlines"; echo "import KzLaw.TimeCases"; echo "import KzLaw.Sanctions"; echo "import KzLaw.SanctionCases"; echo "import KzLaw.PersonPairs"; echo "import KzLaw.SubjectCases"; echo "import KzLaw.Housing22"; echo "import KzLaw.GateEdits"; echo "import KzLaw.OperatingDay"; echo "import KzLaw.RevisedTimes"; echo "import KzLaw.Definitions.D0"; echo "import KzLaw.Fragments.F0"
   echo "#print axioms KzLaw.Acts.K1500000414.own"; echo "#print axioms $ns.r0_ok"; echo "#print axioms KzLaw.Faults.F0.all_ok"
   echo "#print axioms KzLaw.Ref.all_sound"
   python3 tools/audit_budget.py
@@ -54,7 +54,12 @@ f=$(ls KzLaw/Refs/*/R0.lean | head -1); ns=$(grep -m1 '^namespace ' "$f" | cut -
     echo "#print axioms KzLaw.FilingData.$module.checked"
   done
   awk '/^theorem / {print "#print axioms KzLaw.Transfer." $2}' KzLaw/Kernel/Transfer.lean
-  for module in TransferCases TransferData FilingCases PriorityCases PriorityData CitationReview CitationCases ArticleEnds Headings Amnesty Ombudsman Percentages Care VAT OccurrenceData Affiliates AgeData AgeCases; do
+  awk '/^theorem / {print "#print axioms KzLaw.Mci." $2}' KzLaw/Kernel/Mci.lean
+  for proof in KzLaw/MciData/M*.lean; do
+    module=$(basename "$proof" .lean)
+    echo "#print axioms KzLaw.MciData.$module.checked"
+  done
+  for module in MciCases MciData TransferCases TransferData FilingCases PriorityCases PriorityData CitationReview CitationCases ArticleEnds Headings Amnesty Ombudsman Percentages Care VAT OccurrenceData Affiliates AgeData AgeCases; do
     awk -v module="$module" '/^theorem / {print "#print axioms KzLaw." module "." $2}' "KzLaw/$module.lean"
   done
   for t in KzLaw.Insolvency.locations KzLaw.Insolvency.leads KzLaw.Insolvency.two_hundred \
@@ -132,7 +137,7 @@ import re,sys
 s=open(sys.argv[1]).read()
 requested=re.findall(r'^#print axioms (.+)$',open(sys.argv[2]).read(),re.M)
 reported=re.findall(r"^'(.+?)' (?:depends on axioms:|does not depend on any axioms)",s,re.M)
-assert len(requested)==len(set(requested))==2156
+assert len(requested)==len(set(requested))==2204
 assert requested==reported, (len(requested),len(reported))
 for names in re.findall(r'depends on axioms: \[(.*?)\]',s,re.S):
     assert set(re.split(r',\s*',names)) <= {'propext','Classical.choice','Quot.sound'}, names

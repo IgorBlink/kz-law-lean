@@ -60,6 +60,8 @@ python3 tools/priority_sources.py "$law" "$lex"
 python3 tools/filings.py "$law"
 python3 tools/filing_sources.py "$law" "$lex"
 python3 tools/transfers.py "$law" "$lex"
+python3 tools/mci.py "$law" "$lex"
+python3 tools/mci_sources.py "$law"
 python3 tools/coverage.py
 python3 tools/atlas.py
 lake build
@@ -95,6 +97,7 @@ python3 tools/check_citations.py
 python3 tools/check_priority.py
 python3 tools/check_filings.py
 python3 tools/check_transfers.py
+python3 tools/check_mci.py
 python3 tools/constitution.py "$law" "$lex"
 python3 tools/site.py
 python3 tools/english.py

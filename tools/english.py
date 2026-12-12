@@ -113,7 +113,11 @@ def main():
         if r['section']=='0' or r['annex']=='2' and r['section'] in ('1','8'):
             transfer['tables'].setdefault(r['annex']+'/'+r['section'],{})[r['region']]=[
                 int(r[k]) if r[k] else None for k in ('2026','2027','2028')]+[int(r['line'])]
-    raw=dict(transfer=transfer,filings=filings,profiles=profiles,filingStats=load('filings'),priority=priority,citationReview=review,ages=table('ages'),ageStats=load('ages'),ageEdits=table('scientist_edits'),
+    mci=[{k:v for k,v in r.items() if k not in ('sha256','mirror','mirrorLine','shard')} for r in table('mci')]
+    raw=dict(mci=mci,mciStats=load('mci'),mciRates=[r for r in table('mci_rates') if r['language']=='ru'],
+             carFees=[r for r in table('plate_fees') if r['language']=='ru'],
+             zoneRates={r['row']:r for r in table('zone_rates') if r['language']=='ru'},
+             mciSources=table('mci_sources'),transfer=transfer,filings=filings,profiles=profiles,filingStats=load('filings'),priority=priority,citationReview=review,ages=table('ages'),ageStats=load('ages'),ageEdits=table('scientist_edits'),
              pensionSources=table('pension_sources'),duplicates=groups,duplicateStats=load('occurrences'),scopeLists=scope,scopeStats=load('scope_lists'),vatNotes={k:proofs[k][0] for k in ('ulytau','kostanay')},titles=names,labels=labels,tips=tips,calendar=load('work_calendar'),questions=questions,
              restrictions=[{k:r[k] for k in ('termId','head','join','alternative','cue','start','parent','alternativeParent')}
                            for r in table('restrictions')],restrictionStats=load('restrictions'),

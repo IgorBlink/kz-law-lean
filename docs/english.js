@@ -41,6 +41,9 @@ const entries=(items,describe)=>items.map((item,i)=>{
 });
 function home(){
  const cards=[
+ ['plates','Tax Code · Article 667','What makes 777 so expensive?','Try any three digits. The same 118 numbers appear on two exclusion lists, and matching letters add exactly 57 index units to every listed price.'],
+ ['indices/2022','Monthly calculation index · 2005–2026','One month, two index values','Compare the two April 2022 rates, then try a threshold from 90 acts.'],
+ ['zones','Semipalatinsk · Articles 12 and 13','Which year sets the amount?','Compare whole years of residence with the index on the day of payment.'],
  ['spending/2027/0','Budget transfers · 2026–2028','Which amounts appear twice?','Trace ₸297.8 billion in two funding minimums already included in the capital expenditure table.'],
  ['transfers/2028','Eight transfer acts · 24 years','Which way does the money go?','See when Mangystau switches from receiving funds to paying in and why Pavlodar needs a separate check.'],
  ['identity','Identity Documents Act · Article 7','Why does a birth certificate need no photo?','Compare twelve document types, five exceptions and a separate identification number rule.'],
@@ -126,7 +129,13 @@ const priLabels={overduePrincipal:'Overdue principal',overdueInterest:'Overdue i
 const priDates={march:'2026-03-19',july:'2026-07-01',january:'2027-01-01'};
 const priTag=k=>priDates[k]||({excluded:'Excluded in snapshot',mixed:'Several dates'})[k];
 const bankRows=new Map(E.priority.bank.map(([n,p,i,k])=>[n+'/'+i,k]));
+const mcLinks=new Map();
+E.mci.forEach(r=>{const key=[r.act,r.article,r.index].join(':');if(!mcLinks.has(key))mcLinks.set(key,r.id)});
 function priorNote(a,n,i){
+ if(a==='K2500000214'&&n==='667'&&[38,45].includes(+i))return '<p>'+local('plates','Compare the car registration fees')+'</p>';
+ if(a==='Z920003600_'&&['12','13'].includes(n))return '<p>'+local('zones','Check the residence schedule')+'</p>';
+ const id=mcLinks.get([a,n,i].join(':'));
+ if(id!==undefined)return '<p>'+local('mci/'+id,'Check a monthly index amount')+'</p>';
  const plan=Object.keys(TR.years).find(y=>TR.years[y].plan.act===a);
  if(plan&&['1','2'].includes(n))return '<p>'+local('transfers/'+(+plan+i),'Check the regional amounts')+'</p>';
  if(a===trCode&&['79','80'].includes(n))return '<p>'+local('spending/2027/13','Check a funding minimum')+'</p>';
@@ -1372,11 +1381,133 @@ function amnesty(){
  };
  main.oninput();
 }
+const mcOps={amount:'Amount only',ge:'At least',le:'At most',gt:'More than',lt:'Less than'};
+const mcValue=(n,d=1)=>{
+ let a=BigInt(n),b=BigInt(d),res=(a/b).toLocaleString('en-US');
+ if(a%b)res+='.';
+ for(let j=0;a%b&&j<8;j++){a=a%b*10n;res+=String(a/b)}
+ return res;
+};
+const mcCost=(n,d=1)=>'₸'+mcValue(n,d);
+const mcTitle=r=>mcOps[r.op]+' · '+mcValue(r.num,r.den)+' MCI';
+const mcPair=(a,k)=>['ru','kk'].map(l=>{
+ const r=E.mciSources.find(x=>x.act===a&&x.language===l&&x.key===String(k));
+ return file(r.file+'#L'+r.line,l==='ru'?'Russian source':'Kazakh source');
+}).join(' · ');
+const mcPick=(y,m,s)=>E.mciRates.filter(r=>+r.year===y&&+r.month<=m&&m<=12&&(!+r.socialOnly||s)).pop();
+const mcInput=(id,label,value,max=4)=>'<label>'+h(label)+'<input type="text" inputmode="numeric" autocomplete="off" maxlength="'+max+'" id="'+id+'" value="'+h(value)+'"></label>';
+const mcListen=fn=>{main.querySelectorAll('select,input').forEach(x=>x.addEventListener('input',fn));fn()};
+function mciIndex(){
+ const intro=head('Monthly calculation index','Amounts and thresholds',
+    'Search 3,128 expressions from 90 acts. An amount alone sets no comparison. Each calculation uses an index you choose.')+
+    '<p>'+local('plates','Vehicle fees')+' · '+local('zones','Residence examples')+' · '+local('indices/2022','Two rates in 2022')+'</p>';
+ list(intro,entries(E.mci,r=>[[title(r.act),r.act,r.article,r.path,mcTitle(r),r.phrase].join(' '),r.op]),
+    ({item:r})=>row('mci/'+r.id,place(r.article,r.path),mcTitle(r),title(r.act),'Try it'),
+    'Act, article, amount or source text',mcOps);
+}
+function indices(year){
+ const years=Object.fromEntries(E.mciRates.map(x=>[x.year,x.year]));
+ main.innerHTML=local('mcis','← All index amounts')+head('Monthly calculation index · 2005–2026','One month, two index values',
+   'A budget can set a different monthly calculation index (MCI) for allowances and other social payments. Compare the two schedules for each month.')+
+   '<div class="line mcLine">'+field('idxY','Budget year',years,has(years,year)?year:2022)+
+   field('idxM','Month',Object.fromEntries('Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ').map((x,j)=>[j+1,x])),4)+'</div>'+
+   '<output id="idxOut" aria-live="polite"></output><h2>Three midyear changes</h2>'+
+   table(['Effective month','General payments','Social payments'],E.mciRates.filter(r=>+r.month>1).map(r=>[
+     local('indices/'+r.year,(+r.month===7?'July ':'April ')+r.year),mcCost(mcPick(+r.year,+r.month,0).tenge),mcCost(r.tenge)]))+
+   '<p>The 2009 and 2020 changes affect both columns. Only the April 2022 revision changes one. See the '+
+   link('https://www.gov.kz/org/kgd/press/news/details/372579?lang=ru','State Revenue Committee explanation')+'. A rule that refers to January 1 may still use the January value for the rest of that year.</p>';
+ if(year==='2009')$('#idxM').value='7';
+ mcListen(()=>{
+   const y=+$('#idxY').value,m=+$('#idxM').value,g=mcPick(y,m,0),b=mcPick(y,m,1);
+   const refs=r=>mcPair(r.act,r.year+'-'+r.month.padStart(2,'0'));
+   $('#idxOut').innerHTML='<div class="pair">'+ageBox('General payments',mcCost(g.tenge),'Per MCI for penalties, taxes and other payments.')+
+     ageBox('Social payments',mcCost(b.tenge),'Per MCI for allowances and other social payments.')+'</div>'+
+     '<p>General schedule · '+refs(g)+'</p>'+(g===b?'':'<p>Social revision · '+refs(b)+'</p>');
+ });
+}
+function mci(id,year){
+ const r=at(E.mci,id);if(!r)return mciIndex();
+ const years=Object.fromEntries(E.mciRates.map(x=>[x.year,x.year]));
+ const months=Object.fromEntries('Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ').map((x,j)=>[j+1,x]));
+ main.innerHTML=local('mcis','← All index amounts')+head(place(r.article,r.path)+' · '+r.act,mcTitle(r),title(r.act))+
+   '<div class="line mcLine">'+field('mcY','Index year',years,has(years,year)?year:2026)+field('mcM','Month',months,4)+
+   field('mcS','Purpose',{0:'General payments',1:'Social payments'},0)+'</div>'+
+   (r.op==='amount'?'':'<div class="line">'+mcInput('mcN','Test amount in whole tenge',String(BigInt(r.num)*BigInt(mcPick(has(years,year)?+year:2026,4,0).tenge)/BigInt(r.den)),20)+'</div>')+
+   '<output id="mcOut" aria-live="polite"></output>'+
+   '<p>This is a numerical scenario. The purpose menu compares rates without classifying this provision. Use the month required by the rule. Choose January for a January 1 reference. The year changes the arithmetic only. Check which edition of the act applied, all conditions and any rounding separately.</p>'+
+   '<details><summary>Original expression and evidence</summary><blockquote lang="ru">'+h(r.phrase)+'</blockquote>'+
+   file(r.file+'#L'+r.line,'Archive line '+r.line)+' · '+official(r.act)+' · '+local('act/'+r.act,'Coverage')+
+   '<p>Lean module MciData.'+h(r.module)+', entry '+h(r.offset)+'.</p></details>';
+ mcListen(()=>{
+   const y=+$('#mcY').value,m=+$('#mcM').value,s=+$('#mcS').value;
+   const general=mcPick(y,m,0),benefits=mcPick(y,m,1),base=s?benefits:general;
+   const n=BigInt(base.tenge)*BigInt(r.num),d=BigInt(r.den),str=$('#mcN')?.value;
+   let label='No direction in the expression';
+   if(str!==undefined){
+    if(!/^\d{1,20}$/.test(str))label='Enter a whole number.';
+    else{
+     const value=BigInt(str)*d;
+     label=({ge:value>=n,le:value<=n,lt:value<n,gt:value>n})[r.op]?'Threshold met':'Threshold missed';
+    }
+   }
+   $('#mcOut').innerHTML='<div class="pair">'+ageBox('Index · '+months[m]+' '+y,mcCost(base.tenge),s?'Social payments':'General payments')+
+    ageBox('Exact value',mcCost(n,d),label)+'</div>'+
+    (general!==benefits?'<p class="callout">From April 2022, allowances and other social payments use '+mcCost(benefits.tenge)+'. General payments stay at '+mcCost(general.tenge)+'.</p>':'')+
+    '<p>Budget schedule · '+mcPair(base.act,y+'-'+base.month.padStart(2,'0'))+'</p>';
+ });
+}
+function plates(){
+ const a='K2500000214',base=+mcPick(2026,1,0).tenge;
+ main.innerHTML=local('home','← Findings')+head('Tax Code · Article 667(3)(7)','What makes 777 so expensive?',
+   'Try a three-digit car number. The 2026 schedule lists 118 special numbers. Identical letters add 57 monthly calculation indices (MCI) to every listed number.')+
+   '<div class="line mcLine">'+mcInput('mcDigits','Three digits','777',4)+
+   field('mcLetters','Letters',{0:'Mixed',1:'All identical'},1)+
+   field('mcMode','Issue type',{choose:'Requested combination',ordinary:'Standard issue',one:'One duplicate',two:'Two duplicates'},'choose')+'</div>'+
+   '<output id="plateOut" aria-live="polite"></output>'+
+   '<h2>Compare four numbers</h2>'+table(['Number','Mixed letters','Identical letters'],[['077',3],['707',3],['777',7],['787',9]].map(([c,i])=>
+     [c,...[i,i+1].map(j=>mcCost(+E.carFees[j].tenths*base,10))]))+
+   '<p>Both exclusion lists contain exactly the same 118 numbers. The other 881 combinations from 001 to 999 use the separate identical-letter, requested or ordinary rate. This exercise leaves availability, exemptions and eligibility open.</p>'+
+   '<p>'+official(a,'Tax Code')+' · '+link('https://www.gov.kz/services/5126?lang=ru','Government service')+' · '+local('mcis','More index amounts')+'</p>';
+ mcListen(()=>{
+    const digits=$('#mcDigits').value,same=+$('#mcLetters').value,mode=$('#mcMode').value;
+    const duplicate=['one','two'].includes(mode),out=$('#plateOut');
+    $('#mcDigits').disabled=$('#mcLetters').disabled=duplicate;
+    if(!duplicate&&(!/^\d{3}$/.test(digits)||digits==='000')){out.textContent='Use three digits from 001 through 999.';return}
+    const i=[3,5,7,9].find(x=>E.carFees[x].codes.split(' ').includes(digits));
+    const k=duplicate?(mode==='one'?2:1):i?i+same:same?11:mode==='choose'?12:0;
+    const v=+E.carFees[k].tenths;
+    out.innerHTML='<div class="pair">'+ageBox(duplicate?'Duplicate':digits+' · '+(i?'Listed':'Unlisted'),mcValue(v,10)+' MCI',
+      duplicate?'Set by copy count.':i?'The listed rate takes priority.':same?'Separate identical-letter rate.':k?'Requested combination.':'Standard issue.')+
+      ageBox('2026 fee',mcCost(v*base,10),'One MCI = '+mcCost(base))+'</div><p>'+mcPair(a,k)+'</p>';
+ });
+}
+function zones(){
+ const a='Z920003600_',z=E.zoneRates,areas={1:'Extraordinary risk',2:'Maximum risk',3:'Increased risk',4:'Minimum risk',5:'Preferential status'};
+ main.innerHTML=local('home','← Findings')+head('Semipalatinsk · Articles 12 and 13','Which year sets the amount?',
+  'Compare whole years of residence in one zone. The one-time compensation uses the monthly calculation index (MCI) on the date of issue.')+
+  '<div class="line mcLine">'+field('mcArea','Historical zone',areas,1)+mcInput('mcStart','First year','1965')+mcInput('mcEnd','Last year','1966')+
+  mcInput('mcBase','Issue-day MCI in tenge','4325',8)+'</div><output id="zoneOut" aria-live="polite"></output>'+
+  '<p>This scenario counts both endpoints and ignores years outside 1949–1990. It assumes qualifying full years in a single zone. It leaves recognition, partial years, payment priority and rounding open.</p>'+
+  '<h2>Current residence has separate rules</h2><p>Additional pay and annual paid leave depend on where the person lives now. The pension supplement here also requires retirement before January 1, 1998.</p>'+
+  table(['Present zone','Extra pay · MCI','Leave · days','Pension · MCI'],Object.entries(areas).map(([k,label])=>
+   [h(label),mcValue(z[13+(+k)].first,100),z[20+(+k)].first,+k<=2?mcValue(z[9+(+k)].first,100):'—']))+
+   '<p>'+official(a)+' · '+mcPair(a,9)+' · '+local('mcis','More index amounts')+'</p>';
+ mcListen(()=>{
+    const area=+$('#mcArea').value,inputs=['#mcStart','#mcEnd','#mcBase'].map(x=>$(x).value);
+    const [first,last,b]=inputs.map(Number),out=$('#zoneOut');
+    if(inputs.some(x=>!/^\d+$/.test(x))||first<1||last<first||b<1){out.textContent='Enter ordered positive years and a positive index.';return}
+    const part=(lo,hi)=>Math.max(0,Math.min(last,hi)-Math.max(first,lo)+1);
+    const e=part(1949,1965),l=part(1966,1990),rate=z[area],v=e*rate.first+l*rate.second;
+    out.innerHTML='<div class="pair">'+ageBox('Whole years',num(e+l),'1949–65 · '+e+' × '+mcValue(rate.first,100)+' MCI. 1966–90 · '+l+' × '+mcValue(rate.second,100)+' MCI.')+
+      ageBox('Illustrative total',mcCost(v*b,100),mcValue(v,100)+' MCI at '+mcCost(b))+'</div><p>'+mcPair(a,area)+' · '+file(E.mciSources.find(r=>r.act===a&&r.key==='7'&&r.language==='ru').file+'#L163','Issue date rule')+'</p>';
+ });
+}
+
 function render(){
  main.oninput=null;
  const [k,a,b,c]=(location.hash.slice(1)||'home').split('/');
- const route={home,spending,transfers,identity,filings,filing,priority,bank,housing,revision,ages,age,scientist,pensions,duplicates,duplicate,affiliates,vat,scopes:scopeIndex,scope,care,restrictions,restriction,percent,percentage,percentages,ombudsman,ends,openings,amnesty,tax,excise,oil,profit,votes,ballot,commission,deal,company,coverage,act,refs,ref:reference,calendar,labour,lab,budgets,budget,years:()=>fiscal('years'),sums:()=>fiscal('sums'),skips:()=>fiscal('skips'),publications,pub:imprint,browse,entry,catalogue,source,method,land,debt,teachers};
- const current=({spending:'budgets',transfers:'budgets',identity:'home',filing:'browse',filings:'browse',priority:'home',bank:'coverage',housing:'refs',revision:'refs',ages:'coverage',age:'coverage',scientist:'home',pensions:'home',affiliates:'home',duplicates:'refs',duplicate:'refs',vat:'tax',scope:'browse',scopes:'browse',care:'home',restrictions:'browse',restriction:'browse',percent:'home',percentage:'coverage',percentages:'coverage',ombudsman:'home',ends:'coverage',openings:'coverage',amnesty:'coverage',excise:'tax',oil:'tax',profit:'tax',commission:'votes',company:'votes',deal:'votes',ballot:'votes',act:'coverage',ref:'refs',lab:'labour',budget:'budgets',years:'budgets',sums:'budgets',skips:'budgets',pub:'publications',entry:'browse',source:'catalogue',land:'home',debt:'home',teachers:'home'})[k]||k;
+ const route={home,indices,plates,mci,mcis:mciIndex,zones,spending,transfers,identity,filings,filing,priority,bank,housing,revision,ages,age,scientist,pensions,duplicates,duplicate,affiliates,vat,scopes:scopeIndex,scope,care,restrictions,restriction,percent,percentage,percentages,ombudsman,ends,openings,amnesty,tax,excise,oil,profit,votes,ballot,commission,deal,company,coverage,act,refs,ref:reference,calendar,labour,lab,budgets,budget,years:()=>fiscal('years'),sums:()=>fiscal('sums'),skips:()=>fiscal('skips'),publications,pub:imprint,browse,entry,catalogue,source,method,land,debt,teachers};
+ const current=({indices:'budgets',plates:'tax',mci:'coverage',mcis:'coverage',zones:'home',spending:'budgets',transfers:'budgets',identity:'home',filing:'browse',filings:'browse',priority:'home',bank:'coverage',housing:'refs',revision:'refs',ages:'coverage',age:'coverage',scientist:'home',pensions:'home',affiliates:'home',duplicates:'refs',duplicate:'refs',vat:'tax',scope:'browse',scopes:'browse',care:'home',restrictions:'browse',restriction:'browse',percent:'home',percentage:'coverage',percentages:'coverage',ombudsman:'home',ends:'coverage',openings:'coverage',amnesty:'coverage',excise:'tax',oil:'tax',profit:'tax',commission:'votes',company:'votes',deal:'votes',ballot:'votes',act:'coverage',ref:'refs',lab:'labour',budget:'budgets',years:'budgets',sums:'budgets',skips:'budgets',pub:'publications',entry:'browse',source:'catalogue',land:'home',debt:'home',teachers:'home'})[k]||k;
  $('nav').innerHTML=Object.entries(nav).map(([id,text])=>`<a href="#${id}" ${current===id?'aria-current="page"':''}>${text}</a>`).join('');
  (has(route,k)?route[k]:home)(a,b,c);
  window.scrollTo(0,0);$('nav [aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest'});
