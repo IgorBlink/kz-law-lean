@@ -41,6 +41,10 @@ const entries=(items,describe)=>items.map((item,i)=>{
 });
 function home(){
  const cards=[
+ ['insurance','Article 4(3) · Insurance','Why are passengers in the auditors’ law?','Compare three lines against two neighboring amendments in Russian and Kazakh.'],
+ ['conjunction','Article 11(2) · Administrative procedure','One act, one action, or both?','Compare “and/or” with a repeated “and” and test when the readings differ.'],
+ ['paired','1,321 pairs · 148 acts','Does one alternative suffice?','Change the facts behind a crew appointment or a filmed stage performance.'],
+ ['sharedText','483 shared passages','Where do laws share text?','Open two matching passages side by side in the source archives.'],
  ['starts','219 acts · 239 special targets','When does a law actually start?','Check different start dates in the same act and see how the choice of publication changes the calculation.'],
  ['editions','Financial Market Act · Article 9-5','Which item 7 disappeared?','Three references to one document were removed. See which item 7 stayed and check the effective date.'],
  ['reporting','Tax Code · Article 55','One reporting rule, two thresholds','Compare the 2026 bank reporting criteria and see why the same commencement rule is numbered 4 in Russian and 3 in Kazakh.'],
@@ -126,7 +130,7 @@ function act(a){
  (a==='Z950002444_'?'<p class="callout">Historical text. Repeal dates vary by provision. '+local('bank','Check individual dates →')+'</p>':'')+
  `<p>${official(a)} · ${official(a,'Kazakh source','kaz')} · ${local('source/'+a,'Archive record')} · ${local('browse/intervals/'+a,'Time limits')}</p><details><summary>Source title and coverage by category</summary><p lang="ru">${h(R.catalog[a][0])}</p>${bars(R.direct[a]||{})}<p><code>KzLaw.Coverage.${mod}.ok_${a}</code></p></details><p class="note">The search below covers numbered positions. Article headings are quoted in their source language. The index distinguishes repeated numbers within an article.</p>`;
  list(intro,entries(data,([n,p,t,i,s])=>[[n,p,t,tagName[t],s].join(' '),t]),({item:[n,p,t,i,s]})=>
- `<details><summary>${h(place(n,p))} · ${tagName[t]} · index ${i}</summary>${priorNote(a,n,i)}<p lang="ru">${h(s)}</p><p>${official(a)} · ${local(scopeLinks.get([a,n,i].join(':'))||(t==='age'?'ages/'+a+'/'+n:t==='percentage'?'percentages/'+a+'/'+n:'browse/'+({dependency:'dependencies','time-window':'intervals',gate:'gates',sanction:'sanctions',subject:'termsView',clause:'clauses','list-rule':'ruleGroups',relation:'relations'}[t]||'clauses')+'/'+a+'/'+n),'Look for rules in this article')}</p></details>`,'Article, path or original heading',tagName);
+ `<details><summary>${h(place(n,p))} · ${tagName[t]} · index ${i}</summary>${priorNote(a,n,i)}${pairedLink(a,n,i)}<p lang="ru">${h(s)}</p><p>${official(a)} · ${local(scopeLinks.get([a,n,i].join(':'))||(t==='age'?'ages/'+a+'/'+n:t==='percentage'?'percentages/'+a+'/'+n:'browse/'+({dependency:'dependencies','time-window':'intervals',gate:'gates',sanction:'sanctions',subject:'termsView',clause:'clauses','list-rule':'ruleGroups',relation:'relations'}[t]||'clauses')+'/'+a+'/'+n),'Look for rules in this article')}</p></details>`,'Article, path or original heading',tagName);
 }
 const priNames={oldBank:'Former bank loan · First 90 days',oldLate:'Former bank loan · After 90 days',oldMortgage:'Former personal mortgage',newBank:'2026 bank loan',micro:'Microcredit',taxDebt:'Tax arrears',customsDebt:'Customs arrears'};
 const priLabels={overduePrincipal:'Overdue principal',overdueInterest:'Overdue interest',penalty:'Penalty',principal:'Current principal',interest:'Current interest',overdueFees:'Overdue fees',fees:'Fees',costs:'Recovery costs',tax:'Tax shortfall',lateCharge:'Late charges',fine:'Fines',customs:'Duties, taxes and interest'};
@@ -1764,11 +1768,119 @@ function reporting(){
  });
 }
 
+const parallel=E.parallel;
+const pairedAt=new Map(parallel.terms.map(r=>[[r.act,r.article,r.index].join(':'),r.id]));
+function pairedLink(a,n,i){
+ const id=pairedAt.get([a,n,i].join(':'));
+ return id===undefined?'':'<p>'+local('pairTest/'+id,'Test the two alternatives →')+'</p>';
+}
+function insurance(){
+ const change='Z2500000205',aud='Z030000440_',car='Z030000444_';
+ const ref=(r,label)=>r.anchor?sourceAt(r.act,r.lang,r.anchor,label):file(r.file+'#L'+r.line,label);
+ const data=parallel.evidence,find=(a,lang,path,slot)=>data.find(r=>r.act===a&&r.lang===lang&&r.path===path&&+r.slot===slot);
+ const compare=(a,lang)=>{
+  const r=parallel.insurance.filter(x=>x.act===a&&x.lang===lang);
+  const dest=find(a,lang,'3',0),own=find(change,lang,r[0].assigned,0),next=find(change,lang,r[0].other,0);
+  const score=f=>r.filter(x=>x.source===x[f]).length;
+  const points=score('expected'),other=score('adjacent');
+  return [ref(dest,(a===aud?'Auditors':'Carriers')+' · '+(lang==='rus'?'Russian':'Kazakh')),
+   ref(own,'Item '+r[0].assigned)+' · '+points+'/3',ref(next,'Item '+r[0].other)+' · '+other+'/3',
+   '<span class="tag '+(points===3?'':'alert')+'">'+(points===3?'Assigned text':other===3?'Neighboring text':'Needs review')+'</span>'];
+ };
+ main.innerHTML=head('Insurance laws · Article 4(3)','Why are passengers in the auditors’ law?',
+ 'Act 205 added two paragraphs in adjacent amendments. Item 18 concerns auditors. Item 19 concerns carriers. The Russian text of the auditors’ law matches item 19 in all three lines.')+
+ table(['Published text','Assigned item','Other item','Result'],[compare(aud,'rus'),compare(aud,'kaz'),compare(car,'rus'),compare(car,'kaz')])+
+ '<p>The comparison checks the lead sentence and two numbered objectives in order. It normalizes whitespace and removes the amendment’s outer quotation marks. The two Russian passages match across 314 characters.</p>'+
+ '<h2>Which loss does the objective describe?</h2><p>Change the example to compare the people and property named in each text. The example assumes all other facts in the description.</p>'+
+ '<div class="line">'+field('lossExample','Example',{audit:'A client suffers property damage during an audit',life:'A passenger dies in transit',health:'A passenger is injured in transit',property:'A passenger’s property is damaged in transit',both:'Both an audit loss and a passenger loss',none:'Neither kind of loss'},'audit')+'</div>'+
+ '<div id="aimResult" class="callout" aria-live="polite"></div>'+
+ '<p>This tests the stated objectives. It cannot decide a claim, establish a payment obligation or choose which version governs. The cause of the wording difference is unknown.</p>'+
+ '<details><summary>Check the archived lines against the amendment</summary>'+
+ table(['Language','Line','Published','Item 18','Item 19'],['rus','kaz'].flatMap(lang=>['3','3/1','3/2'].map((p,k)=>{
+  const pub=find(aud,lang,p,k),l=find(change,lang,'18',k),r=find(change,lang,'19',k);
+  const show=x=>file(x.file+'#L'+x.line,x.content.slice(0,10));
+  return [lang==='rus'?'Russian':'Kazakh',h(p),show(pub),show(l),show(r)];
+ })))+'<p>These links show the first ten characters of the SHA-256 digest for navigation. The checker compares all 64 characters. Each link opens its original archive line.</p></details>'+
+ '<p>'+local('sharedText','Explore 483 shared passages')+' · '+local('conjunction','Compare “and” with “and/or”')+'</p>';
+ function update(){
+  const v=$('#lossExample').value;
+  const audit=['audit','both'].includes(v),passenger=['life','health','property','both'].includes(v);
+  const text=(act,lang)=>{
+   const data=parallel.insurance.filter(x=>x.act===act&&x.lang===lang);
+   const same=f=>data.length===3&&data.every(x=>x.source===x[f]);
+   if(same('expected')===same('adjacent'))return 'Unresolved';
+   const readsAudit=(act===aud)===same('expected');
+   return (readsAudit?audit:passenger)?'Included':'Outside this description';
+  };
+  $('#aimResult').innerHTML=table(['Article 4(3)','Russian','Kazakh'],[[ 'Auditors',text(aud,'rus'),text(aud,'kaz')],['Carriers',text(car,'rus'),text(car,'kaz')]]);
+ }
+ main.oninput=update;update();
+}
+function sharedText(){
+ const intro=head('313 acts · Russian snapshots','Where do laws share a passage?',
+ 'Each result links two different acts. At least three consecutive parsed lines in a single article on each side match after spacing is normalized, with 150 or more characters in total. Shared wording often reflects a standard provision.')+
+ '<p>'+local('insurance','Check the auditor and carrier amendments →')+'</p>';
+ const side=(r,k)=>{
+  const lines=r[k+'Lines'].split(' ');
+  return file(r[k+'File']+'#L'+lines[0]+'-L'+lines.at(-1),title(r[k+'Act'])+' · '+place(r[k+'Article'],r[k+'Path']));
+ };
+ list(intro,entries(parallel.shared,r=>[[r.leftAct,title(r.leftAct),r.rightAct,title(r.rightAct),r.leftArticle,r.rightArticle].join(' '),
+  r.leftArticle===r.rightArticle?'same':'different',+r.lines>=5?'long':'short']),
+  ({item:r})=>'<div class="row"><code>'+h(r.lines)+' lines</code><div>'+side(r,'left')+'<br>'+side(r,'right')+'</div><span class="tag">'+num(r.characters)+' characters</span></div>',
+  'Act, subject or article number',{same:'Same article number',different:'Different article numbers',long:'At least five lines'});
+}
+const yesNo={u:'Unknown',n:'No',y:'Yes'};
+function conjunction(){
+ const a='K2000000350';
+ main.innerHTML=head('Administrative Procedure and Justice Code · Article 11(2)','One act, one action, or both?',
+ 'The Russian text joins adopting an administrative act and performing an administrative action with “and/or”. The Kazakh text prints “and (and)”. The two readings below test what would change if both were required.')+
+ '<div class="line">'+field('adAct','Act adopted',yesNo,'y')+field('adAction','Action or inaction',yesNo,'n')+'</div>'+
+ '<div id="adAnswer" aria-live="polite"></div>'+
+ '<p>The paragraph concerns the purpose of discretionary powers. This example only checks the local connective. Neither interpretation decides whether that purpose was met. The repeated “and” stays unresolved.</p>'+
+ '<p>'+sourceAt(a,'rus','z127','Russian · Article 11(2)')+' · '+sourceAt(a,'kaz','z91','Kazakh · Article 11(2)')+'</p>'+
+ '<h2>Another difference in the same code</h2><p>Article 47(2), item 5 mentions central and local executive bodies. The Russian text uses “and/or”, while the Kazakh text uses “and”. A reference to a class of authorities may be collective. Neither wording alone establishes that both must participate.</p>'+
+ '<p>'+sourceAt(a,'rus','z484','Russian · Article 47')+' · '+sourceAt(a,'kaz','z270','Kazakh · Article 47')+' · '+local('paired','Test 1,321 paired phrases →')+'</p>';
+ function update(){
+  const a=$('#adAct').value,b=$('#adAction').value;
+  $('#adAnswer').innerHTML=table(['Assumed reading','Local condition'],[['At least one',pairLabel(pairOr(a,b))],['Both required',pairLabel(pairAnd(a,b))],['Kazakh wording without interpretation','Unresolved']]);
+ }
+ main.oninput=update;update();
+}
+function pairOr(a,b){return a==='y'||b==='y'?'y':a==='n'&&b==='n'?'n':'u'}
+function pairAnd(a,b){return a==='n'||b==='n'?'n':a==='y'&&b==='y'?'y':'u'}
+function pairLabel(x){return {y:'Satisfied',n:'Not satisfied',u:'Unresolved'}[x]}
+function paired(){
+ const intro=head('148 acts · 31 kinds of alternatives','What does “and/or” cover?',
+ 'The checker found 6,972 numbered lines with one explicit “and/or” in each archive language. It recognizes both alternatives in 1,321 of those lines. The remaining lines receive no result from this check.')+
+ '<p>'+local('pairTest/630','Appoint a crew member')+' · '+local('pairTest/1101','Classify a filmed stage performance')+' · '+local('conjunction','One word repeated in Article 11')+'</p>'+
+ '<p class="note">Another '+num(parallel.states.differentCount)+' pairs have different connector counts. This can reflect word order, formatting or editions. Each needs review.</p>';
+ list(intro,entries(parallel.terms,r=>[[title(r.act),r.act,r.article,r.path,r.left,r.right,r.ruText,r.kkText].join(' '),r.family]),
+  ({item:r})=>row('pairTest/'+r.id,place(r.article,r.path),r.left+' or '+r.right.toLowerCase()+' or both',title(r.act),r.act),
+  'Act, article, alternative or source phrase',Object.fromEntries(parallel.terms.map(r=>[r.family,r.left+' / '+r.right])));
+}
+function pairTest(id){
+ const r=at(parallel.terms,id);if(!r)return paired();
+ const extra=r.family==='31'?'Captain agrees to the appointment':r.family==='30'?'A stage performance is adapted for the screen':'';
+ main.innerHTML=local('paired','← Paired terms')+head(place(r.article,r.path)+' · '+r.act,title(r.act),
+ 'Test a local alternative in the positive sense. One or both may satisfy it. The surrounding clause may impose further conditions or negate the result.')+
+ '<div class="line">'+field('paLeft',r.left,yesNo,'y')+field('paRight',r.right,yesNo,'n')+(extra?field('paExtra',extra,yesNo,'u'):'')+'</div>'+
+ '<div class="line">'+field('paScope','Scope and meaning of the phrase',{u:'Unconfirmed',y:'Assume checked for this example'},'u')+'</div>'+
+ '<p class="callout" id="paResult" aria-live="polite"></p>'+
+ '<h2>Compare the exact phrases</h2>'+table(['Language','Terms','Archive'],[['Russian','<span lang="ru">'+h(r.ruText)+'</span>',file(r.ruFile+'#L'+r.ruLine,'Line '+r.ruLine)],['Kazakh','<span lang="kk">'+h(r.kkText)+'</span>',file(r.kkFile+'#L'+r.kkLine,'Line '+r.kkLine)]])+
+ '<p>'+official(r.act,'Adilet · Russian')+' · '+official(r.act,'Adilet · Kazakh','kaz')+' · '+local('act/'+r.act,'Act coverage')+'</p>';
+ function update(){
+  const a=pairOr($('#paLeft').value,$('#paRight').value);
+  $('#paResult').textContent=$('#paScope').value!=='y'?'Confirm the intended scope to test this example.':
+   'Local alternative — '+pairLabel(a)+(extra?'. With the additional condition — '+pairLabel(pairAnd(a,$('#paExtra').value)):'')+'.';
+ }
+ main.oninput=update;update();
+}
+
 function render(){
  main.oninput=null;
  const [k,a,b,c]=(location.hash.slice(1)||'home').split('/');
- const route={home,starts,start:startCase,petition,editions,parents:parentList,bound,reporting,indices,plates,mci,mcis:mciIndex,zones,spending,transfers,identity,filings,filing,priority,bank,housing,revision,ages,age,scientist,pensions,duplicates,duplicate,affiliates,vat,scopes:scopeIndex,scope,care,restrictions,restriction,percent,percentage,percentages,ombudsman,ends,openings,amnesty,tax,excise,oil,profit,votes,ballot,commission,deal,company,coverage,act,refs,ref:reference,calendar,labour,lab,budgets,budget,years:()=>fiscal('years'),sums:()=>fiscal('sums'),skips:()=>fiscal('skips'),publications,pub:imprint,browse,entry,catalogue,source,method,land,debt,teachers};
- const current=({starts:'publications',start:'publications',petition:'publications',editions:'home',reporting:'home',parents:'browse',bound:'browse',indices:'budgets',plates:'tax',mci:'coverage',mcis:'coverage',zones:'home',spending:'budgets',transfers:'budgets',identity:'home',filing:'browse',filings:'browse',priority:'home',bank:'coverage',housing:'refs',revision:'refs',ages:'coverage',age:'coverage',scientist:'home',pensions:'home',affiliates:'home',duplicates:'refs',duplicate:'refs',vat:'tax',scope:'browse',scopes:'browse',care:'home',restrictions:'browse',restriction:'browse',percent:'home',percentage:'coverage',percentages:'coverage',ombudsman:'home',ends:'coverage',openings:'coverage',amnesty:'coverage',excise:'tax',oil:'tax',profit:'tax',commission:'votes',company:'votes',deal:'votes',ballot:'votes',act:'coverage',ref:'refs',lab:'labour',budget:'budgets',years:'budgets',sums:'budgets',skips:'budgets',pub:'publications',entry:'browse',source:'catalogue',land:'home',debt:'home',teachers:'home'})[k]||k;
+ const route={home,insurance,conjunction,paired,pairTest,sharedText,starts,start:startCase,petition,editions,parents:parentList,bound,reporting,indices,plates,mci,mcis:mciIndex,zones,spending,transfers,identity,filings,filing,priority,bank,housing,revision,ages,age,scientist,pensions,duplicates,duplicate,affiliates,vat,scopes:scopeIndex,scope,care,restrictions,restriction,percent,percentage,percentages,ombudsman,ends,openings,amnesty,tax,excise,oil,profit,votes,ballot,commission,deal,company,coverage,act,refs,ref:reference,calendar,labour,lab,budgets,budget,years:()=>fiscal('years'),sums:()=>fiscal('sums'),skips:()=>fiscal('skips'),publications,pub:imprint,browse,entry,catalogue,source,method,land,debt,teachers};
+ const current=({insurance:'home',conjunction:'home',paired:'browse',pairTest:'browse',sharedText:'home',starts:'publications',start:'publications',petition:'publications',editions:'home',reporting:'home',parents:'browse',bound:'browse',indices:'budgets',plates:'tax',mci:'coverage',mcis:'coverage',zones:'home',spending:'budgets',transfers:'budgets',identity:'home',filing:'browse',filings:'browse',priority:'home',bank:'coverage',housing:'refs',revision:'refs',ages:'coverage',age:'coverage',scientist:'home',pensions:'home',affiliates:'home',duplicates:'refs',duplicate:'refs',vat:'tax',scope:'browse',scopes:'browse',care:'home',restrictions:'browse',restriction:'browse',percent:'home',percentage:'coverage',percentages:'coverage',ombudsman:'home',ends:'coverage',openings:'coverage',amnesty:'coverage',excise:'tax',oil:'tax',profit:'tax',commission:'votes',company:'votes',deal:'votes',ballot:'votes',act:'coverage',ref:'refs',lab:'labour',budget:'budgets',years:'budgets',sums:'budgets',skips:'budgets',pub:'publications',entry:'browse',source:'catalogue',land:'home',debt:'home',teachers:'home'})[k]||k;
  $('nav').innerHTML=Object.entries(nav).map(([id,text])=>`<a href="#${id}" ${current===id?'aria-current="page"':''}>${text}</a>`).join('');
  (has(route,k)?route[k]:home)(a,b,c);
  window.scrollTo(0,0);$('nav [aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest'});

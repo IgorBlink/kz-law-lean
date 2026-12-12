@@ -24,6 +24,7 @@ from test_mci import MonthlyIndex
 from test_parents import ParentTests
 from test_editions import Editions
 from test_starts import Starts
+from test_parallel import ParallelTexts
 
 def table(name):
     with Path('results',name+'.csv').open() as fp:return list(csv.DictReader(fp))
@@ -649,7 +650,7 @@ class Release(unittest.TestCase):
             for k,v in q.items():self.assertEqual(x[k],str(v))
             z=str(i if first else i+len(doc['ruleGroups']))
             self.assertEqual(doc['qualifications'][z][x['child']],[x['sign'],x['words']])
-        self.assertEqual(doc['summary']['coverage']['unmodelled'],58780)
+        self.assertEqual(doc['summary']['coverage']['unmodelled'],58299)
         self.assertEqual(sum(doc['summary']['coverage'].values()),148713)
 
     def test_decisions(self):

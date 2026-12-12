@@ -4,7 +4,7 @@
  "clause": 6309,
  "dependency": 12494,
  "excluded": 5499,
- "fragment": 9989,
+ "fragment": 10470,
  "gate": 2693,
  "list-rule": 17724,
  "manual-partial": 1454,
@@ -13,5 +13,5 @@
  "sanction": 2744,
  "subject": 3820,
  "time-window": 3130,
- "unmodelled": 58780
+ "unmodelled": 58299
 }

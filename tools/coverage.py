@@ -180,6 +180,10 @@ def main():
     # legal rule gains coverage simply because another clause dates it.
     with open('results/starts.csv') as f:
         openings={(r['act'],r['article'],int(r['index'])) for r in csv.DictReader(f)}
+    # Review queues, text matches and one-word connector hits earn no credit.
+    # Only paired named operands with a rule and a unique address count.
+    with open('results/paired_terms.csv') as f:
+        pair_keys={(r['act'],r['article'],int(r['index'])) for r in csv.DictReader(f)}
     parent_groups=set()
     for name in ('parents','parent_items'):
         with open('results/'+name+'.csv') as f:
@@ -245,6 +249,7 @@ def main():
                     elif position in mci:scope='fragment'
                     elif position in parent_groups:scope='list-rule'
                     elif position in openings:scope='time-window'
+                    elif position in pair_keys:scope='fragment'
                     else:scope='unmodelled'
                     exact=live and counts[p]<=1
                     add([a,n,p,idx,'live' if live else 'excluded',scope,

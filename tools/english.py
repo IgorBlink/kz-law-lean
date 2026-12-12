@@ -124,7 +124,11 @@ def main():
     starts=[{k:r[k] for k in ('id','act','article','path','index','file','line','kind','argument',
                                 'qualified','form','target','targetPath')} for r in table('starts')]
     courtEnds={r['id']:r['endExclusive'] for r in table('court_targets') if r['endExclusive']}
-    raw=dict(starts=starts,courtEnds=courtEnds,startInventory=table('start_inventory'),editions=table('edition_groups'),series=table('series'),parents=parents,parentStats=load('parents'),mci=mci,mciStats=load('mci'),mciRates=[r for r in table('mci_rates') if r['language']=='ru'],
+    parallel=dict(shared=table('shared_passages'),insurance=table('insurance_comparison'),
+                  evidence=table('parallel_sources'),terms=[{k:v for k,v in r.items() if k not in ('key','shard')}
+                                                        for r in table('paired_terms')],
+                  states=dict(collections.Counter(r['comparison'] for r in table('connectives'))))
+    raw=dict(parallel=parallel,starts=starts,courtEnds=courtEnds,startInventory=table('start_inventory'),editions=table('edition_groups'),series=table('series'),parents=parents,parentStats=load('parents'),mci=mci,mciStats=load('mci'),mciRates=[r for r in table('mci_rates') if r['language']=='ru'],
              carFees=[r for r in table('plate_fees') if r['language']=='ru'],
              zoneRates={r['row']:r for r in table('zone_rates') if r['language']=='ru'},
              mciSources=table('mci_sources'),transfer=transfer,filings=filings,profiles=profiles,filingStats=load('filings'),priority=priority,citationReview=review,ages=table('ages'),ageStats=load('ages'),ageEdits=table('scientist_edits'),

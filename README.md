@@ -4,6 +4,10 @@
 
 Start with [the 75 citations flagged for review](results/review_en.csv), [the coverage map](results/coverage_en.csv) or [the Labour Code questions](results/labour_en.csv). To use the interactive report, clone the repository and open [docs/index.html](docs/index.html) in a browser. No server or network connection is needed. English is the default. Source passages retain their original language.
 
+[Why does the auditors’ insurance law mention passengers?](PARALLEL.md) In the Russian text, all three lines of Article 4(3) match the neighboring amendment for carriers. The Kazakh paragraph matches the auditors’ amendment. [Compare the objectives](docs/index.html#insurance) or [explore 483 shared passages](docs/index.html#sharedText).
+
+[What does “and/or” change?](docs/index.html#conjunction) Test 1,321 pairs of terms in 148 acts, including [a crew appointment](docs/index.html#pairTest/630). Only 481 of those positions gain a first partial model.
+
 [Two adjacent items start a year apart](STARTS.md). Article 44(4) of the Constitutional Court law assigns different start dates to items 6 and 7 through Article 67. Item 6 was later removed. [Check 458 date rules](docs/index.html#starts).
 
 [Which item 7 disappeared?](EDITIONS.md) Three clauses drop a reference to one document. A second item 7 survives. A parser fix also recovers 41 references in nine acts. [Try the date comparison](docs/index.html#editions).
@@ -91,9 +95,9 @@ The archives have different capture dates. Neither the union of their identifier
 | Articles | 21,180 | Includes articles marked as excluded |
 | Numbered positions | 148,713 | Of these, 5,499 are marked as excluded |
 | Remaining positions | 143,214 | Denominator for direct coverage |
-| With at least one partial model | 83,201 | Includes the narrower categories below |
+| With at least one partial model | 83,682 | Includes the narrower categories below |
 | Repeated addresses | 1,233 | Each occurrence has its own index |
-| Without a direct model | 58,780 | No direct rule in the current model |
+| Without a direct model | 58,299 | No direct rule in the current model |
 | Definitions with conditions | 3,820 | Includes conditional readings of trailing clauses |
 | Age condition only | 303 | Positions first covered by a numerical age test |
 | Percentage expression only | 289 | Additional positions with a comparison or rate |
@@ -126,7 +130,7 @@ python3 tools/test.py
 python3 tools/standalone.py Kazakhstan-Law-in-Lean.html
 ```
 
-The tests that need the source archives are skipped when their inputs are absent. The [audit](tools/audit.sh) checks for proof shortcuts and inspects the axiom dependencies of 2,443 theorems. The accepted standard axioms are `propext`, `Classical.choice` and `Quot.sound`. The language parsers, archive capture and legal interpretation remain outside the Lean kernel.
+The tests that need the source archives are skipped when their inputs are absent. The [audit](tools/audit.sh) checks for proof shortcuts and inspects the axiom dependencies of 2,490 theorems. The accepted standard axioms are `propext`, `Classical.choice` and `Quot.sound`. The language parsers, archive capture and legal interpretation remain outside the Lean kernel.
 
 To regenerate the data in a clean checkout, use the exact source revisions below. The archives stay in the ignored `data/` directory. The optional external captures are documented separately in [CALENDAR.md](CALENDAR.md) and [POWERS.md](POWERS.md).
 
