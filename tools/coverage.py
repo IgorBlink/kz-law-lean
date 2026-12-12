@@ -12,6 +12,11 @@ def main():
     # Both printed points 2 remain flagged as ambiguous.
     checks={('Z980000220_','12-1','1')}
     checks.update(('Z980000220_','12-1','2/'+str(i)) for i in range(1,12))
+    # Article 42. Agenda items are only modelled for selection of the vote count.
+    checks.update(('Z970000094_','42',p) for p in ['3','5','6','7','8','9','11','15'])
+    checks.update(('Z970000094_','42','5/'+str(i)) for i in range(1,23))
+    checks.update(('Z2500000245','59',p) for p in ['8','8/1','8/2','8/3','8/4','8/5'])
+    checks.add(('Z2500000245','66','5'))
     # Keep specific filing, age, calculation and programme tests separate.
     for art,paths in [('199',['1','3']),('200',['1','1/1','1/2','1/3','1/4','1/5','2','2/1','2/2']),
                       ('205',['0/2']),('206',['1']),('207',['1','2','2/1','2/2','3','4'])]:

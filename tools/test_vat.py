@@ -37,7 +37,12 @@ class VAT(unittest.TestCase):
         self.assertEqual(len(new),len(self.items))
         self.assertFalse(new&{key(x) for x in read('list_items')+read('relation_items')})
         counts={key(x):x['reading'] for x in read('coverage')}
-        self.assertEqual(Counter(counts[k] for k in new),{'relation':2070,'manual-partial':24})
+        # The 22 agenda items retain their generated list model. The current
+        # coverage map gives priority to the explicit Article 42 vote tests.
+        housing={k for k in new if k[:2]==('Z970000094_','42')}
+        self.assertEqual(len(housing),22)
+        self.assertTrue(all(counts[k]=='manual-partial' for k in housing))
+        self.assertEqual(Counter(counts[k] for k in new-housing),{'relation':2048,'manual-partial':24})
         self.assertEqual(sum(r=='unmodelled' and a==vat.CODE and i!='-1' for (a,n,i),r in counts.items()),4141)
 
     def test_polarity(self):

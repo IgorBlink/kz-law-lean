@@ -4,6 +4,8 @@
 
 Start with [the 75 citations flagged for review](results/review_en.csv), [the coverage map](results/coverage_en.csv) or [the Labour Code questions](results/labour_en.csv). To use the interactive report, clone the repository and open [docs/index.html](docs/index.html) in a browser. No server or network connection is needed. English is the default. Source passages retain their original language.
 
+[Follow the 75 flagged citations](CITATIONS.md). Four refer to text changed on May 20, 2026. Two others point to a housing provision with no numbered list. [Compare the dates](docs/index.html#revision) or [try the owners’ vote](docs/index.html#housing). The [review table](results/citation_review.csv) preserves the original flag numbers.
+
 [Compare the financial ombudsman dates](OMBUDSMAN.md) to see how a later amendment resolved two overlapping start dates. Open the viewer at `#ombudsman` to check individual paragraph numbers or try a complaint scenario.
 
 [Compare three bilingual percentage differences](PERCENTAGES.md). In the Railway Transport Act the two published conditions point in opposite directions at 75%. For the pension fund the two rates differ by a factor of ten, and a common cap can make the amounts equal. The [interactive examples](docs/index.html#percent) use exact arithmetic.
@@ -75,13 +77,13 @@ The archives have different capture dates. Neither the union of their identifier
 | Articles | 21,180 | Includes articles marked as excluded |
 | Numbered positions | 148,713 | Of these, 5,499 are marked as excluded |
 | Remaining positions | 143,214 | Denominator for direct coverage |
-| With at least one partial model | 79,388 | Includes the narrower categories below |
+| With at least one partial model | 79,397 | Includes the narrower categories below |
 | Repeated addresses | 1,233 | Each occurrence has its own index |
-| Without a direct model | 62,593 | No direct rule in the current model |
+| Without a direct model | 62,584 | No direct rule in the current model |
 | Definitions with conditions | 3,820 | Includes conditional readings of trailing clauses |
 | Age condition only | 303 | Positions first covered by a numerical age test |
-| Percentage expression only | 290 | Additional positions with a comparison or rate |
-| With a manual model of some part | 1,279 | Includes hand-checked fragments of provisions |
+| Percentage expression only | 289 | Additional positions with a comparison or rate |
+| With a manual model of some part | 1,314 | Includes hand-checked fragments of provisions |
 
 **A complete formalisation is still open.** A position may have a model for one condition, reference or amount while most of its meaning remains unresolved. The [coverage categories](results/coverage.json) assign one label per numbered position to avoid double counting. Unnumbered paragraphs have no separate place in this denominator.
 
@@ -110,7 +112,7 @@ python3 tools/test.py
 python3 tools/standalone.py Kazakhstan-Law-in-Lean.html
 ```
 
-The tests that need the source archives are skipped when their inputs are absent. The [audit](tools/audit.sh) checks for proof shortcuts and inspects the axiom dependencies of 2,038 theorems. The accepted standard axioms are `propext`, `Classical.choice` and `Quot.sound`. The language parsers, archive capture and legal interpretation remain outside the Lean kernel.
+The tests that need the source archives are skipped when their inputs are absent. The [audit](tools/audit.sh) checks for proof shortcuts and inspects the axiom dependencies of 2,052 theorems. The accepted standard axioms are `propext`, `Classical.choice` and `Quot.sound`. The language parsers, archive capture and legal interpretation remain outside the Lean kernel.
 
 To regenerate the data in a clean checkout, use the exact source revisions below. The archives stay in the ignored `data/` directory. The optional external captures are documented separately in [CALENDAR.md](CALENDAR.md) and [POWERS.md](POWERS.md).
 

@@ -92,4 +92,8 @@ footer{border-top:1px solid var(--line);padding:14px 0 27px}
 footer>a{flex-shrink:0}
 @media(max-width:810px){.hero,.columns{grid-template-columns:minmax(0,1fr);gap:25px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.metrics{grid-template-columns:1fr 1fr}.hero h1{font-size:52px}.pair{gap:16px}.row{grid-template-columns:1fr;gap:5px}.row>*{justify-self:start}.highlight{padding:20px}.mast>div{gap:14px}main.frame{padding-top:26px}h1{font-size:39px}h2{font-size:28px}footer{display:block}}
 @media(max-width:560px){.line.excise>*{flex-basis:100%}#comparison h2{overflow-wrap:anywhere}.mark{font-size:17px;gap:7px}.mark b{width:29px;font-size:23px;line-height:31px}.mast>div{gap:10px;font-size:12px}.mast{gap:6px}.pair,.cards{grid-template-columns:minmax(0,1fr)}.metrics b{font-size:31px}.hero h1{font-size:46px}.bar{grid-template-columns:1fr 66px}.bar svg{grid-column:1/-1;grid-row:2}.hero p,.intro{font-size:16px}.line{gap:10px}.line>*{flex:1 1 150px}.between{flex-wrap:wrap;gap:6px}.box{padding:16px}.pager{gap:10px}td,th{font-size:13px}.highlight .pair{grid-template-columns:1fr 1fr}.highlight .number{font-size:29px}}
+.line.edition{align-items:flex-end}
+.line.edition button{flex:0 1 100px;min-height:44px}
+#edResult{display:block;margin:0 0 26px}
+@media(max-width:560px){.line.edition label{flex-basis:100%}.line.edition button{flex:auto}.line.ownerCounts>*{flex:1 1 0}.line.ownerCounts{gap:10px}}
 @media(prefers-reduced-motion:no-preference){a,.row,button{transition:background-color .15s,color .15s}}

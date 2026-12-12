@@ -41,6 +41,8 @@ const entries=(items,describe)=>items.map((item,i)=>{
 });
 function home(){
  const cards=[
+ ['housing','Housing Act · Article 42','Which owners count?','Two lists have items 9 and 11. The cited paragraph has neither. Compare the results of two votes.'],
+ ['revision','Act 291-VIII · May 20, 2026','Four flags, one amendment','Replay a change from paragraph 9 to paragraph 8 and check its effective date.'],
  ['budget/7578','Budget arithmetic','A 400 billion tenge difference','Two language versions disagree on a 2012 allocation. Add up nine programmes and check the parent total.'],
  ['percent','Social Code · Article 58','A decimal place worth checking','The Russian text reads 0.008% and the Kazakh text reads 0.08%. See how the common cap changes the result.'],
  ['percent/707','Railway Transport Act · Article 5-2','Below 75% or at least 75%?','Test the shareholding after a disposal against both published versions of the prohibition.'],
@@ -111,11 +113,80 @@ function act(a){
  list(intro,entries(data,([n,p,t,i,s])=>[[n,p,t,tagName[t],s].join(' '),t]),({item:[n,p,t,i,s]})=>
  `<details><summary>${h(place(n,p))} · ${tagName[t]} · index ${i}</summary><p lang="ru">${h(s)}</p><p>${official(a)} · ${local(scopeLinks.get([a,n,i].join(':'))||(t==='age'?'ages/'+a+'/'+n:t==='percentage'?'percentages/'+a+'/'+n:'browse/'+({dependency:'dependencies','time-window':'intervals',gate:'gates',sanction:'sanctions',subject:'termsView',clause:'clauses','list-rule':'ruleGroups',relation:'relations'}[t]||'clauses')+'/'+a+'/'+n),'Look for rules in this article')}</p></details>`,'Article, path or original heading',tagName);
 }
+const reviewRow=i=>E.citationReview[Number(i)-1];
+const sourceAt=(act,lang,anchor,label)=>link('https://old.adilet.zan.kz/'+lang+'/docs/'+act+'#'+anchor,label);
 function refs(){
- list(head('Cross-references','75 citations to review','These 75 references come from 41 articles. An omitted level, a different edition or a parsing mistake can explain a flag.')+
- `<div class="callout">${local('ref/24','Start with Article 510 of the Tax Code →')} · ${local('duplicates','Explore 13 separate citations with multiple targets')}</div>`,
- entries(R.hits,r=>[[r.index,r.citing_act,title(r.citing_act),r.citing_article,r.cited_act,title(r.cited_act),r.cited_article,r.words].join(' '),r.verdict]),
- ({item:r})=>row('ref/'+r.index,'#'+r.index,title(r.citing_act),place(r.citing_article,r.citing_unit)+' → '+title(r.cited_act)+' · '+place(r.cited_article,r.cited_unit),E.labels[r.verdict],true),'Act, article or quote',E.labels);
+ const cats=Object.fromEntries(E.citationReview.map(r=>[r.category,r.category]));
+ list(head('Cross-references','75 flags in the archived text','31 have a single alternative level, 31 refer to inactive text and four were changed by a later amendment. The remaining nine need a closer look at the structure or edition.')+
+ '<div class="callout">'+local('revision','Four references corrected in May')+' · '+local('housing','Two possible lists in the Housing Act')+' · '+local('ref/24','Tax Code Article 510')+' · '+local('duplicates','13 other citations with multiple targets')+'</div>',
+ entries(R.hits,r=>{const v=reviewRow(r.index);return [[r.index,r.citing_act,title(r.citing_act),r.citing_article,r.cited_act,title(r.cited_act),r.cited_article,r.words,v.category,v.note].join(' '),v.category]}),
+ ({item:r})=>row('ref/'+r.index,'#'+r.index,title(r.citing_act),place(r.citing_article,r.citing_unit)+' → '+title(r.cited_act)+' · '+place(r.cited_article,r.cited_unit),reviewRow(r.index).category,!reviewRow(r.index).effective),'Act, article or quote',cats);
+}
+function citationNote(id){
+ const r=reviewRow(id);
+ return '<div class="callout" id="reviewResult"><b>'+h(r.category)+'</b><p>'+h(r.note)+'</p>'+
+ (r.alternatives?'<p>Live subitems ending in the same number · '+h(r.alternatives.split(' ').join(' · '))+'</p><small>Repeated paths represent separate occurrences. Numbers alone cannot identify the intended provision.</small>':'')+
+ (r.effective?'<p>'+local('revision','Compare the editions of Article 66(5) →')+'</p>':
+ ['34','35'].includes(id)?'<p>'+local('housing','Explore the two lists and compare vote counts →')+'</p>':'')+'</div>';
+}
+function revision(){
+ const a='Z2500000245',b='Z2600000291';
+ main.innerHTML=local('refs','← Citation review')+head('Prevention of Offences Act · Article 66(5)','Four flags, one amendment','The May 12 snapshot points to paragraph 9 of Article 59. That paragraph has no numbered list. Two other paragraphs contain every requested number.')+
+ '<div class="line edition"><label>Edition date<input type="date" id="editionDay" min="2026-05-12" max="2026-12-31" value="2026-05-20"></label><button id="earlier">May 19</button><button id="later">May 20</button></div>'+
+ '<output aria-live="polite" id="edResult"></output>'+
+ '<h2>What identifies paragraph 8?</h2><p>Act 291-VIII directly replaces 9 with 8 in three passages. Its general start date is July 1. Article 2(1) brings this edit into force on first official publication, May 20, 2026. Both newspapers give that date. The electronic publication followed two days later.</p>'+
+ table(['Passage','May 12 snapshot','After the edit','Flags'],[
+ ['First','59(9)','59(8) · Whole list','No missing item'],
+ ['Second','59(9) · 2, 3, 5','59(8) · 2, 3, 5',[71,72,73].map(i=>local('ref/'+i,'#'+i)).join(' · ')],
+ ['Third','59(9) · 1','59(8) · 1',local('ref/74','#74')]])+
+ '<p>The fourth ground is covered by the general reference. Neither of the next two passages names it individually. Other provisions may still supply a procedure.</p>'+
+ '<p>'+file('ru/zakony/2025/Z2500000245.md#L1517','Original snapshot')+' · '+sourceAt(b,'rus','z276','Amendment')+' · '+sourceAt(b,'rus','z281','Effective date')+' · '+link('https://old.adilet.zan.kz/rus/docs/'+b+'/info','Publication record')+'</p>'+
+ '<p>'+sourceAt(a,'rus','z655','Article 59')+' · '+sourceAt(a,'rus','z750','Consolidated Russian')+' · '+sourceAt(a,'kaz','z750','Consolidated Kazakh')+'</p>'+
+ '<p class="note">This is a comparison of two texts. Later changes, other legal requirements and individual cases are outside this date test.</p>';
+ const input=$('#editionDay');
+ function update(){
+   const revised=input.value>='2026-05-20';
+   $('#edResult').innerHTML=!input.value||!input.validity.valid?'<p>Choose a date from May 12 through December 31, 2026.</p>':
+    ageBox(revised?'Edited wording':'Earlier wording',revised?'Paragraph 8':'Paragraph 9',revised?'All four cited numbers exist under this paragraph.':'None of the four cited numbers exists under this paragraph.');
+ }
+ $('#earlier').onclick=()=>{input.value='2026-05-19';update()};
+ $('#later').onclick=()=>{input.value='2026-05-20';update()};
+ main.oninput=update;update();
+}
+const topics=['Management form','Management entity','Election of officers','Registration initiative group','Hiring a building manager','Annual expense estimate','Current contributions','Additional savings contributions','Parking and storage fees','Targeted contributions','Targeted parking and storage fees','Major repairs','Spending savings','Lifts','Annual report','Common property','Use of shared space','Digital system','Remuneration','Chair’s pay','Repair contractor','Other management matters'];
+function housing(){
+ const a='Z970000094_',b='Z2500000207';
+ const input=(id,label,n)=>'<label>'+label+'<input inputmode="numeric" maxlength="7" id="'+id+'" value="'+n+'"></label>';
+ const group=(k,n,p,v)=>'<div class="line ownerCounts">'+input(k+'N','All owners',n)+input(k+'P','Voting',p)+input(k+'Y','In favour',v)+'</div>';
+ main.innerHTML=local('refs','← Citation review')+head('Housing Act · Article 42','Which owners count?','Paragraph 9 names items 9 and 11 of paragraph 6. Paragraph 6 covers notice and has no such list. Both language versions contain the same reference.')+
+ table(['Para.','Item 9','Item 11'],[['5 · Agenda','Current parking and storage fees','Targeted parking and storage fees'],['6 · Notice','No item','No item'],['14 · Minutes','Results of the vote','Annex to the minutes']])+
+ '<p>Paragraph 5 matches the subject. Try it as a hypothesis. The literal reference remains unresolved.</p>'+
+ '<div class="line">'+field('agenda','Agenda item in paragraph 5',Object.fromEntries(topics.map((t,i)=>[i+1,(i+1)+' · '+t])),9)+'</div>'+
+ '<h3>Apartment and non-residential owners</h3>'+group('flat',10,6,4)+
+ '<div id="garage"><h3>Parking and storage owners</h3>'+group('park',7,5,4)+'</div>'+
+ '<output id="houseResult" aria-live="polite"></output>'+
+ '<p class="note">Assume one vote per owner and that everyone present votes. Article 42(7) also covers owners with multiple properties and joint ownership. The calculator leaves these cases out. It compares the thresholds independently and cannot establish which meeting is legally valid.</p>'+
+ '<h2>Why the count changes</h2><p>Paragraph 8 requires more than half of all apartment and non-residential owners to participate. Items 6 through 16 and item 21 use a majority of all owners. Other items use a majority of participants. Paragraph 9 separately uses a majority of all parking and storage owners for the issues it references.</p>'+
+ '<p>'+local('ref/34','Flag 34')+' · '+local('ref/35','Flag 35')+' · '+sourceAt(a,'rus','z1914','Agenda')+' · '+sourceAt(a,'rus','z1928','Notice')+' · '+sourceAt(a,'rus','z1945','Minutes')+'</p>'+
+ '<p>Article 42(9) · '+sourceAt(a,'rus','z1931','Russian')+' · '+sourceAt(a,'kaz','z1924','Kazakh')+'<br>Act 207-VIII · '+sourceAt(b,'rus','z306','Russian')+' · '+sourceAt(b,'kaz','z303','Kazakh')+'</p>';
+ function read(k){
+  const values=['N','P','Y'].map(z=>$('#'+k+z).value.trim());
+  const [n,p,v]=values.map(Number);
+  return values.every(x=>/^\d{1,7}$/.test(x))&&n>0&&n>=p&&p>=v?{n,p,v}:null;
+ }
+ function update(){
+  const i=Number($('#agenda').value),a=read('flat'),b=read('park'),double=i===9||i===11;
+  const out=$('#houseResult');$('#garage').hidden=!double;
+  if(!a||double&&!b){out.textContent='Enter whole counts. Total must be positive and at least as large as turnout. Votes in favour cannot exceed turnout.';return}
+  const all=i>=6&&i<=16||i===21;
+  const q=a.p*2>a.n,den=all?a.n:a.p;
+  const show=(label,v,n,ok=true)=>ageBox(label,!ok?'No quorum':2*v>n?'Pass':'Fail',v+' in favour. '+(Math.floor(n/2)+1)+' required out of '+n+'.');
+  out.innerHTML='<p>Participation · '+a.p+' of '+a.n+' owners. '+(q?'Quorum met.':'Quorum fails.')+'</p><div class="pair">'+
+    show('Paragraph 8 · '+(all?'All owners':'Participants'),a.v,den,q)+
+    (double?show('If paragraph 5 was intended · Parking and storage',b.v,b.n):'')+'</div>'+
+    (double?'<p class="callout">Literal paragraph 9 · The missing items prevent a result for this agenda item.</p>':'');
+ }
+ main.oninput=update;update();
 }
 function reference(id){
  const f=R.hits.find(v=>v.index===id);if(!f)return refs();
@@ -123,7 +194,7 @@ function reference(id){
   const a=f[k+'_act'];
   return `<div class="box"><div class="label">${i?'Target':'Source'} · ${h(a)}</div><h2>${h(title(a))}</h2><p>${h(place(f[k+'_article'],f[k+'_unit']))}</p><small>Snapshot · ${h(f[k+'_captured'])}</small><p>${official(a)} · ${local('act/'+a,'Coverage')}</p></div>`;
  });
- main.innerHTML=local('refs','← Citation review')+head('Reference '+id,E.labels[f.verdict],E.tips[f.verdict])+
+ main.innerHTML=local('refs','← Citation review')+head('Reference '+id,E.labels[f.verdict],E.tips[f.verdict])+citationNote(id)+
  `<div class="pair">${boxes.join('')}</div>${id==='24'?'<p class="callout alert">Article 510(3) points to subpoint 3 of Article 439(1). In this edition the target has unnumbered paragraphs. The formal structure contains no numbered subpoint 3 at that address.</p>':''}
  <h3>Original excerpt</h3><blockquote lang="ru">${h(f.words)}</blockquote><p>Second archive match · source ${h(f.source)} · target ${h(f.target)}</p><p class="note">A matching string in two archives does not settle how a court would read it. The printed numbering and the applicable version still need checking.</p>`;
 }
@@ -1043,8 +1114,8 @@ function amnesty(){
 function render(){
  main.oninput=null;
  const [k,a,b,c]=(location.hash.slice(1)||'home').split('/');
- const route={home,ages,age,scientist,pensions,duplicates,duplicate,affiliates,vat,scopes:scopeIndex,scope,care,restrictions,restriction,percent,percentage,percentages,ombudsman,ends,openings,amnesty,tax,excise,oil,profit,votes,ballot,commission,deal,company,coverage,act,refs,ref:reference,calendar,labour,lab,budgets,budget,years:()=>fiscal('years'),sums:()=>fiscal('sums'),skips:()=>fiscal('skips'),publications,pub:imprint,browse,entry,catalogue,source,method,land,debt,teachers};
- const current=({ages:'coverage',age:'coverage',scientist:'home',pensions:'home',affiliates:'home',duplicates:'refs',duplicate:'refs',vat:'tax',scope:'browse',scopes:'browse',care:'home',restrictions:'browse',restriction:'browse',percent:'home',percentage:'coverage',percentages:'coverage',ombudsman:'home',ends:'coverage',openings:'coverage',amnesty:'coverage',excise:'tax',oil:'tax',profit:'tax',commission:'votes',company:'votes',deal:'votes',ballot:'votes',act:'coverage',ref:'refs',lab:'labour',budget:'budgets',years:'budgets',sums:'budgets',skips:'budgets',pub:'publications',entry:'browse',source:'catalogue',land:'home',debt:'home',teachers:'home'})[k]||k;
+ const route={home,housing,revision,ages,age,scientist,pensions,duplicates,duplicate,affiliates,vat,scopes:scopeIndex,scope,care,restrictions,restriction,percent,percentage,percentages,ombudsman,ends,openings,amnesty,tax,excise,oil,profit,votes,ballot,commission,deal,company,coverage,act,refs,ref:reference,calendar,labour,lab,budgets,budget,years:()=>fiscal('years'),sums:()=>fiscal('sums'),skips:()=>fiscal('skips'),publications,pub:imprint,browse,entry,catalogue,source,method,land,debt,teachers};
+ const current=({housing:'refs',revision:'refs',ages:'coverage',age:'coverage',scientist:'home',pensions:'home',affiliates:'home',duplicates:'refs',duplicate:'refs',vat:'tax',scope:'browse',scopes:'browse',care:'home',restrictions:'browse',restriction:'browse',percent:'home',percentage:'coverage',percentages:'coverage',ombudsman:'home',ends:'coverage',openings:'coverage',amnesty:'coverage',excise:'tax',oil:'tax',profit:'tax',commission:'votes',company:'votes',deal:'votes',ballot:'votes',act:'coverage',ref:'refs',lab:'labour',budget:'budgets',years:'budgets',sums:'budgets',skips:'budgets',pub:'publications',entry:'browse',source:'catalogue',land:'home',debt:'home',teachers:'home'})[k]||k;
  $('nav').innerHTML=Object.entries(nav).map(([id,text])=>`<a href="#${id}" ${current===id?'aria-current="page"':''}>${text}</a>`).join('');
  (has(route,k)?route[k]:home)(a,b,c);
  window.scrollTo(0,0);$('nav [aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest'});

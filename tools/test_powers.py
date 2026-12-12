@@ -24,7 +24,7 @@ class Powers(unittest.TestCase):
             if r['index']!='-1':positions.add((r['act'],r['article'],r['index']))
         self.assertEqual(len(positions),18551)
         marked={(r['act'],r['article'],r['index']) for r in pub.rows('coverage') if r['reading']=='dependency' and r['index']!='-1'}
-        self.assertEqual(len(marked),12502)
+        self.assertEqual(len(marked),12501)
         self.assertFalse(marked-positions)
 
     @unittest.skipUnless(Path('build/lines.jsonl').exists(),'needs input corpus')
