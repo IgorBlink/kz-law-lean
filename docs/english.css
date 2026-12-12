@@ -64,6 +64,9 @@ blockquote{font:19px/1.46 var(--serif)}
 .box{background:#fffefa;border:1px solid var(--line);padding:19px 20px}
 .box p:last-child{margin-bottom:0}
 .columns{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr)}
+.progress svg{width:100%;height:14px;background:#e3e8e0;fill:var(--green)}
+#comparison{display:block}
+#comparison .pair{margin-bottom:20px}
 .bars{display:grid;gap:8px}
 .bar{display:grid;grid-template-columns:minmax(175px,1.5fr) minmax(60px,3fr) 80px;align-items:center;gap:12px;font-size:14px}
 .bar svg{height:12px;width:100%;background:#e3e8e0;fill:var(--green)}

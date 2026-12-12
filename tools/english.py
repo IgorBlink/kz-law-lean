@@ -54,7 +54,17 @@ def main():
     write('labour_en',[dict(question=r['id'],label=name,status=r['status'],rules=len(r['provs']),
           inputs=' | '.join(fields),citations=' | '.join((p[0]+' '+p[1]).strip() for p in r['provs']))
           for r,(name,fields) in zip(data['questions'],questions,strict=True)])
-    raw=dict(titles=names,labels=labels,tips=tips,calendar=load('work_calendar'),questions=questions)
+    ballots=table('ballot_sources')
+    for i,row in enumerate(ballots):
+        assert int(row['id'])==i
+        row['tests']=[]
+    for r in table('ballot_rules'):
+        src=ballots[int(r['id'])]
+        assert all(r[k]==src[k] for k in ['act','article','path','index'])
+        src['tests'].append([r[k] for k in ('purpose','base','cut','branch')])
+    assert all(len(row['tests'])==int(row['components']) for row in ballots)
+    raw=dict(titles=names,labels=labels,tips=tips,calendar=load('work_calendar'),questions=questions,
+             ballots=ballots,ratios=load('ballot_checks')['ratios'])
     out=json.dumps(raw,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
     Path('docs/english-data.js').write_text('window.english='+out+';\n')
     print('English act labels',len(names),'archive IDs',len(coverage),'citation review rows',len(checks))

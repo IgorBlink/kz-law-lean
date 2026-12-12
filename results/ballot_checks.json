@@ -1,0 +1,88 @@
+{
+ "cases": {
+  "cut": 2277,
+  "land": 153246,
+  "poll": 28900,
+  "route": 256,
+  "quorum": 33,
+  "motion": 17619,
+  "size": 10201,
+  "channel": 64,
+  "interest": 32,
+  "rights": 64
+ },
+ "land": {
+  "composition": 21535,
+  "impossible": 112717,
+  "attendance": 10516,
+  "neither": 4396,
+  "split": 854,
+  "both": 3228
+ },
+ "poll": {
+  "invalid": 5492,
+  "emptyClass": 152,
+  "neither": 9276,
+  "both": 8220,
+  "onlyTwo": 2796,
+  "onlyThree": 2964
+ },
+ "splitElectorates": 256,
+ "ratios": {
+  "majority": [
+   1,
+   2,
+   true
+  ],
+  "half": [
+   1,
+   2,
+   false
+  ],
+  "twoThirds": [
+   2,
+   3,
+   false
+  ],
+  "aboveTwoThirds": [
+   2,
+   3,
+   true
+  ],
+  "threeQuarters": [
+   3,
+   4,
+   false
+  ],
+  "fourFifths": [
+   4,
+   5,
+   false
+  ],
+  "unanimous": [
+   1,
+   1,
+   false
+  ],
+  "oneThird": [
+   1,
+   3,
+   false
+  ],
+  "nineteenTwentieths": [
+   19,
+   20,
+   false
+  ],
+  "twoFifths": [
+   2,
+   5,
+   false
+  ],
+  "fifteenPercent": [
+   3,
+   20,
+   false
+  ]
+ }
+}

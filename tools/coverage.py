@@ -101,6 +101,12 @@ def main():
                       ('61',['1','2','3']),('113',['1','2','3','4'])]:
         checks.update(('K1500000414',art,p) for p in paths)
     checks.update(('Z010000267_',n,'') for n in ['2','5'])
+    # Each threshold has a manually reviewed unit and base. Do not count skipped hits.
+    # Keep the occurrence index. An article-level hit cannot cover a numbered child.
+    ballots=set()
+    for name in ['ballot_rules','meeting_sites']:
+        with open('results/'+name+'.csv') as f:
+            ballots.update((r['act'],r['article'],int(r['index'])) for r in csv.DictReader(f))
     with open('results/dependencies.csv') as f:
         dependencies={(r['act'],r['article'],int(r['index'])) for r in csv.DictReader(f)}
     with open('results/subjects.csv') as f:
@@ -135,7 +141,7 @@ def main():
                     live=art['status']==s=='in-force'
                     if not live:scope='excluded'
                     elif counts[p]>1:scope='ambiguous-path'
-                    elif manual[key] or key in checks:scope='manual-partial'
+                    elif manual[key] or key in checks or position in ballots:scope='manual-partial'
                     elif position in grouped:scope='list-rule'
                     elif position in related:scope='relation'
                     elif position in clauses:scope='clause'

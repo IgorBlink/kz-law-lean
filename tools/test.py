@@ -7,6 +7,7 @@ from test_grounds import Grounds
 from test_addresses import Addresses
 from test_powers import Powers
 from test_calendar_en import CalendarEnglish
+from test_votes import Votes
 
 def table(name):
     with Path('results',name+'.csv').open() as fp:return list(csv.DictReader(fp))
@@ -632,7 +633,7 @@ class Release(unittest.TestCase):
             for k,v in q.items():self.assertEqual(x[k],str(v))
             z=str(i if first else i+len(doc['ruleGroups']))
             self.assertEqual(doc['qualifications'][z][x['child']],[x['sign'],x['words']])
-        self.assertEqual(doc['summary']['coverage']['unmodelled'],66344)
+        self.assertEqual(doc['summary']['coverage']['unmodelled'],66226)
         self.assertEqual(sum(doc['summary']['coverage'].values()),148715)
 
     def test_decisions(self):
@@ -887,7 +888,7 @@ class Release(unittest.TestCase):
         self.assertEqual({k for k in seen if cov[k]=='clause'},{k for k in cov if cov[k]=='clause'})
         self.assertEqual(list(compare(normalized)),[])
         self.assertEqual(table('clause_pairs'),[])
-        self.assertEqual(d['summary']['coverage']['clause'],6314)
+        self.assertEqual(d['summary']['coverage']['clause'],6309)
 
     @unittest.skipUnless(Path('build/lines.jsonl').exists(),'needs input corpus')
     def test_clause_occurrences(self):
@@ -1020,8 +1021,8 @@ class Release(unittest.TestCase):
         self.assertEqual(len(positions),3615)
         self.assertEqual(sum(k[2]!='-1' for k in positions),3516)
         self.assertEqual([i for i in coverage if coverage[i]=='time-window' and i not in positions],[])
-        self.assertEqual(d['summary']['coverage']['time-window'],3053)
-        self.assertEqual(d['summary']['coverage']['manual-partial'],932)
+        self.assertEqual(d['summary']['coverage']['time-window'],3041)
+        self.assertEqual(d['summary']['coverage']['manual-partial'],1188)
         self.assertEqual([int(rows[i]['parsed']) for i in [177,178,179,1167,1168,1178,1179,1180,1315,1316]],
                          [11568,11577,11577,42007,42008,42098,42100,42100,47694,47694])
 
@@ -1389,7 +1390,7 @@ class Release(unittest.TestCase):
         self.assertEqual((len(addresses),sum(n>1 for n in addresses.values())),(3304,141))
         self.assertEqual((stats['numbered'],stats['repeated']),(3304,141))
         gates={(x['act'],x['article'],x['index']) for x in table('coverage') if x['reading']=='gate' and x['index']!='-1'}
-        self.assertEqual(len(gates),2744)
+        self.assertEqual(len(gates),2694)
         self.assertFalse(gates-addresses.keys())
         texts={};batch=collections.defaultdict(list);treaties=[];acts=set()
         for j,(r,m,web) in enumerate(zip(rows,matches,report['gates'],strict=True)):

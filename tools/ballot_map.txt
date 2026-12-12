@@ -1,0 +1,128 @@
+# Reviewed parsed-line identifiers. The entire ordered stream is pinned by ballot_rules.py.
+# A rule tests a component only. A different line or branch can have additional conditions.
+# ids | purpose | base | cut | optional branch label
+0 assent present majority Result among members present
+0 assent members majority Adoption if the final clause refers to full membership
+1-2 assent present majority
+4 assent panel majority Separate provision on ties
+6 assent panel majority Jury alone
+7-8 assent participating majority
+9 assent panel unanimous Judge and jurors
+11,13,20 assent panel majority
+14-15 assent participating majority Representative election
+14-15 attendance workerBody twoThirds Representative election
+16 assent members majority Before chair tie break
+17 assent participating majority Meeting
+17 assent workerBody majority Signature alternative
+22 assent members majority
+23 assent allVotes majority If the agreement allows a majority decision
+24 assent remaining unanimous
+25 assent allVotes threeQuarters
+27 assent members unanimous
+29 assent present twoThirds Judges present
+29 attendance activeJudges threeQuarters
+31 assent panel unanimous
+33 assent present majority General rule
+34,40,56-58 assent members majority
+35-39,43-44,46,48-50,52-55,59 assent deputies majority
+42,51 assent deputies twoThirds
+45,108 assent deputies threeQuarters Constitutional law
+45,108 assent deputies twoThirds Ordinary law
+47,117 assent deputies majority Confidence motion threshold before testing failure
+54 initiative members twoThirds Committee proposal
+63-64 assent members majority
+63 attendance members threeQuarters
+65 assent members twoThirds
+66 assent members threeQuarters
+67-71 assent members majority
+72 assent present majority
+73-75,88-89 assent chamber majority Relevant chamber
+76-79,81 assent chamber majority Relevant chamber
+82,85-86 assent chamber twoThirds Relevant chamber
+84 assent perChamber majority Separate test for each chamber
+87 assent perChamber threeQuarters
+93,96-99 assent members majority
+94 assent participating majority
+95,101 assent perChamber fourFifths
+100,102-105,109-112,114-116,119-121,123 assent deputies majority
+106 assent deputies threeQuarters
+107 initiative deputies oneThird Initiation
+107 assent deputies majority Each of the two intermediate votes
+107 assent deputies threeQuarters Final decision
+113,118 assent deputies twoThirds
+122 assent participating majority
+124 assent members majority Before chair tie break
+125,165,238,297 assent adjustedShares majority After specified exclusion
+126,244 attendance allVotes half
+127,144-145,171,175-176,193 assent present majority
+128,298 attendance eligible unanimous Special bank attendance group
+130 assent founders unanimous
+131 assent present unanimous
+135 assent members unanimous
+136 assent participatingOwners majority General case
+136 assent owners majority Items 6 to 16 and 21
+137,140 assent owners majority
+141,143,158-159,161,163,172,183-184 assent members majority
+142 assent participating majority
+146 assent founders unanimous
+147 assent allVotes threeQuarters
+150 attendance allVotes majority Ordinary initial meeting
+150 attendance allVotes aboveTwoThirds Qualified or unanimous item
+152 attendance allVotes half Repeat meeting eligibility for special items
+153 assent present majority
+156 assent represented threeQuarters
+157 assent represented majority
+166 attendance allVotes twoThirds
+170,173-174,177-180 assent deputies majority
+181 assent participating majority
+187 assent members majority Before tie break
+188,191 assent represented threeQuarters
+189 attendance members half Ordinary initial meeting
+189 attendance members twoThirds Qualified or unanimous item
+190 assent present majority
+196,199,222-223,228 assent votingShares majority
+198 assent votingShares threeQuarters General qualified route
+198 assent attendingShares threeQuarters Converted investment privatisation fund
+200 assent votingOnItem majority Default ordinary vote
+202 assent attendingShares majority Agenda approval
+203 assent attendees majority Amendment branch
+203 attendance votingShares nineteenTwentieths Represented share condition
+205 attendance votingShares fifteenPercent Lower limit on a reduced repeat threshold
+213 assent present majority
+215 assent members majority
+216 attendance members half Lower limit on charter quorum
+218 assent present majority
+220 assent disinterestedDirectors majority
+221 assent disinterestedShares majority Assuming eligible disinterested votes as base
+225 assent eachCompany threeQuarters
+226-227,229,239,241,245,247,249,252,254,256,286,288-289 assent present majority
+230,235,240,242-243,253,265,277-278,287,290-292 assent members majority
+232 assent participating majority
+246,282 assent represented majority In person
+246,282 assent allVotes majority Absentee
+248 attendance appointed majority
+250,293-294 attendance members majority
+251 assent present twoThirds
+257 assent participating twoThirds
+258 attendance elected twoThirds
+259,264 assent attendingCreditors majority Includes absentee votes
+260 assent present majority
+261-263 assent perClass majority One creditor class at a time
+268 assent founders twoThirds
+269 assent members twoThirds
+270 attendance members twoThirds
+270 assent present majority General rule
+270 initiative present oneThird Secret ballot request
+271 assent members unanimous
+273 assent eligible twoThirds
+274 assent eligible majority
+279 assent present majority
+280 assent panel majority
+283 assent experts majority
+295 assent disinterestedTrustees majority Disinterested trustees
+# A matching word without a locally assigned threshold.
+3,5,12,18-19,21,41,60-62,90-92,167,236,267,275,281,285 skip context
+10,132,138-139,160,162,164,169,185-186,224,234,255,272,276,299 skip baseOpen
+26,28,80,83,129,133-134,168,182,194-195 skip crossReference
+30,32,148-149,151,154-155,192,197,201,204,206-212,214,217,219,231,233,237,284,296 skip process
+266 skip baseOpen

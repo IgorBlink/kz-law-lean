@@ -16,7 +16,7 @@ const field=(id,label,options,value)=>`<label>${h(label)}<select id="${id}">${Ob
 const row=(where,id,t,sub,badge,flag=false)=>`<a class="row" href="#${h(where)}"><code>${h(id)}</code><div><b>${h(t)}</b><small>${h(sub)}</small></div><span class="tag ${flag?'alert':''}">${h(badge)} ↗</span></a>`;
 const metrics=arr=>`<div class="metrics">${arr.map(([n,t,k])=>`<a href="#${h(k)}"><b>${num(n)}</b>${h(t)} ↗</a>`).join('')}</div>`;
 const table=(hs,rows)=>`<div class="table"><table><thead><tr>${hs.map(t=>`<th>${h(t)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-const nav={home:'Findings',coverage:'Coverage',refs:'Citations',calendar:'Working days',labour:'Labour',budgets:'Budgets',publications:'Publication dates',browse:'Rule index',catalogue:'All sources'};
+const nav={home:'Findings',coverage:'Coverage',refs:'Citations',votes:'Voting',calendar:'Working days',labour:'Labour',budgets:'Budgets',publications:'Publication dates',browse:'Rule index',catalogue:'All sources'};
 const memory=new Map();
 function list(top,entries,draw,placeholder,filters={},key=location.hash,focus=''){
   const m=memory.get(key)||{text:focus,page:0,filter:''};memory.set(key,m);
@@ -42,6 +42,9 @@ const entries=(items,describe)=>items.map((item,i)=>{
 function home(){
  const cards=[
  ['budget/7578','Budget arithmetic','A 400 billion tenge difference','Two language versions disagree on a 2012 allocation. Add up nine programmes and check the parent total.'],
+ ['commission','Land Code · Article 43','Four yes votes, two answers','Six members of a nine-member commission attend. Does a majority of those present carry the decision?'],
+ ['deal','Company votes · Article 73','Whose votes count?','Try two ways to count the same votes on a transaction involving an interested party.'],
+ ['company','Company votes · Article 36','Enough to meet, enough to pass?','Keep the votes fixed and change the motion. See which threshold moves.'],
  ['ref/24','Tax Code · Article 510','Where is subpoint 3?','The target has paragraphs, but no numbered subpoint 3 in the snapshot. Inspect both ends of the citation.'],
  ['land','Tax Code · Article 578','A higher score, a lower rate','Change the land quality score from 46 to 47. The listed rate drops by ₸39.57 per hectare.'],
  ['publications','Publication records','Two dates for one newspaper issue','The same issue is dated eight days apart. One date even precedes the law itself.'],
@@ -364,10 +367,106 @@ function method(){
  <h2>Data and code</h2><p>${file('','LawCodex archive')} · ${link('https://github.com/lexifina/kazakhstan-law/tree/2c50249bf73b75efd94902e7e641f8d0b2831c7b','Lexifina archive')} · ${link('https://github.com/IgorBlink/kz-law-lean','Project')}</p>
  <p>To check a matching checkout, run <code>lake build</code>, <code>bash tools/audit.sh</code> and <code>python3 tools/test.py</code>. The browser reproduces selected calculations from exported data. It does not run the Lean kernel.</p>`;
 }
+const V=E.ballots, voteBase={
+ activeJudges:'Serving judges',adjustedShares:'Voting shares after exclusions',allVotes:'All votes',
+ appointed:'Appointed representatives and elected delegates',attendees:'Attending shareholders or representatives',
+ attendingCreditors:'Participating creditor votes',attendingShares:'Shares represented',chamber:'Deputies of the chamber',
+ deputies:'All deputies',disinterestedDirectors:'Disinterested directors',disinterestedShares:'Disinterested votes',
+ disinterestedTrustees:'Disinterested trustees',eachCompany:'Voting shares of each company',elected:'Elected members',
+ eligible:'Eligible group',experts:'Experts at the meeting',founders:'Founders',members:'Members',owners:'All relevant owners',
+ panel:'Relevant panel',participating:'Votes of participants',participatingOwners:'Participating owners',
+ perChamber:'Deputies in each chamber',perClass:'Votes in each creditor class',present:'Those present',
+ remaining:'Remaining participants',represented:'Votes represented',votingOnItem:'Shares voting on this item',
+ votingShares:'All voting shares',workerBody:'Workers or delegates'
+};
+const voteStatus={mapped:'Threshold mapped',context:'Context only',baseOpen:'Voting base unresolved',crossReference:'Other rule needed',process:'Procedure only'};
+const voteMin=(n,c)=>{const [a,b,strict]=E.ratios[c];return strict?Math.floor(n*a/b)+1:Math.ceil(n*a/b)};
+const voteLabel=c=>{
+ const [a,b,strict]=E.ratios[c];return c==='unanimous'?'All':(strict?'Over ':'At least ')+a+'/'+b;
+};
+const casesNav=()=>`<p>${local('commission','Land commission')} · ${local('company','Quorum and voting')} · ${local('deal','Interested parties')} · ${local('votes','All passages')}</p>`;
+function votes(){
+ const top=head('Voting and attendance','Whose votes count?','A majority of those in the room can fall short of a majority of the whole body. Try the three cases, or find a passage by act or article.')+
+ `<div class="cards">
+ <a href="#commission"><div class="label">Land Code · 43</div><h3>Four votes out of six</h3><p>Two readings of the same sentence in a nine-member commission.</p></a>
+ <a href="#company"><div class="label">Companies · 36, 43, 45</div><h3>Enough to meet?</h3><p>Compare the shares represented with those voting on an item.</p></a>
+ <a href="#deal"><div class="label">Companies · 73</div><h3>Count interested votes?</h3><p>Try both directions of a split when the board lacks votes.</p></a></div>
+ <h2>300 source passages</h2><p>Three Russian word stems for majority, quorum and unanimity matched 300 passages in 69 acts. The review assigned 247 count tests to 227 passages in 57 acts. A paragraph can contain other conditions. Rules expressed entirely in numbers can fall outside this search.</p>`;
+ list(top,entries(V,x=>[[title(x.act),x.act,x.article,x.path,x.excerpt,...x.tests.map(t=>voteBase[t[1]]+' '+voteLabel(t[2]))].join(' '),x.status]),
+   ({item:x})=>row('ballot/'+x.id,place(x.article,x.path),title(x.act),x.tests.map(t=>voteBase[t[1]]+' · '+voteLabel(t[2])).join(' / ')||'Review the source in context',voteStatus[x.status]),
+   'Act, article, eligible group or original words',voteStatus);
+}
+const voteInputs=(fields,idx='')=>`<div class="line">${fields.map(([id,label,value])=>`<label>${h(label)}<input id="${id}${idx}" type="number" min="0" max="1000000000000" step="1" required value="${value}"></label>`).join('')}</div>`;
+function listenVotes(where,run,box=main){
+ const inputs=[...box.querySelectorAll('input')];
+ const change=()=>{box.querySelector(where).innerHTML=inputs.some(x=>!x.validity.valid||!Number.isSafeInteger(x.valueAsNumber))?
+   '<p>Enter whole numbers from 0 to 1 trillion.</p>':run(...inputs.map(x=>x.valueAsNumber))};
+ box.oninput=change;change();
+}
+function resultCard(label,y,n,c){
+ const k=voteMin(n,c),ok=y>=k;
+ return `<div class="box"><div class="label">${h(label)}</div><h2>${num(y)} of ${num(n)}</h2><p>${num(k)} needed · <b>${ok?'Threshold met':num(k-y)+' short'}</b></p><div class="progress"><svg viewBox="0 0 1000 20" preserveAspectRatio="none" aria-hidden="true"><rect width="${1000*y/n}" height="20"/><path d="M${Math.min(998,1000*k/n)} 0v20" stroke="#142f27" stroke-width="5"/></svg></div></div>`;
+}
+function ballot(id){
+ const x=at(V,id);if(!x)return votes();
+ main.innerHTML=local('votes','← Voting rules')+head(place(x.article,x.path),title(x.act),voteStatus[x.status]+'. Check the source to identify the eligible voters, exceptions and any tie breaker.')+
+ x.tests.map(([purpose,b,c,note],i)=>`<section id="test${i}"><h3>${h(({assent:'Support',attendance:'Attendance',initiative:'Initiative'})[purpose])} · ${voteLabel(c)}</h3>
+ ${note?'<p>'+h(note)+'</p>':''}${voteInputs([['base',voteBase[b],12],['votesFor',purpose==='attendance'?'Counted as present':'In favour',7]],i)}
+ <output aria-live="polite"></output></section>`).join('')+
+ `<h3>Source excerpt</h3><blockquote lang="ru">${h(x.excerpt)}</blockquote><p>${file(x.file+'#L'+x.line,'Full source at line '+x.line)} · ${official(x.act)} · ${local('act/'+x.act,'Act coverage')}</p>`+casesNav();
+ x.tests.forEach(([,b,c],i)=>listenVotes('output',(n,y)=>!n||y>n?'<p>Use a positive base and a count no larger than the base.</p>':resultCard(voteBase[b],y,n,c),$('#test'+i)));
+}
+function commission(){
+ main.innerHTML=local('votes','← Voting rules')+head('Land Code · Article 43(2)','Can four votes carry a decision?','The first clause expressly counts members present. The next says a majority of commission members. Does that qualification carry over?')+
+ voteInputs([['total','Commission size',9],['listed','Listed representatives',5],['here','Members present',6],['listedHere','Listed reps present',3],['yes','Yes votes',4]])+
+ `<output id="comparison" aria-live="polite"></output>
+ <h3>Assumptions</h3><p>Open vote, no substitutes and no vote by the secretary. Count each member once. Listed representatives are those from the councils, organisations, chamber and local self-government bodies named in the provision.</p>
+ <p>${file('ru/kodeksy/K030000442_.md#L1795','Russian text')} · ${file('kk/kodekster/K030000442_.md#L1774','Kazakh text')} · ${local('ballot/0','Compare the two tests')}</p>`+casesNav();
+ listenVotes('#comparison',(n,l,a,b,y)=>{
+   if(l>n||a>n||b>a||b>l||y>a||a-b>n-l)return '<p>These attendance or vote totals cannot occur together.</p>';
+   if(n<9||n%2===0||2*l<n)return '<p>Check composition. Membership must be odd and at least nine. At least half must represent the listed groups.</p>';
+   if(3*a<2*n||2*b<a)return `<p>Attendance fails. At least ${num(voteMin(n,'twoThirds'))} members must attend, and at least half of those present must represent the listed groups.</p>`;
+   const split=2*y>a&&2*y<=n;
+   return `<div class="pair">${resultCard('Members present',y,a,'majority')}${resultCard('Whole commission',y,n,'majority')}</div><div class="callout ${split?'alert':''}"><b>${split?'The readings diverge.':'The readings agree.'}</b> The numerical composition and attendance checks pass. The model leaves the interpretation open.</div>`;
+ });
+}
+function company(){
+ main.innerHTML=local('votes','← Voting rules')+head('Joint-stock companies · Articles 36, 43 and 45','Enough to meet, enough to pass?','Compare the same number of yes votes across four motions at an ordinary first meeting. A share can be represented without voting on a particular motion.')+
+ voteInputs([['total','All voting shares',100],['here','Represented',60],['cast','Voting on this item',55],['yes','Yes votes',29]])+
+ `<output id="comparison" aria-live="polite"></output><h3>Assumptions</h3>
+ <p>Multiple holders, one vote per eligible share, valid registration and no special charter rule. The comparison leaves out preference rights, vetoes, converted funds and cumulative voting. The Lean model treats those cases separately.</p>
+ <p>${file('ru/zakony/2003/Z030000415_.md#L1077','Article 36')} · ${file('ru/zakony/2003/Z030000415_.md#L1239','Article 43')} · ${file('ru/zakony/2003/Z030000415_.md#L1299','Article 45')}</p>`+casesNav();
+ listenVotes('#comparison',(n,a,v,y)=>{
+    if(n<2||a>n||v>a||y>v)return '<p>Use at least two shares. Each count must be no larger than the preceding count.</p>';
+    if(2*a<n)return `<p>Quorum falls short. At least ${num(voteMin(n,'half'))} voting shares must be represented.</p>`;
+    if(!v)return '<p>Quorum met. No shares voted on the item.</p>';
+    return `<p><b>Quorum met.</b> ${num(a)} of ${num(n)} voting shares are represented.</p><div class="pair">${resultCard('Ordinary charter amendment',y,v,'majority')}${resultCard('Agenda approval',y,a,'majority')}${resultCard('Perpetual bonds',y,n,'majority')}${resultCard('Voluntary reorganisation',y,n,'threeQuarters')}</div>`;
+ });
+}
+function deal(){
+ main.innerHTML=local('votes','← Voting rules')+head('Joint-stock companies · Article 73','Whose votes count on a transaction?','Assume the board cannot reach the required vote count. Paragraph 2 refers to shareholders without an interest in the deal. Paragraph 3 also mentions insufficient board votes and counts all voting shares.')+
+ `<div class="line"><button id="firstPoll">Only paragraph 2 passes</button><button id="secondPoll">Only paragraph 3 passes</button></div>`+
+ voteInputs([['d','Disinterested shares',40],['o','Other shares',60],['a','Yes from first group',25],['b','Yes from second group',0]])+
+ `<output id="comparison" aria-live="polite"></output>
+ <h3>When the comparison applies</h3><p>Assume full attendance, ordinary shares, multiple holders and one vote per share. Both voting groups are measured on the same poll. The transaction has an interested party, falls below the major transaction threshold and has no applicable standard terms or group exception. No separate charter rule is assumed.</p>
+ <p>For any two nonempty groups, Lean proves there is at least one allocation of yes votes that separates these tests. The proof cannot decide which paragraph has priority.</p>
+ <p>${file('ru/zakony/2003/Z030000415_.md#L2095','Russian text')} · ${file('kk/zandar/2003/Z030000415_.md#L2102','Kazakh text')} · ${official('Z030000415_')}</p>`+casesNav();
+ listenVotes('#comparison',(d,o,a,b)=>{
+   if(d+o<2||a>d||b>o)return '<p>Check the vote counts. Each group can only cast its own shares and this case requires multiple holders.</p>';
+   if(!d)return '<p>No disinterested shares. The first denominator is empty. Check the applicable special rule.</p>';
+   if(!o)return '<p>Both tests use the same group. No split is possible.</p>'+resultCard('Both readings',a,d,'majority');
+   const pass2=2*a>d,pass3=2*(a+b)>d+o;
+   return `<div class="pair">${resultCard('Paragraph 2 · Disinterested only',a,d,'majority')}${resultCard('Paragraph 3 · All voting shares',a+b,d+o,'majority')}</div>
+   <div class="callout ${pass2!==pass3?'alert':''}"><b>${pass2!==pass3?'Only paragraph '+(pass2?'2':'3')+' clears its threshold.':pass2?'Both thresholds are met.':'Neither threshold is met.'}</b> This comparison leaves priority open.</div>`;
+ });
+ function preset(a,b){$('#d').value=40;$('#o').value=60;$('#a').value=a;$('#b').value=b;main.dispatchEvent(new Event('input'))}
+ $('#firstPoll').onclick=()=>preset(25,0);$('#secondPoll').onclick=()=>preset(19,35);
+}
 function render(){
+ main.oninput=null;
  const [k,a,b,c]=(location.hash.slice(1)||'home').split('/');
- const route={home,coverage,act,refs,ref:reference,calendar,labour,lab,budgets,budget,years:()=>fiscal('years'),sums:()=>fiscal('sums'),skips:()=>fiscal('skips'),publications,pub:imprint,browse,entry,catalogue,source,method,land,debt,teachers};
- const current=({act:'coverage',ref:'refs',lab:'labour',budget:'budgets',years:'budgets',sums:'budgets',skips:'budgets',pub:'publications',entry:'browse',source:'catalogue',land:'home',debt:'home',teachers:'home'})[k]||k;
+ const route={home,votes,ballot,commission,deal,company,coverage,act,refs,ref:reference,calendar,labour,lab,budgets,budget,years:()=>fiscal('years'),sums:()=>fiscal('sums'),skips:()=>fiscal('skips'),publications,pub:imprint,browse,entry,catalogue,source,method,land,debt,teachers};
+ const current=({commission:'votes',company:'votes',deal:'votes',ballot:'votes',act:'coverage',ref:'refs',lab:'labour',budget:'budgets',years:'budgets',sums:'budgets',skips:'budgets',pub:'publications',entry:'browse',source:'catalogue',land:'home',debt:'home',teachers:'home'})[k]||k;
  $('nav').innerHTML=Object.entries(nav).map(([id,text])=>`<a href="#${id}" ${current===id?'aria-current="page"':''}>${text}</a>`).join('');
  (has(route,k)?route[k]:home)(a,b,c);
  window.scrollTo(0,0);$('nav [aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest'});

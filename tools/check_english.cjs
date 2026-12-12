@@ -30,6 +30,21 @@ const {pathToFileURL}=require('node:url');
     if(process.env.SHOTS)await page.screenshot({path:process.env.SHOTS+'/calendar-'+width+'.png'});
     await page.selectOption('#week','six');assert.equal((await page.locator('.due').allTextContents()).filter(t=>t.includes('29 Aug')).length,2);
     await page.fill('#event','2026-12-31');await match('#dates',/Outside/);
+    await go('commission');await match('#comparison',/readings diverge/);
+    if(process.env.SHOTS)await page.screenshot({path:process.env.SHOTS+'/commission-'+width+'.png'});
+    await page.fill('#yes','5');await match('#comparison',/readings agree/);
+    await page.fill('#listedHere','2');await match('#comparison',/Attendance fails/);
+    await page.fill('#listedHere','7');await match('#comparison',/cannot occur/);
+    await go('deal');await match('#comparison',/Only paragraph 2/);
+    if(process.env.SHOTS)await page.screenshot({path:process.env.SHOTS+'/deal-'+width+'.png'});
+    await page.click('#secondPoll');await match('#comparison',/Only paragraph 3/);
+    await page.fill('#a','41');await match('#comparison',/Check the vote counts/);
+    await page.fill('#a','0');await page.fill('#d','0');await match('#comparison',/empty/);
+    await go('company');await match('#comparison',/46 short/);
+    await page.fill('#here','49');await page.fill('#cast','49');await match('#comparison',/Quorum falls short/);
+    await go('votes');await page.selectOption('#filter','mapped');await match('#count',/227 of 300/);
+    await go('ballot/0');await match('#test0',/7 needed/);await page.fill('#base0','14');
+    await match('#test0',/8 needed/);await match('#test1',/7 needed/);
     await go('lab/329');await match('#answer',/Incompatible outputs/);
     await page.fill('#fact1','14');await match('#answer',/Matching rules/);
     await go('lab/330');await match('#answer',/Incompatible outputs/);
@@ -67,10 +82,22 @@ const {pathToFileURL}=require('node:url');
     for(const [id,label] of Object.entries(window.english.titles)){
       if(visit('act/'+id).querySelector('h1').textContent!==label)throw Error('Act '+id);
     }
+    let votes=0;
+    for(const r of window.english.ballots){
+      const el=visit('ballot/'+r.id);
+      if(el.querySelectorAll('output').length!==r.tests.length||!el.querySelector('blockquote'))throw Error('Ballot '+r.id);
+      for(const [i,[purpose,base,cut]] of r.tests.entries()){
+        const [n,d,strict]=window.english.ratios[cut];
+        const k=strict?Math.floor(12*n/d)+1:Math.ceil(12*n/d);
+        if(!el.querySelector('#test'+i+' output').textContent.includes(k+' needed'))throw Error('Threshold '+r.id);
+        votes++;
+      }
+    }
+    if(votes!==247)throw Error('Incomplete ballot registry');
     return [window.english.questions.length,new Set(ids.map(String)).size,Object.keys(window.english.titles).length];
   });
   assert.deepEqual(totals,[340,44,313]);
-  console.log('All 340 questions, 44 comparisons and 313 acts rendered');
+  console.log('All 340 questions, 44 comparisons and 313 acts rendered. Checked 300 ballot pages and 247 threshold controls.');
   assert.deepEqual(errors,[]);
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
