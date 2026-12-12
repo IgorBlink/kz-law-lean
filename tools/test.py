@@ -10,6 +10,7 @@ from test_calendar_en import CalendarEnglish
 from test_votes import Votes
 from test_tax import TaxTables
 from test_history import History
+from test_ombudsman import Ombudsman
 
 def table(name):
     with Path('results',name+'.csv').open() as fp:return list(csv.DictReader(fp))

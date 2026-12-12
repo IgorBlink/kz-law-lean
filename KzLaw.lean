@@ -48,3 +48,4 @@ import KzLaw.DealVotes
 import KzLaw.Tax
 import KzLaw.ArticleEnds
 import KzLaw.Amnesty
+import KzLaw.Ombudsman

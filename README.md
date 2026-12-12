@@ -4,6 +4,8 @@
 
 Start with [the 75 citations flagged for review](results/review_en.csv), [the coverage map](results/coverage_en.csv) or [the Labour Code questions](results/labour_en.csv). To use the interactive report, clone the repository and open [docs/index.html](docs/index.html) in a browser. No server or network connection is needed. English is the default. Source passages retain their original language.
 
+[Compare the financial ombudsman dates](OMBUDSMAN.md) to see how a later amendment resolved two overlapping start dates. Open the viewer at `#ombudsman` to check individual paragraph numbers or try a complaint scenario.
+
 ## Three results you can check
 
 ### Where is subpoint 3?
@@ -93,7 +95,7 @@ python3 tools/test.py
 python3 tools/standalone.py Kazakhstan-Law-in-Lean.html
 ```
 
-The tests that need the source archives are skipped when their inputs are absent. The [audit](tools/audit.sh) checks for proof shortcuts and inspects the axiom dependencies of 1,780 theorems. The accepted standard axioms are `propext`, `Classical.choice` and `Quot.sound`. The language parsers, archive capture and legal interpretation remain outside the Lean kernel.
+The tests that need the source archives are skipped when their inputs are absent. The [audit](tools/audit.sh) checks for proof shortcuts and inspects the axiom dependencies of 1,792 theorems. The accepted standard axioms are `propext`, `Classical.choice` and `Quot.sound`. The language parsers, archive capture and legal interpretation remain outside the Lean kernel.
 
 To regenerate the data in a clean checkout, use the exact source revisions below. The archives stay in the ignored `data/` directory. The optional external captures are documented separately in [CALENDAR.md](CALENDAR.md) and [POWERS.md](POWERS.md).
 

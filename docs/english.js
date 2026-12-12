@@ -56,6 +56,7 @@ function home(){
  ['teachers','Delegated rules','What changes after two months?','Trace teacher pay from the law to a ministerial order and check when the calculation starts over.'],
  ['ends','Source review','Nine end dates the parser missed','Compare both source notes, including an article whose historical text is still printed.'],
  ['openings','Text coverage','When the heading contains a rule','Read 118 sentences without a separate article body.'],
+ ['ombudsman','Financial ombudsman','One paragraph, two dates','Trace two exceptions across three editions and test when a repeat complaint can be reviewed.'],
  ['amnesty','Historical case · 2006','Two dates, two tests','Compare the time served when a law took effect with the remaining term at review.'],
  ['coverage','Research limits','What is still missing?','Inspect every numbered position in the core model. A tagged fragment can leave most of a rule open.'],
  ['browse','Evidence','Follow a clause to its source','Search definitions, conditions, sanctions, time limits and powers by act or article.']];
@@ -546,6 +547,38 @@ function openings(){
     ' · '+local('act/'+r.act,'Act coverage')+'</p></section>',
    'Act, article or category',{...types,once:'One exact match',review:'No unique match'});
 }
+function ombudsman(){
+ const intake=['Outside the ombudsman’s remit','A court has accepted the matter','A court act is in force','An enforcement inscription exists','Written proof of prior contact with the provider','Repeat submission','New circumstances'];
+ const review=['Ineligibility discovered during review','Provider satisfied the complaint before review ended','Applicant or representative missed the deadline for documents or explanations','Parties settled through mutual concessions','Outside the procedure and no decision possible','No breach of law or contract found','Consumer died or was declared missing or dead','Provider liquidated'];
+ const boxes=(key,items,defaults)=>items.map((t,i)=>'<label class="pick"><input type="checkbox" id="'+key+i+'" '+(defaults.includes(i)?'checked':'')+'>'+h(t)+'</label>').join('');
+ const dates={both:'Both July and January',july:'1 Jul 2026',january:'1 Jan 2027',general:'General rule · 19 Mar 2026'};
+ main.innerHTML=local('home','← Findings')+head('Act 259-VIII · Article 1(25)(19)','One paragraph, two dates','In September, paragraphs 78 and 136 appeared in both commencement lists. Act 352-VIII removed them from the January list. The dates apply to the individual paragraphs.')+
+ '<div class="line"><label>Paragraph (1–222)<input id="ordinal" type="number" min="1" max="222" value="136"></label><button id="prevCase">Try 78</button><button id="nextCase">Try 136</button></div>'+
+ '<div id="dateResult" aria-live="polite"></div><p>The first two rows refer to archive captures on different days. The third applies the later amendment. A change in wording between them can reflect an amendment.</p>'+
+ '<p>'+official('Z2600000259','Act 259 in Russian')+' · '+official('Z2600000259','In Kazakh','kaz')+' · '+official('Z2600000352','Amending act')+'</p>'+
+ '<h2>Can a repeat complaint be considered?</h2><p>Try the inserted text of Article 15-33, scheduled for 1 January 2027. The two scenarios below are independent. This model covers only paragraphs 5 and 12 and cannot determine the outcome of an actual dispute.</p>'+
+ '<h3>At intake · paragraph 5</h3><div class="pairs">'+boxes('in',intake,[4,5])+'</div><output id="intakeResult" aria-live="polite"></output>'+
+ '<h3>During review · paragraph 12</h3><div class="pairs">'+boxes('stop',review,[2,5])+'</div>'+
+ '<div class="line">'+field('basis','Ground cited in the decision',Object.fromEntries(review.map((t,i)=>[i+1,'Ground '+(i+1)])),'3')+'</div>'+
+ '<output id="reviewResult" aria-live="polite"></output><p>'+file('ru/zakony/2026/Z2600000259.md#L2993-L3001','Intake text')+' · '+file('ru/zakony/2026/Z2600000259.md#L3057-L3079','Termination text')+'</p>';
+ const draw=()=>{
+  const n=Number($('#ordinal').value),r=Number.isInteger(n)&&E.ombudsman[n-1];
+  const why=n===78?'Bank resolution in the candidate requirements':n===136?'Rules governing the debt settlement platform':r?.detail||'';
+  $('#dateResult').innerHTML=!r?'<p>Enter a whole number from 1 to 222.</p>':
+   '<h2>'+h((r.article?'Article '+r.article:'Introductory text')+(why?' · '+why:''))+'</h2>'+
+   table(['Edition','Start listed'],[['4 Jul 2026 · Kazakh',dates[r.julyKK]],['7 Sep 2026 · Russian',dates[r.septemberRU]],['21 Oct 2026 · Amended',dates[r.amended]]])+
+   '<p>'+file('ru/zakony/2026/Z2600000259.md#L'+r.ruLine,'Russian line '+r.ruLine)+' · '+file('kk/zandar/2026/Z2600000259.md#L'+r.kkLine,'Kazakh line '+r.kkLine)+'</p>';
+  const x=intake.map((_,i)=>$('#in'+i).checked);
+  const hits=[x[0],x[1]||x[2]||x[3],!x[4],x[5]&&!x[6]].flatMap((v,i)=>v?[i+1]:[]);
+  $('#intakeResult').textContent=hits.length?'Grounds for declining review under paragraph 5 · '+hits.join(', '):'No paragraph 5 ground matched. Other requirements may still apply.';
+  const stops=review.flatMap((_,i)=>$('#stop'+i).checked?[i+1]:[]),b=Number($('#basis').value);
+  const detail=b===3?'The applicant may refile with all necessary materials. This does not guarantee acceptance.':[5,6].includes(b)?'The ombudsman may recommend a settlement to the provider.':'No additional permission is modelled for this ground.';
+  $('#reviewResult').textContent='Matching grounds · '+(stops.join(', ')||'none')+'. '+(stops.includes(b)?'Notify the consumer and provider within two working days of the decision. '+detail:'The selected ground is unsupported by these facts.');
+ };
+ main.oninput=draw;
+ for(const [id,n] of [['prevCase',78],['nextCase',136]])$('#'+id).onclick=()=>{$('#ordinal').value=n;draw()};
+ draw();
+}
 function amnesty(){
  const check=(id,text,on=false)=>'<label class="pick"><input type="checkbox" id="'+id+'" '+(on?'checked':'')+'>'+text+'</label>';
  main.innerHTML=local('openings','← Opening text')+head('Historical case · Act 113 of 2006','Two dates, two tests','For a sentence of 18 months, five months served at entry into force falls short of one third. Try changing the review figure from six to seven months.')+
@@ -579,8 +612,8 @@ function amnesty(){
 function render(){
  main.oninput=null;
  const [k,a,b,c]=(location.hash.slice(1)||'home').split('/');
- const route={home,ends,openings,amnesty,tax,excise,oil,profit,votes,ballot,commission,deal,company,coverage,act,refs,ref:reference,calendar,labour,lab,budgets,budget,years:()=>fiscal('years'),sums:()=>fiscal('sums'),skips:()=>fiscal('skips'),publications,pub:imprint,browse,entry,catalogue,source,method,land,debt,teachers};
- const current=({ends:'coverage',openings:'coverage',amnesty:'coverage',excise:'tax',oil:'tax',profit:'tax',commission:'votes',company:'votes',deal:'votes',ballot:'votes',act:'coverage',ref:'refs',lab:'labour',budget:'budgets',years:'budgets',sums:'budgets',skips:'budgets',pub:'publications',entry:'browse',source:'catalogue',land:'home',debt:'home',teachers:'home'})[k]||k;
+ const route={home,ombudsman,ends,openings,amnesty,tax,excise,oil,profit,votes,ballot,commission,deal,company,coverage,act,refs,ref:reference,calendar,labour,lab,budgets,budget,years:()=>fiscal('years'),sums:()=>fiscal('sums'),skips:()=>fiscal('skips'),publications,pub:imprint,browse,entry,catalogue,source,method,land,debt,teachers};
+ const current=({ombudsman:'home',ends:'coverage',openings:'coverage',amnesty:'coverage',excise:'tax',oil:'tax',profit:'tax',commission:'votes',company:'votes',deal:'votes',ballot:'votes',act:'coverage',ref:'refs',lab:'labour',budget:'budgets',years:'budgets',sums:'budgets',skips:'budgets',pub:'publications',entry:'browse',source:'catalogue',land:'home',debt:'home',teachers:'home'})[k]||k;
  $('nav').innerHTML=Object.entries(nav).map(([id,text])=>`<a href="#${id}" ${current===id?'aria-current="page"':''}>${text}</a>`).join('');
  (has(route,k)?route[k]:home)(a,b,c);
  window.scrollTo(0,0);$('nav [aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest'});
