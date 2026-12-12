@@ -86,7 +86,11 @@ def main():
     for c,r in zip(checks,review,strict=True):
         assert c['number']==r['number']
         assert r['key']==c['source']+'/'+c['article']+'/'+c['unit']+'->'+c['target']+'/'+c['targetArticle']+'/'+c['targetUnit']
-    raw=dict(citationReview=review,ages=table('ages'),ageStats=load('ages'),ageEdits=table('scientist_edits'),
+    priority=load('priority')
+    priority['bank']=[[v['article'],v['path'],v['index'],v['tag']] for v in table('bank_repeal')]
+    priority['evidence']=[{k:r[k] for k in ('rule','act','article','path','line','anchor','kazAnchor')}
+                          for r in table('priority_sources') if r['offset']=='0']
+    raw=dict(priority=priority,citationReview=review,ages=table('ages'),ageStats=load('ages'),ageEdits=table('scientist_edits'),
              pensionSources=table('pension_sources'),duplicates=groups,duplicateStats=load('occurrences'),scopeLists=scope,scopeStats=load('scope_lists'),vatNotes={k:proofs[k][0] for k in ('ulytau','kostanay')},titles=names,labels=labels,tips=tips,calendar=load('work_calendar'),questions=questions,
              restrictions=[{k:r[k] for k in ('termId','head','join','alternative','cue','start','parent','alternativeParent')}
                            for r in table('restrictions')],restrictionStats=load('restrictions'),

@@ -12,6 +12,12 @@ def main():
     # Both printed points 2 remain flagged as ambiguous.
     checks={('Z980000220_','12-1','1')}
     checks.update(('Z980000220_','12-1','2/'+str(i)) for i in range(1,12))
+    # Repeal dates are a separate layer. No substantive credit for merely
+    # having a date. Keep repeated item numbers in the ambiguity column.
+    with open('results/priority_sources.csv') as f:
+        for r in csv.DictReader(f):
+            if r['rule']=='start' and r['offset']!='0':continue
+            checks.add((r['act'],r['article'],r['path']))
     # Article 42. Agenda items are only modelled for selection of the vote count.
     checks.update(('Z970000094_','42',p) for p in ['3','5','6','7','8','9','11','15'])
     checks.update(('Z970000094_','42','5/'+str(i)) for i in range(1,23))

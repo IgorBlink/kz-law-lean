@@ -1,0 +1,72 @@
+{
+ "articles": {
+  "excluded": 11,
+  "january": 4,
+  "july": 21,
+  "march": 110,
+  "mixed": 4
+ },
+ "orders": {
+  "customsDebt": [
+   "customs",
+   "lateCharge"
+  ],
+  "micro": [
+   "overduePrincipal",
+   "overdueInterest",
+   "penalty",
+   "principal",
+   "interest",
+   "costs"
+  ],
+  "newBank": [
+   "overduePrincipal",
+   "overdueInterest",
+   "penalty",
+   "principal",
+   "interest",
+   "overdueFees",
+   "costs"
+  ],
+  "oldBank": [
+   "overduePrincipal",
+   "overdueInterest",
+   "penalty",
+   "principal",
+   "interest",
+   "overdueFees",
+   "costs"
+  ],
+  "oldLate": [
+   "overduePrincipal",
+   "overdueInterest",
+   "principal",
+   "interest",
+   "penalty",
+   "fees",
+   "costs"
+  ],
+  "oldMortgage": [
+   "overdueInterest",
+   "overdueFees",
+   "penalty",
+   "interest",
+   "fees",
+   "costs",
+   "overduePrincipal",
+   "principal"
+  ],
+  "taxDebt": [
+   "tax",
+   "lateCharge",
+   "fine"
+  ]
+ },
+ "positions": {
+  "excluded": 65,
+  "january": 86,
+  "july": 204,
+  "march": 1329,
+  "mixed": 2
+ }
+}

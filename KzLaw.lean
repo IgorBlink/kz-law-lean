@@ -55,3 +55,4 @@ import KzLaw.VAT
 import KzLaw.Affiliates
 import KzLaw.AgeCases
 import KzLaw.CitationCases
+import KzLaw.PriorityCases

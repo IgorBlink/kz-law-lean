@@ -41,6 +41,8 @@ const entries=(items,describe)=>items.map((item,i)=>{
 });
 function home(){
  const cards=[
+ ['priority/newBank','Seven payment schedules','Where does the next tenge go?','Move a penalty in the payment order and see why the result changes by ₸8,000.'],
+ ['bank','Banking law · Article 135','One law, three repeal dates','Look up 1,686 positions and check how earlier agreements affect the choice of law.'],
  ['housing','Housing Act · Article 42','Which owners count?','Two lists have items 9 and 11. The cited paragraph has neither. Compare the results of two votes.'],
  ['revision','Act 291-VIII · May 20, 2026','Four flags, one amendment','Replay a change from paragraph 9 to paragraph 8 and check its effective date.'],
  ['budget/7578','Budget arithmetic','A 400 billion tenge difference','Two language versions disagree on a 2012 allocation. Add up nine programmes and check the parent total.'],
@@ -93,7 +95,7 @@ function bars(c){
 function coverage(){
  const data=Object.keys(R.atlas).sort((a,b)=>(R.direct[b]?.unmodelled||0)-(R.direct[a]?.unmodelled||0));
  list(head('Core model','What has been formalised?',`Of ${num(S.units)} numbered positions, ${num(S.units_excluded)} are marked as excluded. Each of the remaining ${num(S.units-S.units_excluded)} appears in exactly one category below.`)+
- `<div class="columns"><div><h2>${num(S.coverage.unmodelled)} still open</h2><p>Each position gets the first matching label. Even a manual model may cover only part of a provision. Article headings and unnumbered paragraphs are outside this count.</p><p>${local('method','How the checks work →')}</p></div>${bars(S.coverage)}</div><p>${local('ends','Nine end dates')} · ${local('openings','280 opening passages')} · ${local('amnesty','A historical example')}</p><h2 class="split">Browse all 313 acts</h2>`,
+ `<div class="columns"><div><h2>${num(S.coverage.unmodelled)} still open</h2><p>Each position gets the first matching label. Even a manual model may cover only part of a provision. Article headings and unnumbered paragraphs are outside this count.</p><p>${local('method','How the checks work →')}</p></div>${bars(S.coverage)}</div><p>${local('bank','Banking repeal dates')} · ${local('ends','Nine end dates')} · ${local('openings','280 opening passages')} · ${local('amnesty','A historical example')}</p><h2 class="split">Browse all 313 acts</h2>`,
  entries(data,a=>[[a,title(a),R.catalog[a][0]].join(' '),R.catalog[a][4]]),
  ({item:a})=>row('act/'+a,a,title(a),R.atlas[a][1].length+' articles · RU '+R.catalog[a][2],num(R.direct[a]?.unmodelled||0)+' open'),
  'Act name or ID',{code:'Codes',law:'Laws','constitutional-law':'Constitutional laws',constitution:'Constitution'});
@@ -109,9 +111,104 @@ function act(a){
    for(let i=0;i<kinds.length;i++)data.push([n,words[i],R.tags[parseInt(kinds[i],16)],i,labels.get(n)||'']);
  }
  const intro=local('coverage','← Coverage')+head(a,title(a))+
+ (a==='Z950002444_'?'<p class="callout">Historical text. Repeal dates vary by provision. '+local('bank','Check individual dates →')+'</p>':'')+
  `<p>${official(a)} · ${official(a,'Kazakh source','kaz')} · ${local('source/'+a,'Archive record')} · ${local('browse/intervals/'+a,'Time limits')}</p><details><summary>Source title and coverage by category</summary><p lang="ru">${h(R.catalog[a][0])}</p>${bars(R.direct[a]||{})}<p><code>KzLaw.Coverage.${mod}.ok_${a}</code></p></details><p class="note">The search below covers numbered positions. Article headings are quoted in their source language. The index distinguishes repeated numbers within an article.</p>`;
  list(intro,entries(data,([n,p,t,i,s])=>[[n,p,t,tagName[t],s].join(' '),t]),({item:[n,p,t,i,s]})=>
- `<details><summary>${h(place(n,p))} · ${tagName[t]} · index ${i}</summary><p lang="ru">${h(s)}</p><p>${official(a)} · ${local(scopeLinks.get([a,n,i].join(':'))||(t==='age'?'ages/'+a+'/'+n:t==='percentage'?'percentages/'+a+'/'+n:'browse/'+({dependency:'dependencies','time-window':'intervals',gate:'gates',sanction:'sanctions',subject:'termsView',clause:'clauses','list-rule':'ruleGroups',relation:'relations'}[t]||'clauses')+'/'+a+'/'+n),'Look for rules in this article')}</p></details>`,'Article, path or original heading',tagName);
+ `<details><summary>${h(place(n,p))} · ${tagName[t]} · index ${i}</summary>${priorNote(a,n,i)}<p lang="ru">${h(s)}</p><p>${official(a)} · ${local(scopeLinks.get([a,n,i].join(':'))||(t==='age'?'ages/'+a+'/'+n:t==='percentage'?'percentages/'+a+'/'+n:'browse/'+({dependency:'dependencies','time-window':'intervals',gate:'gates',sanction:'sanctions',subject:'termsView',clause:'clauses','list-rule':'ruleGroups',relation:'relations'}[t]||'clauses')+'/'+a+'/'+n),'Look for rules in this article')}</p></details>`,'Article, path or original heading',tagName);
+}
+const priNames={oldBank:'Former bank loan · First 90 days',oldLate:'Former bank loan · After 90 days',oldMortgage:'Former personal mortgage',newBank:'2026 bank loan',micro:'Microcredit',taxDebt:'Tax arrears',customsDebt:'Customs arrears'};
+const priLabels={overduePrincipal:'Overdue principal',overdueInterest:'Overdue interest',penalty:'Penalty',principal:'Current principal',interest:'Current interest',overdueFees:'Overdue fees',fees:'Fees',costs:'Recovery costs',tax:'Tax shortfall',lateCharge:'Late charges',fine:'Fines',customs:'Duties, taxes and interest'};
+const priDates={march:'2026-03-19',july:'2026-07-01',january:'2027-01-01'};
+const priTag=k=>priDates[k]||({excluded:'Excluded in snapshot',mixed:'Several dates'})[k];
+const bankRows=new Map(E.priority.bank.map(([n,p,i,k])=>[n+'/'+i,k]));
+function priorNote(a,n,i){
+ if(a!=='Z950002444_')return '';
+ const tag=bankRows.get(n+'/'+i);
+ return tag?'<p>Article 135(6) · '+(priDates[tag]?'Repeal date ':'')+local('bank/'+n,priTag(tag))+'</p>':'';
+}
+const priInput=(id,name,v)=>'<label>'+h(name)+'<input inputmode="numeric" id="'+h(id)+'" maxlength="13" value="'+h(v)+'"></label>';
+const priMoney=v=>'₸'+num(v);
+function priority(which){
+ if(!has(priNames,which))which='newBank';
+ const amounts={overduePrincipal:30000,overdueInterest:10000,penalty:8000,principal:20000,interest:5000,overdueFees:0,fees:0,costs:0,tax:30000,lateCharge:10000,fine:15000,customs:45000};
+ const fields=E.priority.orders[which],compare=['oldBank','newBank','oldLate'].includes(which);
+ const loan=!['customsDebt','taxDebt'].includes(which);
+ const variant=which==='oldLate'?'newBank':'oldLate';
+ const keys=[...new Set([...fields,...(compare?E.priority.orders[variant]:[])])];
+ const src=E.priority.evidence.find(x=>x.rule===which);
+ const note=which==='oldMortgage'?'This is the earlier separate rule for individual non-business mortgages.':
+  which==='micro'?'This schedule for individual borrowers excludes contracts with a pawnshop.':
+  loan?'Assume an individual borrower and an insufficient payment. Each balance must already be payable under the selected edition.':
+  'Supply the established balances. Claims within a category are grouped together.';
+ main.innerHTML=local('bank','Banking law dates →')+head('Payment priorities · Seven schedules','Where does the next tenge go?',note)+
+ '<div class="line">'+field('priorityRule','Schedule · changing it resets the example',priNames,which)+priInput('cash','Payment in tenge',50000)+
+ (which==='micro'?field('pawnbroker','Contract with a pawnshop',{no:'No',yes:'Yes'},'no'):'')+'</div>'+
+ '<div class="pairs">'+keys.map(k=>priInput('claim_'+k,priLabels[k],amounts[k])).join('')+'</div>'+
+ '<output id="alloc" aria-live="polite"></output>'+
+ (compare?'<p>The former law moved the penalty behind the current instalment after 90 consecutive days. Article 58(20) of the 2026 law lists the penalty third. Overdue fees and fees have separate inputs because the two lists use different terms.</p><p>These figures only allocate established balances. Articles 58(19) and 60(3) separately restrict demands for certain charges accrued after specified periods. An amount accrued earlier and a new charge are different inputs.</p>':'')+
+ '<p>Source · '+h(place(src.article,src.path))+' · '+sourceAt(src.act,'rus',src.anchor||'z867','Russian')+' · '+sourceAt(src.act,'kaz',src.kazAnchor,'Kazakh')+' · '+local('act/'+src.act,'Coverage')+'</p>'+
+ '<p class="note">The examples isolate payment order. Check the applicable date, contract, eligibility, balances and other exceptions before drawing a legal conclusion.</p>';
+ function update(){
+  const out=$('#alloc'),read=id=>$('#'+id).value.trim();
+  if(which==='micro'&&$('#pawnbroker').value==='yes'){out.textContent='Article 6(1-1) excludes pawnshop contracts. No schedule applied.';return}
+  if(['cash',...keys.map(k=>'claim_'+k)].some(id=>!/^\d{1,13}$/.test(read(id)))){out.textContent='Enter non-negative whole tenge amounts.';return}
+  const cash=+read('cash');
+  for(const k of keys)amounts[k]=+read('claim_'+k);
+  function distribution(rule){
+   let left=cash,paid={},total=0;
+   for(const k of E.priority.orders[rule]){total+=amounts[k];paid[k]=Math.min(left,amounts[k]);left-=paid[k]}
+   return {paid,total,left};
+  }
+  const focus=distribution(which),other=compare&&distribution(variant);
+  if(loan&&cash>=focus.total){out.textContent='Payment covers all listed balances. The insufficient-payment rule does not apply.';return}
+  let top='<p>Allocated '+priMoney(cash-focus.left)+' of '+priMoney(cash)+'. Unallocated '+priMoney(focus.left)+'.</p>';
+  if(compare){
+   const less=amounts.overduePrincipal+amounts.overdueInterest,upper=less+amounts.penalty+amounts.principal+amounts.interest;
+   const shift=Math.abs(other.paid.penalty-focus.paid.penalty);
+   top+='<div class="pair">'+ageBox('Penalty · Selected',priMoney(focus.paid.penalty),priNames[which])+
+    ageBox('Penalty · Comparison',priMoney(other.paid.penalty),priNames[variant]+(cash>=other.total?' · Balances paid in full.':''))+'</div>'+
+    '<p class="callout">Difference · <b>'+priMoney(shift)+'</b>. '+(amounts.penalty&&amounts.principal+amounts.interest?
+     'The penalty allocations differ strictly above '+priMoney(less)+' and below '+priMoney(upper)+'.':
+     'The penalty or current instalment is zero, so moving it has no effect.')+'</p>';
+  }
+  out.innerHTML=top+table(['Priority','Owed','Paid','Left'],fields.map((k,i)=>[(i+1)+' · '+priLabels[k],priMoney(amounts[k]),priMoney(focus.paid[k]),priMoney(amounts[k]-focus.paid[k])]));
+ }
+ $('#priorityRule').onchange=e=>{location.hash='priority/'+e.target.value};
+ main.oninput=e=>{if(e.target.id!=='priorityRule')update()};update();
+}
+function bank(article){
+ const all=E.priority.bank,choices=Object.fromEntries(all.filter(x=>x[2]==='-1').map(([n])=>[n,'Article '+n]));
+ if(!has(choices,article))article='50';
+ main.innerHTML=local('coverage','← Coverage')+head('Banking Act · Article 135','When did the old law end?','The 1995 law has three repeal dates. The 2026 law was first published on January 17. Its general start was March 19, after 60 full calendar days.')+
+ table(['Old law','Entire articles','Numbered positions'],['march','july','january','mixed','excluded'].map(k=>[priTag(k),num(E.priority.articles[k]),num(E.priority.positions[k])]))+
+ '<p>Four articles contain several dates. In Article 50, compare items 4/1, 4/6 and 7-2. An exclusion already present in the snapshot takes precedence in this index.</p>'+
+ '<div class="line">'+field('bankArticle','Former provision',choices,article)+'<label>Look up repeal on<input type="date" id="bankDay" value="2026-07-01"></label></div>'+
+ '<div class="line">'+field('bankPath','Article or numbered position',{},'')+'</div><output id="bankOut" aria-live="polite"></output>'+
+ '<h2 class="split">An earlier loan agreement</h2><p>Compare the agreement date with the date the particular legal relationship arose. The payment date alone cannot establish this second fact.</p>'+
+ '<div class="line"><label>Contract signed<input type="date" id="contract" value="2026-02-10"></label><label>Relationship arose<input type="date" id="relationDay" value="2026-03-20"></label></div>'+
+ '<output id="regime" aria-live="polite"></output>'+
+ '<p>'+local('priority/newBank','Try seven payment schedules →')+'</p><p class="note">These two checks are independent. An earlier relationship may retain its earlier rules even after repeal. This comparison isolates Article 135(5), items 1 and 2. Specific overrides, earlier amendments and individual contract terms remain outside it.</p>'+
+ '<p>'+sourceAt('Z2600000258','rus','z2919','Commencement')+' · '+sourceAt('Z2600000258','rus','z2949','Earlier contracts')+' · '+
+ sourceAt('Z2600000258','rus','z2961','Repeal')+' · '+sourceAt('Z2600000258','kaz','z3022','Kazakh')+' · '+link('https://old.adilet.zan.kz/rus/docs/Z2600000258/info','Publication record')+'</p>';
+ function paths(){
+   const a=$('#bankArticle').value;
+   const entries=all.filter(x=>x[0]===a);
+   $('#bankPath').innerHTML=entries.map(([n,p,i,k])=>'<option value="'+i+'">'+h(p?p+' · '+priTag(k)+' · #'+i:'Article level · '+priTag(k))+'</option>').join('');
+ }
+ function update(){
+   const a=$('#bankArticle').value,idx=$('#bankPath').value;
+   const k=bankRows.get(a+'/'+idx),d=$('#bankDay').value;
+   const date=id=>/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test($('#'+id).value);
+   $('#bankOut').innerHTML=!date('bankDay')?'Choose a valid date.':ageBox('Former Article '+a,priTag(k),
+     k==='mixed'?'Choose a more specific numbered position.':k==='excluded'?'No repeal date inferred from this snapshot.':
+     d>=priDates[k]?'The repeal date has been reached.':'The repeal date has not been reached. Earlier status needs a separate check.');
+   const c=$('#contract').value,e=$('#relationDay').value,start=priDates.march;
+   $('#regime').innerHTML=!date('contract')||!date('relationDay')||c>e?'Choose valid dates in chronological order.':
+    e<start?ageBox('General comparison','Earlier law','Check the edition at the relevant earlier date.'):
+    e===start&&c<start?ageBox('Earlier contract','Timing unresolved','The relationship began on the changeover day. Verify its time and treatment.'):
+    ageBox('General comparison','2026 law',c<start?'The relationship arose after the changeover under an older agreement.':'The agreement was made on or after March 19.');
+ }
+ main.oninput=e=>{if(e.target.id==='bankArticle')paths();update()};paths();update();
 }
 const reviewRow=i=>E.citationReview[Number(i)-1];
 const sourceAt=(act,lang,anchor,label)=>link('https://old.adilet.zan.kz/'+lang+'/docs/'+act+'#'+anchor,label);
@@ -1114,8 +1211,8 @@ function amnesty(){
 function render(){
  main.oninput=null;
  const [k,a,b,c]=(location.hash.slice(1)||'home').split('/');
- const route={home,housing,revision,ages,age,scientist,pensions,duplicates,duplicate,affiliates,vat,scopes:scopeIndex,scope,care,restrictions,restriction,percent,percentage,percentages,ombudsman,ends,openings,amnesty,tax,excise,oil,profit,votes,ballot,commission,deal,company,coverage,act,refs,ref:reference,calendar,labour,lab,budgets,budget,years:()=>fiscal('years'),sums:()=>fiscal('sums'),skips:()=>fiscal('skips'),publications,pub:imprint,browse,entry,catalogue,source,method,land,debt,teachers};
- const current=({housing:'refs',revision:'refs',ages:'coverage',age:'coverage',scientist:'home',pensions:'home',affiliates:'home',duplicates:'refs',duplicate:'refs',vat:'tax',scope:'browse',scopes:'browse',care:'home',restrictions:'browse',restriction:'browse',percent:'home',percentage:'coverage',percentages:'coverage',ombudsman:'home',ends:'coverage',openings:'coverage',amnesty:'coverage',excise:'tax',oil:'tax',profit:'tax',commission:'votes',company:'votes',deal:'votes',ballot:'votes',act:'coverage',ref:'refs',lab:'labour',budget:'budgets',years:'budgets',sums:'budgets',skips:'budgets',pub:'publications',entry:'browse',source:'catalogue',land:'home',debt:'home',teachers:'home'})[k]||k;
+ const route={home,priority,bank,housing,revision,ages,age,scientist,pensions,duplicates,duplicate,affiliates,vat,scopes:scopeIndex,scope,care,restrictions,restriction,percent,percentage,percentages,ombudsman,ends,openings,amnesty,tax,excise,oil,profit,votes,ballot,commission,deal,company,coverage,act,refs,ref:reference,calendar,labour,lab,budgets,budget,years:()=>fiscal('years'),sums:()=>fiscal('sums'),skips:()=>fiscal('skips'),publications,pub:imprint,browse,entry,catalogue,source,method,land,debt,teachers};
+ const current=({priority:'home',bank:'coverage',housing:'refs',revision:'refs',ages:'coverage',age:'coverage',scientist:'home',pensions:'home',affiliates:'home',duplicates:'refs',duplicate:'refs',vat:'tax',scope:'browse',scopes:'browse',care:'home',restrictions:'browse',restriction:'browse',percent:'home',percentage:'coverage',percentages:'coverage',ombudsman:'home',ends:'coverage',openings:'coverage',amnesty:'coverage',excise:'tax',oil:'tax',profit:'tax',commission:'votes',company:'votes',deal:'votes',ballot:'votes',act:'coverage',ref:'refs',lab:'labour',budget:'budgets',years:'budgets',sums:'budgets',skips:'budgets',pub:'publications',entry:'browse',source:'catalogue',land:'home',debt:'home',teachers:'home'})[k]||k;
  $('nav').innerHTML=Object.entries(nav).map(([id,text])=>`<a href="#${id}" ${current===id?'aria-current="page"':''}>${text}</a>`).join('');
  (has(route,k)?route[k]:home)(a,b,c);
  window.scrollTo(0,0);$('nav [aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest'});

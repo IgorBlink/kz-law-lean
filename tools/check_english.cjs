@@ -31,6 +31,42 @@ const {pathToFileURL}=require('node:url');
     await page.selectOption('#filter','sentence');await match('#count',/118 of 280/);
     await page.selectOption('#filter','review');await match('#count',/7 of 280/);
     await page.selectOption('#filter','');await match('#count',/280 of 280/);
+    await go('priority/newBank');await match('#alloc',/Difference · ₸8,000/);
+    assert.equal(await page.locator('#alloc tbody tr').count(),7);
+    if(process.env.SHOTS)await page.screenshot({path:process.env.SHOTS+'/payments-'+width+'.png',fullPage:true});
+    await page.fill('#cash','40000');await match('#alloc',/Difference · ₸0/);
+    await page.fill('#cash','40001');await match('#alloc',/Difference · ₸1\./);
+    await page.fill('#cash','72999');await match('#alloc',/Difference · ₸1\./);
+    await page.fill('#cash','73000');await match('#alloc',/covers all/);
+    await page.fill('#cash','-9');await match('#alloc',/non-negative/);
+    await page.selectOption('#priorityRule','micro');await page.waitForSelector('#pawnbroker');
+    await page.selectOption('#pawnbroker','yes');await match('#alloc',/excludes pawnshop/);
+    for(const [rule,n] of Object.entries({oldBank:7,oldLate:7,oldMortgage:8,newBank:7,micro:6,taxDebt:3,customsDebt:2})){
+      await go('priority/'+rule);assert.equal(await page.locator('#alloc tbody tr').count(),n);
+    }
+    await go('bank');await match('#bankOut',/Several dates/);
+    await page.selectOption('#bankPath','33');await match('#bankOut',/2026-07-01[\s\S]*has been reached/);
+    await page.selectOption('#bankPath','61');await match('#bankOut',/2027-01-01[\s\S]*has not been reached/);
+    if(process.env.SHOTS)await page.screenshot({path:process.env.SHOTS+'/bank-'+width+'.png',fullPage:true});
+    await match('#regime',/2026 law/);
+    await page.fill('#relationDay','2026-03-19');await match('#regime',/Timing unresolved/);
+    await page.fill('#relationDay','2026-03-18');await match('#regime',/Earlier law/);
+    await page.fill('#relationDay','2026-01-01');await match('#regime',/chronological/);
+    assert.equal(await page.evaluate(()=>{
+      const a=document.querySelector('#bankArticle'),p=document.querySelector('#bankPath'),o=document.querySelector('#bankOut');
+      let seen=0;
+      for(const x of a.options){
+        a.value=x.value;a.dispatchEvent(new Event('input',{bubbles:true}));
+        for(const v of p.options){
+          p.value=v.value;p.dispatchEvent(new Event('input',{bubbles:true}));
+          const day=v.textContent.split(' · ')[1];
+          if(!o.textContent.includes(day))throw new Error('Wrong date '+a.value+' '+v.value);
+          seen++;
+        }
+      }
+      return seen;
+    }),1836);
+    await go('act/Z950002444_');await match('main',/Historical text/);
     await go('refs');await match('#count',/75 of 75/);
     await page.selectOption('#filter','Changed by amendment');await match('#count',/^4 of 75/);
     await page.selectOption('#filter','One alternative level');await match('#count',/^31 of 75/);
