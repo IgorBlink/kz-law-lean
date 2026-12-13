@@ -19,13 +19,13 @@ class Starts(unittest.TestCase):
 
     def test_original_anchors(self):
         self.assertEqual(len(self.all),313)
-        self.assertEqual(len(self.rows),458)
-        self.assertEqual(len({r['key'] for r in self.rows}),458)
+        self.assertEqual(len(self.rows),459)
+        self.assertEqual(len({r['key'] for r in self.rows}),459)
         old={r['act']:r for r in read('commencement') if r['proof']}
         self.assertEqual(self.all,self.en['startInventory'])
         self.assertEqual(Counter(r['form'] for r in self.all),
-            dict(unmatched=88,fromDateReview=6,catalog=207,split=1,after=1,entry=10))
-        self.assertEqual(len({(x['act'],x['target'],x['targetPath']) for x in self.rows}),458)
+            dict(embedded=1,unmatched=87,fromDateReview=6,catalog=207,split=1,after=1,entry=10))
+        self.assertEqual(len({(x['act'],x['target'],x['targetPath']) for x in self.rows}),459)
         self.assertEqual(Counter(x['reason'] for x in self.review),dict(wording=20,selector=28,timing=18,address=6))
         for r in self.all:
             a=r['act'];gs=[x for x in self.rows if x['act']==a]
@@ -84,7 +84,7 @@ class Starts(unittest.TestCase):
     def test_new_coverage(self):
         existing={(x['act'],x['article'],x['index']) for x in read('deadlines')}
         now={(x['act'],x['article'],x['index']) for x in self.rows}
-        self.assertEqual(len(now),252)
+        self.assertEqual(len(now),253)
         self.assertEqual(Counter(k[-1]=='-1' for k in now-existing if self.cover[k]['reading']=='time-window'),
                          {False:92,True:105})
         self.assertEqual({k for k in now if self.cover[k]['reading']=='unmodelled'},set())
@@ -127,4 +127,4 @@ class Starts(unittest.TestCase):
 
     def test_independent_cases(self):
         self.assertEqual(Counter(v.split(',')[0] for v in expected()),
-                         dict(keys=458,date=14656,petition=12474,print=132,court=385))
+                         dict(keys=459,date=14688,petition=12474,print=132,court=385))

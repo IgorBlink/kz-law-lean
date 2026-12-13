@@ -28,6 +28,7 @@ from test_parallel import ParallelTexts
 from test_insertions import Insertions
 from test_modalities import Modalities
 from test_carveouts import Carveouts
+from test_treaties import Treaties
 from test_clemency import Clemency
 from test_obligations import Obligations
 from test_triggers import Triggers

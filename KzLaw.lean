@@ -71,3 +71,5 @@ import KzLaw.GroupedCases
 import KzLaw.TriggerCases
 import KzLaw.ObligationCases
 import KzLaw.ClemencyCases
+import KzLaw.TreatyCases
+import KzLaw.HeadingReadings

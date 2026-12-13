@@ -165,7 +165,8 @@ def main():
         rules=[{k:r[k] for k in 'act article path index line action kind sign form cue after first last start stop kkLine note'.split()}
             for r in table('obligations')])
     clemency=dict(rules=table('clemency_rules'),timing=table('clemency_timing'),sources=table('clemency_sources'))
-    raw=dict(clemency=clemency,obligations=obligations,triggers=triggers,grouped=grouped,procedures=procedures,carveouts=carveouts,modality=modality,edits=edits,parallel=parallel,starts=starts,courtEnds=courtEnds,startInventory=table('start_inventory'),editions=table('edition_groups'),series=table('series'),parents=parents,parentStats=load('parents'),mci=mci,mciStats=load('mci'),mciRates=[r for r in table('mci_rates') if r['language']=='ru'],
+    treaties=dict(rules=table('treaty_directions'),sources=table('treaty_sources'))
+    raw=dict(treaties=treaties,headingReadings=table('heading_readings'),clemency=clemency,obligations=obligations,triggers=triggers,grouped=grouped,procedures=procedures,carveouts=carveouts,modality=modality,edits=edits,parallel=parallel,starts=starts,courtEnds=courtEnds,startInventory=table('start_inventory'),editions=table('edition_groups'),series=table('series'),parents=parents,parentStats=load('parents'),mci=mci,mciStats=load('mci'),mciRates=[r for r in table('mci_rates') if r['language']=='ru'],
              carFees=[r for r in table('plate_fees') if r['language']=='ru'],
              zoneRates={r['row']:r for r in table('zone_rates') if r['language']=='ru'},
              mciSources=table('mci_sources'),transfer=transfer,filings=filings,profiles=profiles,filingStats=load('filings'),priority=priority,citationReview=review,ages=table('ages'),ageStats=load('ages'),ageEdits=table('scientist_edits'),

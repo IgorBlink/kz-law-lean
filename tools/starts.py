@@ -78,7 +78,10 @@ def collect(law):
             a,n,p,t=json.loads(line)
             if a in acts:allrows[a].append((n,p,i,j,norm(t)))
     rows=[];inventory=[];deferred=[]
-    for a in sorted(acts):
+    # Keep existing public rule IDs stable. A paragraph originally indexed as 25(2)
+    # also contains item 3 and Article 26. Verify that span before admitting the rule.
+    merged='Z000000134_'
+    for a in sorted(acts,key=lambda x:(x==merged,x)):
         arts={x['num']:x for x in acts[a]['arts'] if x['status']=='in-force'}
         chapters=defaultdict(list)
         for n,x in arts.items():
@@ -98,6 +101,17 @@ def collect(law):
             else:loc,=[x for x in allrows[a] if x[-1]==body]
             kind,arg,qualified=c['kind'],c['argument'],int(c['qualified'])
             form='catalog';general=c['proof']
+        elif a==merged:
+            from clemency_sources import split_tail
+            pin,=[r for r in open_rows('clemency_sources') if r['act']==a and r['language']=='ru' and r['article']=='26']
+            number=int(pin['line'])
+            body=raw[number-1]
+            lo,hi=split_tail(body)[26,0]
+            assert (lo,hi)==(int(pin['first']),int(pin['last']))
+            assert digest(body[lo:hi])==pin['textHash']
+            assert body[lo:hi]=='Статья 26. Настоящий Закон вводится в действие со дня опубликования.'
+            loc,=[x for x in allrows[a] if x[0:2]==('25','0/2') and x[-1]==body]
+            form='embedded';kind,arg,qualified='publication','',0
         elif a==SPLIT:
             number=int(c['line']);body=raw[number-1]+' '+raw[number+1]
             assert not raw[number] and body=='Статья 43. Настоящий Закон вводится в действие с 1 января 1998 года.'
@@ -171,7 +185,7 @@ def collect(law):
     assert len({r['key'] for r in rows})==len(rows)
     print('Opening forms',Counter(x['form'] for x in inventory),'targets',Counter(x['kind'] for x in rows if x['target']),
           'review',Counter(x['reason'] for x in deferred))
-    return rows,inventory,deferred
+    return rows,sorted(inventory,key=lambda r:r["act"]),deferred
 
 
 def hierarchy(law):
@@ -238,7 +252,7 @@ def generate(rows):
 def main(law):
     rows,inventory,deferred=collect(law)
     sections=hierarchy(law)
-    assert len(rows)==458 and len(inventory)==313 and len(deferred)==72
+    assert len(rows)==459 and len(inventory)==313 and len(deferred)==72
     targets=[(x['act'],x['target'],x['targetPath']) for x in rows if x['target']]
     assert len(targets)==len(set(targets))==239
     generate(rows)

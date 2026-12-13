@@ -41,6 +41,9 @@ const entries=(items,describe)=>items.map((item,i)=>{
 });
 function home(){
  const cards=[
+ ['vatAgreement','Kazakhstan and Kyrgyzstan · VAT','Eight days in February','One date in the ratification clause, another in the agreement. Test what changes under each reading.'],
+ ['treaties','1,164 records · Two languages','Which treaty dates differ?','Review the six date differences and see why a different word order can be harmless.'],
+ ['headingRules','Four acts · 35 articles','When the heading contains the rule','Explore historical budget figures, rehabilitation, state awards and independence.'],
  ['clemency','Three historical laws · 1996–2000','Where did Article 15 go?','The 1996 timing rule skips a sentence reduction in both languages.'],
  ['jointDebt','Civil Code · Articles 286–289','Can one debtor owe the whole balance?','Change the payment and compare what the creditor can claim with what co-debtors owe each other.'],
  ['obligations','4,182 readings · 294 acts','Who pays, and on what terms?','Explore liability, reimbursement, costs and conditions in the text of an article.'],
@@ -66,7 +69,7 @@ function home(){
  ['conjunction','Article 11(2) · Administrative procedure','One act, one action, or both?','Compare “and/or” with a repeated “and” and test when the readings differ.'],
  ['paired','1,321 pairs · 148 acts','Does one alternative suffice?','Change the facts behind a crew appointment or a filmed stage performance.'],
  ['sharedText','483 shared passages','Where do laws share text?','Open two matching passages side by side in the source archives.'],
- ['starts','219 acts · 239 special targets','When does a law actually start?','Check different start dates in the same act and see how the choice of publication changes the calculation.'],
+ ['starts','220 acts · 239 special targets','When does a law actually start?','Check different start dates in the same act and see how the choice of publication changes the calculation.'],
  ['editions','Financial Market Act · Article 9-5','Which item 7 disappeared?','Three references to one document were removed. See which item 7 stayed and check the effective date.'],
  ['reporting','Tax Code · Article 55','One reporting rule, two thresholds','Compare the 2026 bank reporting criteria and see why the same commencement rule is numbered 4 in Russian and 3 in Kazakh.'],
  ['parents','4,650 lists · 274 acts','What happens after an exception?','A heading inside one item interrupted 28 lists. Follow the restored numbering and test which conditions apply.'],
@@ -484,7 +487,7 @@ function publications(){
      table(['Publication','Act ID','Dated','Official record'],g.map(x=>[x.day,local('pub/'+x.act,x.act),x.header||'Unknown',official(x.act,'Record','rus','/info')]))+'</details>';
  }).join('');
  const intro=head('Metadata review','Two dates for one issue','The record for Act 257 gives 3 December 2014. Act 259 gives 25 November for the very same issue, three days before the date of that law. The original newspaper would help establish which entry is correct.')+
- detail+'<p>'+local('starts','Test 458 start rules')+'</p><h2 class="split">Publication records</h2><p>For 802 acts the general rule allows a hypothetical date. In 357 cases the choice of publication changes the result. A newspaper date alone does not establish first official publication.</p>';
+ detail+'<p>'+local('starts','Test 459 start rules')+'</p><h2 class="split">Publication records</h2><p>For 802 acts the general rule allows a hypothetical date. In 357 cases the choice of publication changes the result. A newspaper date alone does not establish first official publication.</p>';
  const filters={before:'Predates the act',change:'Different hypothetical results',different:'Newspaper dates differ',equal:'Newspaper dates match',partial:'Incomplete pair',absent:'No imprint line'};
  list(intro,entries(R.publication,p=>[p.slice(0,6).join(' ')+' '+title(p[0]),p[6],p[7]?'before':'',new Set(p.slice(11).filter(Boolean)).size>1?'change':'']),
  ({item:p})=>row('pub/'+p[0],p[0],title(p[0]),'Newspapers · '+(p[3]||'—')+' / '+(p[4]||'—'),filters[p[7]?'before':p[6]],!!p[7]),'Search by act ID, title or date',filters);
@@ -677,6 +680,7 @@ function source(a){
  if(!has(R.sources,a))return catalogue();
  const [state,second,,path]=R.sources[a],c=R.catalog[a]||[];
  main.innerHTML=local('catalogue','← All records')+head(a,title(a),scopes[state])+
+ (byTreaty.has(a)?'<p>'+local('treaty/'+byTreaty.get(a).id,'Inspect the domestic treaty direction and dates')+'</p>':'')+
  `<p>${official(a)} · ${official(a,'Kazakh source','kaz')} ${has(R.atlas,a)?'· '+local('act/'+a,'Coverage'):''}</p>
  <h3>Primary archive</h3><p lang="ru">${h(c[0]||'No matching record')}</p><p>RU · ${h(c[2]||'—')} &nbsp; KK · ${h(c[3]||'—')}</p>
  <h3>Second archive</h3><p lang="ru">${h(second||'No matching record')}</p>
@@ -1538,6 +1542,7 @@ function zones(){
 
 const startActs=new Map(E.startInventory.map(r=>[r.act,r]));
 const startPaths=new Map(E.starts.map(r=>[[r.act,r.article,r.index].join(':'),r.id]).reverse());
+const stSource=r=>r.id==='458'?'Art. 26':place(r.article,r.path);
 const startTitle=r=>r.target?place(r.target,r.targetPath):'General start';
 const stMode=r=>({fixed:'Fixed date · '+r.argument,afterDays:r.argument+' full days after publication',publication:'On publication',afterMonths:r.argument+' months after publication'})[r.kind];
 function startLink(a){
@@ -1547,12 +1552,12 @@ function startLink(a){
  return '<p>'+local('start/'+x.general,'Check the general start')+' · '+h(x.special)+' special targets modeled</p>';
 }
 function starts(){
- const intro=head('219 general clauses · 239 specific targets','When does a provision start?',
- 'Ask about one date rule. The archive supplies a general start for 219 of 313 acts. Of those, 80 have qualifications. Some provisions start months or years apart.')+
+ const intro=head('220 general clauses · 239 specific targets','When does a provision start?',
+ 'Ask about one date rule. The archive supplies a general start for 220 of 313 acts. Of those, 80 have qualifications. Some provisions start months or years apart.')+
  '<p>'+local('start/281','Three dates for the Constitutional Court')+' · '+local('start/39','Tax Code dates')+' · '+local('start/111','Two newspapers, one day apart')+' · '+local('petition','Article 66(3)')+'</p>'+
- '<details><summary>What is still open?</summary><p>Six acts use a different convention for counting from a date. Another 88 lack a matched general clause. The 72 passages left for review include conditions and references to unnumbered text. A missing exception can change a result.</p></details>';
+ '<details><summary>What is still open?</summary><p>Six acts use a different convention for counting from a date. Another 87 lack a matched general clause. The 72 passages left for review include conditions and references to unnumbered text. A missing exception can change a result.</p></details>';
  list(intro,entries(E.starts,r=>[[r.act,title(r.act),r.article,r.path,r.target,r.targetPath,stMode(r)].join(' '),r.target?'specific':'general',r.kind,r.qualified==='1'?'qualified':'']),
- ({item:r})=>row('start/'+r.id,startTitle(r),title(r.act),stMode(r)+' · Source '+place(r.article,r.path),r.target?'Specific':'General'),
+ ({item:r})=>row('start/'+r.id,startTitle(r),title(r.act),stMode(r)+' · Source '+stSource(r),r.target?'Specific':'General'),
  'Act, source article, target or date',{specific:'Special targets',general:'General starts',qualified:'With qualifications',fixed:'Fixed date',publication:'On publication',afterDays:'After full days',afterMonths:'After months'});
 }
 const stInput=(id,label,d='')=>'<label>'+h(label)+'<input type="date" id="'+id+'" min="0001-01-01" max="9999-12-31" value="'+h(d)+'"></label>';
@@ -1585,7 +1590,8 @@ function startCase(id){
  court=a==='Z2200000153',tax=a==='K2500000214',energy=a==='Z090000165_',month=r.kind==='afterMonths';
  const day=energy?'2009-07-26':court?'2023-01-01':tax?'2026-07-01':r.kind==='fixed'?r.argument:'';
  const printed=news?[news[3],news[4],news[5]]:[];
- main.innerHTML=local('starts','← Start rules')+head(place(r.article,r.path)+' · '+a,title(a),stMode(r))+
+ main.innerHTML=local('starts','← Start rules')+head(stSource(r)+' · '+a,title(a),stMode(r))+
+ (r.id==='458'?'<p>Article 26 begins inside the paragraph indexed as Article 25(2). '+local('historicCase/109','Inspect the separate text ranges')+'. The trigger is publication. Supply its date separately.</p>':'')+
  (court?'<p>Article 67 gives a general start and two special dates. Chapter 10 ends at Article 65. Section 3 starts with Article 66. Compare items 6 and 7 under 44(4), then '+local('petition','check the new paragraph in Article 66')+'.</p>':'')+
  (E.courtEnds[id]?'<p class="callout" id="stHistorical"><b>Historical provision.</b> Act 305 removed this item on 1 July 2026. '+sourceAt('Z2600000305','rus',r.target==='44'?'z617':r.targetPath==='3'?'z647':'z644','Amendment')+' · '+sourceAt('Z2600000305','kaz',r.target==='44'?'z621':r.targetPath==='3'?'z651':'z648','Kazakh text')+'</p>':'')+
  (tax?'<p>The general start is 1 January 2026. Article 189 has a July date. Article 92 and the eight articles in Chapter 90 follow in 2027.</p>':'')+
@@ -2591,6 +2597,7 @@ function historicCase(id){
  main.innerHTML=head('Historical reading · '+clTypes[r.action],clWhere(r),r.effect)+
  '<p>'+clSources(r)+'</p>'+
  (target?'<p>Express references · '+target.targets.split(' ').join(', ')+'</p>':'')+
+ (r.action==='start'?'<p>'+local('start/458','Test the general commencement rule')+'</p>':'')+
  (tail?'<p>The same Russian line holds three provisions. This span runs from '+r.ruFirst+' to '+r.ruLast+' in normalized text, counting from zero and excluding the end. Compare '+[107,108,109].map(i=>local('historicCase/'+i,clWhere(cl.rules[i]))).join(' · ')+'.</p>':'')+
  (ex?'<p>Article 1 combines membership in a listed category with an offence condition. In this example the person is listed, yet Article 1 as a whole does not apply. Set Article 1 to Established below to test the other reading.</p>':'')+
  '<p>Example facts are preselected. Establish at least one line in full.</p><ul>'+branches.map(seq=>'<li>'+seq.map(k=>h(clName(k))).join(' + ')+'</li>').join('')+'</ul>'+
@@ -2621,11 +2628,124 @@ function historicCase(id){
  }
  main.oninput=solve;solve();
 }
+
+const tr=E.treaties,byTreaty=new Map(tr.rules.map(r=>[r.act,r]));
+const treatyType={ratification:'Ratification',accession:'Accession',denunciation:'Denunciation'};
+const treatyStatus={singleDifference:'Single dates differ',differentLists:'Date lists differ',reordered:'Order differs',sameOrder:'Same dates',incomplete:'Incomplete dates',oneSided:'One language only',neither:'No direction recognized',differentAction:'Directions differ'};
+const treatyNames={Z980000271_:'Kazakhstan–Kyrgyzstan VAT agreement',Z960000021_:'Asian Development Bank education loan',Z980000240_:'Economic Cooperation Organization status agreement',Z980000286_:'Employment Policy Convention',Z080000071_:'Exchange of notes on the NATO liaison officer',Z090000130_:'Optional Protocol to the Covenant on Civil and Political Rights',Z2300000197:'Protocol on Kyrgyzstan’s accession to the Eurasian Economic Union'};
+const treatyName=r=>treatyNames[r.act]||treatyType[r.category]+' · '+r.act;
+const treatyFlag=r=>['singleDifference','differentLists','differentAction'].includes(r.comparison);
+const treatySource=(r,l)=>{
+ const fileName=r[l+'_file'],a=r[l+'_first'],b=r[l+'_last'];
+ if(!fileName)return 'No archived file';
+ return file(fileName+(a?'#L'+a+(a===b?'':'-L'+b):''),a?'Line '+a+(a===b?'':'–'+b):'Inspect file');
+};
+function treaties(){
+ const top=head('1,164 archive records · Outside numbered coverage','Do the two languages name the same dates?',
+ 'Four records give different single dates. Two more mention different sets of dates. Another 64 contain the same dates in a different order.')+
+ '<p>'+local('vatAgreement','Try the eight-day example')+' · '+local('treaty/291','See a false alarm')+' · '+local('catalogue','All 3,778 identifiers')+'</p>'+
+ '<details><summary>What do these comparisons mean?</summary><p>In 936 records the scanner recognized a direction in both languages. It found one language in 224 records and neither in four. The index checks the domestic instruction only. Confirm the exact instrument, qualifications and any reservations in the linked texts.</p><p>Dates in the instruction can refer to different events or earlier instruments. Reordering preserves duplicate dates. A difference is a review prompt. This check cannot establish an international obligation or its status.</p></details>';
+ const input=entries(tr.rules,(r,i)=>[[i,r.act,treatyName(r),R.catalog[r.act]?.[0],r.ru_dates,r.kk_dates].join(' '),r.category,r.comparison,treatyFlag(r)?'review':'']);
+ input.sort((a,b)=>Number(treatyFlag(b.item))-Number(treatyFlag(a.item)));
+ list(top,input,({item:r,i})=>row('treaty/'+i,'#'+i,treatyName(r),r.act+' · '+(r.ru_dates||'—')+' / '+(r.kk_dates||'—'),treatyStatus[r.comparison],treatyFlag(r)),
+ 'Identifier, title or date',{review:'Six date differences',...treatyType,...treatyStatus});
+}
+function treaty(id){
+ const r=at(tr.rules,id);
+ if(!r)return treaties();
+ const note={Z980000271_:'The Russian direction says 10 February 1997. The Kazakh direction and the execution lines in both attached texts say 18 February. Test how the two dates affect the provisional threshold.',
+ Z960000021_:'The Kazakh direction says 27 April 1996, but a heading of the attached loan in that same file gives 26 April. The Russian direction also gives 26 April.',
+ Z980000240_:'The two texts give different September days for signing in Izmir. The comparison does not select the correct date.',
+ Z980000286_:'The Russian version describes adoption in 1964. The Kazakh wording refers to signing in 1998. Establish whether the events are the same before drawing a conclusion.',
+ Z080000071_:'The Brussels and Astana dates share the year 2007. The Russian text supplies it after the second date and the Kazakh text before the first. Both dates align once that year is applied to both.',
+ Z090000130_:'The Russian direction includes a 1966 date referring to the Covenant. Both contain the 2007 signature date. The additional reference alone does not imply a conflict.',
+ Z2300000197:'The Russian direction includes 19 April 2022 in addition to earlier dates. Check the surrounding instruments before comparing their legal effects.'}[r.act];
+ main.innerHTML=local('treaties','← All directions')+head(r.act+' · '+treatyType[r.category],treatyName(r),treatyStatus[r.comparison])+
+ table(['Language','Dates found','Source'],['ru','kk'].map(l=>[l==='ru'?'Russian':'Kazakh',h(r[l+'_dates']||'—'),treatySource(r,l)]))+
+ (note?'<p>'+h(note)+'</p>':'')+
+ (r.act==='Z980000271_'?'<p>'+local('vatAgreement','Compare the two dates in the agreement')+'</p>':'')+
+ (r.act==='Z960000021_'?'<p>'+file(r.kk_file+'#L34','Kazakh loan heading')+'</p>':'')+
+ '<p>'+official(r.act,'Russian text')+' · '+official(r.act,'Kazakh text','kaz')+' · '+local('source/'+r.act,'Archive titles')+'</p>'+
+ '<h2>Check one direction</h2><div class="line caseForm">'+field('trLanguage','Text',{ru:'Russian',kk:'Kazakh'},'ru')+
+ tgInput('TrScope','Edition, scope and qualifications')+tgInput('TrObject','Instrument identified')+'</div><p id="trResult" role="status" class="callout"></p>'+
+ '<p class="note">A domestic direction does not supply the dates of exchange, entry into force or withdrawal. Some date lists describe endpoints of ranges. A blank date means no complete date was recognized.</p>';
+ function solve(){
+  const action=r[$('#trLanguage').value+'_action'];
+  $('#trResult').textContent=!action?'No recognized direction in this version.':tgMeet(tgValue('TrScope'),tgValue('TrObject'))===2?
+   treatyType[action]+' direction · Domestic text only':'Withheld. Confirm both inputs from the source.';
+ }
+ main.oninput=solve;solve();
+}
+function vatAgreement(){
+ const r=byTreaty.get('Z980000271_');
+ const evidence=(l,role)=>{
+   const s=tr.sources.find(s=>s.act===r.act&&s.language===l&&s.role===role);
+   return file(s.file+'#L'+s.line,'Line '+s.line)
+ };
+ const pair=role=>evidence('ru',role)+' · '+evidence('kk',role);
+ main.innerHTML=head('Kazakhstan and Kyrgyzstan · VAT agreement','Eight days in February',
+ 'The Russian ratification clause names 10 February 1997. The Kazakh clause and both attached execution lines give 18 February. Article 5 ties provisional application to signature.')+
+ table(['Passage','Russian','Kazakh'],[['Domestic instruction','10 Feb · '+treatySource(r,'ru'),'18 Feb · '+treatySource(r,'kk')],['Agreement as executed','18 Feb · '+evidence('ru','execution'),'18 Feb · '+evidence('kk','execution')]])+
+ '<p>'+local('treaty/'+r.id,'Compare the record')+' · '+official(r.act,'Adilet')+'</p>'+
+ '<h2>Does the assumed date matter?</h2><div class="line caseForm">'+stInput('vaDay','Test date','1997-02-14')+stInput('vaExchange','Assumed exchange date')+'</div>'+
+ '<p class="callout" role="status" id="vaTime"></p><p id="vaForce"></p>'+
+ '<p>The signature tests disagree from 10 through 17 February inclusive. The separate entry-into-force test requires an exchange of instruments. An editorial note reports entry on 18 December 1998. The example leaves the exchange date open.</p>'+
+ '<h2>What tax rule would apply?</h2><div class="line caseForm">'+field('vaType','Object',{goods:'Goods',works:'Works',services:'Services'},'goods')+
+ field('vaSide','Direction',{export:'Export',import:'Import'},'export')+tgInput('VaScope','Covered movement and applicable law','2')+
+ '</div><p role="status" id="vaTax" class="callout"></p><p>For covered transactions between the parties, the exporting side applies zero VAT. The importing side uses its own legislation. The customs collection provision specifically concerns goods.</p>'+
+ '<h2>Other conditions</h2><div class="line caseForm">'+tgInput('VaParties','Dispute between the parties')+tgInput('VaIssue','Interpretation or application issue')+'</div>'+
+ '<p id="vaDispute" role="status"></p><div class="line caseForm">'+tgInput('VaWrite','Written notice to the other party')+tgInput('VaEarly','At least six months in advance')+
+ tgInput('VaPaid','Financial and other obligations settled')+'</div><p id="vaLeave" role="status"></p>'+
+ '<details><summary>Read the sources · Russian then Kazakh</summary>'+table(['Passage','Source links'],[
+ ['Art. 1 · Destination principle',pair('1b')],['Art. 1 · Finance ministries',pair('1c')],['Art. 2 · Export',pair('2')],['Art. 3 · Import',pair('3.1')],
+ ['Art. 4 · Disputes',pair('4')],['Art. 5 · Exchange',pair('5.1')],['Art. 5 · Signature',pair('5.2')],['Art. 5 · Departure',pair('5.3')],['Language clause',pair('interpretation')],['Editorial note',pair('notice')]])+'</details>'+
+ '<p class="note">Historical wording and hypothetical inputs only. The language clause concerns interpretation of the agreement. This example does not establish the present tax regime, the actual exchange date or whether the agreement remains in force.</p>';
+ function solve(){
+   const d=$('#vaDay').value,x=$('#vaExchange').value;
+   const reach=y=>d>=y?'reached':'before';
+   $('#vaTime').textContent=!stNext(d,0)?'Enter a valid date.':'10 February assumption · '+reach(r.ru_dates)+' / 18 February assumption · '+reach(r.kk_dates);
+   $('#vaForce').textContent=!stNext(d,0)?'':!x?'Exchange date unknown.':!stNext(x,0)?'Invalid exchange date.':'Exchange threshold · '+reach(x);
+   $('#vaTax').textContent=tgValue('VaScope')!==2?'Withheld. Check coverage.':$('#vaSide').value==='export'?'Zero rate on the export.':"Importer’s domestic rules apply."+
+    ($('#vaType').value==='goods'?' Customs collects VAT on the goods.':'');
+   const result=(label,keys)=>label+' · '+tgStates[tgMeet(...keys.map(k=>tgValue('Va'+k)))];
+   $('#vaDispute').textContent=result('Consultations and negotiations by the finance ministries',['Parties','Issue']);
+   $('#vaLeave').textContent=result('Listed withdrawal conditions',['Write','Early','Paid']);
+ }
+ main.oninput=solve;solve();
+}
+
+function headingRules(){
+ const top=head('Four acts · 35 articles','When the heading contains the rule',
+ 'These articles have no separately parsed body. Their openings carry the operative text. Explore the selected conditions or check the historical budget figures.')+
+ '<p>'+local('headingCase/22','Check the 1993 deficit')+' · '+local('clemency','Other historical readings')+'</p>';
+ list(top,entries(E.headingReadings,(r,i)=>[[i,title(r.act),r.article,r.act,r.kind,r.reading].join(' '),r.kind]),
+ ({item:r,i})=>row('headingCase/'+i,'#'+i,r.reading,title(r.act)+' · Article '+r.article,r.kind),
+ 'Act, article or consequence',Object.fromEntries([...new Set(E.headingReadings.map(r=>r.kind))].map(t=>[t,clName(t)])));
+}
+function headingCase(id){
+ const r=at(E.headingReadings,id);
+ if(!r)return headingRules();
+ const branches=r.condition.split('|').map(x=>x.split(' '));
+ const names=Array.from(new Set(branches.flat()));
+ main.innerHTML=local('headingRules','← Heading readings')+head('Article '+r.article+' · '+r.kind,title(r.act),r.reading)+
+ '<p>'+link(r.source,'Russian source line '+r.line)+' · '+official(r.act)+'</p>'+
+ (r.thousandRubles?'<p class="callout">'+num(r.thousandRubles)+' thousand rubles · Historical budget amount</p>':'')+
+ (id==='22'?'<h2>Do the numbers agree?</h2><p>Article 1 lists revenue of 1,990,704,829 and expenditure of 2,420,332,074 in thousands of rubles. The difference of 429,627,245 equals both the deficit ceiling and the credit here in Article 40. Actual disbursement would require separate evidence.</p>':'')+
+ '<p>Check the full article and confirm at least one line.</p><ul>'+branches.map(v=>'<li>'+v.map(k=>h(clName(k))).join(' + ')+'</li>').join('')+'</ul>'+
+ '<div class="line caseForm">'+tgInput('DhScope','Scope and remaining conditions')+names.map(k=>tgInput('Dh'+k,clName(k))).join('')+'</div>'+
+ '<p id="dhOut" class="callout" role="status"></p><p>Permission alone does not guarantee a benefit. Award categories require a separate merits assessment. A liability marker supplies no penalty amount.</p>';
+ function solve(){
+   const items=branches.map(v=>tgMeet(...v.map(k=>tgValue('Dh'+k))));
+   const any=2*Number(items.some(k=>k>=2))+Number(items.every(k=>k%2===1));
+   $('#dhOut').textContent=tgStates[tgMeet(tgValue('DhScope'),any)]+' · Selected reading';
+ }
+ main.oninput=solve;solve();
+}
 function render(){
  main.oninput=null;
  const [k,a,b,c]=(location.hash.slice(1)||'home').split('/');
- const route={home,clemency,historicCase,jointDebt,obligations,obligation,microfinance,consent,triggers,triggerCase,citationGroups,citationGroup,trainees,verbLimits,procedures,procedureCase,recount,ballotCheck,carveouts,exceptionCase,signedVAT,rotation,mutual,modalities,modalCase,numbering,changes,edit,cargo,insurance,conjunction,paired,pairTest,sharedText,starts,start:startCase,petition,editions,parents:parentList,bound,reporting,indices,plates,mci,mcis:mciIndex,zones,spending,transfers,identity,filings,filing,priority,bank,housing,revision,ages,age,scientist,pensions,duplicates,duplicate,affiliates,vat,scopes:scopeIndex,scope,care,restrictions,restriction,percent,percentage,percentages,ombudsman,ends,openings,amnesty,tax,excise,oil,profit,votes,ballot,commission,deal,company,coverage,act,refs,ref:reference,calendar,labour,lab,budgets,budget,years:()=>fiscal('years'),sums:()=>fiscal('sums'),skips:()=>fiscal('skips'),publications,pub:imprint,browse,entry,catalogue,source,method,land,debt,teachers};
- const current=({clemency:'home',historicCase:'home',jointDebt:'home',obligations:'browse',obligation:'browse',microfinance:'home',consent:'home',triggers:'browse',triggerCase:'browse',citationGroups:'browse',citationGroup:'browse',trainees:'home',verbLimits:'home',procedures:'browse',procedureCase:'browse',recount:'home',ballotCheck:'home',carveouts:'browse',exceptionCase:'browse',signedVAT:'tax',rotation:'home',mutual:'home',modalities:'browse',modalCase:'browse',numbering:'home',changes:'home',edit:'home',cargo:'home',insurance:'home',conjunction:'home',paired:'browse',pairTest:'browse',sharedText:'home',starts:'publications',start:'publications',petition:'publications',editions:'home',reporting:'home',parents:'browse',bound:'browse',indices:'budgets',plates:'tax',mci:'coverage',mcis:'coverage',zones:'home',spending:'budgets',transfers:'budgets',identity:'home',filing:'browse',filings:'browse',priority:'home',bank:'coverage',housing:'refs',revision:'refs',ages:'coverage',age:'coverage',scientist:'home',pensions:'home',affiliates:'home',duplicates:'refs',duplicate:'refs',vat:'tax',scope:'browse',scopes:'browse',care:'home',restrictions:'browse',restriction:'browse',percent:'home',percentage:'coverage',percentages:'coverage',ombudsman:'home',ends:'coverage',openings:'coverage',amnesty:'coverage',excise:'tax',oil:'tax',profit:'tax',commission:'votes',company:'votes',deal:'votes',ballot:'votes',act:'coverage',ref:'refs',lab:'labour',budget:'budgets',years:'budgets',sums:'budgets',skips:'budgets',pub:'publications',entry:'browse',source:'catalogue',land:'home',debt:'home',teachers:'home'})[k]||k;
+ const route={home,vatAgreement,treaties,treaty,headingRules,headingCase,clemency,historicCase,jointDebt,obligations,obligation,microfinance,consent,triggers,triggerCase,citationGroups,citationGroup,trainees,verbLimits,procedures,procedureCase,recount,ballotCheck,carveouts,exceptionCase,signedVAT,rotation,mutual,modalities,modalCase,numbering,changes,edit,cargo,insurance,conjunction,paired,pairTest,sharedText,starts,start:startCase,petition,editions,parents:parentList,bound,reporting,indices,plates,mci,mcis:mciIndex,zones,spending,transfers,identity,filings,filing,priority,bank,housing,revision,ages,age,scientist,pensions,duplicates,duplicate,affiliates,vat,scopes:scopeIndex,scope,care,restrictions,restriction,percent,percentage,percentages,ombudsman,ends,openings,amnesty,tax,excise,oil,profit,votes,ballot,commission,deal,company,coverage,act,refs,ref:reference,calendar,labour,lab,budgets,budget,years:()=>fiscal('years'),sums:()=>fiscal('sums'),skips:()=>fiscal('skips'),publications,pub:imprint,browse,entry,catalogue,source,method,land,debt,teachers};
+ const current=({vatAgreement:'home',treaties:'catalogue',treaty:'catalogue',headingRules:'browse',headingCase:'browse',clemency:'home',historicCase:'home',jointDebt:'home',obligations:'browse',obligation:'browse',microfinance:'home',consent:'home',triggers:'browse',triggerCase:'browse',citationGroups:'browse',citationGroup:'browse',trainees:'home',verbLimits:'home',procedures:'browse',procedureCase:'browse',recount:'home',ballotCheck:'home',carveouts:'browse',exceptionCase:'browse',signedVAT:'tax',rotation:'home',mutual:'home',modalities:'browse',modalCase:'browse',numbering:'home',changes:'home',edit:'home',cargo:'home',insurance:'home',conjunction:'home',paired:'browse',pairTest:'browse',sharedText:'home',starts:'publications',start:'publications',petition:'publications',editions:'home',reporting:'home',parents:'browse',bound:'browse',indices:'budgets',plates:'tax',mci:'coverage',mcis:'coverage',zones:'home',spending:'budgets',transfers:'budgets',identity:'home',filing:'browse',filings:'browse',priority:'home',bank:'coverage',housing:'refs',revision:'refs',ages:'coverage',age:'coverage',scientist:'home',pensions:'home',affiliates:'home',duplicates:'refs',duplicate:'refs',vat:'tax',scope:'browse',scopes:'browse',care:'home',restrictions:'browse',restriction:'browse',percent:'home',percentage:'coverage',percentages:'coverage',ombudsman:'home',ends:'coverage',openings:'coverage',amnesty:'coverage',excise:'tax',oil:'tax',profit:'tax',commission:'votes',company:'votes',deal:'votes',ballot:'votes',act:'coverage',ref:'refs',lab:'labour',budget:'budgets',years:'budgets',sums:'budgets',skips:'budgets',pub:'publications',entry:'browse',source:'catalogue',land:'home',debt:'home',teachers:'home'})[k]||k;
  $('nav').innerHTML=Object.entries(nav).map(([id,text])=>`<a href="#${id}" ${current===id?'aria-current="page"':''}>${text}</a>`).join('');
  (has(route,k)?route[k]:home)(a,b,c);
  window.scrollTo(0,0);$('nav [aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest'});

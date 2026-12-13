@@ -30,7 +30,7 @@ The 2000 Russian text places three passages together on [line 202](https://githu
 | [25(3)](docs/index.html#historicCase/108) | [200, 308) | 204 | Monitoring continued treatment |
 | [26](docs/index.html#historicCase/109) | [309, 377) | 206 | Commencement on publication |
 
-Ranges use normalized text with markup removed. They start at zero and exclude the end. The new index gives each passage its own key and both source hashes. The main corpus still counts the single original position at 25(2). Its general commencement inventory still treats this document as unmatched. The recovered article establishes a trigger in this model, without supplying a publication date.
+Ranges use normalized text with markup removed. They start at zero and exclude the end. The new index gives each passage its own key and both source hashes. The main corpus still counts the single original position at 25(2). The [general commencement inventory](docs/index.html#start/458) now recognizes Article 26 at that address. The recovered article establishes a trigger in this model, without supplying a publication date.
 
 ## Verification and limits
 

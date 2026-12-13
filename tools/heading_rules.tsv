@@ -1,0 +1,37 @@
+Z910004400_	1	status	republic	Independence, democracy and rule of law
+Z910004400_	2	principle	relationsBetweenStates	International law governs state relations
+Z910004400_	3	status	recognitionByOtherStates	Openness to recognition of independence
+Z910004400_	4	scope	nationalTerritory constitution|nationalTerritory nationalLaw|nationalTerritory recognizedInternationalNorm	Applicable on national territory
+Z910004400_	5	status	existingBorders	Territorial unity, indivisibility and inviolability
+Z910004400_	13	permission	internationalOrganization|collectiveSecuritySystem	Participation permitted
+Z910004400_	14	competence	foreignEconomicAffairs	Independent decision by the republic
+Z910004400_	16	competence	nationalCitizen serviceConditions	Republic determines terms of service
+Z930002200_	8	forum	individual local judicial|interestedAssociation local judicial	Submit to the prosecutor
+Z930002200_	8	forum	individual local administrative|interestedAssociation local administrative|individual local otherProcedure|interestedAssociation local otherProcedure	Submit to internal affairs or national security
+Z930002200_	12	permission	applicant certificateRefusal|applicant partialRehabilitation	Court appeal available
+Z930002200_	17	duty	publicArchive relevantRecords	Send death registration notice
+Z930002200_	17	duty	publicArchive relevantRecords request dataAvailable	Disclose the specified death and burial information
+Z930002200_	21	remedy	restoredPerson involuntaryLoss registration|qualifyingDescendant registration	Citizenship restoration branch subject to the referenced citizenship rule
+Z930002200_	23	forum	partialRehabilitation compensationClaim	Court that decided rehabilitation determines the Article 22 entitlement
+Z930002200_	25	funding	statutoryBenefit|statutoryCompensation	Republican budget under the designated procedure
+Z930002200_	26	scope	politicalRepression rehabilitatedBeforeStart article18through24	Extend the listed provisions to earlier rehabilitation
+Z930002200_	27	priority	ratifiedTreaty differentRule	Apply the treaty rule
+Z930005000_	12	duty	domesticEntity from19930101 exportDuty|domesticEntity from19930101 importDuty	Pay the tariff duty into the republican budget
+Z930005000_	16	amount	conversion	Conversion expense
+Z930005000_	33	amount	prizeLoan1992	Prize payments and drawings
+Z930005000_	34	amount	stateLoan1992|securityPlacementCosts	Debt service and bank reimbursement appropriation
+Z930005000_	40	amount	nationalBank deficitFinance	Credit for the 1993 deficit
+Z930005000_	41	amount	endOf1993	Revolving cash balance
+Z950002676_	2	classification	highDistinction|order|medal|honoraryTitle	State award
+Z950002676_	6	designation	holderOfOrder	Bearer of that order
+Z950002676_	9	designation	incumbentPresident	Special Altyn Kyran by office
+Z950002676_	13-1	category	domesticCitizen majorMerit listedAchievements|foreignCitizen majorMerit listedAchievements	Al-Farabi category
+Z950002676_	13-2	category	scientist specialMerit|publicFigure specialMerit|citizen listedContribution	Qoja Ahmet Yasaui category
+Z950002676_	15	category	scienceCultureFigure|literatureArtsFigure|publicFigure|citizen majorPersonalContribution|rightsActivity	Parasat category
+Z950002676_	16-1	category	citizen unityWork publicAccord	El birligi category
+Z950002676_	17	category	citizen qualifyingMerit	Kurmet category
+Z950002676_	21	category	citizen labourAchievement listedSector	Eren enbegi ushin category
+Z950002676_	22	category	citizen specifiedActivity	Shapagat category
+Z950002676_	37	permission	largeFamilyMother silverPendant localBudget	Local benefits may be established
+Z950002676_	43	liability	coveredAward purchase|coveredAward sale|coveredAward exchange|coveredAward otherPaidTransfer|otherUnlawfulAct	Statutory liability marker
+Z950002676_	44	permission	localRepresentative citizen coveredAward beforeStart localBudget	Local benefits may be granted

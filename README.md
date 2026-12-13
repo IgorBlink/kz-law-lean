@@ -2,6 +2,10 @@
 
 **Can a computer tell when a law points to a provision that isn’t there?** This project checks citations, dates, amounts and selected legal rules against two archives of Kazakhstan’s legislation.
 
+[Eight days in February](TREATIES.md) The Russian VAT ratification clause says 10 February. The Kazakh clause and both attached execution lines say 18 February. [Test what changes](docs/index.html#vatAgreement) or [browse 1,164 treaty records](docs/index.html#treaties).
+
+[What if the whole article is in the heading?](docs/index.html#headingRules) Compare 35 standalone headings and [check the 1993 budget](docs/index.html#headingCase/22).
+
 [Where did Article 15 go?](CLEMENCY.md) A 1996 amnesty law has five reduction articles. Its timing rule lists four. [Compare three laws](docs/index.html#clemency) and [see how one paragraph hid an entire article](docs/index.html#historicCase/109).
 
 [Can one debtor owe the whole balance?](OBLIGATIONS.md) [Change the payments](docs/index.html#jointDebt) to compare the creditor’s claim and the paying debtor’s claim. [Explore 4,182 readings](docs/index.html#obligations) on liability, costs and conditions.
@@ -111,7 +115,8 @@ The archives have different capture dates. Neither the union of their identifier
 | Scope | Count | What the number means |
 | --- | ---: | --- |
 | Archive identifiers | 3,778 | Includes amendments, other versions and secondary-only records |
-| Acts with Lean structures | 313 | Parsed article and provision addresses |
+| Acts with article structures | 313 | Parsed article and provision addresses |
+| Treaty records checked separately | 1,164 | 1,160 with a direction recognized in at least one language |
 | Articles | 21,180 | Includes articles marked as excluded |
 | Numbered positions | 148,713 | Of these, 5,499 are marked as excluded |
 | Remaining positions | 143,214 | Denominator for direct coverage |
@@ -150,7 +155,7 @@ python3 tools/test.py
 python3 tools/standalone.py Kazakhstan-Law-in-Lean.html
 ```
 
-The tests that need the source archives are skipped when their inputs are absent. The [audit](tools/audit.sh) checks for proof shortcuts and inspects the axiom dependencies of 4,458 theorems. The accepted standard axioms are `propext`, `Classical.choice` and `Quot.sound`. The language parsers, archive capture and legal interpretation remain outside the Lean kernel.
+The tests that need the source archives are skipped when their inputs are absent. The [audit](tools/audit.sh) checks for proof shortcuts and inspects the axiom dependencies of 4,564 theorems. The accepted standard axioms are `propext`, `Classical.choice` and `Quot.sound`. The language parsers, archive capture and legal interpretation remain outside the Lean kernel.
 
 To regenerate the data in a clean checkout, use the exact source revisions below. The archives stay in the ignored `data/` directory. The optional external captures are documented separately in [CALENDAR.md](CALENDAR.md) and [POWERS.md](POWERS.md).
 

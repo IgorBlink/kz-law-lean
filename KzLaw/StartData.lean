@@ -26,6 +26,7 @@ import KzLaw.Acts.Z000000072_
 import KzLaw.Acts.Z000000078_
 import KzLaw.Acts.Z000000110_
 import KzLaw.Acts.Z000000132_
+import KzLaw.Acts.Z000000134_
 import KzLaw.Acts.Z010000143_
 import KzLaw.Acts.Z010000267_
 import KzLaw.Acts.Z020000299_
@@ -684,6 +685,7 @@ def r454 : Rule := ⟨0x3378ef764a6eedba64df2f808ade430ae4b130c9f22544427533a1ba
 def r455 : Rule := ⟨0x54afe321340fc466104db7c135b4151e785a8a1d3c58d7efa883be0a04c4f480, "Z980000254_", "22", "", 473, .publication, true, false, "", ""⟩
 def r456 : Rule := ⟨0xb87e49229d5a9e9f89cc1f93d3a7b5675154fef2510c293370a0c15347b13007, "Z980000304_", "30", "", 909, .publication, true, false, "", ""⟩
 def r457 : Rule := ⟨0xeef5e0ac2c7632c08a069884159bf53658c99b939213af6d0f53fda32ac0db91, "Z990000414_", "8", "", 184, .fixed ⟨2000,1,1⟩, false, false, "", ""⟩
+def r458 : Rule := ⟨0x8a1d327cfdba49ba0b21c9f960bea83aefa182f6e21eb4c474f2ad65fdaaa968, "Z000000134_", "25", "0/2", 202, .publication, false, false, "", ""⟩
 
 def rules : List Rule := [
   r0,
@@ -1143,7 +1145,8 @@ def rules : List Rule := [
   r454,
   r455,
   r456,
-  r457]
+  r457,
+  r458]
 
 theorem links0 : (
   (Commencement.batch0[0]?.isSome && r0.bound ⟨Acts.K030000477_.«a118», "1", some 0⟩ none Commencement.batch0[0]?) &&
@@ -1667,6 +1670,7 @@ theorem links32 : (
   r454.bound ⟨Acts.Z970000201_.«a43», "", none⟩ none none &&
   (Commencement.batch0[80]?.isSome && r455.bound ⟨Acts.Z980000254_.«a22», "", none⟩ none Commencement.batch0[80]?) &&
   (Commencement.batch0[82]?.isSome && r456.bound ⟨Acts.Z980000304_.«a30», "", none⟩ none Commencement.batch0[82]?) &&
-  (Commencement.batch1[4]?.isSome && r457.bound ⟨Acts.Z990000414_.«a8», "", none⟩ none Commencement.batch1[4]?)) = true := by decide +kernel
+  (Commencement.batch1[4]?.isSome && r457.bound ⟨Acts.Z990000414_.«a8», "", none⟩ none Commencement.batch1[4]?) &&
+  r458.bound ⟨Acts.Z000000134_.«a25», "0/2", some 1⟩ none none) = true := by decide +kernel
 
 end KzLaw.StartData

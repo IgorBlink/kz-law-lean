@@ -1,6 +1,6 @@
 # When does a provision start?
 
-[Browse 458 date rules](docs/index.html#starts) · [Try the court schedule](docs/index.html#start/281) · [Compare two publication dates](docs/index.html#start/111)
+[Browse 459 date rules](docs/index.html#starts) · [Try the court schedule](docs/index.html#start/281) · [Compare two publication dates](docs/index.html#start/111)
 
 ## Two items in the same paragraph start a year apart
 
@@ -38,11 +38,11 @@ For [commodity exchanges](docs/index.html#start/110) and [mediation](docs/index.
 
 ## Scope and verification
 
-The [inventory](results/start_inventory.csv) covers all 313 structured acts. The [rule ledger](results/starts.csv) binds 207 existing conditional checks to their source locations and adds twelve starts from alternative wording or split lines. Six acts use a different counting convention and 88 lack a match. Of the 219 general starts, 80 have qualifications. The parser links 239 explicit targets across 43 acts. The [review queue](results/start_review.csv) has 72 unresolved passages. A zero in that column only describes the extraction run.
+The [inventory](results/start_inventory.csv) covers all 313 structured acts. The [rule ledger](results/starts.csv) binds 207 existing conditional checks to their source locations and adds thirteen starts from alternative wording, split lines or a [merged paragraph](CLEMENCY.md). Six acts use a different counting convention and 87 lack a match. Of the 220 general starts, 80 have qualifications. The parser links 239 explicit targets across 43 acts. The [review queue](results/start_review.csv) has 72 unresolved passages. A zero in that column only describes the extraction run.
 
 The [Lean kernel](KzLaw/Kernel/Starts.lean) requires the correct rule key and a confirmed review of scope. The key identifies the rule. It does not authenticate a user or establish that the review was correct. [Generated checks](KzLaw/StartData.lean) verify the article identities, paths, statuses and links to the prior clauses. [Examples and proofs](KzLaw/StartCases.lean) check dates and the transition. Human interpretation, the extraction of chapter membership and factual evidence stay outside the theorem statements. No automatic fallback applies the general start to a provision absent from the special list.
 
-The 458 records cover 252 unique source locations. Of these, 92 numbered positions and 105 article-level positions gain their first model, under the time-window category. A reference to the start of an article gives no credit to its substantive rules. Timing alone cannot establish present legal effect.
+The 459 records cover 253 unique source locations. Of these, 92 numbered positions and 105 article-level positions gain their first model, under the time-window category. A reference to the start of an article gives no credit to its substantive rules. Timing alone cannot establish present legal effect.
 
 ```sh
 lake build KzLaw.StartCases
@@ -50,6 +50,6 @@ python3 tools/check_starts.py
 python3 -m unittest discover -s tools -p test_starts.py
 ```
 
-The [independent comparisons](tools/check_starts.py) check 28,105 output rows. These include 458 rule and input combinations, 14,656 date cases, 12,474 petition cases, 385 court date checks and 132 publication comparisons. The [rebuild](tools/rebuild.sh) checks the local source archives against [pinned evidence](tools/start_evidence.json). The [evidence register](results/start_sources.csv) includes 68 rows. Of the 31 comparisons against archive lines, 30 match after normalization and one Kazakh clause differs only in spacing.
+The [independent comparisons](tools/check_starts.py) check 28,138 output rows. These include 459 rule and input combinations, 14,688 date cases, 12,474 petition cases, 385 court date checks and 132 publication comparisons. The [rebuild](tools/rebuild.sh) checks the local source archives against [pinned evidence](tools/start_evidence.json). The [evidence register](results/start_sources.csv) includes 68 rows. Of the 31 comparisons against archive lines, 30 match after normalization and one Kazakh clause differs only in spacing.
 
 For an independent Adilet comparison run `python3 tools/start_sources.py "$LAW" "$PAGES"` with both languages for the six acts in the register. Name the files like `Z2200000153-rus.html`, `Z2200000153-kaz.html` and `Z2200000153-kaz-info.html`. Publication records are used for the court and three newspaper examples. Raw pages remain outside the repository.
