@@ -2764,7 +2764,7 @@ function limb(id){
  const [a,n,p,i,j,s,t,r]=rec,path=enList.paths[a],choices={0:'Unknown',1:'Evidence against',2:'Evidence for',3:'Disputed'};
  main.innerHTML=local('enumerations','← All items')+head(enRoles[r]+' · '+place(n,p),title(a),'Read the opening clause and the full item together. Check the date, surrounding paragraphs, exceptions and whether this item can operate independently.')+
  '<p>'+file(path+'#L'+s,'Opening clause · '+s)+' · '+file(path+'#L'+t,'Item · '+t)+' · '+file(path+'#L'+s+'-L'+t,'Full passage')+' · '+official(a)+'</p>'+
- '<div class="line">'+field('confirmLimb','Source and reading',{no:'Needs review',yes:'Confirmed for this test'},'no')+field('limbScope','All other conditions',choices,0)+field('limbFact',r==='mandatory'?'Required step performed':r==='definition'?'Definition criteria met':'Item matches the facts',choices,0)+'</div>'+
+ '<div class="line">'+field('confirmLimb','Source and reading',{no:'Needs review',yes:'Confirmed'},'no')+field('limbScope','All other conditions',choices,0)+field('limbFact',r==='mandatory'?'Required step performed':r==='definition'?'Definition criteria met':'Item matches the facts',choices,0)+'</div>'+
  '<h2>'+h(enQuestions[r])+'</h2><p class="callout" id="limbResult" role="status"></p><p>A negative result concerns only this item. It cannot establish the opposite conclusion for the full article. Unknown and disputed evidence remain separate.</p>'+
  (a==='Z1800000167'&&n==='6'?local('oilClause','Test the additional exception →'):'');
  function calc(){
@@ -2778,13 +2778,13 @@ function limb(id){
 function oilClause(){
  const src='Z1800000167',am='Z2600000259';
  const linkTo=(lang,dir,year,id,n,label)=>file(lang+'/'+dir+'/'+year+'/'+id+'.md#L'+n,label);
- const links=(lang,dir,n,m)=>linkTo(lang,dir,2018,src,n,'Archived list')+' · '+linkTo(lang,dir,2026,am,m,'Amendment');
+ const links=(lang,dir,n,m)=>linkTo(lang,dir,2018,src,n,'List')+' · '+linkTo(lang,dir,2026,am,m,'Act 259');
  const checks=['Currency transaction','Both parties resident','In Kazakhstan','Between shippers','Mutual monetary settlement','Products transported by trunk oil pipeline','Statutory quality bank mechanism'];
  main.innerHTML=local('enumerations','← All list items')+head('Act 167-VI · Article 6(1)','The eighteenth exception','The archived Kazakh text stops at item 17. A note points to the amendment that adds item 18. Both languages on Adilet include the additional item.')+
- table(['Archive','Snapshot','Items','Evidence'],[['Kazakh','5 Mar 2026','17',links('kk','zandar',345,6309)],['Russian','7 Sep 2026','18',links('ru','zakony',319,6305)]])+
+ table(['Archive','Items','Sources'],[['Kazakh<br>5 Mar 2026','17',links('kk','zandar',345,6309)],['Russian<br>7 Sep 2026','18',links('ru','zakony',319,6305)]])+
  '<p>'+link('https://old.adilet.zan.kz/rus/docs/Z1800000167/compare/kaz','Compare both languages on Adilet')+' · '+official(am,'Act 259-VIII')+'</p>'+
  '<h2>When does adding item 18 matter?</h2><p>Hold the first 17 exceptions fixed and switch only the additional exception. The example starts with all its conditions met. Change one to compare the outcomes.</p>'+
- '<div class="line">'+checks.map((s,i)=>field('oil'+i,s,{yes:'Yes',no:'No'},'yes')).join('')+field('earlierOil','An earlier exception applies',{yes:'Yes',no:'No'},'no')+'</div>'+
+ '<div class="line edition">'+checks.map((s,i)=>field('oil'+i,s,{yes:'Yes',no:'No'},'yes')).join('')+field('earlierOil','An earlier exception applies',{yes:'Yes',no:'No'},'no')+'</div>'+
  '<div id="oilOutput" aria-live="polite"></div><p>This tests one prohibition under supplied facts. It cannot determine an effective date, resolve the other amendments or establish whether a transaction is lawful.</p>';
  function calc(){
   const facts=checks.map((_,i)=>$('#oil'+i).value==='yes');
