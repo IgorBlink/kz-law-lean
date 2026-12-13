@@ -76,6 +76,8 @@ python3 tools/modal_sources.py "$law"
 python3 tools/signed_vat.py "$law"
 python3 tools/carveouts.py "$law"
 python3 tools/recount_sources.py "$law"
+python3 tools/procedures.py "$law"
+python3 tools/procedure_sources.py "$law"
 python3 tools/coverage.py
 python3 tools/atlas.py
 lake build
@@ -119,6 +121,7 @@ python3 tools/check_parallel.py
 python3 tools/check_insertions.py "$law"
 python3 tools/check_modalities.py "$law"
 python3 tools/check_carveouts.py "$law"
+python3 tools/check_procedures.py "$law"
 python3 tools/constitution.py "$law" "$lex"
 python3 tools/site.py
 python3 tools/english.py

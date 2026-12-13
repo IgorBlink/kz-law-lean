@@ -90,6 +90,10 @@ def main():
     checks.update(('Z950002464_','42',p) for p in ['2','3','3-1'])
     checks.update(('Z950002464_','43',p) for p in ('1 3 3-1 4 4/1 4/2 4/3 4-1 4-1/1 4-1/2 '
         '4-1/2-1 4-1/3 4-1/4 4-1/5 5 5/1 5/2 5/3 5/4 7 7-1').split())
+    with open('results/procedures.csv') as f:
+        procedures={(r['act'],r['article'],int(r['index'])) for r in csv.DictReader(f)}
+    with open('results/procedure_pairs.csv') as f:
+        checks.update((r['act'],r['article'],r['path']) for r in csv.DictReader(f))
     with open('results/carveouts.csv') as f:
         exclusions={(r['act'],r['article'],int(r['index'])) for r in csv.DictReader(f)}
     # Temporal scope, not a claim about the substantive activity regulated.
@@ -265,7 +269,7 @@ def main():
                     elif position in mci:scope='fragment'
                     elif position in parent_groups:scope='list-rule'
                     elif position in openings:scope='time-window'
-                    elif position in pair_keys or position in modal_keys or position in exclusions:scope='fragment'
+                    elif position in pair_keys or position in modal_keys or position in exclusions or position in procedures:scope='fragment'
                     else:scope='unmodelled'
                     exact=live and counts[p]<=1
                     add([a,n,p,idx,'live' if live else 'excluded',scope,

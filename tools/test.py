@@ -28,6 +28,7 @@ from test_parallel import ParallelTexts
 from test_insertions import Insertions
 from test_modalities import Modalities
 from test_carveouts import Carveouts
+from test_procedures import Procedures
 
 def table(name):
     with Path('results',name+'.csv').open() as fp:return list(csv.DictReader(fp))
@@ -653,7 +654,7 @@ class Release(unittest.TestCase):
             for k,v in q.items():self.assertEqual(x[k],str(v))
             z=str(i if first else i+len(doc['ruleGroups']))
             self.assertEqual(doc['qualifications'][z][x['child']],[x['sign'],x['words']])
-        self.assertEqual(doc['summary']['coverage']['unmodelled'],55014)
+        self.assertEqual(doc['summary']['coverage']['unmodelled'],50497)
         self.assertEqual(sum(doc['summary']['coverage'].values()),148713)
 
     def test_decisions(self):
@@ -1042,8 +1043,8 @@ class Release(unittest.TestCase):
         self.assertEqual(sum(k[2]!='-1' for k in positions),3518)
         openings={(r['act'],r['article'],r['index']) for r in table('starts')}
         self.assertEqual([i for i in coverage if coverage[i]=='time-window' and i not in positions|openings],[])
-        self.assertEqual(d['summary']['coverage']['time-window'],3129)
-        self.assertEqual(d['summary']['coverage']['manual-partial'],1493)
+        self.assertEqual(d['summary']['coverage']['time-window'],3127)
+        self.assertEqual(d['summary']['coverage']['manual-partial'],1501)
         self.assertEqual([int(rows[i]['parsed']) for i in [177,178,179,1167,1168,1178,1179,1180,1315,1316]],
                          [11568,11577,11577,42007,42008,42098,42100,42100,47694,47694])
 
@@ -1411,7 +1412,8 @@ class Release(unittest.TestCase):
         self.assertEqual((len(addresses),sum(n>1 for n in addresses.values())),(3303,141))
         self.assertEqual((stats['numbered'],stats['repeated']),(3303,141))
         gates={(x['act'],x['article'],x['index']) for x in table('coverage') if x['reading']=='gate' and x['index']!='-1'}
-        self.assertEqual(len(gates),2690)
+        self.assertEqual(len(gates),2689)
+        self.assertIn(('Z2400000103','29','4'),addresses.keys()-gates)
         self.assertIn(('Z950002464_','43','3'),addresses.keys()-gates)
         self.assertIn(('Z060000163_','19','10'),addresses)
         self.assertNotIn(('Z060000163_','19','10'),gates)

@@ -41,6 +41,9 @@ const entries=(items,describe)=>items.map((item,i)=>{
 });
 function home(){
  const cards=[
+ ['trainees','Two languages · Article 11(9)','Do 13 provisions apply to trainees?','The two texts list the same 13 provisions. Follow the opposite answers back to the 2019 amendment.'],
+ ['verbLimits','Seven comparisons','Where does the negative belong?','Try the earliest meeting date or the maximum number of checks in a year.'],
+ ['procedures','15,302 readings · 281 acts','What does the procedure say?','Explore filing, approval, notice, payment and other actions with their conditions.'],
  ['recount','Election law · Article 43','Where did paragraph 2 go?','Compare the June and July recount clauses. Both cite paragraph 2, which disappeared in July.'],
  ['ballotCheck','Ballot rules · Articles 42–43','What if a voter marks two names?','Change the contest and see when the exception applies. Test a commission vote or a portable ballot box.'],
  ['carveouts','3,281 readings · 237 acts','Which cases are left out?','Check one exception at a time and see what follows when the evidence is missing or disputed.'],
@@ -2204,11 +2207,121 @@ function exceptionCase(id){
  }
  main.oninput=solve;solve();
 }
+const procData=E.procedures;
+const procLabels={
+ apply:'Application',requirement:'Requirement',admissible:'Permission',perform:'Performance',conduct:'Conduct',
+ determine:'Determination',set:'Setting a rule or date',approve:'Approval',issue:'Issuance',file:'Filing',
+ submit:'Submission',provide:'Provision',register:'Registration',send:'Dispatch',review:'Review',
+ adopt:'Adoption or acceptance',sign:'Signature',notify:'Notice',record:'Recording',indicate:'Indication',
+ compile:'Preparation',formalize:'Documentation',publish:'Publication',enter:'Entry',include:'Inclusion',
+ exclude:'Exclusion',pay:'Payment',returnItem:'Return',reimburse:'Reimbursement',charge:'Collection',
+ assess:'Accrual',calculate:'Calculation',retain:'Withholding',credit:'Credit',account:'Accounting',
+ suspend:'Suspension',resume:'Resumption',extend:'Extension',terminate:'Termination',cancel:'Cancellation'
+};
+function procRefs(section){
+ return procData.evidence.filter(r=>r.section===section).map(r=>link('https://old.adilet.zan.kz/'+r.language+'/docs/'+r.act+(r.anchor?'#'+r.anchor:''),r.language==='rus'?'Russian':'Kazakh')).join(' · ');
+}
+function trainees(){
+ const targets=procData.targets;
+ const items=Object.fromEntries(targets.map(t=>[t.article+'/'+t.path,place(t.article,t.path)]));
+ main.innerHTML=head('Law on Law Enforcement Service · Article 11(9)','Do the same 13 provisions apply to trainees?',
+ 'The two texts list the same provisions for people undergoing initial professional training. The Russian text extends their application to this group. The Kazakh text says they do not apply.')+
+ table(['Text','Article 11(9)','2019 amendment'],[['Russian','Applies','Applies'],['Kazakh','Does not apply','Does not apply']])+
+ '<p>Compare Article 11(9) in '+procRefs('case11486')+' and its replacement text in '+procRefs('inserted')+'. Each language preserves its own 2019 wording.</p>'+
+ '<h2>Follow one reference</h2><div class="line">'+field('trRef','Provision',{...items,'16/1/2':'Art. 16 · 1/2 (unlisted)'},'16/1/1')+
+ field('trGroup','Initial professional training',{yes:'Yes',unknown:'Group unconfirmed',no:'Outside the group'},'yes')+
+ field('trEdition','Applicable edition',{yes:'Confirmed for this example',unknown:'Unconfirmed'},'yes')+'</div>'+
+ '<div id="trResult" role="status"></div>'+
+ '<p class="note">This tests only the wording of this reference. A court’s interpretation, other legal grounds and which text controls remain open.</p>'+
+ '<details><summary>See the 13 destinations and the amendment</summary>'+
+ '<p>Article 1, item 14(5) of Act 292 directed a replacement of Article 11. See the '+procRefs('owner')+' identification of the act and the '+procRefs('order')+' instruction.</p>'+
+ table(['Destination','Text','General parser'],targets.map(t=>[h(place(t.article,t.path)),procRefs(t.article+'/'+t.path),t.baseline==='1'?'Found':'Added by sentence check']))+
+ '<p>The general citation parser found the last destination. A separate check reads both lists in full, including the eight references to Article 16 and five to Article 17.</p></details>'+
+ '<p>'+local('verbLimits','Why seven other differences disappear')+' · '+local('procedures','Search procedural readings')+'</p>';
+ function solve(){
+   const key=$('#trRef').value;
+   $('#trResult').innerHTML=$('#trGroup').value!=='yes'||$('#trEdition').value!=='yes'?'<p>No inference from this clause for the selected group or edition.</p>':
+    !has(items,key)?'<p>This provision is absent from the list. The clause leaves its status open.</p>':
+    table(['Selected provision','Russian reading','Kazakh reading'],[[h(items[key])+'<small>'+procRefs(key)+'</small>','Applies','Does not apply']]);
+ }
+ main.oninput=solve;solve();
+}
+const thresholdCopy={
+ '3104':['License renewal','Years remaining','Assume the license has yet to expire. Test how far in advance the application can be filed.'],
+ '3187':['Opening of applications','Months elapsed','Measure from approval of the program or the relevant amendment. Check territorial eligibility separately.'],
+ '10164':['Repeat meeting of fund unit holders','Calendar days elapsed','Count from the failed meeting with the same agenda.'],
+ '11248':['Consumer protection','Checks per half year','Count preventive controls without a visit in the applicable half-year period.'],
+ '14530':['Geodesy and cartography','Checks per year','Count preventive controls without a visit in the applicable year.'],
+ '14851':['Research leave','Periods of leave per ten years','Check eligibility, the leave duration and the return to work separately.'],
+ '14926':['Thermal energy','Checks per year','Count preventive controls without a visit in the applicable year.']
+};
+function verbLimits(id){
+ const pairs=procData.pairs.filter(r=>r.test!=='applicability'),chosen=has(thresholdCopy,id)?id:'10164';
+ const opts=Object.fromEntries(pairs.map(r=>[r.id,thresholdCopy[r.id][0]]));
+ main.innerHTML=head('Seven comparisons · Time and frequency','Where does the negative belong?',
+ 'The Russian lines use an affirmative verb with a limit. The Kazakh lines negate the action beyond that limit. The seven tests agree at the boundary and on either side.')+
+ '<div class="line">'+field('vlCase','Example',opts,chosen)+'</div><div id="vlForm"></div><div id="vlOut" role="status"></div>'+
+ '<p class="note">Enter the exact magnitude in the stated unit. Establish dates and the applicable counting period separately. Passing a single test leaves other requirements open.</p>'+
+ '<h2>All seven thresholds</h2>'+table(['Example','Article','Test'],pairs.map(r=>[local('verbLimits/'+r.id,opts[r.id]),h(r.article+' · '+r.path),h(thresholdCopy[r.id][1])+' '+(r.test.startsWith('elapsed')?'≥ ':'≤ ')+r.value]))+
+ '<p>'+local('trainees','See the difference that remains')+' · '+local('procedures','Search the procedure index')+'</p>';
+ let active='';
+ function solve(){
+  const r=pairs.find(p=>p.id===$('#vlCase').value),[name,label,desc]=thresholdCopy[r.id],count=r.test==='frequency',floor=r.test.startsWith('elapsed');
+  if(active!==r.id){
+   active=r.id;
+   $('#vlForm').innerHTML='<p>'+h(desc)+'</p><div class="line">'+pctInput('vlN',label,r.value)+(count?
+      field('vlPeriod','Period in months',{6:'6 months',12:'12 months',120:'120 months'},r.months):
+      pctInput('vlD','Divide by',1))+'</div><p>'+h(title(r.act)+' · '+place(r.article,r.path))+' · '+procRefs('case'+r.id)+'</p>';
+  }
+  const n=pctRead('vlN'),d=count?1n:pctRead('vlD'),out=$('#vlOut');
+  if(n===null||!d){out.textContent='Use a whole number and a positive denominator.';return;}
+  if(count&&$('#vlPeriod').value!==r.months){out.textContent='Different period. No automatic conversion between windows.';return;}
+  const boundary=BigInt(r.value)*d,ru=floor?n>=boundary:n<=boundary,kk=floor?!(n<boundary):!(n>boundary);
+  const labelFor=x=>x?'Passes the limit':'Outside the limit';
+  out.innerHTML=table(['Russian reading','Kazakh reading','Compared with '+r.value],[[labelFor(ru),labelFor(kk),n===boundary?'At the boundary':n>boundary?'Above':'Below']]);
+ }
+ main.oninput=solve;solve();
+}
+const procConditions={context:'Whole clause',when:'If',unless:'Except',limit:'Limit'};
+function procedures(){
+ const top=head('15,302 readings · 281 acts','What does the procedure say?',
+ 'Waiving a requirement removes one obligation. A prohibition bars it. Compare the operation, the sign of the verb and the conditions separately.')+
+ '<p>'+local('trainees','Do 13 provisions apply?')+' · '+local('verbLimits','Test seven limits')+'</p>'+
+ '<details><summary>What is included?</summary><p>The scan found 33,464 occurrences of a finite set of Russian verbs. It deferred 18,162 for reasons including complex scope, several predicates and incomplete sentences. Of 10,135 entries with a parallel numbered line, 6,515 have a single matching Kazakh verb form. Eight have opposite surface signs. The remaining pairs still require a legal and linguistic review.</p></details>';
+ const idx=entries(procData.rules,(r,i)=>[[i,title(r.act),r.act,r.article,r.path,procLabels[r.kind],procConditions[r.guard],r.sign].join(' '),r.sign,r.kind,r.guard,r.kkSign&&r.sign!==r.kkSign?'opposite':'other']);
+ list(top,idx,({item:r,i})=>row('procedureCase/'+i,'#'+i,title(r.act),place(r.article,r.path)+' · '+procLabels[r.kind]+' · '+procConditions[r.guard],r.sign,r.sign==='negative'),'Act, article, operation or entry',{opposite:'Opposite verb signs',negative:'Negative verb',positive:'Affirmative verb',...procConditions,...procLabels});
+}
+function procedureCase(id){
+ const r=at(procData.rules,id);
+ if(!r)return procedures();
+ const [ru,kk]=procData.paths[r.act],neg=r.sign==='negative',pair=procData.pairs.find(p=>p.id===id);
+ const states={open:'Unknown',yes:'Established',no:'Ruled out',both:'Conflicting evidence'};
+ const condition={when:'Stated condition',unless:'Exception',limit:'Limit met'};
+ main.innerHTML=head('Reading '+id+' · '+place(r.article,r.path),title(r.act),
+  procLabels[r.kind]+' · '+(neg?'Negative':'Affirmative')+' Russian verb · '+procConditions[r.guard])+
+ '<p>'+file(ru+'#L'+r.line,'Russian line '+r.line)+(r.kkLine!=='0'?' · '+file(kk+'#L'+r.kkLine,'Kazakh line '+r.kkLine):' · No automatic Kazakh pairing')+'</p>'+
+ '<p class="note">Normalized Russian text · Sentence '+h(r.first)+'–'+h(r.last)+' · Verb '+h(r.cue)+'–'+h(r.after)+(r.stop!=='0'?' · Condition '+h(r.start)+'–'+h(r.stop):'')+'. Offsets start at zero and exclude the end.</p>'+
+ (pair?'<p>'+local(pair.test==='applicability'?'trainees':'verbLimits/'+id,'Open the bilingual comparison')+'</p>':'')+
+ '<div class="line">'+field('prConfirmed','Source and reading',{no:'Unconfirmed',yes:'Confirmed for this example'},'no')+
+ field('prScope','Scope and all remaining facts',states,'open')+
+ (r.guard==='context'?'':field('prTest',condition[r.guard],states,'open'))+'</div>'+
+ '<p id="prResult" role="status"></p><p>Keep every qualifier in the original clause. Confirm the correct edition, actor and action before reading the result. Withheld means this clause supplies no conclusion here.</p>'+
+ '<p>'+local('procedures','All procedural readings')+'</p>';
+ function solve(){
+  const scope=$('#prScope').value, test=$('#prTest')?.value;
+  const effect={apply:neg?'Outside the stated scope.':'Applies under this clause.',requirement:neg?'Requirement waived. No prohibition follows from the waiver.':'Required under this clause.',admissible:neg?'Prohibited under this clause.':'Permitted under this clause.'};
+  $('#prResult').textContent=$('#prConfirmed').value!=='yes'?'Withheld. Check the source and the proposed reading.':
+   scope!=='yes'?'Withheld. Scope and remaining facts must be established.':
+   r.guard!=='context'&&test!==(r.guard==='unless'?'no':'yes')?'Withheld. The separate condition has not cleared.':
+   effect[r.kind]||procLabels[r.kind]+(neg?' is negated':' is affirmed')+' for this clause, with the original qualifications.';
+ }
+ main.oninput=solve;solve();
+}
 function render(){
  main.oninput=null;
  const [k,a,b,c]=(location.hash.slice(1)||'home').split('/');
- const route={home,recount,ballotCheck,carveouts,exceptionCase,signedVAT,rotation,mutual,modalities,modalCase,numbering,changes,edit,cargo,insurance,conjunction,paired,pairTest,sharedText,starts,start:startCase,petition,editions,parents:parentList,bound,reporting,indices,plates,mci,mcis:mciIndex,zones,spending,transfers,identity,filings,filing,priority,bank,housing,revision,ages,age,scientist,pensions,duplicates,duplicate,affiliates,vat,scopes:scopeIndex,scope,care,restrictions,restriction,percent,percentage,percentages,ombudsman,ends,openings,amnesty,tax,excise,oil,profit,votes,ballot,commission,deal,company,coverage,act,refs,ref:reference,calendar,labour,lab,budgets,budget,years:()=>fiscal('years'),sums:()=>fiscal('sums'),skips:()=>fiscal('skips'),publications,pub:imprint,browse,entry,catalogue,source,method,land,debt,teachers};
- const current=({recount:'home',ballotCheck:'home',carveouts:'browse',exceptionCase:'browse',signedVAT:'tax',rotation:'home',mutual:'home',modalities:'browse',modalCase:'browse',numbering:'home',changes:'home',edit:'home',cargo:'home',insurance:'home',conjunction:'home',paired:'browse',pairTest:'browse',sharedText:'home',starts:'publications',start:'publications',petition:'publications',editions:'home',reporting:'home',parents:'browse',bound:'browse',indices:'budgets',plates:'tax',mci:'coverage',mcis:'coverage',zones:'home',spending:'budgets',transfers:'budgets',identity:'home',filing:'browse',filings:'browse',priority:'home',bank:'coverage',housing:'refs',revision:'refs',ages:'coverage',age:'coverage',scientist:'home',pensions:'home',affiliates:'home',duplicates:'refs',duplicate:'refs',vat:'tax',scope:'browse',scopes:'browse',care:'home',restrictions:'browse',restriction:'browse',percent:'home',percentage:'coverage',percentages:'coverage',ombudsman:'home',ends:'coverage',openings:'coverage',amnesty:'coverage',excise:'tax',oil:'tax',profit:'tax',commission:'votes',company:'votes',deal:'votes',ballot:'votes',act:'coverage',ref:'refs',lab:'labour',budget:'budgets',years:'budgets',sums:'budgets',skips:'budgets',pub:'publications',entry:'browse',source:'catalogue',land:'home',debt:'home',teachers:'home'})[k]||k;
+ const route={home,trainees,verbLimits,procedures,procedureCase,recount,ballotCheck,carveouts,exceptionCase,signedVAT,rotation,mutual,modalities,modalCase,numbering,changes,edit,cargo,insurance,conjunction,paired,pairTest,sharedText,starts,start:startCase,petition,editions,parents:parentList,bound,reporting,indices,plates,mci,mcis:mciIndex,zones,spending,transfers,identity,filings,filing,priority,bank,housing,revision,ages,age,scientist,pensions,duplicates,duplicate,affiliates,vat,scopes:scopeIndex,scope,care,restrictions,restriction,percent,percentage,percentages,ombudsman,ends,openings,amnesty,tax,excise,oil,profit,votes,ballot,commission,deal,company,coverage,act,refs,ref:reference,calendar,labour,lab,budgets,budget,years:()=>fiscal('years'),sums:()=>fiscal('sums'),skips:()=>fiscal('skips'),publications,pub:imprint,browse,entry,catalogue,source,method,land,debt,teachers};
+ const current=({trainees:'home',verbLimits:'home',procedures:'browse',procedureCase:'browse',recount:'home',ballotCheck:'home',carveouts:'browse',exceptionCase:'browse',signedVAT:'tax',rotation:'home',mutual:'home',modalities:'browse',modalCase:'browse',numbering:'home',changes:'home',edit:'home',cargo:'home',insurance:'home',conjunction:'home',paired:'browse',pairTest:'browse',sharedText:'home',starts:'publications',start:'publications',petition:'publications',editions:'home',reporting:'home',parents:'browse',bound:'browse',indices:'budgets',plates:'tax',mci:'coverage',mcis:'coverage',zones:'home',spending:'budgets',transfers:'budgets',identity:'home',filing:'browse',filings:'browse',priority:'home',bank:'coverage',housing:'refs',revision:'refs',ages:'coverage',age:'coverage',scientist:'home',pensions:'home',affiliates:'home',duplicates:'refs',duplicate:'refs',vat:'tax',scope:'browse',scopes:'browse',care:'home',restrictions:'browse',restriction:'browse',percent:'home',percentage:'coverage',percentages:'coverage',ombudsman:'home',ends:'coverage',openings:'coverage',amnesty:'coverage',excise:'tax',oil:'tax',profit:'tax',commission:'votes',company:'votes',deal:'votes',ballot:'votes',act:'coverage',ref:'refs',lab:'labour',budget:'budgets',years:'budgets',sums:'budgets',skips:'budgets',pub:'publications',entry:'browse',source:'catalogue',land:'home',debt:'home',teachers:'home'})[k]||k;
  $('nav').innerHTML=Object.entries(nav).map(([id,text])=>`<a href="#${id}" ${current===id?'aria-current="page"':''}>${text}</a>`).join('');
  (has(route,k)?route[k]:home)(a,b,c);
  window.scrollTo(0,0);$('nav [aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest'});

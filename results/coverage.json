@@ -4,14 +4,14 @@
  "clause": 6309,
  "dependency": 12490,
  "excluded": 5499,
- "fragment": 13729,
- "gate": 2690,
+ "fragment": 18241,
+ "gate": 2689,
  "list-rule": 17723,
- "manual-partial": 1493,
+ "manual-partial": 1501,
  "percentage": 289,
  "relation": 22248,
  "sanction": 2744,
  "subject": 3820,
- "time-window": 3129,
- "unmodelled": 55014
+ "time-window": 3127,
+ "unmodelled": 50497
 }

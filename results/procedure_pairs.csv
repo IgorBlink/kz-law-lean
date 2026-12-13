@@ -1,0 +1,9 @@
+id,key,act,article,path,index,kind,test,value,months,reading
+3104,70f0ff7b62eab89a66df03c9fb678e0d16a3c43bcbd5f99009d0128e182da702,K1700000125,211,3,2,file,remainingYears,4,0,sameLimit
+3187,472b14b6a679b1f6ddffe67fc2155f5e91756a934bc5b24c7e7e1ed1da555c00,K1700000125,278,6,16,set,elapsedMonths,2,0,sameLimit
+10164,b746fcbd366ce7608d1218aff45401f3d15186d6b04945d54961fe5cd08664d4,Z040000576_,32,3,2,conduct,elapsedDays,14,0,sameLimit
+11248,5c4cb66b8acdfeddbc135e1eadb3b4bce7be040327c1dff9bfd8253a6299edf9,Z100000274_,6-2,10,12,conduct,frequency,1,6,sameLimit
+11486,07515c19f321147bdc1e00c9d5d85bd2369bfea60a2448a73f8d4824bb1ffddb,Z1100000380,11,9,8,apply,applicability,0,0,opposite
+14530,c0659bd82fbea6a1e44e85db9a4e15e4548ddc284ef1c349aec0c7417feaab25,Z2200000166,29,6,9,conduct,frequency,2,12,sameLimit
+14851,af8aead03ed028986a1ff221c5a9bd7642ee1209c3c94cb72f46aef552e01d8a,Z2400000103,29,5,4,provide,frequency,1,120,sameLimit
+14926,eb3a7bcc842a9bcfba9ec1aaf21ab79f1e24bba9eb06be69f0ce2290ecf66fcf,Z2400000120,11,10,12,conduct,frequency,2,12,sameLimit
