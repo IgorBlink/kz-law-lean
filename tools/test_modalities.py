@@ -87,7 +87,7 @@ class Modalities(unittest.TestCase):
             self.assertEqual(cover[a,n,p]['reading'],'manual-partial')
         self.assertEqual(Counter(r['reading'] for r in cover.values()),
                          json.loads(Path('results/coverage.json').read_text()))
-        self.assertEqual(sum(r['reading']=='unmodelled' for r in cover.values()),45554)
+        self.assertEqual(sum(r['reading']=='unmodelled' for r in cover.values()),45535)
 
     def test_signed_vat(self):
         rows=read('signed_vat_sources')

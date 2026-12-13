@@ -1,0 +1,7 @@
+year,article,kind,targets
+1996,30,served,2 4 5 6 7 10 12 13 14 17
+1996,34,unserved,12 13 14 17
+1999,26,served,2 4 5 6 7 9 12 13 14 15
+1999,30,unserved,11 12 13 14 15
+2000,14,served,3 4 5 8
+2000,17,unserved,8

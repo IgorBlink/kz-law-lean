@@ -2,6 +2,8 @@
 
 **Can a computer tell when a law points to a provision that isn’t there?** This project checks citations, dates, amounts and selected legal rules against two archives of Kazakhstan’s legislation.
 
+[Where did Article 15 go?](CLEMENCY.md) A 1996 amnesty law has five reduction articles. Its timing rule lists four. [Compare three laws](docs/index.html#clemency) and [see how one paragraph hid an entire article](docs/index.html#historicCase/109).
+
 [Can one debtor owe the whole balance?](OBLIGATIONS.md) [Change the payments](docs/index.html#jointDebt) to compare the creditor’s claim and the paying debtor’s claim. [Explore 4,182 readings](docs/index.html#obligations) on liability, costs and conditions.
 
 [Did changing 9 to 7 fix the reference?](TRIGGERS.md) Both versions name paragraph 7 after the amendment. [Compare the two destinations](docs/index.html#microfinance), then try the experience test.
@@ -113,13 +115,13 @@ The archives have different capture dates. Neither the union of their identifier
 | Articles | 21,180 | Includes articles marked as excluded |
 | Numbered positions | 148,713 | Of these, 5,499 are marked as excluded |
 | Remaining positions | 143,214 | Denominator for direct coverage |
-| With at least one partial model | 96,427 | Includes the narrower categories below |
+| With at least one partial model | 96,446 | Includes the narrower categories below |
 | Repeated addresses | 1,233 | Each occurrence has its own index |
-| Without a direct model | 45,554 | No direct rule in the current model |
+| Without a direct model | 45,535 | No direct rule in the current model |
 | Definitions with conditions | 3,820 | Includes conditional readings of trailing clauses |
-| Age condition only | 303 | Positions first covered by a numerical age test |
+| Age condition only | 296 | Positions with a numerical age test as their main model |
 | Percentage expression only | 289 | Additional positions with a comparison or rate |
-| With a manual model of some part | 1,510 | Includes hand-checked fragments of provisions |
+| With a manual model of some part | 1,538 | Includes hand-checked fragments of provisions |
 
 **A complete formalisation is still open.** A position may have a model for one condition, reference or amount while most of its meaning remains unresolved. The [coverage categories](results/coverage.json) assign one label per numbered position to avoid double counting. Unnumbered paragraphs have no separate place in this denominator.
 
@@ -148,7 +150,7 @@ python3 tools/test.py
 python3 tools/standalone.py Kazakhstan-Law-in-Lean.html
 ```
 
-The tests that need the source archives are skipped when their inputs are absent. The [audit](tools/audit.sh) checks for proof shortcuts and inspects the axiom dependencies of 4,333 theorems. The accepted standard axioms are `propext`, `Classical.choice` and `Quot.sound`. The language parsers, archive capture and legal interpretation remain outside the Lean kernel.
+The tests that need the source archives are skipped when their inputs are absent. The [audit](tools/audit.sh) checks for proof shortcuts and inspects the axiom dependencies of 4,458 theorems. The accepted standard axioms are `propext`, `Classical.choice` and `Quot.sound`. The language parsers, archive capture and legal interpretation remain outside the Lean kernel.
 
 To regenerate the data in a clean checkout, use the exact source revisions below. The archives stay in the ignored `data/` directory. The optional external captures are documented separately in [CALENDAR.md](CALENDAR.md) and [POWERS.md](POWERS.md).
 

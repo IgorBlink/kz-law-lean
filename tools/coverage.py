@@ -93,6 +93,9 @@ def main():
     checks.update(('Z1200000056','14',p) for p in ('7','7/1','7/2','7/3'))
     checks.add(('K1500000414','45','2'))
     checks.update(('K940001000_',n,p) for n,p in [('286',''),('287','1'),('287','2'),('287','3'),('288',''),('289','2')])
+    with open('results/clemency_rules.csv') as f:
+        # Physical positions only. Three reconstructed pieces share Article 25(2).
+        checks.update((r['act'],r['physical'],r['path']) for r in csv.DictReader(f))
     with open('results/obligations.csv') as f:
         obligations={(r['act'],r['article'],int(r['index'])) for r in csv.DictReader(f)}
     with open('results/triggers.csv') as f:

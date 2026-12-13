@@ -81,6 +81,8 @@ python3 tools/procedure_sources.py "$law"
 python3 tools/grouped.py "$law"
 python3 tools/triggers.py "$law"
 python3 tools/obligations.py "$law"
+python3 tools/clemency_sources.py "$law" "$lex"
+python3 tools/clemency.py "$law"
 python3 tools/coverage.py
 python3 tools/insurance_references.py "$law"
 python3 tools/atlas.py
@@ -131,6 +133,7 @@ python3 tools/trigger_sources.py "$law"
 python3 tools/check_triggers.py "$law"
 python3 tools/debt_sources.py "$law"
 python3 tools/check_obligations.py "$law"
+python3 tools/check_clemency.py
 python3 tools/constitution.py "$law" "$lex"
 python3 tools/site.py
 python3 tools/english.py

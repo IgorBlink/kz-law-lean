@@ -63,7 +63,7 @@ class Ages(unittest.TestCase):
         self.assertEqual(len(covered),554)
         tagged={k for k,v in ledger.items() if v=='age'}
         self.assertTrue(tagged<=covered)
-        self.assertEqual(len(tagged),303)
+        self.assertEqual(len(tagged),296)
         self.assertFalse({ledger[k] for k in covered}&{'excluded','unmodelled','ambiguous-path'})
         self.assertEqual(len(ledger),148713)
         self.assertEqual(Counter(ledger.values()),json.loads(Path('results/coverage.json').read_text()))

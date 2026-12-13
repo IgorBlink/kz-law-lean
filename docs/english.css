@@ -103,3 +103,5 @@ footer>a{flex-shrink:0}
 .line.mcLine input,.line.mcLine select{height:46px}
 .mfDest td:first-child,.mfDest th:first-child{white-space:nowrap;width:22%}
 @media(max-width:560px){.line.caseForm label{flex-basis:100%}.mfDest td,.mfDest th{overflow-wrap:normal}}
+
+.clTiming th:first-child,.clTiming td:first-child{white-space:nowrap;overflow-wrap:normal}

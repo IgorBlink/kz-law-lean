@@ -41,6 +41,7 @@ const entries=(items,describe)=>items.map((item,i)=>{
 });
 function home(){
  const cards=[
+ ['clemency','Three historical laws · 1996–2000','Where did Article 15 go?','The 1996 timing rule skips a sentence reduction in both languages.'],
  ['jointDebt','Civil Code · Articles 286–289','Can one debtor owe the whole balance?','Change the payment and compare what the creditor can claim with what co-debtors owe each other.'],
  ['obligations','4,182 readings · 294 acts','Who pays, and on what terms?','Explore liability, reimbursement, costs and conditions in the text of an article.'],
  ['microfinance','Two laws · One amendment','Did changing 9 to 7 fix the reference?','Compare the two destinations and test the experience requirement.'],
@@ -2548,11 +2549,83 @@ function jointDebt(){
  }
  main.oninput=solve;solve();
 }
+
+const cl=E.clemency;
+const clTypes={release:'Release',reduce:'Reduction',member:'Listed category',procedure:'Procedure',terminate:'Proceedings',exclude:'Exclusion',start:'Commencement'};
+const clWhere=r=>r.year+' · Article '+r.article+(r.item==='0'?'':'('+r.item+')');
+const clSources=r=>['ru','kk'].map(l=>{
+ const x=cl.sources.find(p=>p.act===r.act&&p.article===r.article&&p.item===r.item&&p.language===l);
+ const word=l==='ru'?'Russian':'Kazakh';
+ return file(x.file+'#L'+x.line,word+' line '+x.line)+' · '+official(x.act,'Adilet',l==='ru'?'rus':'kaz');
+}).join(' &nbsp; ');
+const clTerms={cap36:'Term ≤ 36 months',cap60:'Term ≤ 60 months',cap72:'Term ≤ 72 months',half:'At least half served',third:'At least one third served',near:'Less than six months left'};
+const clLabels={listed:'In an Article 1 category',lesser:'Minor or medium gravity offence',custody:'Custodial sentence',negligent:'Offence by negligence',serious:'Serious offence',firstCustody:'First custodial sentence',halfReading:'Half served under the confirmed reading',ssr232:'Former code · Article 232',ssr233:'Former code · Article 233',ssr236:'Former code · Article 236',charge3:'Covered charge with up to three years',charge5:'Covered charge with up to five years',atMostOnePrior:'At most one prior custodial conviction',settlement96:'Transfer category in 1996 Article 7',settlement99:'Transfer category in 1999 Article 7',above50:'Older than 50',above55:'Older than 55',above60:'Older than 60',cutArticle:'Cited reduction article',servedArticle:'Cited article about time served',published:'Official publication established',TB:'Tuberculosis',disability12:'Group I or II disability',disabledChild12:'Child with Group I or II disability',dependentDisabledChild12:'Dependent child with Group I or II disability'};
+const clName=k=>clTerms[k]||clLabels[k]||k.replace(/([a-z])([A-Z0-9])/g,'$1 $2').replaceAll('_',' · ').replace(/^./,v=>v.toUpperCase());
+function clemency(){
+ const top=head('Historical laws · 1996, 1999 and 2000','Where did Article 15 go?',
+ 'Article 15 of the 1996 amnesty law cuts the unserved portion by half. Article 34 sets the date for measuring that portion but names only Articles 12–14 and 17.')+
+ '<div class="clTiming">'+table(['Year','Reduction articles','Timing rule','Absent from list'],cl.timing.filter(t=>t.kind==='unserved').map(t=>{
+   const all=cl.rules.filter(r=>r.year===t.year&&r.cut&&r.item==='0'),miss=all.filter(r=>!t.targets.split(' ').includes(r.article));
+   const timing=cl.rules.find(r=>r.year===t.year&&r.article===t.article);
+   return [t.year,all.map(r=>local('historicCase/'+r.id,r.article)).join(' · '),local('historicCase/'+timing.id,'Art. '+t.article)+' → '+t.targets.split(' ').join(', '),miss.map(r=>local('historicCase/'+r.id,'Art. '+r.article)).join(', ')||'None']
+ }))+'</div>'+
+ '<p>The 1996 list is the same in Russian and Kazakh. The missing reference leaves a question about the date. It does not establish an error in the law or decide an individual case.</p>'+
+ '<p>'+local('historicCase/21','Test 1996 Article 15')+' · '+local('historicCase/64','Compare 1999 Article 14')+' · '+local('historicCase/88','Why “listed” matters')+'</p>'+
+ '<details><summary>How the parser lost a whole article</summary><p>The 2000 Russian page combines '+local('historicCase/107','Article 25(2)')+', '+local('historicCase/108','25(3)')+' and '+local('historicCase/109','Article 26')+' in one paragraph. The Kazakh page separates them. Three text ranges recover the distinction without counting one physical address three times.</p></details>'+
+ '<h2>Explore the readings</h2><p>These are local tests under hypothetical facts, including historical laws. Dates, scope and exceptions require separate confirmation.</p>';
+ list(top,entries(cl.rules,(r,i)=>[[clWhere(r),r.effect,r.terms,i].join(' '),r.action,r.year]),
+  ({item:r,i})=>row('historicCase/'+i,'#'+i,clWhere(r),r.effect,clTypes[r.action]),'Year, article or consequence',
+  {1996:'1996',1999:'1999',2000:'2000',...clTypes});
+}
+function historicCase(id){
+ const r=at(cl.rules,id);
+ if(!r)return clemency();
+ const branches=r.terms.split('|').map(v=>v.split(' '));
+ const named=Array.from(new Set(branches.flat().filter(k=>!clTerms[k])));
+ const timed=r.cut||branches.flat().some(k=>clTerms[k]);
+ const prev=r.unless?r.unless.split(' '):[];
+ const clock=cl.timing.find(t=>t.year===r.year&&t.kind==='unserved');
+ const target=cl.timing.find(t=>t.year===r.year&&t.article===r.article);
+ const ex=r.year==='2000'&&r.article==='4',tail=r.year==='2000'&&r.ruLine==='202';
+ const nbox=(k,label,v)=>'<label>'+label+'<input id="hc'+k+'" value="'+v+'" inputmode="numeric" maxlength="6"></label>';
+ main.innerHTML=head('Historical reading · '+clTypes[r.action],clWhere(r),r.effect)+
+ '<p>'+clSources(r)+'</p>'+
+ (target?'<p>Express references · '+target.targets.split(' ').join(', ')+'</p>':'')+
+ (tail?'<p>The same Russian line holds three provisions. This span runs from '+r.ruFirst+' to '+r.ruLast+' in normalized text, counting from zero and excluding the end. Compare '+[107,108,109].map(i=>local('historicCase/'+i,clWhere(cl.rules[i]))).join(' · ')+'.</p>':'')+
+ (ex?'<p>Article 1 combines membership in a listed category with an offence condition. In this example the person is listed, yet Article 1 as a whole does not apply. Set Article 1 to Established below to test the other reading.</p>':'')+
+ '<p>Example facts are preselected. Establish at least one line in full.</p><ul>'+branches.map(seq=>'<li>'+seq.map(k=>h(clName(k))).join(' + ')+'</li>').join('')+'</ul>'+
+ '<div class="line caseForm">'+(timed?nbox('Total','Total months',60)+nbox('Served','Months served',ex?30:10):'')+
+ tgInput('HScope','Scope and all remaining conditions','2')+named.map(k=>tgInput('H'+k,clName(k),'2')).join('')+'</div>'+
+ (prev.length?'<h2>Does an earlier article apply?</h2><p>Each named article must be ruled out. Unknown evidence keeps the question open.</p><div class="line caseForm">'+prev.map(j=>tgInput('HP'+j,'Article '+j,'1')).join('')+'</div>':'')+
+ '<p class="callout" id="hcResult" role="status"></p><p id="hcReason"></p>'+
+ '<p class="note">This test covers the displayed branch only. It assumes the entered facts have the meaning required by the text. Other legal grounds and exceptions remain separate. No rounding or final eligibility decision is made.</p><p>'+local('clemency','Compare the three laws')+'</p>';
+ function solve(){
+   const out=$('#hcResult'),reason=$('#hcReason');
+   reason.textContent='';
+   const get=k=>/^\d{1,6}$/.test($('#hc'+k).value)?Number($('#hc'+k).value):NaN;
+   const d=timed?get('Total'):1,s=timed?get('Served'):0;
+   if(!(d>0&&s>=0&&s<=d)){out.textContent='Enter a positive term and months served between zero and that term.';return}
+   const numTest={cap36:d<=36,cap60:d<=60,cap72:d<=72,third:s*3>=d,half:s*2>=d,near:d-s<6};
+   const fact=k=>clTerms[k]?(numTest[k]?2:1):tgValue('H'+k);
+   const localTests=branches.map(seq=>tgMeet(...seq.map(fact)));
+   const any=2*Number(localTests.some(k=>k>=2))+Number(localTests.every(k=>k%2===1));
+   const v=tgMeet(tgValue('HScope'),any,...prev.map(j=>[0,2,1,3][tgValue('HP'+j)]));
+   out.textContent=tgStates[v]+(v===2?' · '+r.effect:' · No conclusion from this branch');
+   if(v!==2||!r.cut)return;
+   if(!clock.targets.split(' ').includes(r.article)){
+     reason.textContent='Date unresolved. Article '+clock.article+' does not name Article '+r.article+'. The calculation at commencement is withheld.';return
+   }
+   const [a,b]=r.cut.split('/').map(Number),rem=d-s;
+   const show=x=>x%b?x+'/'+b:String(x/b);
+   reason.textContent='Article '+clock.article+' names this reduction. Assuming '+rem+' months unserved at commencement, remove '+show(rem*a)+' months and retain '+show(rem*(b-a))+' months.';
+ }
+ main.oninput=solve;solve();
+}
 function render(){
  main.oninput=null;
  const [k,a,b,c]=(location.hash.slice(1)||'home').split('/');
- const route={home,jointDebt,obligations,obligation,microfinance,consent,triggers,triggerCase,citationGroups,citationGroup,trainees,verbLimits,procedures,procedureCase,recount,ballotCheck,carveouts,exceptionCase,signedVAT,rotation,mutual,modalities,modalCase,numbering,changes,edit,cargo,insurance,conjunction,paired,pairTest,sharedText,starts,start:startCase,petition,editions,parents:parentList,bound,reporting,indices,plates,mci,mcis:mciIndex,zones,spending,transfers,identity,filings,filing,priority,bank,housing,revision,ages,age,scientist,pensions,duplicates,duplicate,affiliates,vat,scopes:scopeIndex,scope,care,restrictions,restriction,percent,percentage,percentages,ombudsman,ends,openings,amnesty,tax,excise,oil,profit,votes,ballot,commission,deal,company,coverage,act,refs,ref:reference,calendar,labour,lab,budgets,budget,years:()=>fiscal('years'),sums:()=>fiscal('sums'),skips:()=>fiscal('skips'),publications,pub:imprint,browse,entry,catalogue,source,method,land,debt,teachers};
- const current=({jointDebt:'home',obligations:'browse',obligation:'browse',microfinance:'home',consent:'home',triggers:'browse',triggerCase:'browse',citationGroups:'browse',citationGroup:'browse',trainees:'home',verbLimits:'home',procedures:'browse',procedureCase:'browse',recount:'home',ballotCheck:'home',carveouts:'browse',exceptionCase:'browse',signedVAT:'tax',rotation:'home',mutual:'home',modalities:'browse',modalCase:'browse',numbering:'home',changes:'home',edit:'home',cargo:'home',insurance:'home',conjunction:'home',paired:'browse',pairTest:'browse',sharedText:'home',starts:'publications',start:'publications',petition:'publications',editions:'home',reporting:'home',parents:'browse',bound:'browse',indices:'budgets',plates:'tax',mci:'coverage',mcis:'coverage',zones:'home',spending:'budgets',transfers:'budgets',identity:'home',filing:'browse',filings:'browse',priority:'home',bank:'coverage',housing:'refs',revision:'refs',ages:'coverage',age:'coverage',scientist:'home',pensions:'home',affiliates:'home',duplicates:'refs',duplicate:'refs',vat:'tax',scope:'browse',scopes:'browse',care:'home',restrictions:'browse',restriction:'browse',percent:'home',percentage:'coverage',percentages:'coverage',ombudsman:'home',ends:'coverage',openings:'coverage',amnesty:'coverage',excise:'tax',oil:'tax',profit:'tax',commission:'votes',company:'votes',deal:'votes',ballot:'votes',act:'coverage',ref:'refs',lab:'labour',budget:'budgets',years:'budgets',sums:'budgets',skips:'budgets',pub:'publications',entry:'browse',source:'catalogue',land:'home',debt:'home',teachers:'home'})[k]||k;
+ const route={home,clemency,historicCase,jointDebt,obligations,obligation,microfinance,consent,triggers,triggerCase,citationGroups,citationGroup,trainees,verbLimits,procedures,procedureCase,recount,ballotCheck,carveouts,exceptionCase,signedVAT,rotation,mutual,modalities,modalCase,numbering,changes,edit,cargo,insurance,conjunction,paired,pairTest,sharedText,starts,start:startCase,petition,editions,parents:parentList,bound,reporting,indices,plates,mci,mcis:mciIndex,zones,spending,transfers,identity,filings,filing,priority,bank,housing,revision,ages,age,scientist,pensions,duplicates,duplicate,affiliates,vat,scopes:scopeIndex,scope,care,restrictions,restriction,percent,percentage,percentages,ombudsman,ends,openings,amnesty,tax,excise,oil,profit,votes,ballot,commission,deal,company,coverage,act,refs,ref:reference,calendar,labour,lab,budgets,budget,years:()=>fiscal('years'),sums:()=>fiscal('sums'),skips:()=>fiscal('skips'),publications,pub:imprint,browse,entry,catalogue,source,method,land,debt,teachers};
+ const current=({clemency:'home',historicCase:'home',jointDebt:'home',obligations:'browse',obligation:'browse',microfinance:'home',consent:'home',triggers:'browse',triggerCase:'browse',citationGroups:'browse',citationGroup:'browse',trainees:'home',verbLimits:'home',procedures:'browse',procedureCase:'browse',recount:'home',ballotCheck:'home',carveouts:'browse',exceptionCase:'browse',signedVAT:'tax',rotation:'home',mutual:'home',modalities:'browse',modalCase:'browse',numbering:'home',changes:'home',edit:'home',cargo:'home',insurance:'home',conjunction:'home',paired:'browse',pairTest:'browse',sharedText:'home',starts:'publications',start:'publications',petition:'publications',editions:'home',reporting:'home',parents:'browse',bound:'browse',indices:'budgets',plates:'tax',mci:'coverage',mcis:'coverage',zones:'home',spending:'budgets',transfers:'budgets',identity:'home',filing:'browse',filings:'browse',priority:'home',bank:'coverage',housing:'refs',revision:'refs',ages:'coverage',age:'coverage',scientist:'home',pensions:'home',affiliates:'home',duplicates:'refs',duplicate:'refs',vat:'tax',scope:'browse',scopes:'browse',care:'home',restrictions:'browse',restriction:'browse',percent:'home',percentage:'coverage',percentages:'coverage',ombudsman:'home',ends:'coverage',openings:'coverage',amnesty:'coverage',excise:'tax',oil:'tax',profit:'tax',commission:'votes',company:'votes',deal:'votes',ballot:'votes',act:'coverage',ref:'refs',lab:'labour',budget:'budgets',years:'budgets',sums:'budgets',skips:'budgets',pub:'publications',entry:'browse',source:'catalogue',land:'home',debt:'home',teachers:'home'})[k]||k;
  $('nav').innerHTML=Object.entries(nav).map(([id,text])=>`<a href="#${id}" ${current===id?'aria-current="page"':''}>${text}</a>`).join('');
  (has(route,k)?route[k]:home)(a,b,c);
  window.scrollTo(0,0);$('nav [aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest'});

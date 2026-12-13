@@ -78,4 +78,4 @@ class Grouped(unittest.TestCase):
         for r in self.groups:
             if r['eligible']=='1' and r['index']!='-1':
                 self.assertNotIn(cover[r['act'],r['article'],r['index']],['unmodelled','ambiguous-path','excluded'])
-        self.assertEqual(Counter(cover.values())['unmodelled'],45554)
+        self.assertEqual(Counter(cover.values())['unmodelled'],45535)

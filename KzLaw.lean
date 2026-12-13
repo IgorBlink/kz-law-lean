@@ -70,3 +70,4 @@ import KzLaw.ProcedureCases
 import KzLaw.GroupedCases
 import KzLaw.TriggerCases
 import KzLaw.ObligationCases
+import KzLaw.ClemencyCases

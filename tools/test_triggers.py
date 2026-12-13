@@ -73,7 +73,7 @@ class Triggers(unittest.TestCase):
         cover={(r['act'],r['article'],r['index']):r['reading'] for r in read('coverage') if r['index']!='-1'}
         for r in self.rules:
             self.assertNotIn(cover[r['act'],r['article'],r['index']],['unmodelled','ambiguous-path','excluded'])
-        self.assertEqual(sum(r=='unmodelled' for r in cover.values()),45554)
+        self.assertEqual(sum(r=='unmodelled' for r in cover.values()),45535)
         for i in ['11','12','13','14']:self.assertEqual(cover['Z1200000056','14',i],'manual-partial')
 
     def test_viewer(self):
