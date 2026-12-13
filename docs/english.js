@@ -41,6 +41,8 @@ const entries=(items,describe)=>items.map((item,i)=>{
 });
 function home(){
  const cards=[
+ ['oilClause','17 or 18? · Two editions','The eighteenth exception','Follow an amendment in two languages and test exactly when the extra item changes the result.'],
+ ['enumerations','277 acts · 18,522 items','Read the opening clause','Compare definitions, duties, permissions and exceptions in their original context.'],
  ['vatAgreement','Kazakhstan and Kyrgyzstan · VAT','Eight days in February','One date in the ratification clause, another in the agreement. Test what changes under each reading.'],
  ['treaties','1,164 records · Two languages','Which treaty dates differ?','Review the six date differences and see why a different word order can be harmless.'],
  ['headingRules','Four acts · 35 articles','When the heading contains the rule','Explore historical budget figures, rehabilitation, state awards and independence.'],
@@ -134,7 +136,7 @@ function bars(c){
 function coverage(){
  const data=Object.keys(R.atlas).sort((a,b)=>(R.direct[b]?.unmodelled||0)-(R.direct[a]?.unmodelled||0));
  list(head('Core model','What has been formalised?',`Of ${num(S.units)} numbered positions, ${num(S.units_excluded)} are marked as excluded. Each of the remaining ${num(S.units-S.units_excluded)} appears in exactly one category below.`)+
- `<div class="columns"><div><h2>${num(S.coverage.unmodelled)} still open</h2><p>Each position gets the first matching label. Even a manual model may cover only part of a provision. Article headings and unnumbered paragraphs are outside this count.</p><p>${local('method','How the checks work →')}</p></div>${bars(S.coverage)}</div><p>${local('bank','Banking repeal dates')} · ${local('ends','Nine end dates')} · ${local('openings','280 opening passages')} · ${local('amnesty','A historical example')}</p><h2 class="split">Browse all 313 acts</h2>`,
+ `<div class="columns"><div><h2>${num(S.coverage.unmodelled)} without a direct model</h2><p>Each position gets the first matching label. Even a manual model may cover only part of a provision. Article headings and unnumbered paragraphs are outside this count.</p><p>${local('enumerations','18,522 new list items')+' · '+local('method','How the checks work →')}</p></div>${bars(S.coverage)}</div><p>${local('bank','Banking repeal dates')} · ${local('ends','Nine end dates')} · ${local('openings','280 opening passages')} · ${local('amnesty','A historical example')}</p><h2 class="split">Browse all 313 acts</h2>`,
  entries(data,a=>[[a,title(a),R.catalog[a][0]].join(' '),R.catalog[a][4]]),
  ({item:a})=>row('act/'+a,a,title(a),R.atlas[a][1].length+' articles · RU '+R.catalog[a][2],num(R.direct[a]?.unmodelled||0)+' open'),
  'Act name or ID',{code:'Codes',law:'Laws','constitutional-law':'Constitutional laws',constitution:'Constitution'});
@@ -2741,11 +2743,64 @@ function headingCase(id){
  }
  main.oninput=solve;solve();
 }
+const enList=E.enumerations;
+const enRoles={definition:'Definition',exception:'Exception',forbidden:'Prohibition',outside:'Exclusion',mandatory:'Duty',permitted:'Permission',power:'Competence',grounds:'Ground or condition',qualification:'Qualifying factor',purpose:'Purpose or principle',content:'Content or document',method:'Method',member:'Inclusion',activity:'Function'};
+const enQuestions={definition:'The described case meets the definition',exception:'This exception defeats the stated basis',forbidden:'The prohibited limb occurred',outside:'The stated exclusion applies',mandatory:'This required item is missing',permitted:'The selected permission applies',power:'The matter falls within the specified competence',grounds:'This ground is present',qualification:'The qualifying factor is present',purpose:'The stated aim or principle is engaged',content:'The specified element is present',method:'The specified method is used',member:'The case falls in the stated category',activity:'The specified function is engaged'};
+enList.rules.forEach(([a,n,p,i,j],k)=>{
+ scopeLinks.set([a,n,i].join(':'),'limb/'+k);
+ if(j!=='-1'&&!scopeLinks.has([a,n,j].join(':')))scopeLinks.set([a,n,j].join(':'),'limb/'+k);
+});
+function enumerations(){
+ list(head('277 acts · 4,297 opening clauses','What does the opening clause change?',
+ 'Search 18,522 items with a candidate reading. Each test uses the whole opening clause and one numbered item. Review the sources before choosing facts.')+
+ '<p>'+local('oilClause','Why one version has 17 exceptions and the other has 18')+' · '+local('coverage','Coverage')+'</p>',
+ entries(enList.rules,([a,n,p,i,j,s,t,r],k)=>[[a,title(a),n,p,enRoles[r],k].join(' '),r]),
+ ({item:[a,n,p,i,j,s,t,r],i:k})=>row('limb/'+k,place(n,p),title(a),a+' · Lines '+s+' and '+t,enRoles[r]),
+ 'Act title, number or position',enRoles);
+}
+function limb(id){
+ const rec=at(enList.rules,id);
+ if(!rec)return enumerations();
+ const [a,n,p,i,j,s,t,r]=rec,path=enList.paths[a],choices={0:'Unknown',1:'Evidence against',2:'Evidence for',3:'Disputed'};
+ main.innerHTML=local('enumerations','← All items')+head(enRoles[r]+' · '+place(n,p),title(a),'Read the opening clause and the full item together. Check the date, surrounding paragraphs, exceptions and whether this item can operate independently.')+
+ '<p>'+file(path+'#L'+s,'Opening clause · '+s)+' · '+file(path+'#L'+t,'Item · '+t)+' · '+file(path+'#L'+s+'-L'+t,'Full passage')+' · '+official(a)+'</p>'+
+ '<div class="line">'+field('confirmLimb','Source and reading',{no:'Needs review',yes:'Confirmed for this test'},'no')+field('limbScope','All other conditions',choices,0)+field('limbFact',r==='mandatory'?'Required step performed':r==='definition'?'Definition criteria met':'Item matches the facts',choices,0)+'</div>'+
+ '<h2>'+h(enQuestions[r])+'</h2><p class="callout" id="limbResult" role="status"></p><p>A negative result concerns only this item. It cannot establish the opposite conclusion for the full article. Unknown and disputed evidence remain separate.</p>'+
+ (a==='Z1800000167'&&n==='6'?local('oilClause','Test the additional exception →'):'');
+ function calc(){
+  const s=+$('#limbScope').value,f=+$('#limbFact').value,x=r==='mandatory'?[0,2,1,3][f]:f;
+  const v=(s&x&2)|((s|x)&1);
+  $('#limbResult').textContent=$('#confirmLimb').value==='yes'?['Insufficient evidence','Evidence against this reading','Supported under the selected assumptions','Conflicting evidence'][v]:'Review the source and confirm the reading first.';
+ }
+ for(const el of main.querySelectorAll('select'))el.onchange=calc;
+ calc();
+}
+function oilClause(){
+ const src='Z1800000167',am='Z2600000259';
+ const linkTo=(lang,dir,year,id,n,label)=>file(lang+'/'+dir+'/'+year+'/'+id+'.md#L'+n,label);
+ const links=(lang,dir,n,m)=>linkTo(lang,dir,2018,src,n,'Archived list')+' · '+linkTo(lang,dir,2026,am,m,'Amendment');
+ const checks=['Currency transaction','Both parties resident','In Kazakhstan','Between shippers','Mutual monetary settlement','Products transported by trunk oil pipeline','Statutory quality bank mechanism'];
+ main.innerHTML=local('enumerations','← All list items')+head('Act 167-VI · Article 6(1)','The eighteenth exception','The archived Kazakh text stops at item 17. A note points to the amendment that adds item 18. Both languages on Adilet include the additional item.')+
+ table(['Archive','Snapshot','Items','Evidence'],[['Kazakh','5 Mar 2026','17',links('kk','zandar',345,6309)],['Russian','7 Sep 2026','18',links('ru','zakony',319,6305)]])+
+ '<p>'+link('https://old.adilet.zan.kz/rus/docs/Z1800000167/compare/kaz','Compare both languages on Adilet')+' · '+official(am,'Act 259-VIII')+'</p>'+
+ '<h2>When does adding item 18 matter?</h2><p>Hold the first 17 exceptions fixed and switch only the additional exception. The example starts with all its conditions met. Change one to compare the outcomes.</p>'+
+ '<div class="line">'+checks.map((s,i)=>field('oil'+i,s,{yes:'Yes',no:'No'},'yes')).join('')+field('earlierOil','An earlier exception applies',{yes:'Yes',no:'No'},'no')+'</div>'+
+ '<div id="oilOutput" aria-live="polite"></div><p>This tests one prohibition under supplied facts. It cannot determine an effective date, resolve the other amendments or establish whether a transaction is lawful.</p>';
+ function calc(){
+  const facts=checks.map((_,i)=>$('#oil'+i).value==='yes');
+  const a=facts.slice(0,3).every(Boolean)&&$('#earlierOil').value==='no',b=a&&!facts.slice(3).every(Boolean);
+  const label=v=>v?'Prohibition survives this list':'This basis does not establish a prohibition';
+  $('#oilOutput').innerHTML=table(['Controlled comparison','Result'],[['First 17 only',label(a)],['With item 18',label(b)]])+'<p class="callout">'+(a!==b?'Item 18 changes this result.':'Same result under both assumptions.')+'</p>';
+ }
+ for(const el of main.querySelectorAll('select'))el.onchange=calc;
+ calc();
+}
+
 function render(){
  main.oninput=null;
  const [k,a,b,c]=(location.hash.slice(1)||'home').split('/');
- const route={home,vatAgreement,treaties,treaty,headingRules,headingCase,clemency,historicCase,jointDebt,obligations,obligation,microfinance,consent,triggers,triggerCase,citationGroups,citationGroup,trainees,verbLimits,procedures,procedureCase,recount,ballotCheck,carveouts,exceptionCase,signedVAT,rotation,mutual,modalities,modalCase,numbering,changes,edit,cargo,insurance,conjunction,paired,pairTest,sharedText,starts,start:startCase,petition,editions,parents:parentList,bound,reporting,indices,plates,mci,mcis:mciIndex,zones,spending,transfers,identity,filings,filing,priority,bank,housing,revision,ages,age,scientist,pensions,duplicates,duplicate,affiliates,vat,scopes:scopeIndex,scope,care,restrictions,restriction,percent,percentage,percentages,ombudsman,ends,openings,amnesty,tax,excise,oil,profit,votes,ballot,commission,deal,company,coverage,act,refs,ref:reference,calendar,labour,lab,budgets,budget,years:()=>fiscal('years'),sums:()=>fiscal('sums'),skips:()=>fiscal('skips'),publications,pub:imprint,browse,entry,catalogue,source,method,land,debt,teachers};
- const current=({vatAgreement:'home',treaties:'catalogue',treaty:'catalogue',headingRules:'browse',headingCase:'browse',clemency:'home',historicCase:'home',jointDebt:'home',obligations:'browse',obligation:'browse',microfinance:'home',consent:'home',triggers:'browse',triggerCase:'browse',citationGroups:'browse',citationGroup:'browse',trainees:'home',verbLimits:'home',procedures:'browse',procedureCase:'browse',recount:'home',ballotCheck:'home',carveouts:'browse',exceptionCase:'browse',signedVAT:'tax',rotation:'home',mutual:'home',modalities:'browse',modalCase:'browse',numbering:'home',changes:'home',edit:'home',cargo:'home',insurance:'home',conjunction:'home',paired:'browse',pairTest:'browse',sharedText:'home',starts:'publications',start:'publications',petition:'publications',editions:'home',reporting:'home',parents:'browse',bound:'browse',indices:'budgets',plates:'tax',mci:'coverage',mcis:'coverage',zones:'home',spending:'budgets',transfers:'budgets',identity:'home',filing:'browse',filings:'browse',priority:'home',bank:'coverage',housing:'refs',revision:'refs',ages:'coverage',age:'coverage',scientist:'home',pensions:'home',affiliates:'home',duplicates:'refs',duplicate:'refs',vat:'tax',scope:'browse',scopes:'browse',care:'home',restrictions:'browse',restriction:'browse',percent:'home',percentage:'coverage',percentages:'coverage',ombudsman:'home',ends:'coverage',openings:'coverage',amnesty:'coverage',excise:'tax',oil:'tax',profit:'tax',commission:'votes',company:'votes',deal:'votes',ballot:'votes',act:'coverage',ref:'refs',lab:'labour',budget:'budgets',years:'budgets',sums:'budgets',skips:'budgets',pub:'publications',entry:'browse',source:'catalogue',land:'home',debt:'home',teachers:'home'})[k]||k;
+ const route={home,enumerations,limb,oilClause,vatAgreement,treaties,treaty,headingRules,headingCase,clemency,historicCase,jointDebt,obligations,obligation,microfinance,consent,triggers,triggerCase,citationGroups,citationGroup,trainees,verbLimits,procedures,procedureCase,recount,ballotCheck,carveouts,exceptionCase,signedVAT,rotation,mutual,modalities,modalCase,numbering,changes,edit,cargo,insurance,conjunction,paired,pairTest,sharedText,starts,start:startCase,petition,editions,parents:parentList,bound,reporting,indices,plates,mci,mcis:mciIndex,zones,spending,transfers,identity,filings,filing,priority,bank,housing,revision,ages,age,scientist,pensions,duplicates,duplicate,affiliates,vat,scopes:scopeIndex,scope,care,restrictions,restriction,percent,percentage,percentages,ombudsman,ends,openings,amnesty,tax,excise,oil,profit,votes,ballot,commission,deal,company,coverage,act,refs,ref:reference,calendar,labour,lab,budgets,budget,years:()=>fiscal('years'),sums:()=>fiscal('sums'),skips:()=>fiscal('skips'),publications,pub:imprint,browse,entry,catalogue,source,method,land,debt,teachers};
+ const current=({enumerations:'browse',limb:'browse',oilClause:'home',vatAgreement:'home',treaties:'catalogue',treaty:'catalogue',headingRules:'browse',headingCase:'browse',clemency:'home',historicCase:'home',jointDebt:'home',obligations:'browse',obligation:'browse',microfinance:'home',consent:'home',triggers:'browse',triggerCase:'browse',citationGroups:'browse',citationGroup:'browse',trainees:'home',verbLimits:'home',procedures:'browse',procedureCase:'browse',recount:'home',ballotCheck:'home',carveouts:'browse',exceptionCase:'browse',signedVAT:'tax',rotation:'home',mutual:'home',modalities:'browse',modalCase:'browse',numbering:'home',changes:'home',edit:'home',cargo:'home',insurance:'home',conjunction:'home',paired:'browse',pairTest:'browse',sharedText:'home',starts:'publications',start:'publications',petition:'publications',editions:'home',reporting:'home',parents:'browse',bound:'browse',indices:'budgets',plates:'tax',mci:'coverage',mcis:'coverage',zones:'home',spending:'budgets',transfers:'budgets',identity:'home',filing:'browse',filings:'browse',priority:'home',bank:'coverage',housing:'refs',revision:'refs',ages:'coverage',age:'coverage',scientist:'home',pensions:'home',affiliates:'home',duplicates:'refs',duplicate:'refs',vat:'tax',scope:'browse',scopes:'browse',care:'home',restrictions:'browse',restriction:'browse',percent:'home',percentage:'coverage',percentages:'coverage',ombudsman:'home',ends:'coverage',openings:'coverage',amnesty:'coverage',excise:'tax',oil:'tax',profit:'tax',commission:'votes',company:'votes',deal:'votes',ballot:'votes',act:'coverage',ref:'refs',lab:'labour',budget:'budgets',years:'budgets',sums:'budgets',skips:'budgets',pub:'publications',entry:'browse',source:'catalogue',land:'home',debt:'home',teachers:'home'})[k]||k;
  $('nav').innerHTML=Object.entries(nav).map(([id,text])=>`<a href="#${id}" ${current===id?'aria-current="page"':''}>${text}</a>`).join('');
  (has(route,k)?route[k]:home)(a,b,c);
  window.scrollTo(0,0);$('nav [aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest'});

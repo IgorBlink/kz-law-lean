@@ -61,7 +61,7 @@ class Obligations(unittest.TestCase):
         self.assertFalse({cover[k] for k in markers}&{'excluded','ambiguous-path','unmodelled'})
         for n,i in [('286','-1'),('287','0'),('287','1'),('287','2'),('288','-1'),('289','1')]:
             self.assertEqual(cover['K940001000_',n,i],'manual-partial')
-        self.assertEqual(sum(v=='unmodelled' and i!='-1' for (a,n,i),v in cover.items()),45535)
+        self.assertEqual(sum(v=='unmodelled' and i!='-1' for (a,n,i),v in cover.items()),25060)
 
     def test_comparisons(self):
         self.assertEqual(Counter(x.split(',')[0] for x in expected(self.rules)),dict(rule=4182,pair=338,debt=5600))

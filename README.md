@@ -120,15 +120,17 @@ The archives have different capture dates. Neither the union of their identifier
 | Articles | 21,180 | Includes articles marked as excluded |
 | Numbered positions | 148,713 | Of these, 5,499 are marked as excluded |
 | Remaining positions | 143,214 | Denominator for direct coverage |
-| With at least one partial model | 96,446 | Includes the narrower categories below |
+| With at least one partial model | 116,921 | Includes the narrower categories below |
 | Repeated addresses | 1,233 | Each occurrence has its own index |
-| Without a direct model | 45,535 | No direct rule in the current model |
+| Without a direct model | 25,060 | No direct rule in the current model |
 | Definitions with conditions | 3,820 | Includes conditional readings of trailing clauses |
 | Age condition only | 296 | Positions with a numerical age test as their main model |
 | Percentage expression only | 289 | Additional positions with a comparison or rate |
 | With a manual model of some part | 1,538 | Includes hand-checked fragments of provisions |
 
 **A complete formalisation is still open.** A position may have a model for one condition, reference or amount while most of its meaning remains unresolved. The [coverage categories](results/coverage.json) assign one label per numbered position to avoid double counting. Unnumbered paragraphs have no separate place in this denominator.
+
+[Review the new list rules](ENUMERATIONS.md) covering 18,522 items under 4,297 leads. Confirm each suggested interpretation against the linked text.
 
 ## Explore the evidence
 

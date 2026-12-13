@@ -2,7 +2,16 @@
 from pathlib import Path
 import json, csv, collections
 
-def main():
+def main(base=False):
+    enumerated=set()
+    if base:
+        from io import StringIO
+        pending=set()
+    else:
+        with open('results/enumerations.csv') as f:
+            for r in csv.DictReader(f):
+                enumerated.update((r['act'],r['article'],int(r[t])) for t in ('index','parentIndex'))
+
     manual=collections.Counter()
     for q in json.load(open('results/labour.json')):
         for n,p,*_ in q['provs']:manual['K1500000414',n,p]+=1
@@ -256,7 +265,7 @@ def main():
         target=bounds if r['unit'] else modal
         target[r['act'],r['article'],int(r['index'])]+=1
     totals=collections.Counter()
-    with open('results/coverage.csv','w',newline='') as f:
+    with (StringIO() if base else open('results/coverage.csv','w',newline='')) as f:
         add=csv.writer(f,lineterminator='\n').writerow
         add(['act','article','path','index','status','reading','labour_rules','numeric_phrases','modal_phrases'])
         for act in json.load(open('build/acts.json')):
@@ -286,11 +295,14 @@ def main():
                     elif position in parent_groups:scope='list-rule'
                     elif position in openings:scope='time-window'
                     elif position in pair_keys or position in modal_keys or position in exclusions or position in procedures or position in citation_conditions or position in triggers or position in obligations:scope='fragment'
+                    elif position in enumerated:scope='list-rule'
                     else:scope='unmodelled'
+                    if base and scope=='unmodelled' and '/' in p:pending.add(position)
                     exact=live and counts[p]<=1
                     add([a,n,p,idx,'live' if live else 'excluded',scope,
                          manual[key] if exact else '',bounds[position] if live else '',modal[position] if live else ''])
                     if idx>=0:totals[scope]+=1
+    if base:return pending
     Path('results/removed_articles.csv').write_bytes(Path('build/removed_articles.csv').read_bytes())
     Path('results/coverage.json').write_text(json.dumps(dict(sorted(totals.items())),indent=1)+'\n')
     print(totals)

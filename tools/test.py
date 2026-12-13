@@ -29,6 +29,7 @@ from test_insertions import Insertions
 from test_modalities import Modalities
 from test_carveouts import Carveouts
 from test_treaties import Treaties
+from test_enumerations import Enumerations
 from test_clemency import Clemency
 from test_obligations import Obligations
 from test_triggers import Triggers
@@ -659,7 +660,7 @@ class Release(unittest.TestCase):
             for k,v in q.items():self.assertEqual(x[k],str(v))
             z=str(i if first else i+len(doc['ruleGroups']))
             self.assertEqual(doc['qualifications'][z][x['child']],[x['sign'],x['words']])
-        self.assertEqual(doc['summary']['coverage']['unmodelled'],45535)
+        self.assertEqual(doc['summary']['coverage']['unmodelled'],25060)
         self.assertEqual(sum(doc['summary']['coverage'].values()),148713)
 
     def test_decisions(self):
