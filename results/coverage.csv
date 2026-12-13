@@ -375,10 +375,10 @@ K030000442_,16,2/5-4,42,live,list-rule,0,0,0
 K030000442_,16,2/5-5,43,live,list-rule,0,0,0
 K030000442_,16,2/6,44,live,list-rule,0,0,0
 K030000442_,17,,-1,live,unmodelled,0,0,0
-K030000442_,17,0/1,0,live,unmodelled,0,0,0
+K030000442_,17,0/1,0,live,fragment,0,0,0
 K030000442_,17,0/1-1,1,live,unmodelled,0,0,0
 K030000442_,17,0/1-2,2,live,unmodelled,0,0,0
-K030000442_,17,0/2,3,live,unmodelled,0,0,0
+K030000442_,17,0/2,3,live,fragment,0,0,0
 K030000442_,17,0/2-1,4,excluded,excluded,,,
 K030000442_,17,0/2-2,5,excluded,excluded,,,
 K030000442_,17,0/3,6,excluded,excluded,,,
@@ -604,7 +604,7 @@ K030000442_,42,1,0,live,unmodelled,0,0,0
 K030000442_,42,2,1,live,gate,0,0,0
 K030000442_,42,3,2,live,clause,0,0,1
 K030000442_,43,,-1,live,unmodelled,0,0,0
-K030000442_,43,1,0,live,unmodelled,0,0,0
+K030000442_,43,1,0,live,fragment,0,0,0
 K030000442_,43,1/1,1,live,unmodelled,0,0,0
 K030000442_,43,1/2,2,live,unmodelled,0,0,0
 K030000442_,43,1/3,3,live,fragment,0,0,0
@@ -1099,7 +1099,7 @@ K030000442_,94,,-1,live,unmodelled,0,0,0
 K030000442_,94,1,0,live,fragment,0,0,1
 K030000442_,94,2,1,live,gate,0,0,0
 K030000442_,94,2-1,2,live,dependency,0,0,1
-K030000442_,94,3,3,live,unmodelled,0,0,0
+K030000442_,94,3,3,live,fragment,0,0,0
 K030000442_,94,4,4,live,dependency,0,0,1
 K030000442_,94,5,5,live,unmodelled,0,0,0
 K030000442_,94,6,6,live,unmodelled,0,0,0
@@ -3807,7 +3807,7 @@ K1100000518,192,1,0,live,unmodelled,0,0,0
 K1100000518,192,2,1,live,unmodelled,0,0,0
 K1100000518,192,3,2,live,unmodelled,0,0,0
 K1100000518,192,4,3,live,fragment,0,0,0
-K1100000518,192,4/1,4,live,unmodelled,0,0,0
+K1100000518,192,4/1,4,live,fragment,0,0,0
 K1100000518,192,4/2,5,live,unmodelled,0,0,0
 K1100000518,192,4/3,6,live,unmodelled,0,0,0
 K1100000518,192-1,,-1,live,unmodelled,0,0,0
@@ -8403,7 +8403,7 @@ K1400000231,158,7,6,live,gate,0,0,1
 K1400000231,158,8,7,live,clause,0,0,0
 K1400000231,159,,-1,live,unmodelled,0,0,0
 K1400000231,160,,-1,live,unmodelled,0,0,0
-K1400000231,160,1,0,live,unmodelled,0,0,0
+K1400000231,160,1,0,live,fragment,0,0,0
 K1400000231,160,2,1,live,gate,0,0,0
 K1400000231,160,3,2,live,time-window,0,0,0
 K1400000231,160,4,3,live,fragment,0,0,0
@@ -9278,7 +9278,7 @@ K1400000231,267,,-1,live,fragment,0,0,2
 K1400000231,268,,-1,live,unmodelled,0,0,0
 K1400000231,268,1,0,live,fragment,0,0,0
 K1400000231,268,2,1,live,unmodelled,0,0,0
-K1400000231,268,3,2,live,unmodelled,0,0,0
+K1400000231,268,3,2,live,fragment,0,0,0
 K1400000231,269,,-1,live,unmodelled,0,0,0
 K1400000231,269,1,0,live,unmodelled,0,0,0
 K1400000231,269,2,1,live,gate,0,0,0
@@ -9528,7 +9528,7 @@ K1400000231,302,1,0,live,unmodelled,0,0,0
 K1400000231,302,1/1,1,live,unmodelled,0,0,0
 K1400000231,302,1/2,2,excluded,excluded,,,
 K1400000231,302,1/3,3,live,unmodelled,0,0,0
-K1400000231,302,1/4,4,live,unmodelled,0,0,0
+K1400000231,302,1/4,4,live,fragment,0,0,0
 K1400000231,302,1/5,5,live,unmodelled,0,0,0
 K1400000231,302,1/6,6,live,fragment,0,0,0
 K1400000231,302,2,7,live,fragment,0,0,0
@@ -9826,7 +9826,7 @@ K1400000231,354,,-1,live,unmodelled,0,0,0
 K1400000231,355,,-1,live,unmodelled,0,0,0
 K1400000231,356,,-1,live,unmodelled,0,0,0
 K1400000231,357,,-1,live,unmodelled,0,0,0
-K1400000231,357,1,0,live,unmodelled,0,0,0
+K1400000231,357,1,0,live,fragment,0,0,0
 K1400000231,357,2,1,live,unmodelled,0,0,0
 K1400000231,358,,-1,live,unmodelled,0,0,0
 K1400000231,359,,-1,live,unmodelled,0,0,0
@@ -10776,7 +10776,7 @@ K1400000231,528,2/1,2,live,unmodelled,0,0,0
 K1400000231,528,2/2,3,live,unmodelled,0,0,0
 K1400000231,528,3,4,live,dependency,0,0,0
 K1400000231,528,3/1,5,live,unmodelled,0,0,0
-K1400000231,528,3/2,6,live,unmodelled,0,0,0
+K1400000231,528,3/2,6,live,fragment,0,0,0
 K1400000231,529,,-1,live,unmodelled,0,0,0
 K1400000231,529,1,0,live,unmodelled,0,0,0
 K1400000231,529,1/1,1,live,unmodelled,0,0,0
@@ -10997,7 +10997,7 @@ K1400000231,566,1,0,live,unmodelled,0,0,0
 K1400000231,566,1/1,1,live,unmodelled,0,0,0
 K1400000231,566,1/2,2,live,unmodelled,0,0,0
 K1400000231,566,1/3,3,live,unmodelled,0,0,0
-K1400000231,566,1/4,4,live,unmodelled,0,0,0
+K1400000231,566,1/4,4,live,fragment,0,0,0
 K1400000231,566,1/5,5,live,unmodelled,0,0,0
 K1400000231,566,2,6,live,dependency,0,0,0
 K1400000231,566,3,7,live,fragment,0,0,1
@@ -11552,7 +11552,7 @@ K1400000231,629-3,2,4,excluded,excluded,,,
 K1400000231,629-3,3,5,live,unmodelled,0,0,0
 K1400000231,629-3,4,6,live,time-window,0,0,0
 K1400000231,629-3,4/1,7,live,unmodelled,0,0,0
-K1400000231,629-3,4/2,8,live,unmodelled,0,0,0
+K1400000231,629-3,4/2,8,live,fragment,0,0,0
 K1400000231,629-3,4/3,9,live,unmodelled,0,0,0
 K1400000231,629-3,4/4,10,live,unmodelled,0,0,0
 K1400000231,629-3,5,11,live,unmodelled,0,0,0
@@ -11807,7 +11807,7 @@ K1400000231,662,3,7,live,fragment,0,0,2
 K1400000231,662,4,8,live,unmodelled,0,0,0
 K1400000231,662,5,9,excluded,excluded,,,
 K1400000231,663,,-1,live,unmodelled,0,0,0
-K1400000231,663,1,0,live,unmodelled,0,0,0
+K1400000231,663,1,0,live,fragment,0,0,0
 K1400000231,663,2,1,live,fragment,0,0,1
 K1400000231,663,3,2,live,unmodelled,0,0,0
 K1400000231,664,,-1,excluded,excluded,,,
@@ -13670,7 +13670,7 @@ K1400000235,52,1,0,live,dependency,0,0,0
 K1400000235,52,1/1,1,live,unmodelled,0,0,0
 K1400000235,52,1/2,2,live,unmodelled,0,0,0
 K1400000235,52,1/3,3,live,unmodelled,0,0,0
-K1400000235,52,2,4,live,unmodelled,0,0,0
+K1400000235,52,2,4,live,fragment,0,0,0
 K1400000235,53,,-1,live,unmodelled,0,0,0
 K1400000235,53,1,0,live,unmodelled,0,0,0
 K1400000235,53,2,1,live,unmodelled,0,0,0
@@ -17835,7 +17835,7 @@ K1400000235,804,1,0,live,fragment,0,0,1
 K1400000235,804,1/1,1,live,unmodelled,0,0,0
 K1400000235,804,1/2,2,live,unmodelled,0,0,0
 K1400000235,804,1/3,3,live,unmodelled,0,0,0
-K1400000235,804,1/4,4,live,unmodelled,0,0,0
+K1400000235,804,1/4,4,live,fragment,0,0,0
 K1400000235,804,1/5,5,live,unmodelled,0,0,0
 K1400000235,804,1/6,6,live,unmodelled,0,0,0
 K1400000235,804,1/7,7,live,unmodelled,0,0,0
@@ -18612,7 +18612,7 @@ K1400000235,882,3,2,live,dependency,0,0,0
 K1400000235,882,4,3,live,unmodelled,0,0,0
 K1400000235,883,,-1,live,unmodelled,0,0,0
 K1400000235,883,0/1,0,live,unmodelled,0,0,0
-K1400000235,883,0/2,1,live,unmodelled,0,0,0
+K1400000235,883,0/2,1,live,fragment,0,0,0
 K1400000235,883,0/3,2,live,unmodelled,0,0,0
 K1400000235,883,0/3-1,3,live,unmodelled,0,0,0
 K1400000235,883,0/4,4,live,unmodelled,0,0,0
@@ -21224,8 +21224,8 @@ K1500000375,222,1/3,3,live,relation,0,0,0
 K1500000375,222,1/4,4,live,relation,0,0,0
 K1500000375,222,1-1,5,live,unmodelled,0,0,0
 K1500000375,222,1-1/1,6,live,dependency,0,0,0
-K1500000375,222,1-1/2,7,live,unmodelled,0,0,0
-K1500000375,222,1-1/3,8,live,unmodelled,0,0,0
+K1500000375,222,1-1/2,7,live,fragment,0,0,0
+K1500000375,222,1-1/3,8,live,fragment,0,0,0
 K1500000375,222,1-1/4,9,live,dependency,0,0,0
 K1500000375,222,2,10,live,unmodelled,0,0,0
 K1500000375,222,3,11,live,time-window,0,0,0
@@ -22139,7 +22139,7 @@ K1500000377,42,1,0,live,fragment,0,0,0
 K1500000377,42,2,1,live,gate,0,0,0
 K1500000377,42,3,2,live,gate,0,0,1
 K1500000377,43,,-1,live,unmodelled,0,0,0
-K1500000377,43,1,0,live,unmodelled,0,0,0
+K1500000377,43,1,0,live,fragment,0,0,0
 K1500000377,43,2,1,live,fragment,0,0,0
 K1500000377,44,,-1,live,clause,0,0,0
 K1500000377,45,,-1,live,unmodelled,0,0,0
@@ -22777,7 +22777,7 @@ K1500000377,137,1,0,live,unmodelled,0,0,0
 K1500000377,137,2,1,live,fragment,0,0,0
 K1500000377,137,3,2,live,fragment,0,0,0
 K1500000377,138,,-1,live,unmodelled,0,0,0
-K1500000377,138,1,0,live,unmodelled,0,0,0
+K1500000377,138,1,0,live,fragment,0,0,0
 K1500000377,138,1/1,1,live,relation,0,0,0
 K1500000377,138,1/2,2,live,relation,0,0,0
 K1500000377,138,1/3,3,live,relation,0,0,0
@@ -23213,7 +23213,7 @@ K1500000377,224,2,1,live,unmodelled,0,0,0
 K1500000377,225,,-1,live,unmodelled,0,0,0
 K1500000377,225,1,0,live,fragment,0,0,1
 K1500000377,225,2,1,live,unmodelled,0,0,0
-K1500000377,225,3,2,live,unmodelled,0,0,0
+K1500000377,225,3,2,live,fragment,0,0,0
 K1500000377,226,,-1,live,unmodelled,0,0,0
 K1500000377,226,1,0,live,unmodelled,0,0,0
 K1500000377,226,2,1,live,unmodelled,0,0,0
@@ -23465,7 +23465,7 @@ K1500000377,277,0/9,8,live,relation,0,0,0
 K1500000377,278,,-1,live,unmodelled,0,0,0
 K1500000377,278,1,0,live,fragment,0,0,0
 K1500000377,278,2,1,live,clause,0,0,1
-K1500000377,278,3,2,live,unmodelled,0,0,0
+K1500000377,278,3,2,live,fragment,0,0,0
 K1500000377,278,4,3,live,fragment,0,0,0
 K1500000377,279,,-1,live,unmodelled,0,0,0
 K1500000377,279,0/1,0,live,relation,0,0,0
@@ -23903,7 +23903,7 @@ K1500000377,409,4,4,live,clause,0,0,0
 K1500000377,410,,-1,live,unmodelled,0,0,0
 K1500000377,410,1,0,live,fragment,0,0,1
 K1500000377,410,2,1,live,dependency,0,0,0
-K1500000377,410,3,2,live,unmodelled,0,0,0
+K1500000377,410,3,2,live,fragment,0,0,0
 K1500000377,410,4,3,live,unmodelled,0,0,0
 K1500000377,411,,-1,live,gate,0,0,1
 K1500000377,412,,-1,live,unmodelled,0,0,0
@@ -24029,7 +24029,7 @@ K1500000377,434,2/3,4,live,fragment,0,0,0
 K1500000377,434,2/4,5,live,unmodelled,0,0,0
 K1500000377,434,2/5,6,live,unmodelled,0,0,0
 K1500000377,434,3,7,live,fragment,0,0,1
-K1500000377,434,4,8,live,unmodelled,0,0,0
+K1500000377,434,4,8,live,fragment,0,0,0
 K1500000377,434,5,9,excluded,excluded,,,
 K1500000377,435,,-1,live,unmodelled,0,0,0
 K1500000377,435,1,0,live,fragment,0,0,0
@@ -25006,7 +25006,7 @@ K1500000414,53,8,12,live,manual-partial,1,0,0
 K1500000414,53,9,13,live,manual-partial,2,0,0
 K1500000414,53,10,14,live,manual-partial,2,0,0
 K1500000414,53,11,15,live,fragment,0,0,0
-K1500000414,53,12,16,live,unmodelled,0,0,0
+K1500000414,53,12,16,live,fragment,0,0,0
 K1500000414,53,12/1,17,live,unmodelled,0,0,0
 K1500000414,53,12/2,18,live,dependency,0,0,0
 K1500000414,53,12/3,19,live,unmodelled,0,0,0
@@ -25034,7 +25034,7 @@ K1500000414,57,1/3,3,live,unmodelled,0,0,0
 K1500000414,57,1/4,4,live,unmodelled,0,0,0
 K1500000414,57,1/5,5,live,unmodelled,0,0,0
 K1500000414,57,1/6,6,live,manual-partial,1,0,0
-K1500000414,57,2,7,live,unmodelled,0,0,0
+K1500000414,57,2,7,live,fragment,0,0,0
 K1500000414,58,,-1,live,unmodelled,0,0,0
 K1500000414,58,1,0,live,manual-partial,1,0,0
 K1500000414,58,1/1,1,live,relation,0,0,0
@@ -26668,14 +26668,14 @@ K1700000123,34,7/5,11,live,dependency,0,0,0
 K1700000123,34,7/6,12,live,fragment,0,0,0
 K1700000123,34,7/7,13,live,unmodelled,0,0,0
 K1700000123,34,7/8,14,live,dependency,0,0,0
-K1700000123,34,7/9,15,live,unmodelled,0,0,0
-K1700000123,34,7/10,16,live,unmodelled,0,0,0
+K1700000123,34,7/9,15,live,fragment,0,0,0
+K1700000123,34,7/10,16,live,fragment,0,0,0
 K1700000123,34,7/11,17,live,dependency,0,0,0
 K1700000123,34,7/12,18,live,unmodelled,0,0,0
 K1700000123,34,7/13,19,live,unmodelled,0,0,0
 K1700000123,34,7/14,20,live,dependency,0,0,0
 K1700000123,34,7/15,21,live,unmodelled,0,0,0
-K1700000123,34,7/16,22,live,unmodelled,0,0,0
+K1700000123,34,7/16,22,live,fragment,0,0,0
 K1700000123,34,7/17,23,live,unmodelled,0,0,0
 K1700000123,34,8,24,live,dependency,0,0,0
 K1700000123,34,9,25,live,list-rule,0,0,0
@@ -26686,14 +26686,14 @@ K1700000123,34,11,29,live,dependency,0,0,0
 K1700000123,34,11/1,30,live,unmodelled,0,0,0
 K1700000123,34,11/2,31,live,unmodelled,0,0,0
 K1700000123,34,11/3,32,live,dependency,0,0,0
-K1700000123,34,11/4,33,live,unmodelled,0,0,0
-K1700000123,34,11/5,34,live,unmodelled,0,0,0
+K1700000123,34,11/4,33,live,fragment,0,0,0
+K1700000123,34,11/5,34,live,fragment,0,0,0
 K1700000123,34,12,35,live,dependency,0,0,0
 K1700000123,34,13,36,live,dependency,0,0,0
 K1700000123,34,14,37,live,dependency,0,0,0
 K1700000123,34,15,38,live,dependency,0,0,0
 K1700000123,35,,-1,live,unmodelled,0,0,0
-K1700000123,35,1,0,live,unmodelled,0,0,0
+K1700000123,35,1,0,live,fragment,0,0,0
 K1700000123,35,2,1,live,dependency,0,0,0
 K1700000123,36,,-1,live,unmodelled,0,0,0
 K1700000123,36,1,0,live,unmodelled,0,0,0
@@ -26788,7 +26788,7 @@ K1700000123,47,2,1,live,unmodelled,0,0,0
 K1700000123,47,3,2,live,list-rule,0,0,0
 K1700000123,47,3/1,3,live,relation,0,0,0
 K1700000123,47,3/2,4,live,relation,0,0,0
-K1700000123,47,4,5,live,unmodelled,0,0,0
+K1700000123,47,4,5,live,fragment,0,0,0
 K1700000123,47,5,6,live,time-window,0,0,0
 K1700000123,47,6,7,live,list-rule,0,0,0
 K1700000123,47,6/1,8,live,relation,0,0,0
@@ -26891,7 +26891,7 @@ K1700000123,63,2,1,live,unmodelled,0,0,0
 K1700000123,63,3,2,live,list-rule,0,0,0
 K1700000123,63,3/1,3,live,relation,0,0,0
 K1700000123,63,3/2,4,live,relation,0,0,0
-K1700000123,63,4,5,live,unmodelled,0,0,0
+K1700000123,63,4,5,live,fragment,0,0,0
 K1700000123,63,5,6,live,time-window,0,0,0
 K1700000123,63,6,7,live,unmodelled,0,0,0
 K1700000123,63,7,8,live,time-window,0,0,0
@@ -27101,7 +27101,7 @@ K1700000123,83,2/4,5,live,unmodelled,0,0,0
 K1700000123,83,2/5,6,live,unmodelled,0,0,0
 K1700000123,83,2/6,7,live,dependency,0,0,0
 K1700000123,83,2/7,8,live,dependency,0,0,0
-K1700000123,83,2/8,9,live,unmodelled,0,0,0
+K1700000123,83,2/8,9,live,fragment,0,0,0
 K1700000123,83,2/9,10,live,dependency,0,0,0
 K1700000123,83,2/10,11,live,dependency,0,0,0
 K1700000123,83,2/11,12,live,dependency,0,0,0
@@ -27120,7 +27120,7 @@ K1700000123,85,1,0,live,dependency,0,0,0
 K1700000123,85,2,1,live,unmodelled,0,0,0
 K1700000123,85,2/1,2,live,unmodelled,0,0,0
 K1700000123,85,2/2,3,live,dependency,0,0,0
-K1700000123,85,2/3,4,live,unmodelled,0,0,0
+K1700000123,85,2/3,4,live,fragment,0,0,0
 K1700000123,85,2/4,5,live,dependency,0,0,0
 K1700000123,85,3,6,live,fragment,0,0,1
 K1700000123,85,4,7,live,unmodelled,0,0,0
@@ -27142,7 +27142,7 @@ K1700000123,86,8,9,live,unmodelled,0,0,0
 K1700000123,86,9,10,live,list-rule,0,0,0
 K1700000123,86,9/1,11,live,relation,0,0,0
 K1700000123,86,9/2,12,live,relation,0,0,0
-K1700000123,86,10,13,live,unmodelled,0,0,0
+K1700000123,86,10,13,live,fragment,0,0,0
 K1700000123,86,11,14,live,dependency,0,0,0
 K1700000123,86,12,15,live,fragment,0,0,1
 K1700000123,87,,-1,live,unmodelled,0,0,0
@@ -27277,7 +27277,7 @@ K1700000123,97,1/3,3,live,relation,0,0,0
 K1700000123,97,1/4,4,live,relation,0,0,0
 K1700000123,97,1/5,5,live,relation,0,0,0
 K1700000123,97,2,6,live,unmodelled,0,0,0
-K1700000123,97,3,7,live,unmodelled,0,0,0
+K1700000123,97,3,7,live,fragment,0,0,0
 K1700000123,97,4,8,live,dependency,0,0,1
 K1700000123,97,5,9,live,dependency,0,0,1
 K1700000123,97,6,10,live,fragment,0,0,1
@@ -27290,10 +27290,10 @@ K1700000123,98,1,0,live,fragment,0,0,0
 K1700000123,98,2,1,live,unmodelled,0,0,0
 K1700000123,98,3,2,live,fragment,0,0,0
 K1700000123,98,4,3,live,unmodelled,0,0,0
-K1700000123,98,5,4,live,unmodelled,0,0,0
+K1700000123,98,5,4,live,fragment,0,0,0
 K1700000123,98,6,5,live,time-window,0,0,0
 K1700000123,99,,-1,live,unmodelled,0,0,0
-K1700000123,99,1,0,live,unmodelled,0,0,0
+K1700000123,99,1,0,live,fragment,0,0,0
 K1700000123,99,2,1,live,list-rule,0,0,0
 K1700000123,99,2/1,2,live,list-rule,0,0,0
 K1700000123,99,2/2,3,live,list-rule,0,0,0
@@ -27379,7 +27379,7 @@ K1700000123,104,5,7,live,dependency,0,0,0
 K1700000123,105,,-1,live,unmodelled,0,0,0
 K1700000123,105,1,0,live,dependency,0,0,0
 K1700000123,105,2,1,live,unmodelled,0,0,0
-K1700000123,105,3,2,live,unmodelled,0,0,0
+K1700000123,105,3,2,live,fragment,0,0,0
 K1700000123,105,4,3,live,dependency,0,0,0
 K1700000123,106,,-1,live,unmodelled,0,0,0
 K1700000123,106,1,0,live,fragment,0,0,0
@@ -27457,7 +27457,7 @@ K1700000123,112,5/1,14,live,unmodelled,0,0,0
 K1700000123,112,5/2,15,live,unmodelled,0,0,0
 K1700000123,112,6,16,live,unmodelled,0,0,0
 K1700000123,112,7,17,live,fragment,0,0,0
-K1700000123,112,8,18,live,unmodelled,0,0,0
+K1700000123,112,8,18,live,fragment,0,0,0
 K1700000123,113,,-1,live,unmodelled,0,0,0
 K1700000123,113,0/1,0,live,unmodelled,0,0,0
 K1700000123,113,0/2,1,live,unmodelled,0,0,0
@@ -27671,7 +27671,7 @@ K1700000123,136,2,1,live,unmodelled,0,0,0
 K1700000123,136,2/1,2,live,unmodelled,0,0,0
 K1700000123,136,2/2,3,live,dependency,0,0,0
 K1700000123,136,2/3,4,live,dependency,0,0,0
-K1700000123,136,2/4,5,live,unmodelled,0,0,0
+K1700000123,136,2/4,5,live,fragment,0,0,0
 K1700000123,136,2/5,6,live,dependency,0,0,0
 K1700000123,136,3,7,live,fragment,0,0,1
 K1700000123,136,4,8,live,unmodelled,0,0,0
@@ -27694,7 +27694,7 @@ K1700000123,137,8,9,live,unmodelled,0,0,0
 K1700000123,137,9,10,live,list-rule,0,0,0
 K1700000123,137,9/1,11,live,relation,0,0,0
 K1700000123,137,9/2,12,live,relation,0,0,0
-K1700000123,137,10,13,live,unmodelled,0,0,0
+K1700000123,137,10,13,live,fragment,0,0,0
 K1700000123,137,11,14,live,dependency,0,0,0
 K1700000123,137,12,15,live,fragment,0,0,1
 K1700000123,138,,-1,live,unmodelled,0,0,0
@@ -27868,7 +27868,7 @@ K1700000123,154,5/3,9,live,unmodelled,0,0,0
 K1700000123,154,5/4,10,live,unmodelled,0,0,0
 K1700000123,154,5/5,11,live,unmodelled,0,0,0
 K1700000123,154,6,12,live,fragment,0,0,0
-K1700000123,154,7,13,live,unmodelled,0,0,0
+K1700000123,154,7,13,live,fragment,0,0,0
 K1700000123,154,7/1,14,live,dependency,0,0,1
 K1700000123,154,7/2,15,live,unmodelled,0,0,0
 K1700000123,154,7/3,16,live,unmodelled,0,0,0
@@ -28459,7 +28459,7 @@ K1700000123,200,,-1,live,dependency,0,0,2
 K1700000123,201,,-1,live,unmodelled,0,0,0
 K1700000123,201,1,0,live,dependency,0,0,0
 K1700000123,201,1/1,1,live,unmodelled,0,0,0
-K1700000123,201,1/2,2,live,unmodelled,0,0,0
+K1700000123,201,1/2,2,live,fragment,0,0,0
 K1700000123,201,1/3,3,live,unmodelled,0,0,0
 K1700000123,201,1/4,4,live,unmodelled,0,0,0
 K1700000123,201,1/5,5,live,unmodelled,0,0,0
@@ -28487,7 +28487,7 @@ K1700000123,202,9,13,live,unmodelled,0,0,0
 K1700000123,202,9/1,14,live,unmodelled,0,0,0
 K1700000123,202,9/2,15,live,unmodelled,0,0,0
 K1700000123,202,9/3,16,live,dependency,0,0,0
-K1700000123,202,10,17,live,unmodelled,0,0,0
+K1700000123,202,10,17,live,fragment,0,0,0
 K1700000123,202,11,18,live,unmodelled,0,0,0
 K1700000123,203,,-1,live,unmodelled,0,0,0
 K1700000123,203,1,0,live,unmodelled,0,0,0
@@ -28902,7 +28902,7 @@ K1700000123,240,,-1,live,unmodelled,0,0,0
 K1700000123,241,,-1,live,unmodelled,0,0,0
 K1700000123,241,1,0,live,unmodelled,0,0,0
 K1700000123,241,1/1,1,live,fragment,0,0,0
-K1700000123,241,1/2,2,live,unmodelled,0,0,0
+K1700000123,241,1/2,2,live,fragment,0,0,0
 K1700000123,241,1/3,3,live,dependency,0,0,0
 K1700000123,241,1/4,4,live,dependency,0,0,0
 K1700000123,241,1/5,5,live,unmodelled,0,0,0
@@ -29061,7 +29061,7 @@ K1700000123,255,2,1,live,dependency,0,0,0
 K1700000123,256,,-1,live,unmodelled,0,0,0
 K1700000123,256,1,0,live,unmodelled,0,0,0
 K1700000123,256,2,1,live,unmodelled,0,0,0
-K1700000123,256,3,2,live,unmodelled,0,0,0
+K1700000123,256,3,2,live,fragment,0,0,0
 K1700000123,256,3/1,3,live,fragment,0,0,0
 K1700000123,256,3/2,4,live,unmodelled,0,0,0
 K1700000123,256,4,5,live,unmodelled,0,0,0
@@ -29119,7 +29119,7 @@ K1700000123,263,5,4,live,clause,0,0,0
 K1700000123,264,,-1,live,unmodelled,0,0,0
 K1700000123,264,1,0,live,gate,0,0,0
 K1700000123,264,2,1,live,unmodelled,0,0,0
-K1700000123,264,2/1,2,live,unmodelled,0,0,0
+K1700000123,264,2/1,2,live,fragment,0,0,0
 K1700000123,264,2/2,3,live,unmodelled,0,0,0
 K1700000123,264,2/3,4,live,unmodelled,0,0,0
 K1700000123,264,3,5,live,unmodelled,0,0,0
@@ -29285,7 +29285,7 @@ K1700000123,280,,-1,live,unmodelled,0,0,0
 K1700000123,281,,-1,live,unmodelled,0,0,0
 K1700000123,281,1,0,live,unmodelled,0,0,0
 K1700000123,281,2,1,live,dependency,0,0,0
-K1700000123,281,3,2,live,unmodelled,0,0,0
+K1700000123,281,3,2,live,fragment,0,0,0
 K1700000123,281,4,3,live,unmodelled,0,0,0
 K1700000123,281,5,4,live,fragment,0,0,0
 K1700000123,281,6,5,live,unmodelled,0,0,0
@@ -29422,10 +29422,10 @@ K1700000123,288,4/10,13,live,relation,0,0,0
 K1700000123,288,5,14,live,dependency,0,0,0
 K1700000123,288,6,15,live,unmodelled,0,0,0
 K1700000123,288,7,16,live,unmodelled,0,0,0
-K1700000123,288,7/1,17,live,unmodelled,0,0,0
+K1700000123,288,7/1,17,live,fragment,0,0,0
 K1700000123,288,7/2,18,live,dependency,0,0,0
-K1700000123,288,7/3,19,live,unmodelled,0,0,0
-K1700000123,288,7/4,20,live,unmodelled,0,0,0
+K1700000123,288,7/3,19,live,fragment,0,0,0
+K1700000123,288,7/4,20,live,fragment,0,0,0
 K1700000123,288,7/5,21,live,unmodelled,0,0,0
 K1700000123,288,7/6,22,live,unmodelled,0,0,0
 K1700000123,288,7/7,23,live,unmodelled,0,0,0
@@ -29439,7 +29439,7 @@ K1700000123,289,2,1,live,unmodelled,0,0,0
 K1700000123,289,2/1,2,live,dependency,0,0,0
 K1700000123,289,2/2,3,live,dependency,0,0,0
 K1700000123,289,3,4,live,dependency,0,0,0
-K1700000123,289,4,5,live,unmodelled,0,0,0
+K1700000123,289,4,5,live,fragment,0,0,0
 K1700000123,290,,-1,live,unmodelled,0,0,0
 K1700000123,290,1,0,live,unmodelled,0,0,0
 K1700000123,290,1/1,1,live,unmodelled,0,0,0
@@ -29602,7 +29602,7 @@ K1700000123,298,2,1,live,unmodelled,0,0,0
 K1700000123,298,2/1,2,live,dependency,0,0,0
 K1700000123,298,2/2,3,live,dependency,0,0,0
 K1700000123,298,3,4,live,dependency,0,0,0
-K1700000123,298,4,5,live,unmodelled,0,0,0
+K1700000123,298,4,5,live,fragment,0,0,0
 K1700000123,299,,-1,live,unmodelled,0,0,0
 K1700000123,299,1,0,live,unmodelled,0,0,0
 K1700000123,299,1/1,1,live,unmodelled,0,0,0
@@ -29674,7 +29674,7 @@ K1700000123,305,1/2,2,live,dependency,0,0,0
 K1700000123,305,1/3,3,live,unmodelled,0,0,0
 K1700000123,305,2,4,live,unmodelled,0,0,0
 K1700000123,305,2/1,5,live,fragment,0,0,0
-K1700000123,305,2/2,6,live,unmodelled,0,0,0
+K1700000123,305,2/2,6,live,fragment,0,0,0
 K1700000123,305,2/3,7,live,unmodelled,0,0,0
 K1700000123,305,3,8,live,fragment,0,0,1
 K1700000123,305,4,9,live,fragment,0,0,0
@@ -29763,7 +29763,7 @@ K1700000123,312,3,2,live,fragment,0,0,0
 K1700000123,312,4,3,live,unmodelled,0,0,0
 K1700000123,312,4/1,4,live,unmodelled,0,0,0
 K1700000123,312,4/2,5,live,unmodelled,0,0,0
-K1700000123,312,5,6,live,unmodelled,0,0,0
+K1700000123,312,5,6,live,fragment,0,0,0
 K1700000123,313,,-1,live,unmodelled,0,0,0
 K1700000123,313,1,0,live,unmodelled,0,0,0
 K1700000123,313,2,1,live,list-rule,0,0,0
@@ -29821,7 +29821,7 @@ K1700000123,319,2/2,3,live,dependency,0,0,0
 K1700000123,319,2/3,4,live,dependency,0,0,0
 K1700000123,319,2/4,5,live,dependency,0,0,0
 K1700000123,319,2/5,6,live,dependency,0,0,0
-K1700000123,319,2/6,7,live,unmodelled,0,0,0
+K1700000123,319,2/6,7,live,fragment,0,0,0
 K1700000123,319,2/7,8,live,dependency,0,0,0
 K1700000123,319,3,9,live,unmodelled,0,0,0
 K1700000123,319,4,10,live,unmodelled,0,0,0
@@ -30142,14 +30142,14 @@ K1700000123,345,10,20,live,fragment,0,0,0
 K1700000123,346,,-1,live,unmodelled,0,0,0
 K1700000123,346,1,0,live,unmodelled,0,0,0
 K1700000123,346,1/1,1,live,unmodelled,0,0,0
-K1700000123,346,1/2,2,live,unmodelled,0,0,0
+K1700000123,346,1/2,2,live,fragment,0,0,0
 K1700000123,346,1/3,3,live,unmodelled,0,0,0
 K1700000123,346,1/4,4,live,unmodelled,0,0,0
 K1700000123,346,1/5,5,live,unmodelled,0,0,0
 K1700000123,346,2,6,live,fragment,0,0,0
 K1700000123,346,3,7,live,unmodelled,0,0,0
 K1700000123,346,3/1,8,live,unmodelled,0,0,0
-K1700000123,346,3/2,9,live,unmodelled,0,0,0
+K1700000123,346,3/2,9,live,fragment,0,0,0
 K1700000123,346,3/3,10,live,unmodelled,0,0,0
 K1700000123,346,3/4,11,live,unmodelled,0,0,0
 K1700000123,346,3/5,12,live,unmodelled,0,0,0
@@ -30237,8 +30237,8 @@ K1700000123,351,2/9,10,live,unmodelled,0,0,0
 K1700000123,351,2/10,11,live,dependency,0,0,0
 K1700000123,351,2/11,12,live,dependency,0,0,0
 K1700000123,351,2/12,13,live,dependency,0,0,0
-K1700000123,351,2/13,14,live,unmodelled,0,0,0
-K1700000123,351,2/14,15,live,unmodelled,0,0,0
+K1700000123,351,2/13,14,live,fragment,0,0,0
+K1700000123,351,2/14,15,live,fragment,0,0,0
 K1700000123,351,2/15,16,live,dependency,0,0,0
 K1700000123,351,2/16,17,live,dependency,0,0,0
 K1700000123,351,3,18,live,fragment,0,0,1
@@ -30304,7 +30304,7 @@ K1700000123,353,4,3,live,gate,0,0,0
 K1700000123,353,5,4,live,list-rule,0,0,0
 K1700000123,353,5/1,5,live,relation,0,0,0
 K1700000123,353,5/2,6,live,relation,0,0,0
-K1700000123,353,6,7,live,unmodelled,0,0,0
+K1700000123,353,6,7,live,fragment,0,0,0
 K1700000123,353,7,8,live,dependency,0,0,0
 K1700000123,353,8,9,live,unmodelled,0,0,0
 K1700000123,353,9,10,live,list-rule,0,0,0
@@ -30361,7 +30361,7 @@ K1700000123,358,1,0,live,unmodelled,0,0,0
 K1700000123,358,2,1,live,dependency,0,0,1
 K1700000123,358,3,2,live,unmodelled,0,0,0
 K1700000123,358,4,3,live,dependency,0,0,1
-K1700000123,358,4/1,4,live,unmodelled,0,0,0
+K1700000123,358,4/1,4,live,fragment,0,0,0
 K1700000123,358,4/2,5,live,unmodelled,0,0,0
 K1700000123,358,5,6,live,unmodelled,0,0,0
 K1700000123,358,5/1,7,live,unmodelled,0,0,0
@@ -30549,7 +30549,7 @@ K1700000123,370,4,5,live,fragment,0,0,0
 K1700000123,370,5,6,live,list-rule,0,0,0
 K1700000123,370,5/1,7,live,relation,0,0,0
 K1700000123,370,5/2,8,live,relation,0,0,0
-K1700000123,370,6,9,live,unmodelled,0,0,0
+K1700000123,370,6,9,live,fragment,0,0,0
 K1700000123,370,7,10,live,fragment,0,0,0
 K1700000123,371,,-1,live,unmodelled,0,0,0
 K1700000123,371,1,0,live,unmodelled,0,0,0
@@ -31140,7 +31140,7 @@ K1700000123,413,6/1,6,live,relation,0,0,0
 K1700000123,413,6/2,7,live,relation,0,0,0
 K1700000123,413,6/3,8,live,relation,0,0,0
 K1700000123,413,6/4,9,live,relation,0,0,0
-K1700000123,413,7,10,live,unmodelled,0,0,0
+K1700000123,413,7,10,live,fragment,0,0,0
 K1700000123,413,8,11,live,gate,0,0,0
 K1700000123,413,9,12,live,list-rule,0,0,0
 K1700000123,413,9/1,13,live,relation,0,0,0
@@ -31683,7 +31683,7 @@ K1700000123,453,3,2,live,unmodelled,0,0,0
 K1700000123,453,4,3,live,dependency,0,0,0
 K1700000123,453,5,4,live,clause,0,0,0
 K1700000123,454,,-1,live,unmodelled,0,0,0
-K1700000123,454,1,0,live,unmodelled,0,0,0
+K1700000123,454,1,0,live,fragment,0,0,0
 K1700000123,454,2,1,live,dependency,0,0,0
 K1700000123,454,3,2,live,fragment,0,0,0
 K1700000123,454,4,3,live,dependency,0,0,0
@@ -32551,7 +32551,7 @@ K1700000123,534,7/5,29,live,relation,0,0,0
 K1700000123,534,7/6,30,live,relation,0,0,0
 K1700000123,534,7/7,31,live,relation,0,0,0
 K1700000123,534,8,32,live,time-window,0,0,0
-K1700000123,534,9,33,live,unmodelled,0,0,0
+K1700000123,534,9,33,live,fragment,0,0,0
 K1700000123,534,10,34,live,time-window,0,0,0
 K1700000123,534,11,35,live,fragment,0,0,1
 K1700000123,535,,-1,live,unmodelled,0,0,0
@@ -32988,7 +32988,7 @@ K1700000125,34,1/1,1,live,relation,0,0,0
 K1700000125,34,1/2,2,live,relation,0,0,0
 K1700000125,34,1/3,3,live,relation,0,0,0
 K1700000125,34,1/4,4,live,relation,0,0,0
-K1700000125,34,2,5,live,unmodelled,0,0,0
+K1700000125,34,2,5,live,fragment,0,0,0
 K1700000125,34,3,6,live,clause,0,0,0
 K1700000125,34,4,7,live,fragment,0,0,1
 K1700000125,34,5,8,live,gate,0,0,1
@@ -33677,7 +33677,7 @@ K1700000125,96,3/6,16,live,relation,0,0,0
 K1700000125,96,4,17,live,dependency,0,0,1
 K1700000125,97,,-1,live,unmodelled,0,0,0
 K1700000125,97,1,0,live,clause,0,0,0
-K1700000125,97,2,1,live,unmodelled,0,0,0
+K1700000125,97,2,1,live,fragment,0,0,0
 K1700000125,97,2-1,2,live,time-window,0,0,2
 K1700000125,97,3,3,live,list-rule,0,0,0
 K1700000125,97,3/1,4,live,relation,0,0,0
@@ -33688,7 +33688,7 @@ K1700000125,97,3/5,8,live,relation,0,0,0
 K1700000125,97,3/6,9,live,relation,0,0,0
 K1700000125,97,3/8,10,excluded,excluded,,,
 K1700000125,97,3/9,11,live,relation,0,0,0
-K1700000125,97,4,12,live,unmodelled,0,0,0
+K1700000125,97,4,12,live,fragment,0,0,0
 K1700000125,97,5,13,live,fragment,0,0,1
 K1700000125,98,,-1,live,unmodelled,0,0,0
 K1700000125,98,1,0,live,clause,0,0,0
@@ -33799,7 +33799,7 @@ K1700000125,107,5,7,live,unmodelled,0,0,0
 K1700000125,107,5/1,8,live,time-window,0,0,0
 K1700000125,107,5/2,9,live,unmodelled,0,0,0
 K1700000125,107,5/3,10,live,unmodelled,0,0,0
-K1700000125,107,5/4,11,live,unmodelled,0,0,0
+K1700000125,107,5/4,11,live,fragment,0,0,0
 K1700000125,107,6,12,live,unmodelled,0,0,0
 K1700000125,107,6/1,13,live,time-window,0,0,2
 K1700000125,107,6/2,14,live,fragment,0,0,1
@@ -33809,7 +33809,7 @@ K1700000125,107,8,17,live,unmodelled,0,0,0
 K1700000125,107,8/1,18,live,fragment,0,0,1
 K1700000125,107,8/2,19,live,time-window,0,0,1
 K1700000125,107,8-1,20,live,dependency,0,0,0
-K1700000125,107,9,21,live,unmodelled,0,0,0
+K1700000125,107,9,21,live,fragment,0,0,0
 K1700000125,107,9/1,22,live,unmodelled,0,0,0
 K1700000125,107,9/2,23,live,unmodelled,0,0,0
 K1700000125,107,10,24,live,dependency,0,0,0
@@ -33853,7 +33853,7 @@ K1700000125,110,2/7,10,live,dependency,0,0,0
 K1700000125,110,3,11,live,unmodelled,0,0,0
 K1700000125,110,4,12,live,unmodelled,0,0,0
 K1700000125,110,5,13,live,fragment,0,0,0
-K1700000125,110,6,14,live,unmodelled,0,0,0
+K1700000125,110,6,14,live,fragment,0,0,0
 K1700000125,110,7,15,live,fragment,0,0,0
 K1700000125,111,,-1,live,unmodelled,0,0,0
 K1700000125,111,1,0,live,clause,0,0,0
@@ -33991,9 +33991,9 @@ K1700000125,117,5/5,21,live,list-rule,0,0,0
 K1700000125,117,6,22,live,dependency,0,0,0
 K1700000125,117,6/1,23,live,unmodelled,0,0,0
 K1700000125,117,6/2,24,live,unmodelled,0,0,0
-K1700000125,117,6/3,25,live,unmodelled,0,0,0
-K1700000125,117,6/4,26,live,unmodelled,0,0,0
-K1700000125,117,6/5,27,live,unmodelled,0,0,0
+K1700000125,117,6/3,25,live,fragment,0,0,0
+K1700000125,117,6/4,26,live,fragment,0,0,0
+K1700000125,117,6/5,27,live,fragment,0,0,0
 K1700000125,117,7,28,live,gate,0,0,1
 K1700000125,117,8,29,live,time-window,0,0,0
 K1700000125,117,9,30,live,list-rule,0,0,0
@@ -34227,7 +34227,7 @@ K1700000125,126,11,28,live,dependency,0,0,0
 K1700000125,127,,-1,live,unmodelled,0,0,0
 K1700000125,127,1,0,live,fragment,0,0,0
 K1700000125,127,2,1,live,unmodelled,0,0,0
-K1700000125,127,2/1,2,live,unmodelled,0,0,0
+K1700000125,127,2/1,2,live,fragment,0,0,0
 K1700000125,127,2/2,3,live,dependency,0,0,0
 K1700000125,127,3,4,live,fragment,0,0,2
 K1700000125,127,3/1,5,live,time-window,0,0,0
@@ -34237,12 +34237,12 @@ K1700000125,127,4/1,8,live,unmodelled,0,0,0
 K1700000125,127,4/2,9,live,unmodelled,0,0,0
 K1700000125,127,4/3,10,live,unmodelled,0,0,0
 K1700000125,127,4/4,11,live,unmodelled,0,0,0
-K1700000125,127,5,12,live,unmodelled,0,0,0
+K1700000125,127,5,12,live,fragment,0,0,0
 K1700000125,128,,-1,live,unmodelled,0,0,0
 K1700000125,128,1,0,live,fragment,0,0,2
 K1700000125,128,2,1,live,unmodelled,0,0,0
 K1700000125,128,3,2,live,clause,0,0,0
-K1700000125,128,4,3,live,unmodelled,0,0,0
+K1700000125,128,4,3,live,fragment,0,0,0
 K1700000125,129,,-1,live,unmodelled,0,0,0
 K1700000125,129,1,0,live,fragment,0,0,1
 K1700000125,129,1/1,1,live,dependency,0,0,0
@@ -34250,7 +34250,7 @@ K1700000125,129,1/2,2,live,dependency,0,0,0
 K1700000125,129,1/3,3,live,percentage,0,0,0
 K1700000125,129,1-1,4,live,unmodelled,0,0,0
 K1700000125,129,2,5,live,unmodelled,0,0,0
-K1700000125,129,3,6,live,unmodelled,0,0,0
+K1700000125,129,3,6,live,fragment,0,0,0
 K1700000125,130,,-1,live,unmodelled,0,0,0
 K1700000125,130,1,0,live,dependency,0,0,1
 K1700000125,130,2,1,live,dependency,0,0,2
@@ -34426,7 +34426,7 @@ K1700000125,147,1,0,live,unmodelled,0,0,0
 K1700000125,147,2,1,live,fragment,0,0,2
 K1700000125,147,3,2,live,dependency,0,0,3
 K1700000125,147,4,3,live,fragment,0,0,1
-K1700000125,147,4/1,4,live,unmodelled,0,0,0
+K1700000125,147,4/1,4,live,fragment,0,0,0
 K1700000125,147,4/2,5,live,unmodelled,0,0,0
 K1700000125,147,4/3,6,live,unmodelled,0,0,0
 K1700000125,147,5,7,live,fragment,0,0,0
@@ -34602,7 +34602,7 @@ K1700000125,164,6,14,live,fragment,0,0,1
 K1700000125,164,7,15,live,unmodelled,0,0,0
 K1700000125,164,7/1,16,live,fragment,0,0,1
 K1700000125,164,7/2,17,live,time-window,0,0,1
-K1700000125,164,8,18,live,unmodelled,0,0,0
+K1700000125,164,8,18,live,fragment,0,0,0
 K1700000125,164,8/1,19,live,unmodelled,0,0,0
 K1700000125,164,8/2,20,live,unmodelled,0,0,0
 K1700000125,164,9,21,live,dependency,0,0,0
@@ -34779,7 +34779,7 @@ K1700000125,178,1/1,1,live,dependency,0,0,0
 K1700000125,178,1/2,2,live,dependency,0,0,0
 K1700000125,178,1/3,3,live,percentage,0,0,0
 K1700000125,178,2,4,live,unmodelled,0,0,0
-K1700000125,178,3,5,live,unmodelled,0,0,0
+K1700000125,178,3,5,live,fragment,0,0,0
 K1700000125,179,,-1,live,unmodelled,0,0,0
 K1700000125,179,1,0,live,dependency,0,2,2
 K1700000125,179,1/1,1,live,unmodelled,0,0,0
@@ -34918,7 +34918,7 @@ K1700000125,187,10/3,27,live,list-rule,0,0,0
 K1700000125,188,,-1,live,unmodelled,0,0,0
 K1700000125,188,1,0,live,time-window,0,0,2
 K1700000125,188,2,1,live,time-window,0,0,1
-K1700000125,188,3,2,live,unmodelled,0,0,0
+K1700000125,188,3,2,live,fragment,0,0,0
 K1700000125,188,4,3,live,unmodelled,0,0,0
 K1700000125,188,5,4,live,gate,0,0,0
 K1700000125,188,6,5,live,clause,0,0,0
@@ -38223,7 +38223,7 @@ K2000000360,32,1/4,5,live,list-rule,0,0,0
 K2000000360,32,1/5,6,live,list-rule,0,0,0
 K2000000360,32,1/6,7,live,list-rule,0,0,0
 K2000000360,32,2,8,live,fragment,0,0,1
-K2000000360,32,3,9,live,unmodelled,0,0,0
+K2000000360,32,3,9,live,fragment,0,0,0
 K2000000360,32,3/1,10,live,unmodelled,0,0,0
 K2000000360,32,3/2,11,live,unmodelled,0,0,0
 K2000000360,32,3/3,12,live,unmodelled,0,0,0
@@ -38333,7 +38333,7 @@ K2000000360,38,1/12,13,live,unmodelled,0,0,0
 K2000000360,38,1/13,14,live,unmodelled,0,0,0
 K2000000360,38,1/14,15,live,unmodelled,0,0,0
 K2000000360,38,1/15,16,live,unmodelled,0,0,0
-K2000000360,38,2,17,live,unmodelled,0,0,0
+K2000000360,38,2,17,live,fragment,0,0,0
 K2000000360,38,2/1,18,live,unmodelled,0,0,0
 K2000000360,38,2/2,19,live,unmodelled,0,0,0
 K2000000360,38,2/3,20,live,unmodelled,0,0,0
@@ -39626,7 +39626,7 @@ K2000000360,137,1/1,1,live,unmodelled,0,0,0
 K2000000360,137,1/2,2,live,unmodelled,0,0,0
 K2000000360,137,1/3,3,live,unmodelled,0,0,0
 K2000000360,137,1/4,4,live,unmodelled,0,0,0
-K2000000360,137,2,5,live,unmodelled,0,0,0
+K2000000360,137,2,5,live,fragment,0,0,0
 K2000000360,137,3,6,live,unmodelled,0,0,0
 K2000000360,137,4,7,live,unmodelled,0,0,0
 K2000000360,138,,-1,live,unmodelled,0,0,0
@@ -39832,7 +39832,7 @@ K2000000360,166,5/3,10,live,unmodelled,0,0,0
 K2000000360,166,6,11,live,gate,0,0,0
 K2000000360,166,7,12,live,dependency,0,0,0
 K2000000360,166,8,13,live,dependency,0,0,0
-K2000000360,166,9,14,live,unmodelled,0,0,0
+K2000000360,166,9,14,live,fragment,0,0,0
 K2000000360,166,10,15,live,fragment,0,0,2
 K2000000360,166,11,16,live,dependency,0,0,0
 K2000000360,166,12,17,live,dependency,0,0,0
@@ -41653,7 +41653,7 @@ K2100000400,72,4/15,18,live,list-rule,0,0,0
 K2100000400,72,5,19,live,gate,0,0,1
 K2100000400,72,6,20,live,time-window,0,0,1
 K2100000400,72,7,21,live,unmodelled,0,0,0
-K2100000400,72,7/1,22,live,unmodelled,0,0,0
+K2100000400,72,7/1,22,live,fragment,0,0,0
 K2100000400,72,7/2,23,live,dependency,0,0,0
 K2100000400,72,7/3,24,live,unmodelled,0,0,0
 K2100000400,72,8,25,live,dependency,0,0,1
@@ -46455,7 +46455,7 @@ K2300000224,92,3/3,13,live,relation,0,0,0
 K2300000224,92,3/4,14,live,relation,0,0,0
 K2300000224,92,3/5,15,live,relation,0,0,0
 K2300000224,92,3/6,16,live,relation,0,0,0
-K2300000224,92,4,17,live,unmodelled,0,0,0
+K2300000224,92,4,17,live,fragment,0,0,0
 K2300000224,92,5,18,live,fragment,0,0,0
 K2300000224,93,,-1,live,unmodelled,0,0,0
 K2300000224,93,1,0,live,dependency,0,0,0
@@ -46909,7 +46909,7 @@ K2300000224,141,1/2,2,live,unmodelled,0,0,0
 K2300000224,141,1/3,3,live,unmodelled,0,0,0
 K2300000224,141,1/4,4,live,unmodelled,0,0,0
 K2300000224,141,2,5,live,clause,0,0,0
-K2300000224,141,3,6,live,unmodelled,0,0,0
+K2300000224,141,3,6,live,fragment,0,0,0
 K2300000224,141,4,7,live,list-rule,0,0,0
 K2300000224,141,4/1,8,live,relation,0,0,0
 K2300000224,141,4/2,9,live,relation,0,0,0
@@ -47831,7 +47831,7 @@ K2300000224,239,7,8,live,age,0,0,0
 K2300000224,239,8,9,live,unmodelled,0,0,0
 K2300000224,240,,-1,live,unmodelled,0,0,0
 K2300000224,240,1,0,live,dependency,0,0,0
-K2300000224,240,2,1,live,unmodelled,0,0,0
+K2300000224,240,2,1,live,fragment,0,0,0
 K2300000224,240,3,2,live,unmodelled,0,0,0
 K2300000224,240,4,3,live,dependency,0,0,0
 K2300000224,240,5,4,live,unmodelled,0,0,0
@@ -50398,7 +50398,7 @@ K2500000178,14,1,0,live,unmodelled,0,0,0
 K2500000178,14,2,1,live,gate,0,0,0
 K2500000178,14,3,2,live,unmodelled,0,0,0
 K2500000178,14,4,3,live,dependency,0,0,0
-K2500000178,14,5,4,live,unmodelled,0,0,0
+K2500000178,14,5,4,live,fragment,0,0,0
 K2500000178,15,,-1,live,unmodelled,0,0,0
 K2500000178,16,,-1,live,unmodelled,0,0,0
 K2500000178,16,1,0,live,unmodelled,0,0,0
@@ -54024,7 +54024,7 @@ K2500000214,194,1/3,3,live,relation,0,0,0
 K2500000214,194,1/4,4,live,relation,0,0,0
 K2500000214,194,2,5,live,unmodelled,0,0,0
 K2500000214,194,2/1,6,live,dependency,0,0,0
-K2500000214,194,2/2,7,live,unmodelled,0,0,0
+K2500000214,194,2/2,7,live,fragment,0,0,0
 K2500000214,194,3,8,live,dependency,0,0,0
 K2500000214,195,,-1,live,unmodelled,0,0,0
 K2500000214,195,1,0,live,fragment,0,0,0
@@ -54116,7 +54116,7 @@ K2500000214,203,1/9,9,live,dependency,0,0,0
 K2500000214,203,1/10,10,live,unmodelled,0,0,0
 K2500000214,203,2,11,live,unmodelled,0,0,0
 K2500000214,203,3,12,live,dependency,0,0,1
-K2500000214,203,4,13,live,unmodelled,0,0,0
+K2500000214,203,4,13,live,fragment,0,0,0
 K2500000214,203,5,14,live,unmodelled,0,0,0
 K2500000214,203,5/1,15,live,unmodelled,0,0,0
 K2500000214,203,5/2,16,live,unmodelled,0,0,0
@@ -54131,7 +54131,7 @@ K2500000214,204,2,1,live,unmodelled,0,0,0
 K2500000214,204,3,2,live,unmodelled,0,0,0
 K2500000214,204,4,3,live,fragment,0,0,0
 K2500000214,204,5,4,live,fragment,0,0,0
-K2500000214,204,6,5,live,unmodelled,0,0,0
+K2500000214,204,6,5,live,fragment,0,0,0
 K2500000214,205,,-1,live,unmodelled,0,0,0
 K2500000214,205,1,0,live,dependency,0,0,0
 K2500000214,205,2,1,live,list-rule,0,0,0
@@ -54739,7 +54739,7 @@ K2500000214,259,1,0,live,unmodelled,0,0,0
 K2500000214,259,2,1,live,unmodelled,0,0,0
 K2500000214,259,2/1,2,live,dependency,0,0,0
 K2500000214,259,2/2,3,live,dependency,0,0,0
-K2500000214,259,2/3,4,live,unmodelled,0,0,0
+K2500000214,259,2/3,4,live,fragment,0,0,0
 K2500000214,259,3,5,live,dependency,0,0,1
 K2500000214,259,4,6,live,fragment,0,0,1
 K2500000214,259,4/1,7,live,unmodelled,0,0,0
@@ -55006,7 +55006,7 @@ K2500000214,279,16,33,live,fragment,0,0,1
 K2500000214,279,16/1,34,live,unmodelled,0,0,0
 K2500000214,279,16/2,35,live,unmodelled,0,0,0
 K2500000214,279,17,36,live,unmodelled,0,0,0
-K2500000214,279,18,37,live,unmodelled,0,0,0
+K2500000214,279,18,37,live,fragment,0,0,0
 K2500000214,279,19,38,live,fragment,0,0,0
 K2500000214,280,,-1,live,unmodelled,0,0,0
 K2500000214,280,1,0,live,clause,0,0,0
@@ -55557,7 +55557,7 @@ K2500000214,337,2/4,12,live,unmodelled,0,0,0
 K2500000214,337,2/5,13,live,unmodelled,0,0,0
 K2500000214,337,2/6,14,live,unmodelled,0,0,0
 K2500000214,337,2/7,15,live,unmodelled,0,0,0
-K2500000214,337,2/8,16,live,unmodelled,0,0,0
+K2500000214,337,2/8,16,live,fragment,0,0,0
 K2500000214,337,2/9,17,live,unmodelled,0,0,0
 K2500000214,337,2/10,18,live,unmodelled,0,0,0
 K2500000214,337,2/11,19,live,unmodelled,0,0,0
@@ -56608,7 +56608,7 @@ K2500000214,456,1,0,live,list-rule,0,0,0
 K2500000214,456,1/1,1,live,relation,0,0,0
 K2500000214,456,1/2,2,live,relation,0,0,0
 K2500000214,456,1/3,3,live,relation,0,0,0
-K2500000214,456,2,4,live,unmodelled,0,0,0
+K2500000214,456,2,4,live,fragment,0,0,0
 K2500000214,457,,-1,live,unmodelled,0,0,0
 K2500000214,458,,-1,live,dependency,0,0,0
 K2500000214,459,,-1,live,unmodelled,0,0,0
@@ -56647,7 +56647,7 @@ K2500000214,460,9/2,17,live,unmodelled,0,0,0
 K2500000214,460,9/3,18,live,unmodelled,0,0,0
 K2500000214,460,10,19,live,unmodelled,0,0,0
 K2500000214,460,11,20,live,fragment,0,0,0
-K2500000214,460,11/1,21,live,unmodelled,0,0,0
+K2500000214,460,11/1,21,live,fragment,0,0,0
 K2500000214,460,11/2,22,live,unmodelled,0,0,0
 K2500000214,460,11/3,23,live,unmodelled,0,0,0
 K2500000214,460,11/4,24,live,unmodelled,0,0,0
@@ -56749,7 +56749,7 @@ K2500000214,468,1/1,1,live,relation,0,0,0
 K2500000214,468,1/2,2,live,relation,0,0,0
 K2500000214,468,1/3,3,live,relation,0,0,0
 K2500000214,468,1/4,4,live,relation,0,0,0
-K2500000214,468,2,5,live,unmodelled,0,0,0
+K2500000214,468,2,5,live,fragment,0,0,0
 K2500000214,468,3,6,live,unmodelled,0,0,0
 K2500000214,468,4,7,live,fragment,0,0,0
 K2500000214,468,4/1,8,live,unmodelled,0,0,0
@@ -56942,7 +56942,7 @@ K2500000214,480,2,1,live,dependency,0,0,1
 K2500000214,480,3,2,live,dependency,0,0,0
 K2500000214,480,4,3,live,unmodelled,0,0,0
 K2500000214,480,5,4,live,dependency,0,0,0
-K2500000214,480,6,5,live,unmodelled,0,0,0
+K2500000214,480,6,5,live,fragment,0,0,0
 K2500000214,480,6/1,6,live,unmodelled,0,0,0
 K2500000214,480,6/2,7,live,unmodelled,0,0,0
 K2500000214,480,6/3,8,live,dependency,0,0,0
@@ -57134,7 +57134,7 @@ K2500000214,499,2,1,live,fragment,0,0,1
 K2500000214,499,2/1,2,live,unmodelled,0,0,0
 K2500000214,499,2/2,3,live,unmodelled,0,0,0
 K2500000214,499,3,4,live,fragment,0,0,1
-K2500000214,499,3/1,5,live,unmodelled,0,0,0
+K2500000214,499,3/1,5,live,fragment,0,0,0
 K2500000214,499,3/2,6,live,unmodelled,0,0,0
 K2500000214,499,3/3,7,live,unmodelled,0,0,0
 K2500000214,499,4,8,live,dependency,0,0,0
@@ -57149,7 +57149,7 @@ K2500000214,500,2,3,live,fragment,0,0,1
 K2500000214,500,2/1,4,live,unmodelled,0,0,0
 K2500000214,500,2/2,5,live,unmodelled,0,0,0
 K2500000214,500,3,6,live,fragment,0,0,1
-K2500000214,500,3/1,7,live,unmodelled,0,0,0
+K2500000214,500,3/1,7,live,fragment,0,0,0
 K2500000214,500,3/2,8,live,unmodelled,0,0,0
 K2500000214,500,3/3,9,live,unmodelled,0,0,0
 K2500000214,500,4,10,live,unmodelled,0,0,0
@@ -58541,7 +58541,7 @@ K2500000214,671,0/4,3,live,unmodelled,0,0,0
 K2500000214,671,0/5,4,live,fragment,0,0,0
 K2500000214,672,,-1,live,unmodelled,0,0,0
 K2500000214,672,1,0,live,fragment,0,0,0
-K2500000214,672,1/1,1,live,unmodelled,0,0,0
+K2500000214,672,1/1,1,live,fragment,0,0,0
 K2500000214,672,1/2,2,live,unmodelled,0,0,0
 K2500000214,672,1/3,3,live,unmodelled,0,0,0
 K2500000214,672,1/4,4,live,unmodelled,0,0,0
@@ -58721,7 +58721,7 @@ K2500000214,687,1/5,5,live,percentage,0,0,0
 K2500000214,687,1/1,6,live,ambiguous-path,,0,0
 K2500000214,687,1/2,7,live,ambiguous-path,,0,0
 K2500000214,687,2,8,live,dependency,0,0,0
-K2500000214,687,3,9,live,unmodelled,0,0,0
+K2500000214,687,3,9,live,fragment,0,0,0
 K2500000214,687,4,10,live,dependency,0,0,1
 K2500000214,687,5,11,live,fragment,0,0,1
 K2500000214,687,6,12,live,time-window,0,0,0
@@ -58780,7 +58780,7 @@ K2500000214,691,2,1,live,fragment,0,0,1
 K2500000214,691,2/1,2,live,fragment,0,0,0
 K2500000214,691,2/2,3,live,unmodelled,0,0,0
 K2500000214,692,,-1,live,unmodelled,0,0,0
-K2500000214,692,1,0,live,unmodelled,0,0,0
+K2500000214,692,1,0,live,fragment,0,0,0
 K2500000214,692,2,1,live,dependency,0,0,0
 K2500000214,692,3,2,live,unmodelled,0,0,0
 K2500000214,692,4,3,live,unmodelled,0,0,0
@@ -59268,7 +59268,7 @@ K2500000214,736,,-1,live,unmodelled,0,0,0
 K2500000214,736,1,0,live,list-rule,0,0,0
 K2500000214,736,1/1,1,live,list-rule,0,0,0
 K2500000214,736,1/2,2,live,list-rule,0,0,0
-K2500000214,736,2,3,live,unmodelled,0,0,0
+K2500000214,736,2,3,live,fragment,0,0,0
 K2500000214,736,2/1,4,live,dependency,0,0,0
 K2500000214,736,2/2,5,live,unmodelled,0,0,0
 K2500000214,736,2/3,6,live,unmodelled,0,0,0
@@ -59354,7 +59354,7 @@ K2500000214,744,1/2,2,live,list-rule,0,0,0
 K2500000214,744,1/3,3,live,list-rule,0,0,0
 K2500000214,744,2,4,live,time-window,0,1,1
 K2500000214,745,,-1,live,unmodelled,0,0,0
-K2500000214,745,1,0,live,unmodelled,0,0,0
+K2500000214,745,1,0,live,fragment,0,0,0
 K2500000214,745,1/1,1,live,dependency,0,0,0
 K2500000214,745,1/2,2,live,unmodelled,0,0,0
 K2500000214,745,1/3,3,live,unmodelled,0,0,0
@@ -61130,8 +61130,8 @@ K2600000253,91,4,3,live,clause,0,0,0
 K2600000253,91,5,4,live,dependency,0,0,0
 K2600000253,91,6,5,live,fragment,0,0,0
 K2600000253,91,7,6,live,dependency,0,0,0
-K2600000253,91,7/1,7,live,unmodelled,0,0,0
-K2600000253,91,7/2,8,live,unmodelled,0,0,0
+K2600000253,91,7/1,7,live,fragment,0,0,0
+K2600000253,91,7/2,8,live,fragment,0,0,0
 K2600000253,91,8,9,live,dependency,0,0,0
 K2600000253,92,,-1,live,unmodelled,0,0,0
 K2600000253,92,1,0,live,unmodelled,0,0,0
@@ -62784,7 +62784,7 @@ K940001000_,70,6,5,live,unmodelled,0,0,0
 K940001000_,71,,-1,live,unmodelled,0,0,0
 K940001000_,71,1,0,live,unmodelled,0,0,0
 K940001000_,71,2,1,live,gate,0,0,0
-K940001000_,71,3,2,live,unmodelled,0,0,0
+K940001000_,71,3,2,live,fragment,0,0,0
 K940001000_,72,,-1,live,unmodelled,0,0,0
 K940001000_,72,1,0,live,unmodelled,0,0,0
 K940001000_,72,2,1,live,dependency,0,0,0
@@ -64424,7 +64424,7 @@ K990000409_,482,2,1,live,clause,0,0,0
 K990000409_,482,3,2,live,dependency,0,0,0
 K990000409_,483,,-1,live,unmodelled,0,0,0
 K990000409_,483,1,0,live,dependency,0,0,0
-K990000409_,483,2,1,live,unmodelled,0,0,0
+K990000409_,483,2,1,live,fragment,0,0,0
 K990000409_,483,3,2,live,fragment,0,0,0
 K990000409_,483,4,3,live,gate,0,0,0
 K990000409_,484,,-1,live,unmodelled,0,0,0
@@ -64536,7 +64536,7 @@ K990000409_,510,5,4,live,unmodelled,0,0,0
 K990000409_,511,,-1,live,unmodelled,0,0,0
 K990000409_,511,1,0,live,fragment,0,0,1
 K990000409_,511,2,1,live,clause,0,0,1
-K990000409_,511,3,2,live,unmodelled,0,0,0
+K990000409_,511,3,2,live,fragment,0,0,0
 K990000409_,512,,-1,live,unmodelled,0,0,0
 K990000409_,512,1,0,live,fragment,0,0,1
 K990000409_,512,2,1,live,fragment,0,0,1
@@ -67399,7 +67399,7 @@ Z000000132_,31,6,6,excluded,excluded,,,
 Z000000132_,31,7,7,live,unmodelled,0,0,0
 Z000000132_,31,8,8,live,fragment,0,0,0
 Z000000132_,31,8-1,9,live,dependency,0,0,0
-Z000000132_,31,9,10,live,unmodelled,0,0,0
+Z000000132_,31,9,10,live,fragment,0,0,0
 Z000000132_,31,10,11,live,fragment,0,0,0
 Z000000132_,32,,-1,live,unmodelled,0,0,0
 Z000000132_,32,1,0,live,unmodelled,0,0,0
@@ -67922,7 +67922,7 @@ Z2200000153,9,1/9,9,live,unmodelled,0,0,0
 Z2200000153,9,1/10,10,live,fragment,0,1,0
 Z2200000153,9,2,11,live,clause,0,0,0
 Z2200000153,9,3,12,live,fragment,0,0,0
-Z2200000153,9,4,13,live,unmodelled,0,0,0
+Z2200000153,9,4,13,live,fragment,0,0,0
 Z2200000153,9,5,14,live,unmodelled,0,0,0
 Z2200000153,10,,-1,live,unmodelled,0,0,0
 Z2200000153,10,1,0,live,fragment,0,0,1
@@ -70015,8 +70015,8 @@ Z2600000297,44,4/2,5,live,unmodelled,0,0,0
 Z2600000297,44,4/3,6,live,unmodelled,0,0,0
 Z2600000297,44,4/4,7,live,unmodelled,0,0,0
 Z2600000297,44,4/5,8,live,unmodelled,0,0,0
-Z2600000297,44,5,9,live,unmodelled,0,0,0
-Z2600000297,44,6,10,live,unmodelled,0,0,0
+Z2600000297,44,5,9,live,fragment,0,0,0
+Z2600000297,44,6,10,live,fragment,0,0,0
 Z2600000297,44,7,11,live,fragment,0,0,0
 Z2600000297,45,,-1,live,unmodelled,0,0,0
 Z2600000297,45,1,0,live,unmodelled,0,0,0
@@ -71224,7 +71224,7 @@ Z950002464_,97-1,,-1,live,unmodelled,0,0,0
 Z950002464_,97-1,1,0,live,percentage,0,0,0
 Z950002464_,97-1,2,1,live,unmodelled,0,0,0
 Z950002464_,97-1,3,2,live,dependency,0,0,0
-Z950002464_,97-1,4,3,live,unmodelled,0,0,0
+Z950002464_,97-1,4,3,live,fragment,0,0,0
 Z950002464_,97-1,5,4,live,time-window,0,1,1
 Z950002464_,97-1,6,5,live,gate,0,0,2
 Z950002464_,98,,-1,live,unmodelled,0,0,0
@@ -71339,7 +71339,7 @@ Z950002464_,111-1,,-1,live,unmodelled,0,0,0
 Z950002464_,111-1,1,0,live,percentage,0,0,0
 Z950002464_,111-1,2,1,live,unmodelled,0,0,0
 Z950002464_,111-1,3,2,live,dependency,0,0,0
-Z950002464_,111-1,4,3,live,unmodelled,0,0,0
+Z950002464_,111-1,4,3,live,fragment,0,0,0
 Z950002464_,111-1,5,4,live,clause,0,0,0
 Z950002464_,111-1,6,5,live,gate,0,0,0
 Z950002464_,112,,-1,live,unmodelled,0,0,0
@@ -71740,7 +71740,7 @@ Z950002529_,24,7,9,live,unmodelled,0,0,0
 Z950002529_,24,7/1,10,live,unmodelled,0,0,0
 Z950002529_,24,7/2,11,live,unmodelled,0,0,0
 Z950002529_,24,7/3,12,live,unmodelled,0,0,0
-Z950002529_,24,8,13,live,unmodelled,0,0,0
+Z950002529_,24,8,13,live,fragment,0,0,0
 Z950002529_,24,9,14,live,fragment,0,0,0
 Z950002529_,24,10,15,live,fragment,0,0,0
 Z950002529_,25,,-1,live,unmodelled,0,0,0
@@ -73672,7 +73672,7 @@ Z950002444_,6,1/1,1,live,unmodelled,0,0,0
 Z950002444_,6,1/2,2,live,fragment,0,0,0
 Z950002444_,6,2,3,live,unmodelled,0,0,0
 Z950002444_,7,,-1,live,unmodelled,0,0,0
-Z950002444_,7,1,0,live,unmodelled,0,0,0
+Z950002444_,7,1,0,live,fragment,0,0,0
 Z950002444_,7,2,1,live,unmodelled,0,0,0
 Z950002444_,7,3,2,live,fragment,0,0,1
 Z950002444_,8,,-1,live,unmodelled,0,0,0
@@ -73895,7 +73895,7 @@ Z950002444_,16,2/1-1,3,live,unmodelled,0,0,0
 Z950002444_,16,2/2,4,live,unmodelled,0,0,0
 Z950002444_,16,2/2-1,5,live,unmodelled,0,0,0
 Z950002444_,16,2/3,6,live,dependency,0,0,0
-Z950002444_,16,2/4,7,live,unmodelled,0,0,0
+Z950002444_,16,2/4,7,live,fragment,0,0,0
 Z950002444_,16,3,8,live,dependency,0,0,0
 Z950002444_,16,3-1,9,live,fragment,0,0,1
 Z950002444_,16,3-2,10,live,unmodelled,0,0,0
@@ -74162,7 +74162,7 @@ Z950002444_,27,1/4-1,9,live,relation,0,0,0
 Z950002444_,27,1/5,10,live,relation,0,0,0
 Z950002444_,27,1/6,11,live,relation,0,0,0
 Z950002444_,27,2,12,live,unmodelled,0,0,0
-Z950002444_,27,3,13,live,unmodelled,0,0,0
+Z950002444_,27,3,13,live,fragment,0,0,0
 Z950002444_,28,,-1,live,unmodelled,0,0,0
 Z950002444_,28,1,0,excluded,excluded,,,
 Z950002444_,28,2,1,excluded,excluded,,,
@@ -74500,7 +74500,7 @@ Z950002444_,40-1,5/2,15,live,unmodelled,0,0,0
 Z950002444_,40-1,5/3,16,live,unmodelled,0,0,0
 Z950002444_,40-1,5/4,17,live,dependency,0,0,0
 Z950002444_,40-1,5/5,18,live,unmodelled,0,0,0
-Z950002444_,40-1,5/6,19,live,unmodelled,0,0,0
+Z950002444_,40-1,5/6,19,live,fragment,0,0,0
 Z950002444_,40-1,5/7,20,live,dependency,0,0,0
 Z950002444_,40-1,5/8,21,live,dependency,0,0,0
 Z950002444_,40-1,6,22,live,manual-partial,0,0,1
@@ -77184,11 +77184,11 @@ Z970000094_,29,2,6,live,fragment,0,0,1
 Z970000094_,29,2/1,7,live,unmodelled,0,0,0
 Z970000094_,29,2/2,8,live,dependency,0,0,0
 Z970000094_,29,2/3,9,live,unmodelled,0,0,0
-Z970000094_,29,3,10,live,unmodelled,0,0,0
+Z970000094_,29,3,10,live,fragment,0,0,0
 Z970000094_,29,3-1,11,live,fragment,0,0,1
 Z970000094_,29,4,12,live,dependency,0,0,0
 Z970000094_,30,,-1,live,unmodelled,0,0,0
-Z970000094_,30,1,0,live,unmodelled,0,0,0
+Z970000094_,30,1,0,live,fragment,0,0,0
 Z970000094_,30,2,1,live,gate,0,0,1
 Z970000094_,31,,-1,live,unmodelled,0,0,0
 Z970000094_,31,1,0,live,dependency,0,0,0
@@ -77831,8 +77831,8 @@ Z970000094_,103,1,0,live,unmodelled,0,0,0
 Z970000094_,103,2,1,live,dependency,0,0,1
 Z970000094_,103,3,2,live,fragment,0,0,1
 Z970000094_,104,,-1,live,unmodelled,0,0,0
-Z970000094_,104,1,0,live,unmodelled,0,0,0
-Z970000094_,104,2,1,live,unmodelled,0,0,0
+Z970000094_,104,1,0,live,fragment,0,0,0
+Z970000094_,104,2,1,live,fragment,0,0,0
 Z970000094_,104,3,2,live,unmodelled,0,0,0
 Z970000094_,105,,-1,live,unmodelled,0,0,0
 Z970000094_,105,1,0,live,list-rule,0,0,0
@@ -77888,7 +77888,7 @@ Z970000094_,112,,-1,live,fragment,0,0,2
 Z970000094_,113,,-1,excluded,excluded,,,
 Z970000094_,114,,-1,live,unmodelled,0,0,0
 Z970000094_,114,1,0,live,dependency,0,0,1
-Z970000094_,114,2,1,live,unmodelled,0,0,0
+Z970000094_,114,2,1,live,fragment,0,0,0
 Z970000094_,115,,-1,excluded,excluded,,,
 Z970000094_,116,,-1,live,unmodelled,0,0,0
 Z970000094_,116,1,0,live,fragment,0,0,2
@@ -78783,7 +78783,7 @@ Z970000155_,10,2-1/1,14,live,fragment,0,0,0
 Z970000155_,10,2-1/2,15,live,unmodelled,0,0,0
 Z970000155_,10,2-1/3,16,live,unmodelled,0,0,0
 Z970000155_,10,3,17,live,time-window,0,0,1
-Z970000155_,10,3-1,18,live,unmodelled,0,0,0
+Z970000155_,10,3-1,18,live,fragment,0,0,0
 Z970000155_,10,4,19,live,unmodelled,0,0,0
 Z970000155_,10,5,20,live,fragment,0,0,0
 Z970000155_,10,6,21,live,dependency,0,0,0
@@ -78850,7 +78850,7 @@ Z970000155_,18,0/5,6,live,unmodelled,0,0,0
 Z970000155_,18,0/6,7,live,unmodelled,0,0,0
 Z970000155_,18,0/7,8,live,dependency,0,0,0
 Z970000155_,18,0/7-1,9,live,unmodelled,0,0,0
-Z970000155_,18,0/8,10,live,unmodelled,0,0,0
+Z970000155_,18,0/8,10,live,fragment,0,0,0
 Z970000155_,18,0/9,11,live,unmodelled,0,0,0
 Z970000155_,18,0/10,12,live,ambiguous-path,,0,0
 Z970000155_,18,0/10,13,live,ambiguous-path,,0,0
@@ -80833,7 +80833,7 @@ Z980000279_,6-1,32/2,80,live,list-rule,0,0,0
 Z980000279_,6-1,32/3,81,live,list-rule,0,0,0
 Z980000279_,6-1,32/4,82,live,list-rule,0,0,0
 Z980000279_,7,,-1,live,unmodelled,0,0,0
-Z980000279_,7,1,0,live,unmodelled,0,0,0
+Z980000279_,7,1,0,live,fragment,0,0,0
 Z980000279_,7,2,1,excluded,excluded,,,
 Z980000279_,7,3,2,live,dependency,0,0,0
 Z980000279_,7,4,3,live,unmodelled,0,0,0
@@ -85316,7 +85316,7 @@ Z000000078_,24-3,2,8,live,fragment,0,0,0
 Z000000078_,24-3,3,9,live,unmodelled,0,0,0
 Z000000078_,24-3,4,10,live,fragment,0,0,1
 Z000000078_,24-3,5,11,live,fragment,0,0,0
-Z000000078_,24-3,6,12,live,unmodelled,0,0,0
+Z000000078_,24-3,6,12,live,fragment,0,0,0
 Z000000078_,24-3,7,13,live,fragment,0,0,1
 Z000000078_,24-4,,-1,live,unmodelled,0,0,0
 Z000000078_,24-4,1,0,live,fragment,0,0,0
@@ -87138,12 +87138,12 @@ Z000000126_,53-4,2/6,11,live,list-rule,0,0,0
 Z000000126_,53-4,3,12,excluded,excluded,,,
 Z000000126_,53-5,,-1,live,unmodelled,0,0,0
 Z000000126_,53-5,1,0,live,fragment,0,0,1
-Z000000126_,53-5,1/1,1,live,unmodelled,0,0,0
-Z000000126_,53-5,1/2,2,live,unmodelled,0,0,0
+Z000000126_,53-5,1/1,1,live,fragment,0,0,0
+Z000000126_,53-5,1/2,2,live,fragment,0,0,0
 Z000000126_,53-5,1/3,3,live,dependency,0,0,0
 Z000000126_,53-5,1-1,4,live,fragment,0,0,1
-Z000000126_,53-5,1-1/1,5,live,unmodelled,0,0,0
-Z000000126_,53-5,1-1/2,6,live,unmodelled,0,0,0
+Z000000126_,53-5,1-1/1,5,live,fragment,0,0,0
+Z000000126_,53-5,1-1/2,6,live,fragment,0,0,0
 Z000000126_,53-5,2,7,live,unmodelled,0,0,0
 Z000000126_,53-5,2/1,8,live,fragment,0,0,0
 Z000000126_,53-5,2/2,9,live,fragment,0,0,0
@@ -88664,7 +88664,7 @@ Z010000148_,20,3/8,15,live,relation,0,0,0
 Z010000148_,20,3/9,16,live,relation,0,0,0
 Z010000148_,20,3/10,17,live,relation,0,0,0
 Z010000148_,20,4,18,live,manual-partial,0,0,0
-Z010000148_,20,4-1,19,live,unmodelled,0,0,0
+Z010000148_,20,4-1,19,live,fragment,0,0,0
 Z010000148_,20,5,20,excluded,excluded,,,
 Z010000148_,20,6,21,excluded,excluded,,,
 Z010000148_,21,,-1,live,unmodelled,0,0,0
@@ -89217,7 +89217,7 @@ Z010000148_,36,5/3-2,9,live,relation,0,0,0
 Z010000148_,36,5/4,10,live,relation,0,0,0
 Z010000148_,36,5/5,11,live,relation,0,0,0
 Z010000148_,36,5/6,12,live,relation,0,0,0
-Z010000148_,36,6,13,live,unmodelled,0,0,0
+Z010000148_,36,6,13,live,fragment,0,0,0
 Z010000148_,36-1,,-1,excluded,excluded,,,
 Z010000148_,36-2,,-1,live,age,0,0,0
 Z010000148_,37,,-1,live,unmodelled,0,0,0
@@ -89443,7 +89443,7 @@ Z010000178_,8,,-1,excluded,excluded,,,
 Z010000178_,9,,-1,live,unmodelled,0,0,0
 Z010000178_,9,1,0,live,clause,0,0,0
 Z010000178_,9,2,1,live,dependency,0,0,0
-Z010000178_,9,3,2,live,unmodelled,0,0,0
+Z010000178_,9,3,2,live,fragment,0,0,0
 Z010000178_,10,,-1,live,fragment,0,0,1
 Z010000178_,11,,-1,excluded,excluded,,,
 Z010000178_,12,,-1,live,unmodelled,0,0,0
@@ -102724,7 +102724,7 @@ Z030000474_,9-6,7/1,21,live,relation,0,0,0
 Z030000474_,9-6,7/2,22,live,relation,0,0,0
 Z030000474_,9-6,7/3,23,live,relation,0,0,0
 Z030000474_,9-6,7/4,24,live,relation,0,0,0
-Z030000474_,9-6,8,25,live,unmodelled,0,0,0
+Z030000474_,9-6,8,25,live,fragment,0,0,0
 Z030000474_,9-6,9,26,live,time-window,0,0,1
 Z030000474_,9-6,10,27,live,unmodelled,0,0,0
 Z030000474_,9-6,11,28,live,list-rule,0,0,0
@@ -107666,7 +107666,7 @@ Z040000576_,36,1/3,3,live,unmodelled,0,0,0
 Z040000576_,36,1/4,4,live,unmodelled,0,0,0
 Z040000576_,36,1/5,5,live,unmodelled,0,0,0
 Z040000576_,36,1/6,6,live,fragment,0,0,0
-Z040000576_,36,2,7,live,unmodelled,0,0,0
+Z040000576_,36,2,7,live,fragment,0,0,0
 Z040000576_,36,3,8,live,fragment,0,0,0
 Z040000576_,36,4,9,live,percentage,0,0,0
 Z040000576_,36,5,10,live,time-window,0,0,0
@@ -112240,8 +112240,8 @@ Z060000113_,9,0/4,3,live,dependency,0,0,0
 Z060000113_,10,,-1,live,unmodelled,0,0,0
 Z060000113_,10,0/1,0,live,unmodelled,0,0,0
 Z060000113_,10,0/2,1,live,unmodelled,0,0,0
-Z060000113_,10,0/3,2,live,unmodelled,0,0,0
-Z060000113_,10,0/4,3,live,unmodelled,0,0,0
+Z060000113_,10,0/3,2,live,fragment,0,0,0
+Z060000113_,10,0/4,3,live,fragment,0,0,0
 Z060000113_,10,0/5,4,live,unmodelled,0,0,0
 Z060000113_,10,0/6,5,live,dependency,0,0,0
 Z060000113_,10,0/7,6,live,unmodelled,0,0,0
@@ -116368,7 +116368,7 @@ Z070000310_,31,1-1/7,19,live,unmodelled,0,0,0
 Z070000310_,31,1-1/8,20,live,unmodelled,0,0,0
 Z070000310_,31,1-1/9,21,live,unmodelled,0,0,0
 Z070000310_,31,1-1/10,22,live,unmodelled,0,0,0
-Z070000310_,31,2,23,live,unmodelled,0,0,0
+Z070000310_,31,2,23,live,fragment,0,0,0
 Z070000310_,31,3,24,live,fragment,0,0,1
 Z070000310_,31,4,25,live,dependency,0,0,0
 Z070000310_,31,5,26,live,fragment,0,0,0
@@ -118265,7 +118265,7 @@ Z080000061_,20,4/4,13,live,relation,0,0,0
 Z080000061_,20,4/5,14,excluded,excluded,,,
 Z080000061_,20,4/6,15,live,relation,0,0,0
 Z080000061_,20,4/7,16,live,relation,0,0,0
-Z080000061_,20,5,17,live,unmodelled,0,0,0
+Z080000061_,20,5,17,live,fragment,0,0,0
 Z080000061_,21,,-1,live,unmodelled,0,0,0
 Z080000061_,21,1,0,live,unmodelled,0,0,0
 Z080000061_,21,2,1,live,unmodelled,0,0,0
@@ -119519,7 +119519,7 @@ Z090000191_,4,1/8,9,live,unmodelled,0,0,0
 Z090000191_,4,1/9,10,live,unmodelled,0,0,0
 Z090000191_,4,1/10,11,live,unmodelled,0,0,0
 Z090000191_,4,2,12,excluded,excluded,,,
-Z090000191_,4,3,13,live,unmodelled,0,0,0
+Z090000191_,4,3,13,live,fragment,0,0,0
 Z090000191_,4,4,14,live,dependency,0,0,0
 Z090000191_,4,4/1,15,live,relation,0,0,0
 Z090000191_,4,4/2,16,live,relation,0,0,0
@@ -119605,7 +119605,7 @@ Z090000191_,6-1,4/2,20,live,unmodelled,0,0,0
 Z090000191_,6-1,4/3,21,live,unmodelled,0,0,0
 Z090000191_,6-1,5,22,live,clause,0,0,0
 Z090000191_,7,,-1,live,unmodelled,0,0,0
-Z090000191_,7,1,0,live,unmodelled,0,0,0
+Z090000191_,7,1,0,live,fragment,0,0,0
 Z090000191_,7,2,1,live,unmodelled,0,0,0
 Z090000191_,8,,-1,live,unmodelled,0,0,0
 Z090000191_,8,1,0,live,fragment,0,0,1
@@ -120839,7 +120839,7 @@ Z100000261_,23,5,6,live,fragment,0,0,2
 Z100000261_,23,6,7,live,unmodelled,0,0,0
 Z100000261_,23,7,8,live,fragment,0,0,1
 Z100000261_,23,8,9,live,unmodelled,0,0,0
-Z100000261_,23,9,10,live,unmodelled,0,0,0
+Z100000261_,23,9,10,live,fragment,0,0,0
 Z100000261_,23,10,11,live,unmodelled,0,0,0
 Z100000261_,24,,-1,live,unmodelled,0,0,0
 Z100000261_,24,1,0,live,fragment,0,0,0
@@ -120959,7 +120959,7 @@ Z100000261_,38,1/1,1,live,fragment,0,0,0
 Z100000261_,38,1/2,2,live,unmodelled,0,0,0
 Z100000261_,38,1/3,3,live,unmodelled,0,0,0
 Z100000261_,38,1/4,4,live,unmodelled,0,0,0
-Z100000261_,38,1/5,5,live,unmodelled,0,0,0
+Z100000261_,38,1/5,5,live,fragment,0,0,0
 Z100000261_,38,1/6,6,live,fragment,0,0,0
 Z100000261_,38,1/7,7,live,unmodelled,0,0,0
 Z100000261_,38,1/8,8,live,unmodelled,0,0,0
@@ -121495,7 +121495,7 @@ Z100000261_,118,2,1,live,gate,0,0,0
 Z100000261_,118,3,2,live,dependency,0,0,2
 Z100000261_,118,4,3,live,clause,0,0,0
 Z100000261_,118,5,4,live,unmodelled,0,0,0
-Z100000261_,118,6,5,live,unmodelled,0,0,0
+Z100000261_,118,6,5,live,fragment,0,0,0
 Z100000261_,119,,-1,live,unmodelled,0,0,0
 Z100000261_,119,1,0,live,gate,0,0,2
 Z100000261_,119,2,1,live,unmodelled,0,0,0
@@ -125115,7 +125115,7 @@ Z1100000380,80,1/18,21,live,relation,0,0,0
 Z1100000380,80,1/19,22,live,relation,0,0,0
 Z1100000380,80,2,23,live,unmodelled,0,0,0
 Z1100000380,80,2-1,24,live,unmodelled,0,0,0
-Z1100000380,80,3,25,live,unmodelled,0,0,0
+Z1100000380,80,3,25,live,fragment,0,0,0
 Z1100000380,81,,-1,live,unmodelled,0,0,0
 Z1100000380,81,1,0,live,unmodelled,0,0,0
 Z1100000380,81,2,1,live,unmodelled,0,0,0
@@ -125518,7 +125518,7 @@ Z1100000401,26,1/2,2,live,relation,0,0,0
 Z1100000401,26,1/3,3,live,relation,0,0,0
 Z1100000401,26,1/4,4,live,relation,0,0,0
 Z1100000401,26,1/5,5,live,relation,0,0,0
-Z1100000401,26,2,6,live,unmodelled,0,0,0
+Z1100000401,26,2,6,live,fragment,0,0,0
 Z1100000401,27,,-1,live,unmodelled,0,0,0
 Z1100000401,27,1,0,live,gate,0,0,0
 Z1100000401,27,2,1,live,fragment,0,0,2
@@ -126308,7 +126308,7 @@ Z1100000413,83,1/7,7,live,relation,0,0,0
 Z1100000413,83,1/8,8,live,relation,0,0,0
 Z1100000413,83,1/9,9,live,relation,0,0,0
 Z1100000413,83,1/10,10,live,relation,0,0,0
-Z1100000413,83,2,11,live,unmodelled,0,0,0
+Z1100000413,83,2,11,live,fragment,0,0,0
 Z1100000413,84,,-1,live,unmodelled,0,0,0
 Z1100000413,84,1,0,live,fragment,0,0,0
 Z1100000413,84,2,1,live,unmodelled,0,0,0
@@ -126362,7 +126362,7 @@ Z1100000413,96,,-1,live,unmodelled,0,0,0
 Z1100000413,96,1,0,live,unmodelled,0,0,0
 Z1100000413,96,1/1,1,live,unmodelled,0,0,0
 Z1100000413,96,1/2,2,live,unmodelled,0,0,0
-Z1100000413,96,1/3,3,live,unmodelled,0,0,0
+Z1100000413,96,1/3,3,live,fragment,0,0,0
 Z1100000413,96,1/4,4,live,unmodelled,0,0,0
 Z1100000413,96,1/5,5,live,unmodelled,0,0,0
 Z1100000413,96,1/6,6,live,unmodelled,0,0,0
@@ -126803,7 +126803,7 @@ Z1100000413,167,,-1,live,unmodelled,0,0,0
 Z1100000413,167,0/1,0,live,unmodelled,0,0,0
 Z1100000413,167,0/2,1,live,unmodelled,0,0,0
 Z1100000413,167,0/3,2,live,unmodelled,0,0,0
-Z1100000413,167,0/4,3,live,unmodelled,0,0,0
+Z1100000413,167,0/4,3,live,fragment,0,0,0
 Z1100000413,167,0/5,4,live,dependency,0,0,0
 Z1100000413,167,0/6,5,live,unmodelled,0,0,0
 Z1100000413,167,0/7,6,live,unmodelled,0,0,0
@@ -127795,11 +127795,11 @@ Z1100000477,24,2,1,live,dependency,0,0,0
 Z1100000477,25,,-1,live,unmodelled,0,0,0
 Z1100000477,25,1,0,live,unmodelled,0,0,0
 Z1100000477,25,1/1,1,live,unmodelled,0,0,0
-Z1100000477,25,1/2,2,live,unmodelled,0,0,0
+Z1100000477,25,1/2,2,live,fragment,0,0,0
 Z1100000477,25,1/3,3,live,unmodelled,0,0,0
 Z1100000477,25,2,4,live,unmodelled,0,0,0
 Z1100000477,25,2/1,5,live,unmodelled,0,0,0
-Z1100000477,25,2/2,6,live,unmodelled,0,0,0
+Z1100000477,25,2/2,6,live,fragment,0,0,0
 Z1100000477,25,2/3,7,live,unmodelled,0,0,0
 Z1100000477,25-1,,-1,live,unmodelled,0,0,0
 Z1100000477,25-1,0/1,0,live,relation,0,0,0
@@ -128716,7 +128716,7 @@ Z1200000020,27,1/9,9,live,relation,0,0,0
 Z1200000020,27,1/10,10,live,relation,0,0,0
 Z1200000020,27,2,11,live,fragment,0,0,1
 Z1200000020,27,2/1,12,live,time-window,0,0,0
-Z1200000020,27,2/2,13,live,unmodelled,0,0,0
+Z1200000020,27,2/2,13,live,fragment,0,0,0
 Z1200000020,27,3,14,live,fragment,0,0,0
 Z1200000020,27,4,15,live,fragment,0,0,1
 Z1200000020,28,,-1,live,unmodelled,0,0,0
@@ -129019,7 +129019,7 @@ Z1200000056,14,5,4,live,fragment,0,0,1
 Z1200000056,14,6,5,live,fragment,0,1,1
 Z1200000056,14,6/1,6,live,unmodelled,0,0,0
 Z1200000056,14,6/2,7,live,dependency,0,0,0
-Z1200000056,14,6/3,8,live,unmodelled,0,0,0
+Z1200000056,14,6/3,8,live,fragment,0,0,0
 Z1200000056,14,6/4,9,live,dependency,0,0,0
 Z1200000056,14,6/5,10,live,dependency,0,0,0
 Z1200000056,14,7,11,live,fragment,0,0,0
@@ -129291,7 +129291,7 @@ Z1200000056,29-1,5/2,14,live,unmodelled,0,0,0
 Z1200000056,29-1,5/3,15,live,unmodelled,0,0,0
 Z1200000056,29-1,5/4,16,live,dependency,0,0,0
 Z1200000056,29-1,5/5,17,live,unmodelled,0,0,0
-Z1200000056,29-1,5/6,18,live,unmodelled,0,0,0
+Z1200000056,29-1,5/6,18,live,fragment,0,0,0
 Z1200000056,29-1,5/7,19,live,dependency,0,0,0
 Z1200000056,29-1,5/8,20,live,dependency,0,0,0
 Z1200000056,29-1,6,21,live,manual-partial,0,0,1
@@ -130407,7 +130407,7 @@ Z1200000532,15,3,2,live,list-rule,0,0,0
 Z1200000532,15,3/1,3,live,relation,0,0,0
 Z1200000532,15,3/2,4,live,relation,0,0,0
 Z1200000532,15,3/3,5,live,relation,0,1,0
-Z1200000532,15,4,6,live,unmodelled,0,0,0
+Z1200000532,15,4,6,live,fragment,0,0,0
 Z1200000532,15,4/1,7,live,unmodelled,0,0,0
 Z1200000532,15,4/2,8,live,unmodelled,0,0,0
 Z1200000532,15,4/3,9,live,unmodelled,0,0,0
@@ -131768,7 +131768,7 @@ Z1200000552,51,3,2,live,gate,0,0,0
 Z1200000552,51,4,3,live,fragment,0,0,1
 Z1200000552,51,5,4,live,fragment,0,0,0
 Z1200000552,51,5-1,5,live,time-window,0,0,1
-Z1200000552,51,6,6,live,unmodelled,0,0,0
+Z1200000552,51,6,6,live,fragment,0,0,0
 Z1200000552,51,7,7,live,fragment,0,0,0
 Z1200000552,51,8,8,excluded,excluded,,,
 Z1200000552,51,9,9,live,unmodelled,0,0,0
@@ -132107,7 +132107,7 @@ Z1200000552,77,3,2,live,dependency,0,0,0
 Z1200000552,77,3-1,3,live,fragment,0,0,1
 Z1200000552,77,4,4,live,dependency,0,0,1
 Z1200000552,77,4/1,5,live,unmodelled,0,0,0
-Z1200000552,77,4/2,6,live,unmodelled,0,0,0
+Z1200000552,77,4/2,6,live,fragment,0,0,0
 Z1200000552,77,5,7,live,dependency,0,0,0
 Z1200000552,77,6,8,live,fragment,0,0,0
 Z1200000552,77,7,9,live,fragment,0,0,0
@@ -132598,7 +132598,7 @@ Z1200000561,26,3/1,28,live,unmodelled,0,0,0
 Z1200000561,26,3/2,29,live,unmodelled,0,0,0
 Z1200000561,26,3/3,30,live,unmodelled,0,0,0
 Z1200000561,26,3/4,31,live,unmodelled,0,0,0
-Z1200000561,26,4,32,live,unmodelled,0,0,0
+Z1200000561,26,4,32,live,fragment,0,0,0
 Z1200000561,26,4-1,33,live,fragment,0,0,0
 Z1200000561,26,5,34,live,fragment,0,0,1
 Z1200000561,26,5/1,35,live,relation,0,0,0
@@ -133232,9 +133232,9 @@ Z1300000067,14,1/3,3,live,relation,0,0,0
 Z1300000067,14,1/4,4,live,relation,0,0,0
 Z1300000067,14,1/5,5,live,relation,0,0,0
 Z1300000067,14,2,6,live,unmodelled,0,0,0
-Z1300000067,14,2/1,7,live,unmodelled,0,0,0
-Z1300000067,14,2/2,8,live,unmodelled,0,0,0
-Z1300000067,14,2/3,9,live,unmodelled,0,0,0
+Z1300000067,14,2/1,7,live,fragment,0,0,0
+Z1300000067,14,2/2,8,live,fragment,0,0,0
+Z1300000067,14,2/3,9,live,fragment,0,0,0
 Z1300000067,14,3,10,live,time-window,0,0,0
 Z1300000067,14-1,,-1,live,unmodelled,0,0,0
 Z1300000067,14-1,1,0,live,fragment,0,1,0
@@ -133251,9 +133251,9 @@ Z1300000067,14-1,6/2,10,live,relation,0,0,0
 Z1300000067,14-1,6/3,11,live,relation,0,0,0
 Z1300000067,14-1,6/4,12,live,relation,0,0,0
 Z1300000067,14-1,7,13,live,time-window,0,0,0
-Z1300000067,14-1,7/1,14,live,unmodelled,0,0,0
-Z1300000067,14-1,7/2,15,live,unmodelled,0,0,0
-Z1300000067,14-1,7/3,16,live,unmodelled,0,0,0
+Z1300000067,14-1,7/1,14,live,fragment,0,0,0
+Z1300000067,14-1,7/2,15,live,fragment,0,0,0
+Z1300000067,14-1,7/3,16,live,fragment,0,0,0
 Z1300000067,14-2,,-1,live,unmodelled,0,0,0
 Z1300000067,14-2,1,0,live,fragment,0,0,0
 Z1300000067,14-2,2,1,live,clause,0,0,0
@@ -134683,7 +134683,7 @@ Z1300000094,7,2,1,live,dependency,0,0,0
 Z1300000094,7,3,2,live,unmodelled,0,0,0
 Z1300000094,7,4,3,live,unmodelled,0,0,0
 Z1300000094,7,5,4,live,gate,0,0,0
-Z1300000094,7,6,5,live,unmodelled,0,0,0
+Z1300000094,7,6,5,live,fragment,0,0,0
 Z1300000094,7,7,6,live,dependency,0,0,0
 Z1300000094,7,8,7,live,fragment,0,0,2
 Z1300000094,7,9,8,live,unmodelled,0,0,0
@@ -135568,7 +135568,7 @@ Z1400000176,12,8/11,31,live,relation,0,0,0
 Z1400000176,12,9,32,live,unmodelled,0,0,0
 Z1400000176,12,9/1,33,live,time-window,0,0,0
 Z1400000176,12,9/2,34,live,time-window,0,0,0
-Z1400000176,12,9/3,35,live,unmodelled,0,0,0
+Z1400000176,12,9/3,35,live,fragment,0,0,0
 Z1400000176,12,10,36,live,time-window,0,0,0
 Z1400000176,12,11,37,live,unmodelled,0,0,0
 Z1400000176,12,12,38,live,dependency,0,0,1
@@ -135890,8 +135890,8 @@ Z1400000176,49,2,4,live,dependency,0,0,0
 Z1400000176,49,2/1,5,live,relation,0,0,0
 Z1400000176,49,2/2,6,live,relation,0,0,0
 Z1400000176,49,3,7,live,time-window,0,0,0
-Z1400000176,49,3/1,8,live,unmodelled,0,0,0
-Z1400000176,49,3/2,9,live,unmodelled,0,0,0
+Z1400000176,49,3/1,8,live,fragment,0,0,0
+Z1400000176,49,3/2,9,live,fragment,0,0,0
 Z1400000176,49,4,10,live,unmodelled,0,0,0
 Z1400000176,49,4/1,11,live,unmodelled,0,0,0
 Z1400000176,49,4/2,12,live,unmodelled,0,0,0
@@ -135921,7 +135921,7 @@ Z1400000176,52,2,1,live,fragment,0,0,0
 Z1400000176,53,,-1,live,unmodelled,0,0,0
 Z1400000176,53,1,0,live,time-window,0,0,0
 Z1400000176,53,2,1,live,fragment,0,0,0
-Z1400000176,53,3,2,live,unmodelled,0,0,0
+Z1400000176,53,3,2,live,fragment,0,0,0
 Z1400000176,54,,-1,live,unmodelled,0,0,0
 Z1400000176,54,1,0,live,fragment,0,0,2
 Z1400000176,54,2,1,live,unmodelled,0,0,0
@@ -136564,7 +136564,7 @@ Z1400000176,113,0/1,0,live,relation,0,0,0
 Z1400000176,113,0/2,1,live,relation,0,0,0
 Z1400000176,114,,-1,live,unmodelled,0,0,0
 Z1400000176,114,1,0,live,unmodelled,0,0,0
-Z1400000176,114,1/1,1,live,unmodelled,0,0,0
+Z1400000176,114,1/1,1,live,fragment,0,0,0
 Z1400000176,114,1/2,2,live,unmodelled,0,0,0
 Z1400000176,114,2,3,live,unmodelled,0,0,0
 Z1400000176,114,2/1,4,live,unmodelled,0,0,0
@@ -139310,10 +139310,10 @@ Z1400000194,75,1/3,3,live,relation,0,0,0
 Z1400000194,75,1/4,4,live,relation,0,0,0
 Z1400000194,75,1/5,5,live,relation,0,0,0
 Z1400000194,75,2,6,live,unmodelled,0,0,0
-Z1400000194,75,2/1,7,live,unmodelled,0,0,0
-Z1400000194,75,2/2,8,live,unmodelled,0,0,0
+Z1400000194,75,2/1,7,live,fragment,0,0,0
+Z1400000194,75,2/2,8,live,fragment,0,0,0
 Z1400000194,75,2/3,9,live,dependency,0,0,0
-Z1400000194,75,2/4,10,live,unmodelled,0,0,0
+Z1400000194,75,2/4,10,live,fragment,0,0,0
 Z1400000194,75,3,11,live,dependency,0,0,0
 Z1400000194,76,,-1,excluded,excluded,,,
 Z1400000194,77,,-1,live,unmodelled,0,0,0
@@ -140142,7 +140142,7 @@ Z1400000202,45,3,4,live,time-window,0,0,1
 Z1400000202,45,4,5,live,time-window,0,0,2
 Z1400000202,45,5,6,live,clause,0,0,0
 Z1400000202,45,6,7,live,fragment,0,0,0
-Z1400000202,45,7,8,live,unmodelled,0,0,0
+Z1400000202,45,7,8,live,fragment,0,0,0
 Z1400000202,45,8,9,live,fragment,0,0,0
 Z1400000202,46,,-1,live,unmodelled,0,0,0
 Z1400000202,46,1,0,live,unmodelled,0,0,0
@@ -143908,7 +143908,7 @@ Z1500000379,40,5,4,live,unmodelled,0,0,0
 Z1500000379,40,6,5,live,fragment,0,0,2
 Z1500000379,40,7,6,live,gate,0,0,0
 Z1500000379,40,8,7,live,unmodelled,0,0,0
-Z1500000379,40,9,8,live,unmodelled,0,0,0
+Z1500000379,40,9,8,live,fragment,0,0,0
 Z1500000379,40,10,9,live,fragment,0,0,0
 Z1500000379,40-1,,-1,live,unmodelled,0,0,0
 Z1500000379,40-1,1,0,live,clause,0,0,0
@@ -145030,7 +145030,7 @@ Z1500000392,38,1/1,1,live,unmodelled,0,0,0
 Z1500000392,38,1/2,2,live,unmodelled,0,0,0
 Z1500000392,38,1/3,3,live,unmodelled,0,0,0
 Z1500000392,38,2,4,live,fragment,0,0,1
-Z1500000392,38,3,5,live,unmodelled,0,0,0
+Z1500000392,38,3,5,live,fragment,0,0,0
 Z1500000392,39,,-1,live,unmodelled,0,0,0
 Z1500000392,39,1,0,live,unmodelled,0,0,0
 Z1500000392,39,2,1,live,fragment,0,1,0
@@ -146200,7 +146200,7 @@ Z1500000405,38,2,1,live,list-rule,0,0,0
 Z1500000405,38,2/1,2,live,relation,0,0,0
 Z1500000405,38,2/2,3,live,relation,0,0,0
 Z1500000405,38,2/3,4,live,relation,0,0,0
-Z1500000405,38,3,5,live,unmodelled,0,0,0
+Z1500000405,38,3,5,live,fragment,0,0,0
 Z1500000405,38,4,6,live,unmodelled,0,0,0
 Z1500000405,39,,-1,live,dependency,0,0,0
 Z1500000405,40,,-1,live,fragment,0,1,0
@@ -146302,7 +146302,7 @@ Z1500000410,11,1/1,1,live,unmodelled,0,0,0
 Z1500000410,11,1/2,2,live,unmodelled,0,0,0
 Z1500000410,11,2,3,live,unmodelled,0,0,0
 Z1500000410,11,2/1,4,live,unmodelled,0,0,0
-Z1500000410,11,2/2,5,live,unmodelled,0,0,0
+Z1500000410,11,2/2,5,live,fragment,0,0,0
 Z1500000410,11,3,6,live,unmodelled,0,0,0
 Z1500000410,11,3/1,7,live,unmodelled,0,0,0
 Z1500000410,11,3/2,8,live,unmodelled,0,0,0
@@ -146479,7 +146479,7 @@ Z1500000410,24-4,2/3,8,live,list-rule,0,0,0
 Z1500000410,24-4,2/4,9,live,list-rule,0,0,0
 Z1500000410,25,,-1,live,unmodelled,0,0,0
 Z1500000410,25,1,0,live,dependency,0,0,0
-Z1500000410,25,2,1,live,unmodelled,0,0,0
+Z1500000410,25,2,1,live,fragment,0,0,0
 Z1500000410,25,3,2,live,unmodelled,0,0,0
 Z1500000410,25,4,3,live,dependency,0,0,0
 Z1500000410,26,,-1,live,unmodelled,0,0,0
@@ -148913,9 +148913,9 @@ Z1600000035,6,0/5,4,live,relation,0,0,0
 Z1600000035,7,,-1,live,unmodelled,0,0,0
 Z1600000035,7,1,0,live,unmodelled,0,0,0
 Z1600000035,7,2,1,live,dependency,0,0,0
-Z1600000035,7,3,2,live,unmodelled,0,0,0
-Z1600000035,7,4,3,live,unmodelled,0,0,0
-Z1600000035,7,5,4,live,unmodelled,0,0,0
+Z1600000035,7,3,2,live,fragment,0,0,0
+Z1600000035,7,4,3,live,fragment,0,0,0
+Z1600000035,7,5,4,live,fragment,0,0,0
 Z1600000035,7,6,5,live,fragment,0,0,0
 Z1600000035,7,7,6,live,unmodelled,0,0,0
 Z1600000035,8,,-1,live,fragment,0,0,1
@@ -150722,7 +150722,7 @@ Z1600000480,58,1,0,live,fragment,0,0,0
 Z1600000480,58,2,1,live,unmodelled,0,0,0
 Z1600000480,58,3,2,live,unmodelled,0,0,0
 Z1600000480,58,4,3,live,unmodelled,0,0,0
-Z1600000480,58,5,4,live,unmodelled,0,0,0
+Z1600000480,58,5,4,live,fragment,0,0,0
 Z1600000480,58,6,5,live,dependency,0,0,0
 Z1600000480,59,,-1,live,unmodelled,0,0,0
 Z1600000480,59,1,0,live,clause,0,0,1
@@ -152301,7 +152301,7 @@ Z1700000044,20,0/1,0,live,unmodelled,0,0,0
 Z1700000044,20,0/2,1,live,unmodelled,0,0,0
 Z1700000044,20,0/3,2,live,unmodelled,0,0,0
 Z1700000044,20-1,,-1,live,unmodelled,0,0,0
-Z1700000044,20-1,1,0,live,unmodelled,0,0,0
+Z1700000044,20-1,1,0,live,fragment,0,0,0
 Z1700000044,20-1,2,1,live,fragment,0,1,0
 Z1700000044,20-1,3,2,live,clause,0,0,0
 Z1700000044,21,,-1,live,unmodelled,0,0,0
@@ -154440,7 +154440,7 @@ Z1800000176,60,1/5,6,live,relation,0,0,0
 Z1800000176,60,1/6,7,live,relation,0,0,0
 Z1800000176,60,1/7,8,live,relation,0,0,0
 Z1800000176,60,1/8,9,live,relation,0,0,0
-Z1800000176,60,2,10,live,unmodelled,0,0,0
+Z1800000176,60,2,10,live,fragment,0,0,0
 Z1800000176,60,3,11,live,fragment,0,0,0
 Z1800000176,61,,-1,live,unmodelled,0,0,0
 Z1800000176,61,1,0,live,fragment,0,0,1
@@ -156658,7 +156658,7 @@ Z1900000242,20,3,2,live,unmodelled,0,0,0
 Z1900000242,20,3/1,3,live,unmodelled,0,0,0
 Z1900000242,20,3/2,4,live,unmodelled,0,0,0
 Z1900000242,20,3/3,5,live,unmodelled,0,0,0
-Z1900000242,20,4,6,live,unmodelled,0,0,0
+Z1900000242,20,4,6,live,fragment,0,0,0
 Z1900000242,20,5,7,live,time-window,0,0,0
 Z1900000242,21,,-1,live,unmodelled,0,0,0
 Z1900000242,21,1,0,live,clause,0,0,0
@@ -157673,7 +157673,7 @@ Z2000000333,10,3/13,15,live,relation,0,0,0
 Z2000000333,11,,-1,live,unmodelled,0,0,0
 Z2000000333,11,1,0,live,time-window,0,0,0
 Z2000000333,11,1/1,1,live,unmodelled,0,0,0
-Z2000000333,11,1/2,2,live,unmodelled,0,0,0
+Z2000000333,11,1/2,2,live,fragment,0,0,0
 Z2000000333,11,1/3,3,live,unmodelled,0,0,0
 Z2000000333,11,2,4,live,unmodelled,0,0,0
 Z2000000333,11,2/1,5,live,unmodelled,0,0,0
@@ -157702,7 +157702,7 @@ Z2000000333,13,,-1,live,unmodelled,0,0,0
 Z2000000333,13,1,0,live,time-window,0,0,0
 Z2000000333,13,1/1,1,live,unmodelled,0,0,0
 Z2000000333,13,1/2,2,live,unmodelled,0,0,0
-Z2000000333,13,1/3,3,live,unmodelled,0,0,0
+Z2000000333,13,1/3,3,live,fragment,0,0,0
 Z2000000333,13,1/4,4,live,unmodelled,0,0,0
 Z2000000333,13,2,5,live,unmodelled,0,0,0
 Z2000000333,13,2/1,6,live,unmodelled,0,0,0
@@ -160734,7 +160734,7 @@ Z2200000178,40,,-1,live,unmodelled,0,0,0
 Z2200000178,40,1,0,live,clause,0,0,0
 Z2200000178,40,2,1,live,unmodelled,0,0,0
 Z2200000178,40,3,2,live,unmodelled,0,0,0
-Z2200000178,40,4,3,live,unmodelled,0,0,0
+Z2200000178,40,4,3,live,fragment,0,0,0
 Z2200000178,40,5,4,live,unmodelled,0,0,0
 Z2200000178,40,6,5,live,unmodelled,0,0,0
 Z2200000178,40,7,6,live,unmodelled,0,0,0
@@ -162629,7 +162629,7 @@ Z2300000193,12-6,2/2,10,live,list-rule,0,0,0
 Z2300000193,12-6,2/3,11,live,list-rule,0,0,0
 Z2300000193,12-6,2/4,12,live,list-rule,0,0,0
 Z2300000193,12-6,2/5,13,live,list-rule,0,0,0
-Z2300000193,12-6,3,14,live,unmodelled,0,0,0
+Z2300000193,12-6,3,14,live,fragment,0,0,0
 Z2300000193,12-6,4,15,live,fragment,0,0,1
 Z2300000193,13,,-1,live,unmodelled,0,0,0
 Z2300000193,14,,-1,live,time-window,0,0,0
@@ -168463,7 +168463,7 @@ Z2600000258,68,13,12,live,unmodelled,0,0,0
 Z2600000258,69,,-1,live,unmodelled,0,0,0
 Z2600000258,69,1,0,live,fragment,0,0,0
 Z2600000258,69,2,1,live,unmodelled,0,0,0
-Z2600000258,69,3,2,live,unmodelled,0,0,0
+Z2600000258,69,3,2,live,fragment,0,0,0
 Z2600000258,69,4,3,live,unmodelled,0,0,0
 Z2600000258,69,4/1,4,live,unmodelled,0,0,0
 Z2600000258,69,4/2,5,live,unmodelled,0,0,0
@@ -168939,7 +168939,7 @@ Z2600000258,92,6/2,21,live,fragment,0,0,0
 Z2600000258,92,6/3,22,live,fragment,0,0,0
 Z2600000258,92,6/4,23,live,fragment,0,0,0
 Z2600000258,92,6/5,24,live,fragment,0,0,1
-Z2600000258,92,7,25,live,unmodelled,0,0,0
+Z2600000258,92,7,25,live,fragment,0,0,0
 Z2600000258,92,7/1,26,live,unmodelled,0,0,0
 Z2600000258,92,7/2,27,live,unmodelled,0,0,0
 Z2600000258,92,7/3,28,live,unmodelled,0,0,0
@@ -169234,7 +169234,7 @@ Z2600000258,118,0/2,1,live,unmodelled,0,0,0
 Z2600000258,118,0/3,2,live,unmodelled,0,0,0
 Z2600000258,119,,-1,live,unmodelled,0,0,0
 Z2600000258,119,1,0,live,dependency,0,0,0
-Z2600000258,119,2,1,live,unmodelled,0,0,0
+Z2600000258,119,2,1,live,fragment,0,0,0
 Z2600000258,120,,-1,live,unmodelled,0,0,0
 Z2600000258,120,1,0,live,dependency,0,0,0
 Z2600000258,120,2,1,live,gate,0,0,0

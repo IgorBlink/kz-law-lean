@@ -28,6 +28,7 @@ from test_parallel import ParallelTexts
 from test_insertions import Insertions
 from test_modalities import Modalities
 from test_carveouts import Carveouts
+from test_grouped import Grouped
 from test_procedures import Procedures
 
 def table(name):
@@ -654,7 +655,7 @@ class Release(unittest.TestCase):
             for k,v in q.items():self.assertEqual(x[k],str(v))
             z=str(i if first else i+len(doc['ruleGroups']))
             self.assertEqual(doc['qualifications'][z][x['child']],[x['sign'],x['words']])
-        self.assertEqual(doc['summary']['coverage']['unmodelled'],50497)
+        self.assertEqual(doc['summary']['coverage']['unmodelled'],50293)
         self.assertEqual(sum(doc['summary']['coverage'].values()),148713)
 
     def test_decisions(self):

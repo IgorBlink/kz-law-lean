@@ -1,0 +1,16 @@
+article,path,index,result
+53-3,1/2,3,located
+53-3,1/4,5,located
+53-3,1/7,9,located
+53-3,1/8,10,located
+53-4,2/2,7,located
+53-4,2/3,8,located
+53-4,2/5,10,located
+53-5,1,0,located
+54-1,5,4,located
+55,3,21,located
+55-1,1,,article excluded
+55-4,1/4,,article excluded
+55-4,2/7,,article excluded
+69,2,5,located
+71,2,1,located

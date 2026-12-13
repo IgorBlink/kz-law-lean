@@ -41,6 +41,8 @@ const entries=(items,describe)=>items.map((item,i)=>{
 });
 function home(){
  const cards=[
+ ['citationGroup/6641','Insurance · Article 48(7-1)','Why do three references lead to removed articles?','Follow all 15 destinations and see the amendment that inserted the list.'],
+ ['citationGroups','10,072 groups · 268 acts','Where do the references lead?','Trace the numbers in each list and try a conditional reading.'],
  ['trainees','Two languages · Article 11(9)','Do 13 provisions apply to trainees?','The two texts list the same 13 provisions. Follow the opposite answers back to the 2019 amendment.'],
  ['verbLimits','Seven comparisons','Where does the negative belong?','Try the earliest meeting date or the maximum number of checks in a year.'],
  ['procedures','15,302 readings · 281 acts','What does the procedure say?','Explore filing, approval, notice, payment and other actions with their conditions.'],
@@ -2317,11 +2319,66 @@ function procedureCase(id){
  }
  main.oninput=solve;solve();
 }
+
+const groupData=E.grouped;
+const groupRoles={cases:'Listed case',exception:'Exception',grounds:'Grounds',compliance:'Compliance',conditions:'Conditions',procedure:'Procedure',disapply:'Exclusion',definedBy:'Provision cited',identified:'Named item',link:'Reference only'};
+const groupStates={live:'Located',articleRemoved:'Article removed',removed:'Unit removed',absent:'No exact match',repeated:'Repeated number'};
+const groupJoin={single:'One destination',alternative:'Alternative wording',series:'List'};
+function groupReview(r){return r.targets.some(t=>t[5]==='1'&&t[3]!=='live');}
+function citationGroups(){
+ const top=head('268 acts · 15,938 destinations','Where do the references lead?',
+  'One reference to “this Law” can govern several articles. The reader follows each list back to the individual numbered provisions. It found 2,029 links beyond the original index and its earlier supplement.')+
+ '<p>'+local('citationGroup/6641','Three references to removed articles')+' · '+local('citationGroup/8100','The 13 trainee provisions')+' · '+local('citationGroup/17','Test a land exception')+'</p>'+
+ '<details><summary>How to read the results</summary><p>The reader looked for six kinds of Russian scope markers, including “this article” and “this Code”. It read 10,072 groups and set aside 11,232 occurrences, including 2,791 single links already indexed. It records a missing number, a repeated number and a removed unit separately.</p><p>Of the 27 additional links with an unresolved destination, 17 occur in passages flagged for possible time limits or changes of law. The ten other links are in eight groups. The timing filter can miss exceptions. Each result needs review against its edition.</p></details>';
+ const index=entries(groupData.rules,(r,i)=>[[i,r.act,title(r.act),r.article,r.path,groupRoles[r.role],...r.targets.map(t=>t[0]+' '+t[1])].join(' '),
+   r.role,r.eligible==='1'?'eligible':'held',r.unresolved!=='0'?'unresolved':'located',r.targets.length>1?'multiple':'one',
+   groupReview(r)?(r.transition==='1'?'timing':'review'):'other']);
+ list(top,index,({item:r,i})=>row('citationGroup/'+i,'#'+i,title(r.act),place(r.article,r.path)+' · '+groupRoles[r.role]+' · '+r.targets.length+' listed',
+   r.unresolved==='0'?'Located':r.unresolved+' to review',r.unresolved!=='0'),'Act, article, destination or group number',
+   {review:'New unresolved links without a timing flag',timing:'New unresolved links with a timing flag',unresolved:'All groups with unresolved links',multiple:'More than one destination',eligible:'Conditional readings',...groupRoles});
+}
+function citationGroup(id){
+ const r=at(groupData.rules,id);
+ if(!r)return citationGroups();
+ const [ru,kk]=groupData.paths[r.act],net=id==='6641',trainee=id==='8100',isException=r.role==='exception',ok=r.eligible==='1';
+ const v={open:'Unknown',yes:'Established',no:'Ruled out',both:'Conflicting evidence'};
+ const statement=net?'Both versions of Article 48(7-1) list 15 provisions. Twelve appear in this edition. Three belong to Articles 55-1 and 55-4, removed by the same amendment that added the list.':
+  trainee?'Both languages list the same 13 destinations. The separate bilingual check finds opposite answers about trainees.':
+  id==='17'?'Article 17 lists four exceptions to a power to grant land rights. Try changing one fact and the way the exceptions combine.':
+  groupRoles[r.role]+' · '+groupJoin[r.join]+' · '+r.targets.length+' listed. '+r.extra+' additional links compared with the original parser.';
+ const actLink=(lang,act,anchor,label)=>link('https://old.adilet.zan.kz/'+lang+'/docs/'+act+'#'+anchor,label);
+ const evidence=net?'<p>'+actLink('rus',r.act,'z9005','Russian text')+' · '+actLink('kaz',r.act,'z1848','Kazakh text')+'</p>'+
+  '<p>Act 138 of 12 July 2022, Article 1, point 11 · '+actLink('rus','Z2200000138','z940','List inserted')+' · '+actLink('rus','Z2200000138','z1054','Item 48 removes 55-1')+' · '+actLink('rus','Z2200000138','z1060','Item 50 removes 55-4')+'</p>':
+  '<p>'+file(ru+'#L'+r.line,'Russian line '+r.line)+(r.kkLine!=='0'?' · '+file(kk+'#L'+r.kkLine,'Kazakh line '+r.kkLine):'')+(trainee?' · '+local('trainees','Compare both readings'):'')+'</p>';
+ const prompt=isException?'Does the exception apply?':r.role==='disapply'?'Does the stated exclusion cover the facts?':'Is the cited requirement met?';
+ const hold=r.transition==='1'?'Possible transition or timing clause. Check the governing edition.':r.unresolved!=='0'?'The list contains unresolved destinations. Check the edition and any rules on effective dates.':'A reference alone leaves the legal effect open.';
+ main.innerHTML=head('Group '+id+' · '+place(r.article,r.path),net?'Why do three references lead to removed articles?':title(r.act),statement)+evidence+
+ (ok?'<div class="line">'+field('cgMode','Confirmed interpretation',{none:'Unconfirmed',any:'Any one suffices',all:'All are required'},'none')+
+  field('cgScope','Scope and remaining facts',v,'open')+'</div><p>'+h(prompt)+'</p>':'')+
+ '<div id="cgAnswer" role="status" class="note">'+(ok?'':'Withheld. '+h(hold))+'</div>'+
+ table(ok?['Destination','Status','Evidence']:['Destination','Status'],r.targets.map(([n,p,k,s],i)=>
+  [h(place(n,p)),h(groupStates[s]),...(ok?[field('cg'+i,'Item '+(i+1),v,'open')]:[])]))+
+ '<p class="note">A slash separates a point from its subpoint. A leading zero denotes an item under an unnumbered lead. Each status refers to the selected edition. A local result cannot determine rights, liability or the validity of a transaction.</p>'+
+ '<p>'+local('citationGroups','Browse all 10,072 groups')+' · '+local('refs','Original citation index')+'</p>';
+ if(!ok)return;
+ function update(){
+   const target=$('#cgAnswer'),mode=$('#cgMode').value;
+   if(mode==='none'){target.textContent='Withheld. Confirm an interpretation first.';return;}
+   const bits=id=>({open:[false,false],yes:[true,false],no:[false,true],both:[true,true]})[$('#cg'+id).value];
+   const facts=r.targets.map((_,i)=>bits(i)),[s,t]=bits('Scope');
+   let [positive,negative]=mode==='all'?[facts.every(x=>x[0]),facts.some(x=>x[1])]:[facts.some(x=>x[0]),facts.every(x=>x[1])];
+   if(isException)[positive,negative]=[negative,positive];
+   const status=['Unknown','Ruled out','Established','Conflicting evidence'][2*Number(s&&positive)+Number(t||negative)];
+   target.textContent=status+' · '+(isException?'Ordinary branch after exceptions':r.role==='disapply'?'Stated exclusion':'Cited condition')+' · This reading only';
+ }
+ main.oninput=update;update();
+}
+
 function render(){
  main.oninput=null;
  const [k,a,b,c]=(location.hash.slice(1)||'home').split('/');
- const route={home,trainees,verbLimits,procedures,procedureCase,recount,ballotCheck,carveouts,exceptionCase,signedVAT,rotation,mutual,modalities,modalCase,numbering,changes,edit,cargo,insurance,conjunction,paired,pairTest,sharedText,starts,start:startCase,petition,editions,parents:parentList,bound,reporting,indices,plates,mci,mcis:mciIndex,zones,spending,transfers,identity,filings,filing,priority,bank,housing,revision,ages,age,scientist,pensions,duplicates,duplicate,affiliates,vat,scopes:scopeIndex,scope,care,restrictions,restriction,percent,percentage,percentages,ombudsman,ends,openings,amnesty,tax,excise,oil,profit,votes,ballot,commission,deal,company,coverage,act,refs,ref:reference,calendar,labour,lab,budgets,budget,years:()=>fiscal('years'),sums:()=>fiscal('sums'),skips:()=>fiscal('skips'),publications,pub:imprint,browse,entry,catalogue,source,method,land,debt,teachers};
- const current=({trainees:'home',verbLimits:'home',procedures:'browse',procedureCase:'browse',recount:'home',ballotCheck:'home',carveouts:'browse',exceptionCase:'browse',signedVAT:'tax',rotation:'home',mutual:'home',modalities:'browse',modalCase:'browse',numbering:'home',changes:'home',edit:'home',cargo:'home',insurance:'home',conjunction:'home',paired:'browse',pairTest:'browse',sharedText:'home',starts:'publications',start:'publications',petition:'publications',editions:'home',reporting:'home',parents:'browse',bound:'browse',indices:'budgets',plates:'tax',mci:'coverage',mcis:'coverage',zones:'home',spending:'budgets',transfers:'budgets',identity:'home',filing:'browse',filings:'browse',priority:'home',bank:'coverage',housing:'refs',revision:'refs',ages:'coverage',age:'coverage',scientist:'home',pensions:'home',affiliates:'home',duplicates:'refs',duplicate:'refs',vat:'tax',scope:'browse',scopes:'browse',care:'home',restrictions:'browse',restriction:'browse',percent:'home',percentage:'coverage',percentages:'coverage',ombudsman:'home',ends:'coverage',openings:'coverage',amnesty:'coverage',excise:'tax',oil:'tax',profit:'tax',commission:'votes',company:'votes',deal:'votes',ballot:'votes',act:'coverage',ref:'refs',lab:'labour',budget:'budgets',years:'budgets',sums:'budgets',skips:'budgets',pub:'publications',entry:'browse',source:'catalogue',land:'home',debt:'home',teachers:'home'})[k]||k;
+ const route={home,citationGroups,citationGroup,trainees,verbLimits,procedures,procedureCase,recount,ballotCheck,carveouts,exceptionCase,signedVAT,rotation,mutual,modalities,modalCase,numbering,changes,edit,cargo,insurance,conjunction,paired,pairTest,sharedText,starts,start:startCase,petition,editions,parents:parentList,bound,reporting,indices,plates,mci,mcis:mciIndex,zones,spending,transfers,identity,filings,filing,priority,bank,housing,revision,ages,age,scientist,pensions,duplicates,duplicate,affiliates,vat,scopes:scopeIndex,scope,care,restrictions,restriction,percent,percentage,percentages,ombudsman,ends,openings,amnesty,tax,excise,oil,profit,votes,ballot,commission,deal,company,coverage,act,refs,ref:reference,calendar,labour,lab,budgets,budget,years:()=>fiscal('years'),sums:()=>fiscal('sums'),skips:()=>fiscal('skips'),publications,pub:imprint,browse,entry,catalogue,source,method,land,debt,teachers};
+ const current=({citationGroups:'browse',citationGroup:'browse',trainees:'home',verbLimits:'home',procedures:'browse',procedureCase:'browse',recount:'home',ballotCheck:'home',carveouts:'browse',exceptionCase:'browse',signedVAT:'tax',rotation:'home',mutual:'home',modalities:'browse',modalCase:'browse',numbering:'home',changes:'home',edit:'home',cargo:'home',insurance:'home',conjunction:'home',paired:'browse',pairTest:'browse',sharedText:'home',starts:'publications',start:'publications',petition:'publications',editions:'home',reporting:'home',parents:'browse',bound:'browse',indices:'budgets',plates:'tax',mci:'coverage',mcis:'coverage',zones:'home',spending:'budgets',transfers:'budgets',identity:'home',filing:'browse',filings:'browse',priority:'home',bank:'coverage',housing:'refs',revision:'refs',ages:'coverage',age:'coverage',scientist:'home',pensions:'home',affiliates:'home',duplicates:'refs',duplicate:'refs',vat:'tax',scope:'browse',scopes:'browse',care:'home',restrictions:'browse',restriction:'browse',percent:'home',percentage:'coverage',percentages:'coverage',ombudsman:'home',ends:'coverage',openings:'coverage',amnesty:'coverage',excise:'tax',oil:'tax',profit:'tax',commission:'votes',company:'votes',deal:'votes',ballot:'votes',act:'coverage',ref:'refs',lab:'labour',budget:'budgets',years:'budgets',sums:'budgets',skips:'budgets',pub:'publications',entry:'browse',source:'catalogue',land:'home',debt:'home',teachers:'home'})[k]||k;
  $('nav').innerHTML=Object.entries(nav).map(([id,text])=>`<a href="#${id}" ${current===id?'aria-current="page"':''}>${text}</a>`).join('');
  (has(route,k)?route[k]:home)(a,b,c);
  window.scrollTo(0,0);$('nav [aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest'});
