@@ -1,0 +1,28 @@
+act,article,path,index,line,group,targetArticle,targetPath,status,initialReview,viewer
+K1500000375,324,1/3,3,8469,860,211,,articleRemoved,check timing,../docs/index.html#citationGroup/860
+K1500000375,324,1/3,3,8469,860,290,2/2,articleRemoved,check timing,../docs/index.html#citationGroup/860
+K1500000375,324,2,7,8477,861,88,0/9,articleRemoved,check timing,../docs/index.html#citationGroup/861
+K1500000375,324,2,7,8477,861,88,0/13,articleRemoved,check timing,../docs/index.html#citationGroup/861
+K1500000375,324,2,7,8477,861,88,0/14,articleRemoved,check timing,../docs/index.html#citationGroup/861
+K1500000375,324,2,7,8477,861,138,0/68,removed,check timing,../docs/index.html#citationGroup/861
+K1500000375,324,2,7,8477,861,173,,articleRemoved,check timing,../docs/index.html#citationGroup/861
+K1500000375,324,2,7,8477,861,195,0/3,removed,check timing,../docs/index.html#citationGroup/861
+K1500000375,324,2,7,8477,861,196,6/2,absent,check timing,../docs/index.html#citationGroup/861
+K1500000375,324,2,7,8477,861,197,,articleRemoved,check timing,../docs/index.html#citationGroup/861
+K1500000375,324,2,7,8477,861,292,1/6,absent,check timing,../docs/index.html#citationGroup/861
+K1500000377,274,0/2,2,4105,925,272,0/3,absent,parent candidate,../docs/index.html#citationGroup/925
+K1500000377,274,0/5,5,4111,928,272,0/6,absent,parent candidate,../docs/index.html#citationGroup/928
+K1500000377,274,0/6,6,4113,929,272,0/7,absent,parent candidate,../docs/index.html#citationGroup/929
+Z000000126_,48,7-1,22,3209,6641,55-1,1,articleRemoved,excluded articles,../docs/index.html#citationGroup/6641
+Z000000126_,48,7-1,22,3209,6641,55-4,1/4,articleRemoved,excluded articles,../docs/index.html#citationGroup/6641
+Z000000126_,48,7-1,22,3209,6641,55-4,2/7,articleRemoved,excluded articles,../docs/index.html#citationGroup/6641
+Z040000588_,7,0/5,4,1405,7481,12,4,removed,exclusion note,../docs/index.html#citationGroup/7481
+Z040000588_,7,0/8-1,8,1413,7483,12,4,removed,exclusion note,../docs/index.html#citationGroup/7483
+Z1100000380,84,,-1,2623,8125,69,0/3,absent,check timing,../docs/index.html#citationGroup/8125
+Z1100000380,84,,-1,2623,8125,69,0/3-1,absent,check timing,../docs/index.html#citationGroup/8125
+Z1200000056,14,5,4,949,8304,14,9,absent,amended number and different scope,../docs/index.html#citationGroup/8304
+Z1500000405,30,8,18,975,8945,14,2/10,removed,expiry note,../docs/index.html#citationGroup/8945
+Z1900000212,18,,-1,547,9378,5,0/10,removed,check timing,../docs/index.html#citationGroup/9378
+Z1900000212,18,,-1,547,9378,12,1/5,removed,check timing,../docs/index.html#citationGroup/9378
+Z1900000212,18,,-1,547,9378,13,5/3,removed,check timing,../docs/index.html#citationGroup/9378
+Z1900000212,18,,-1,547,9378,15,,articleRemoved,check timing,../docs/index.html#citationGroup/9378

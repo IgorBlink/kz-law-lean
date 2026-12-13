@@ -2,6 +2,10 @@
 
 **Can a computer tell when a law points to a provision that isn’t there?** This project checks citations, dates, amounts and selected legal rules against two archives of Kazakhstan’s legislation.
 
+[Did changing 9 to 7 fix the reference?](TRIGGERS.md) Both versions name paragraph 7 after the amendment. [Compare the two destinations](docs/index.html#microfinance), then try the experience test.
+
+[When does consent matter?](docs/index.html#consent) Compare five Labour Code provisions and [inspect 17,513 conditions](docs/index.html#triggers) in 288 acts.
+
 [Why do three references lead to two removed articles?](GROUPED.md) The same amendment introduced the insurance list and removed two of its destinations. [Trace the 15 references](docs/index.html#citationGroup/6641), [browse 10,072 groups](docs/index.html#citationGroups) or [test a land code exception](docs/index.html#citationGroup/17).
 
 [Do the same 13 provisions apply to trainees?](PROCEDURES.md) In Article 11(9) of the Law on Law Enforcement Service, the Russian text says yes and the Kazakh text says no. [Trace both versions](docs/index.html#trainees), [test seven limits](docs/index.html#verbLimits) or [explore 15,302 procedural readings](docs/index.html#procedures).
@@ -107,13 +111,13 @@ The archives have different capture dates. Neither the union of their identifier
 | Articles | 21,180 | Includes articles marked as excluded |
 | Numbered positions | 148,713 | Of these, 5,499 are marked as excluded |
 | Remaining positions | 143,214 | Denominator for direct coverage |
-| With at least one partial model | 91,688 | Includes the narrower categories below |
+| With at least one partial model | 95,636 | Includes the narrower categories below |
 | Repeated addresses | 1,233 | Each occurrence has its own index |
-| Without a direct model | 50,293 | No direct rule in the current model |
+| Without a direct model | 46,345 | No direct rule in the current model |
 | Definitions with conditions | 3,820 | Includes conditional readings of trailing clauses |
 | Age condition only | 303 | Positions first covered by a numerical age test |
 | Percentage expression only | 289 | Additional positions with a comparison or rate |
-| With a manual model of some part | 1,501 | Includes hand-checked fragments of provisions |
+| With a manual model of some part | 1,506 | Includes hand-checked fragments of provisions |
 
 **A complete formalisation is still open.** A position may have a model for one condition, reference or amount while most of its meaning remains unresolved. The [coverage categories](results/coverage.json) assign one label per numbered position to avoid double counting. Unnumbered paragraphs have no separate place in this denominator.
 
@@ -142,7 +146,7 @@ python3 tools/test.py
 python3 tools/standalone.py Kazakhstan-Law-in-Lean.html
 ```
 
-The tests that need the source archives are skipped when their inputs are absent. The [audit](tools/audit.sh) checks for proof shortcuts and inspects the axiom dependencies of 3,793 theorems. The accepted standard axioms are `propext`, `Classical.choice` and `Quot.sound`. The language parsers, archive capture and legal interpretation remain outside the Lean kernel.
+The tests that need the source archives are skipped when their inputs are absent. The [audit](tools/audit.sh) checks for proof shortcuts and inspects the axiom dependencies of 4,213 theorems. The accepted standard axioms are `propext`, `Classical.choice` and `Quot.sound`. The language parsers, archive capture and legal interpretation remain outside the Lean kernel.
 
 To regenerate the data in a clean checkout, use the exact source revisions below. The archives stay in the ignored `data/` directory. The optional external captures are documented separately in [CALENDAR.md](CALENDAR.md) and [POWERS.md](POWERS.md).
 

@@ -68,3 +68,4 @@ import KzLaw.ModalCases
 import KzLaw.ElectionCases
 import KzLaw.ProcedureCases
 import KzLaw.GroupedCases
+import KzLaw.TriggerCases

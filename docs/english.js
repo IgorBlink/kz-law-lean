@@ -41,6 +41,9 @@ const entries=(items,describe)=>items.map((item,i)=>{
 });
 function home(){
  const cards=[
+ ['microfinance','Two laws · One amendment','Did changing 9 to 7 fix the reference?','Compare the two destinations and test the experience requirement.'],
+ ['consent','Labour Code · Five examples','When does a transfer require consent?','Keep the facts fixed and compare an ordinary transfer with a transfer during downtime.'],
+ ['triggers','17,513 conditions · 288 acts','Which facts does a clause depend on?','Check what evidence of consent, approval or an earlier event can establish.'],
  ['citationGroup/6641','Insurance · Article 48(7-1)','Why do three references lead to removed articles?','Follow all 15 destinations and see the amendment that inserted the list.'],
  ['citationGroups','10,072 groups · 268 acts','Where do the references lead?','Trace the numbers in each list and try a conditional reading.'],
  ['trainees','Two languages · Article 11(9)','Do 13 provisions apply to trainees?','The two texts list the same 13 provisions. Follow the opposite answers back to the 2019 amendment.'],
@@ -2374,11 +2377,109 @@ function citationGroup(id){
  main.oninput=update;update();
 }
 
+
+const tg=E.triggers;
+const tgNames={consent:'Consent',participation:'Participation',terms:'Stated terms',approval:'Approval',decision:'Decision or instruction',request:'Request or demand',initiative:'Initiative or proposal',basis:'Supporting basis',presence:'Presence',receipt:'Receipt',application:'Application or motion',compliance:'Compliance',limits:'Within limits',consideration:'Taken into account'};
+const tgSigns={positive:'Positive condition',absent:'Absence required',dispensed:'Requirement waived',optional:'Two possible readings'};
+const tgForms={plain:'No extra form in this phrase',written:'In writing',prior:'In advance',priorWritten:'In advance and in writing'};
+const tgStates={0:'Unknown',1:'Ruled out',2:'Established',3:'Conflicting evidence'};
+const tgInput=(id,label,v='0')=>field('tg'+id,label,tgStates,v);
+const tgValue=id=>Number($('#tg'+id).value);
+const tgMeet=(...items)=>2*Number(items.every(n=>n>=2))+Number(items.some(n=>n%2===1));
+const tgOfficial=(a,lang,anchor,label)=>link('https://old.adilet.zan.kz/'+lang+'/docs/'+a+'#'+anchor,label);
+function triggers(){
+ const top=head('288 acts · 14,796 numbered positions','Which facts does this clause depend on?',
+ 'Select a condition, check its context and test what follows when the evidence is unknown or disputed.')+
+ '<p>'+local('consent','Five ways consent can matter')+' · '+local('microfinance','Compare two paragraph 7s')+'</p>'+
+ '<details><summary>Scope and limits</summary><p>Of 21,107 Russian phrases in the dictionary, 17,513 have an indexed condition. Another 3,594 were set aside for reasons including incomplete sentences, unclear complements and ambiguous numbering. The cue and its context do not establish the intended legal effect. Confirm how it attaches before evaluating a branch.</p><p>There are 13,095 automatic links to a Kazakh line with the same numbering. Matching numbers do not prove equivalence.</p></details>';
+ const index=entries(tg.rules,(r,i)=>[[i,r.act,title(r.act),r.article,r.path,tgNames[r.kind],tgForms[r.form],tgSigns[r.sign]].join(' '),r.kind,r.sign,r.form]);
+ list(top,index,({item:r,i})=>row('triggerCase/'+i,'#'+i,title(r.act),place(r.article,r.path)+' · '+tgNames[r.kind]+(r.form==='plain'?'':' · '+tgForms[r.form]),tgSigns[r.sign],r.sign==='optional'),
+  'Act, article, condition or entry',{...tgSigns,written:'In writing',prior:'In advance',priorWritten:'Prior written form',...tgNames});
+}
+function triggerCase(id){
+ const r=at(tg.rules,id);
+ if(!r)return triggers();
+ const [ru,kk]=tg.paths[r.act],modes={positive:{yes:'Condition must hold'},absent:{no:'Absence must be established'},dispensed:{waive:'No need to establish the event'},optional:{no:'Absence must be established',waive:'No need to establish the event'}};
+ const writing=['written','priorWritten'].includes(r.form),advance=['prior','priorWritten'].includes(r.form);
+ main.innerHTML=head('Condition '+id+' · '+place(r.article,r.path),title(r.act),tgNames[r.kind]+' · '+tgSigns[r.sign]+' · '+tgForms[r.form])+
+ '<p>'+file(ru+'#L'+r.line,'Russian line '+r.line)+(r.kkLine!=='0'?' · '+file(kk+'#L'+r.kkLine,'Kazakh line '+r.kkLine):'')+'</p>'+
+ '<div class="line caseForm">'+field('tgMode','Confirmed reading',{open:'Unconfirmed',...modes[r.sign]},'open')+tgInput('Base','Scope and remaining facts')+tgInput('Event',tgNames[r.kind])+
+ (writing?tgInput('Written','In writing'):'')+(advance?tgInput('Prior','In advance'):'')+'</div>'+
+ '<p class="callout" id="tgOut" role="status"></p>'+
+ '<p>Evidence of absence and a waiver have different effects. If a condition is waived, its evidence does not affect this test. If absence is required, missing information leaves the question open.</p>'+
+ '<p class="note">Check the full numbered provision. Russian sentence '+h(r.first)+'–'+h(r.last)+' · Cue '+h(r.cue)+'–'+h(r.after)+' · Context after the cue '+h(r.start)+'–'+h(r.stop)+'. Character offsets start at zero and exclude the end. The context window can include more words than the legal condition.</p>'+
+ '<p>'+local('triggers','All conditional readings')+' · '+local('consent','Compare five examples')+'</p>';
+ function solve(){
+   const mode=$('#tgMode').value,out=$('#tgOut');
+   if(mode==='open'){out.textContent='Withheld. Confirm the wording and scope first.';return;}
+   const event=tgMeet(tgValue('Event'),writing?tgValue('Written'):2,advance?tgValue('Prior'):2);
+   out.textContent=tgStates[tgMeet(tgValue('Base'),mode==='waive'?2:mode==='no'?[0,2,1,3][event]:event)]+' · This branch only';
+ }
+ main.oninput=solve;solve();
+}
+function consent(){
+ const routes=[
+ ['Ordinary transfer','38(2–3)',2378,'z394','z589','Assume the change qualifies as a transfer, no exception applies and the required documents are in order. The rule calls for the worker’s consent.'],
+ ['Secondment','40(4)',2380,'z1031','z1665','Confirm the parties’ written consent and the required supplemental agreement. Other restrictions remain separate.'],
+ ['Transfer during downtime','42(1–2)',2382,'z406','z603','Assume a temporary transfer within the period of downtime. Consent is waived. Health restrictions still matter. Pay is addressed separately in paragraph 2.'],
+ ['Move within the same role','45(1)',2385,'z410','z607','Assume a qualifying change of workplace or equipment within the specified role and location. Pay and its conditions must be preserved.'],
+ ['Renaming or restructuring','45(2)',2387,'z411','z608','The named changes can proceed without consent if the worker’s conditions of employment remain unchanged.']];
+ main.innerHTML=head('Labour Code · Five different situations','When does a transfer require consent?',
+  'Keep the facts fixed and switch from an ordinary transfer to a transfer during downtime. An absent signature and a waived requirement answer different questions.')+
+ '<div class="line caseForm">'+field('tcRoute','Situation',Object.fromEntries(routes.map((x,i)=>[i,x[0]])),'0')+
+ field('tcRead','Source and reading',{yes:'Confirmed for this example',no:'Unconfirmed'},'yes')+'</div>'+
+ '<p id="tcText"></p><p class="callout" id="tcOut" role="status"></p>'+
+ '<div class="line caseForm">'+tgInput('Scope','Scope and remaining facts','2')+tgInput('Consent','Relevant consent','1')+tgInput('Writing','Written form','0')+
+ tgInput('Health','No medical contraindication','2')+tgInput('Terms','Required terms preserved','0')+'</div>'+
+ '<p id="tcSource"></p><p class="note">Disabled fields do not enter the selected test. Only this branch is evaluated. Article 41 and other possible exceptions require a separate review.</p>'+
+ '<p>'+local('triggers','Browse all conditions')+' · '+local('microfinance','See the experience test')+'</p>';
+ function solve(){
+  const i=Number($('#tcRoute').value),[,ref,id,ru,kk,caption]=routes[i];
+  const vals=['Consent','Writing','Health','Terms'].map(tgValue),used=[[0,2],[0,1],[2],[3],[3]][i];
+  ['Consent','Writing','Health','Terms'].forEach((key,j)=>{$('#tg'+key).disabled=!used.includes(j)});
+  $('#tcText').textContent='Article '+ref+' · '+caption;
+  $('#tcOut').textContent=$('#tcRead').value!=='yes'?'Withheld. Confirm the source and reading.':
+    tgStates[tgMeet(tgValue('Scope'),...used.map(j=>vals[j]))]+' · '+(i>=2?'Consent waived':i===1?'Written consent required':'Consent required');
+  $('#tcSource').innerHTML=tgOfficial('K1500000414','rus',ru,'Russian text')+' · '+tgOfficial('K1500000414','kaz',kk,'Kazakh text')+' · '+local('triggerCase/'+id,'Condition '+id);
+ }
+ main.oninput=solve;solve();
+}
+
+function microfinance(){
+ const M='Z1200000056',F='Z030000474_',A='Z2600000352',B='Z2600000259';
+ const pair=(a,b,c)=>tgOfficial(a,'rus',b,'Russian')+' · '+tgOfficial(a,'kaz',c,'Kazakh');
+ const input=(id,label,v)=>'<label>'+h(label)+'<input type="number" id="'+id+'" min="0" step="1" value="'+v+'"></label>';
+ main.innerHTML=head('Microfinance · Article 14(5)','Did changing 9 to 7 fix the reference?',
+  'Both versions changed the number. The Russian sentence still points to “this article”. The Kazakh sentence names Article 9-4 of another law. Both destinations exist, and they concern different questions.')+
+ '<div class="mfDest">'+table(['Reading','Destination','What it covers'],[
+ [tgOfficial(M,'rus','z3659','Russian'),tgOfficial(M,'rus','z3672','Microfinance · 14(7)'),'Years of experience for specific roles'],
+ [tgOfficial(M,'kaz','z672','Kazakh'),tgOfficial(F,'kaz','z2623','Financial supervision · 9-4(7)'),'A waiting period before reappointment']])+'</div>'+
+ '<details><summary>See both amendments</summary><p>Act 259 of 16 January 2026 used 9 in both versions. '+pair(B,'z2105','z2105')+
+ '.</p><p>Item 20(8) in Act 352 of 23 July 2026 changed 9 to 7. Replaying both edits reproduced the two saved consolidated paragraphs. '+pair(A,'z283','z286')+
+ '.</p><p>The '+local('citationGroup/8304','earlier snapshot')+' ends at paragraph 8. A literal reading points outside the article in Kazakh. These tests do not decide which interpretation controls.</p></details>'+
+ '<h2>Test Article 14(7)</h2><p>This example uses the local experience requirement. A head needs at least three years, including one in management. A member or chief accountant needs two years.</p>'+
+ '<div class="line caseForm">'+field('mfScope','Local scope',{yes:'Confirmed for this example',no:'Unconfirmed'},'yes')+
+ field('mfOrg','Organization',{m:'Microfinance organization',c:'Credit partnership',p:'Pawnshop'},'m')+
+ field('mfRole','Role',{h:'Head of a listed body',m:'Member of a listed body',a:'Chief accountant'},'h')+
+ input('mfTotal','Completed years',3)+input('mfMgmt','Of which in management',0)+'</div>'+
+ '<p id="mfOut" class="callout" role="status"></p><p class="note">The management years are part of total experience. The exemption applies only to this experience test. Other appointment and licence requirements remain open.</p>'+
+ '<p>Article 14(7) · '+pair(M,'z3672','z674')+' · '+local('consent','Compare consent rules')+'</p>';
+ function solve(){
+  const y=$('#mfTotal').valueAsNumber,m=$('#mfMgmt').valueAsNumber,head=$('#mfRole').value==='h';
+  const msg=$('#mfScope').value!=='yes'?'Withheld. Confirm the local reading.':
+   !Number.isSafeInteger(y)||!Number.isSafeInteger(m)||m<0||y<0||m>y?'Withheld. Enter whole years with management experience no greater than total experience.':
+   $('#mfOrg').value!=='m'?'Exempt from this experience test.':
+   (head?y>=3&&m>=1:y>=2)?'Passes this experience test.':head&&y>=3?'Falls short. At least one year must be in management.':'Falls short of the minimum experience.';
+  $('#mfOut').textContent=msg;
+ }
+ main.oninput=solve;solve();
+}
+
 function render(){
  main.oninput=null;
  const [k,a,b,c]=(location.hash.slice(1)||'home').split('/');
- const route={home,citationGroups,citationGroup,trainees,verbLimits,procedures,procedureCase,recount,ballotCheck,carveouts,exceptionCase,signedVAT,rotation,mutual,modalities,modalCase,numbering,changes,edit,cargo,insurance,conjunction,paired,pairTest,sharedText,starts,start:startCase,petition,editions,parents:parentList,bound,reporting,indices,plates,mci,mcis:mciIndex,zones,spending,transfers,identity,filings,filing,priority,bank,housing,revision,ages,age,scientist,pensions,duplicates,duplicate,affiliates,vat,scopes:scopeIndex,scope,care,restrictions,restriction,percent,percentage,percentages,ombudsman,ends,openings,amnesty,tax,excise,oil,profit,votes,ballot,commission,deal,company,coverage,act,refs,ref:reference,calendar,labour,lab,budgets,budget,years:()=>fiscal('years'),sums:()=>fiscal('sums'),skips:()=>fiscal('skips'),publications,pub:imprint,browse,entry,catalogue,source,method,land,debt,teachers};
- const current=({citationGroups:'browse',citationGroup:'browse',trainees:'home',verbLimits:'home',procedures:'browse',procedureCase:'browse',recount:'home',ballotCheck:'home',carveouts:'browse',exceptionCase:'browse',signedVAT:'tax',rotation:'home',mutual:'home',modalities:'browse',modalCase:'browse',numbering:'home',changes:'home',edit:'home',cargo:'home',insurance:'home',conjunction:'home',paired:'browse',pairTest:'browse',sharedText:'home',starts:'publications',start:'publications',petition:'publications',editions:'home',reporting:'home',parents:'browse',bound:'browse',indices:'budgets',plates:'tax',mci:'coverage',mcis:'coverage',zones:'home',spending:'budgets',transfers:'budgets',identity:'home',filing:'browse',filings:'browse',priority:'home',bank:'coverage',housing:'refs',revision:'refs',ages:'coverage',age:'coverage',scientist:'home',pensions:'home',affiliates:'home',duplicates:'refs',duplicate:'refs',vat:'tax',scope:'browse',scopes:'browse',care:'home',restrictions:'browse',restriction:'browse',percent:'home',percentage:'coverage',percentages:'coverage',ombudsman:'home',ends:'coverage',openings:'coverage',amnesty:'coverage',excise:'tax',oil:'tax',profit:'tax',commission:'votes',company:'votes',deal:'votes',ballot:'votes',act:'coverage',ref:'refs',lab:'labour',budget:'budgets',years:'budgets',sums:'budgets',skips:'budgets',pub:'publications',entry:'browse',source:'catalogue',land:'home',debt:'home',teachers:'home'})[k]||k;
+ const route={home,microfinance,consent,triggers,triggerCase,citationGroups,citationGroup,trainees,verbLimits,procedures,procedureCase,recount,ballotCheck,carveouts,exceptionCase,signedVAT,rotation,mutual,modalities,modalCase,numbering,changes,edit,cargo,insurance,conjunction,paired,pairTest,sharedText,starts,start:startCase,petition,editions,parents:parentList,bound,reporting,indices,plates,mci,mcis:mciIndex,zones,spending,transfers,identity,filings,filing,priority,bank,housing,revision,ages,age,scientist,pensions,duplicates,duplicate,affiliates,vat,scopes:scopeIndex,scope,care,restrictions,restriction,percent,percentage,percentages,ombudsman,ends,openings,amnesty,tax,excise,oil,profit,votes,ballot,commission,deal,company,coverage,act,refs,ref:reference,calendar,labour,lab,budgets,budget,years:()=>fiscal('years'),sums:()=>fiscal('sums'),skips:()=>fiscal('skips'),publications,pub:imprint,browse,entry,catalogue,source,method,land,debt,teachers};
+ const current=({microfinance:'home',consent:'home',triggers:'browse',triggerCase:'browse',citationGroups:'browse',citationGroup:'browse',trainees:'home',verbLimits:'home',procedures:'browse',procedureCase:'browse',recount:'home',ballotCheck:'home',carveouts:'browse',exceptionCase:'browse',signedVAT:'tax',rotation:'home',mutual:'home',modalities:'browse',modalCase:'browse',numbering:'home',changes:'home',edit:'home',cargo:'home',insurance:'home',conjunction:'home',paired:'browse',pairTest:'browse',sharedText:'home',starts:'publications',start:'publications',petition:'publications',editions:'home',reporting:'home',parents:'browse',bound:'browse',indices:'budgets',plates:'tax',mci:'coverage',mcis:'coverage',zones:'home',spending:'budgets',transfers:'budgets',identity:'home',filing:'browse',filings:'browse',priority:'home',bank:'coverage',housing:'refs',revision:'refs',ages:'coverage',age:'coverage',scientist:'home',pensions:'home',affiliates:'home',duplicates:'refs',duplicate:'refs',vat:'tax',scope:'browse',scopes:'browse',care:'home',restrictions:'browse',restriction:'browse',percent:'home',percentage:'coverage',percentages:'coverage',ombudsman:'home',ends:'coverage',openings:'coverage',amnesty:'coverage',excise:'tax',oil:'tax',profit:'tax',commission:'votes',company:'votes',deal:'votes',ballot:'votes',act:'coverage',ref:'refs',lab:'labour',budget:'budgets',years:'budgets',sums:'budgets',skips:'budgets',pub:'publications',entry:'browse',source:'catalogue',land:'home',debt:'home',teachers:'home'})[k]||k;
  $('nav').innerHTML=Object.entries(nav).map(([id,text])=>`<a href="#${id}" ${current===id?'aria-current="page"':''}>${text}</a>`).join('');
  (has(route,k)?route[k]:home)(a,b,c);
  window.scrollTo(0,0);$('nav [aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest'});

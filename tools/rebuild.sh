@@ -79,6 +79,7 @@ python3 tools/recount_sources.py "$law"
 python3 tools/procedures.py "$law"
 python3 tools/procedure_sources.py "$law"
 python3 tools/grouped.py "$law"
+python3 tools/triggers.py "$law"
 python3 tools/coverage.py
 python3 tools/insurance_references.py "$law"
 python3 tools/atlas.py
@@ -125,6 +126,8 @@ python3 tools/check_modalities.py "$law"
 python3 tools/check_carveouts.py "$law"
 python3 tools/check_procedures.py "$law"
 python3 tools/check_grouped.py "$law"
+python3 tools/trigger_sources.py "$law"
+python3 tools/check_triggers.py "$law"
 python3 tools/constitution.py "$law" "$lex"
 python3 tools/site.py
 python3 tools/english.py

@@ -28,6 +28,7 @@ from test_parallel import ParallelTexts
 from test_insertions import Insertions
 from test_modalities import Modalities
 from test_carveouts import Carveouts
+from test_triggers import Triggers
 from test_grouped import Grouped
 from test_procedures import Procedures
 
@@ -655,7 +656,7 @@ class Release(unittest.TestCase):
             for k,v in q.items():self.assertEqual(x[k],str(v))
             z=str(i if first else i+len(doc['ruleGroups']))
             self.assertEqual(doc['qualifications'][z][x['child']],[x['sign'],x['words']])
-        self.assertEqual(doc['summary']['coverage']['unmodelled'],50293)
+        self.assertEqual(doc['summary']['coverage']['unmodelled'],46345)
         self.assertEqual(sum(doc['summary']['coverage'].values()),148713)
 
     def test_decisions(self):
@@ -1045,7 +1046,7 @@ class Release(unittest.TestCase):
         openings={(r['act'],r['article'],r['index']) for r in table('starts')}
         self.assertEqual([i for i in coverage if coverage[i]=='time-window' and i not in positions|openings],[])
         self.assertEqual(d['summary']['coverage']['time-window'],3127)
-        self.assertEqual(d['summary']['coverage']['manual-partial'],1501)
+        self.assertEqual(d['summary']['coverage']['manual-partial'],1506)
         self.assertEqual([int(rows[i]['parsed']) for i in [177,178,179,1167,1168,1178,1179,1180,1315,1316]],
                          [11568,11577,11577,42007,42008,42098,42100,42100,47694,47694])
 

@@ -110,4 +110,4 @@ class Insertions(unittest.TestCase):
         positions={r['path']:r['reading'] for r in read('coverage') if r['act']=='Z020000284_'
                    and r['article']=='95' and r['index']!='-1'}
         self.assertTrue(all(positions[k]=='manual-partial' for k in '12345'))
-        self.assertEqual(js('report')['summary']['coverage']['manual-partial'],1501)
+        self.assertEqual(js('report')['summary']['coverage']['manual-partial'],1506)

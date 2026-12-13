@@ -154,7 +154,12 @@ def main():
         held=dict(collections.Counter(r['reason'] for r in table('grouped_review'))),
         rules=[dict({k:r[k] for k in 'act article path index line role join transition eligible kkLine extra unresolved'.split()},
                targets=members[r['id']]) for r in table('grouped')])
-    raw=dict(grouped=grouped,procedures=procedures,carveouts=carveouts,modality=modality,edits=edits,parallel=parallel,starts=starts,courtEnds=courtEnds,startInventory=table('start_inventory'),editions=table('edition_groups'),series=table('series'),parents=parents,parentStats=load('parents'),mci=mci,mciStats=load('mci'),mciRates=[r for r in table('mci_rates') if r['language']=='ru'],
+    triggers=dict(paths={r['act']:[r['ru'],r['kk']] for r in table('trigger_files')},
+        held=dict(collections.Counter(r['reason'] for r in table('trigger_review'))),
+        references=table('grouped_followup'),evidence=table('trigger_sources'),
+        rules=[{k:r[k] for k in 'act article path index line kind sign form cue after first last start stop kkLine'.split()}
+            for r in table('triggers')])
+    raw=dict(triggers=triggers,grouped=grouped,procedures=procedures,carveouts=carveouts,modality=modality,edits=edits,parallel=parallel,starts=starts,courtEnds=courtEnds,startInventory=table('start_inventory'),editions=table('edition_groups'),series=table('series'),parents=parents,parentStats=load('parents'),mci=mci,mciStats=load('mci'),mciRates=[r for r in table('mci_rates') if r['language']=='ru'],
              carFees=[r for r in table('plate_fees') if r['language']=='ru'],
              zoneRates={r['row']:r for r in table('zone_rates') if r['language']=='ru'},
              mciSources=table('mci_sources'),transfer=transfer,filings=filings,profiles=profiles,filingStats=load('filings'),priority=priority,citationReview=review,ages=table('ages'),ageStats=load('ages'),ageEdits=table('scientist_edits'),
