@@ -23,6 +23,7 @@ f=$(ls KzLaw/Refs/*/R0.lean | head -1); ns=$(grep -m1 '^namespace ' "$f" | cut -
   echo "import KzLaw.ProcedureCases"
   echo "import KzLaw.GroupedCases"
   echo "import KzLaw.TriggerCases"
+  echo "import KzLaw.ObligationCases"
   echo "#print axioms KzLaw.Acts.K1500000414.own"; echo "#print axioms $ns.r0_ok"; echo "#print axioms KzLaw.Faults.F0.all_ok"
   echo "#print axioms KzLaw.Ref.all_sound"
   python3 tools/audit_budget.py
@@ -99,7 +100,12 @@ f=$(ls KzLaw/Refs/*/R0.lean | head -1); ns=$(grep -m1 '^namespace ' "$f" | cut -
   for f in KzLaw/Triggers/T*.lean; do
     awk -v module="$(basename "$f" .lean)" '/^theorem / {print "#print axioms KzLaw.Triggers." module "." $2}' "$f"
   done
-  for module in TriggerCases GroupReview InsuranceReferences GroupedCases ProcedureCases ElectionCases ModalCases InsertionCases ParallelData ParallelCases StartCases StartData Series EditionCases ParentCases ParentData MciCases MciData TransferCases TransferData FilingCases PriorityCases PriorityData CitationReview CitationCases ArticleEnds Headings Amnesty Ombudsman Percentages Care VAT OccurrenceData Affiliates AgeData AgeCases; do
+  awk '/^theorem / {print "#print axioms KzLaw.Obligation." $2}' KzLaw/Kernel/Obligation.lean
+  awk '/^theorem / {print "#print axioms KzLaw.Debt." $2}' KzLaw/Kernel/Debt.lean
+  for f in KzLaw/Obligations/O*.lean; do
+    awk -v module="$(basename "$f" .lean)" '/^theorem / {print "#print axioms KzLaw.Obligations." module "." $2}' "$f"
+  done
+  for module in ObligationCases TriggerCases GroupReview InsuranceReferences GroupedCases ProcedureCases ElectionCases ModalCases InsertionCases ParallelData ParallelCases StartCases StartData Series EditionCases ParentCases ParentData MciCases MciData TransferCases TransferData FilingCases PriorityCases PriorityData CitationReview CitationCases ArticleEnds Headings Amnesty Ombudsman Percentages Care VAT OccurrenceData Affiliates AgeData AgeCases; do
     awk -v module="$module" '/^theorem / {print "#print axioms KzLaw." module "." $2}' "KzLaw/$module.lean"
   done
   for t in KzLaw.Insolvency.locations KzLaw.Insolvency.leads KzLaw.Insolvency.two_hundred \
@@ -177,7 +183,7 @@ import re,sys
 s=open(sys.argv[1]).read()
 requested=re.findall(r'^#print axioms (.+)$',open(sys.argv[2]).read(),re.M)
 reported=re.findall(r"^'(.+?)' (?:depends on axioms:|does not depend on any axioms)",s,re.M)
-assert len(requested)==len(set(requested))==4213
+assert len(requested)==len(set(requested))==4333
 assert requested==reported, (len(requested),len(reported))
 for names in re.findall(r'depends on axioms: \[(.*?)\]',s,re.S):
     assert set(re.split(r',\s*',names)) <= {'propext','Classical.choice','Quot.sound'}, names

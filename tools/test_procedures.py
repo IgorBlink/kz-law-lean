@@ -101,4 +101,4 @@ class Procedures(unittest.TestCase):
         self.assertEqual(len(keys),13401)
         self.assertFalse({k for k in keys if cover[k] in ('unmodelled','excluded','ambiguous-path')})
         self.assertTrue(all(cover[key(r)]=='manual-partial' for r in self.pairs))
-        self.assertEqual(sum(r=='unmodelled' for r in cover.values()),46345)
+        self.assertEqual(sum(r=='unmodelled' for r in cover.values()),45554)

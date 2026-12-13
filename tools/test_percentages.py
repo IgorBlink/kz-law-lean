@@ -73,7 +73,7 @@ class Percentages(unittest.TestCase):
         self.assertEqual(len(covered),289)
         self.assertTrue(covered<=keys)
         self.assertFalse(keys & {key(r) for r in cs if r['reading'] in ('unmodelled','excluded','ambiguous-path')})
-        self.assertEqual(sum(r['reading']=='unmodelled' for r in cs),46345)
+        self.assertEqual(sum(r['reading']=='unmodelled' for r in cs),45554)
         self.assertEqual(sum(r['reading']!='excluded' for r in cs),143214)
 
     def test_pairs(self):

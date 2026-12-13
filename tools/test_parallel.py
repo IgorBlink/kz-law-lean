@@ -81,7 +81,7 @@ class ParallelTexts(unittest.TestCase):
             c=self.cover[r['act'],r['article'],r['index']]
             self.assertEqual(c['path'],r['path'])
             self.assertNotIn(c['reading'],['excluded','unmodelled','ambiguous-path'])
-        self.assertEqual(sum(r['reading']=='unmodelled' and r['index']!='-1' for r in self.cover.values()),46345)
+        self.assertEqual(sum(r['reading']=='unmodelled' and r['index']!='-1' for r in self.cover.values()),45554)
 
     def test_new_tax_positions(self):
         pairs={(r['article'],r['path']):r for r in self.g if r['act']=='K2500000214'}

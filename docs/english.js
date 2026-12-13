@@ -41,6 +41,8 @@ const entries=(items,describe)=>items.map((item,i)=>{
 });
 function home(){
  const cards=[
+ ['jointDebt','Civil Code · Articles 286–289','Can one debtor owe the whole balance?','Change the payment and compare what the creditor can claim with what co-debtors owe each other.'],
+ ['obligations','4,182 readings · 294 acts','Who pays, and on what terms?','Explore liability, reimbursement, costs and conditions in the text of an article.'],
  ['microfinance','Two laws · One amendment','Did changing 9 to 7 fix the reference?','Compare the two destinations and test the experience requirement.'],
  ['consent','Labour Code · Five examples','When does a transfer require consent?','Keep the facts fixed and compare an ordinary transfer with a transfer during downtime.'],
  ['triggers','17,513 conditions · 288 acts','Which facts does a clause depend on?','Check what evidence of consent, approval or an earlier event can establish.'],
@@ -2396,19 +2398,20 @@ function triggers(){
  list(top,index,({item:r,i})=>row('triggerCase/'+i,'#'+i,title(r.act),place(r.article,r.path)+' · '+tgNames[r.kind]+(r.form==='plain'?'':' · '+tgForms[r.form]),tgSigns[r.sign],r.sign==='optional'),
   'Act, article, condition or entry',{...tgSigns,written:'In writing',prior:'In advance',priorWritten:'Prior written form',...tgNames});
 }
-function triggerCase(id){
- const r=at(tg.rules,id);
- if(!r)return triggers();
- const [ru,kk]=tg.paths[r.act],modes={positive:{yes:'Condition must hold'},absent:{no:'Absence must be established'},dispensed:{waive:'No need to establish the event'},optional:{no:'Absence must be established',waive:'No need to establish the event'}};
+function triggerCase(id,source){
+ const root=source===true,data=root?ob:tg;
+ const r=at(data.rules,id);
+ if(!r)return root?obligations():triggers();
+ const [ru,kk]=data.paths[r.act],modes={positive:{yes:'Condition must hold'},absent:{no:'Absence must be established'},dispensed:{waive:'No need to establish the event'},optional:{no:'Absence must be established',waive:'No need to establish the event'}};
  const writing=['written','priorWritten'].includes(r.form),advance=['prior','priorWritten'].includes(r.form);
- main.innerHTML=head('Condition '+id+' · '+place(r.article,r.path),title(r.act),tgNames[r.kind]+' · '+tgSigns[r.sign]+' · '+tgForms[r.form])+
+ main.innerHTML=head((root?'Article condition ':'Condition ')+id+' · '+place(r.article,r.path)+(r.note==='1'?' · Article note':''),title(r.act),tgNames[r.kind]+' · '+tgSigns[r.sign]+' · '+tgForms[r.form])+
  '<p>'+file(ru+'#L'+r.line,'Russian line '+r.line)+(r.kkLine!=='0'?' · '+file(kk+'#L'+r.kkLine,'Kazakh line '+r.kkLine):'')+'</p>'+
  '<div class="line caseForm">'+field('tgMode','Confirmed reading',{open:'Unconfirmed',...modes[r.sign]},'open')+tgInput('Base','Scope and remaining facts')+tgInput('Event',tgNames[r.kind])+
  (writing?tgInput('Written','In writing'):'')+(advance?tgInput('Prior','In advance'):'')+'</div>'+
  '<p class="callout" id="tgOut" role="status"></p>'+
  '<p>Evidence of absence and a waiver have different effects. If a condition is waived, its evidence does not affect this test. If absence is required, missing information leaves the question open.</p>'+
- '<p class="note">Check the full numbered provision. Russian sentence '+h(r.first)+'–'+h(r.last)+' · Cue '+h(r.cue)+'–'+h(r.after)+' · Context after the cue '+h(r.start)+'–'+h(r.stop)+'. Character offsets start at zero and exclude the end. The context window can include more words than the legal condition.</p>'+
- '<p>'+local('triggers','All conditional readings')+' · '+local('consent','Compare five examples')+'</p>';
+ '<p class="note">Check the full provision. Russian sentence '+h(r.first)+'–'+h(r.last)+' · Cue '+h(r.cue)+'–'+h(r.after)+' · Context after the cue '+h(r.start)+'–'+h(r.stop)+'. Character offsets start at zero and exclude the end. The context window can include more words than the legal condition.</p>'+
+ '<p>'+(root?local('obligations','Article conditions and costs'):local('triggers','All conditional readings'))+' · '+local('consent','Compare five examples')+'</p>';
  function solve(){
    const mode=$('#tgMode').value,out=$('#tgOut');
    if(mode==='open'){out.textContent='Withheld. Confirm the wording and scope first.';return;}
@@ -2475,11 +2478,81 @@ function microfinance(){
  main.oninput=solve;solve();
 }
 
+
+const ob=E.obligations;
+const obNames={liability:'Liability applies',noLiability:'No liability',release:'Release from liability',noRelease:'No release on this ground',joint:'Joint liability',secondary:'Secondary liability',refund:'Reimbursement',noRefund:'No reimbursement',free:'No specified charge',paid:'Charge applies',self:'Own expense',budget:'Public funds',funded:'Named source of funds',condition:'Article condition'};
+function obligations(){
+ const top=head('294 acts · 3,708 locations','Who pays, and on what terms?',
+ 'Find an explicit statement about liability, reimbursement or cost. Article conditions also cover text outside numbered paragraphs.')+
+ '<p>'+local('jointDebt','Compare three ways of sharing a debt')+' · '+local('triggers','Conditions inside numbered provisions')+'</p>'+
+ '<details><summary>What was checked?</summary><p>Of 5,731 expressions, 3,297 have a proposed reading about liability or cost, 885 are conditions and 1,549 were set aside. The reader must establish the parties, scope, date and any exceptions. A fee waiver covers only the charge named in the text. Language links are suggestions based on numbering.</p></details>';
+ const index=entries(ob.rules,(r,i)=>[[i,r.act,title(r.act),r.article,r.path,obNames[r.action],tgNames[r.kind],r.note==='1'?'note':''].join(' '),r.action,r.index==='-1'?'root':'numbered',r.note==='1'?'note':'']);
+ list(top,index,({item:r,i})=>row('obligation/'+i,'#'+i,title(r.act),place(r.article,r.path)+(r.note==='1'?' · Article note':'')+(r.action==='condition'?' · '+tgNames[r.kind]:''),obNames[r.action]),
+ 'Act, article or reading',{root:'Article text',numbered:'Numbered provision',note:'Article note',...obNames});
+}
+function obligation(id){
+ const r=at(ob.rules,id);
+ if(!r)return obligations();
+ if(r.action==='condition')return triggerCase(id,true);
+ const [ru,kk]=ob.paths[r.act];
+ main.innerHTML=head('Reading '+id+' · '+place(r.article,r.path)+(r.note==='1'?' · Article note':''),title(r.act),'Proposed reading · '+obNames[r.action])+
+ '<p>'+file(ru+'#L'+r.line,'Russian line '+r.line)+(r.kkLine!=='0'?' · '+file(kk+'#L'+r.kkLine,'Kazakh line '+r.kkLine):'')+'</p>'+
+ '<div class="line caseForm">'+field('obCheck','Parties and meaning',{open:'Unconfirmed',yes:'Checked against the text'},'open')+
+ tgInput('OScope','Scope and date')+tgInput('OApply','All other conditions and exceptions')+'</div>'+
+ '<p class="callout" id="obOut" role="status"></p>'+
+ '<p>A refusal to release a person from liability on one ground leaves the underlying liability question open. A funding source alone tells us nothing about a fee charged to a user.</p>'+
+ '<p class="note">Russian sentence '+h(r.first)+'–'+h(r.last)+' · Expression '+h(r.cue)+'–'+h(r.after)+'. Offsets start at zero and exclude the end. This test determines no amount or penalty.</p><p>'+local('obligations','Browse all readings')+'</p>';
+ function check(){
+   const s=tgMeet(tgValue('OScope'),tgValue('OApply'));
+   $('#obOut').textContent=$('#obCheck').value!=='yes'?'Withheld. Check the reading first.':s===2?obNames[r.action]+' · Within the stated assumptions':'Withheld. Combined evidence · '+tgStates[s];
+ }
+ main.oninput=check;check();
+}
+function jointDebt(){
+ const amount=(key,label,v)=>'<label>'+label+'<input inputmode="numeric" maxlength="18" id="db'+key+'" value="'+v+'"></label>';
+ const choices={ordinary:'Equal shares by default',enterprise:'Business debt by default',agreedJoint:'Joint by law or agreement',agreedSecondary:'Secondary by law or agreement',openIssue:'Unresolved'};
+ const yesNo={yes:'Yes',no:'No'};
+ const sources=['286','287','288','289'].map(n=>'Art. '+n+' · '+['ru','kk'].map(lang=>{
+   const x=ob.evidence.find(r=>r.article===n&&r.language===lang);
+   return tgOfficial(x.act,lang==='ru'?'rus':'kaz',x.anchor,lang==='ru'?'RU':'KK');
+ }).join(' ')).join(' &nbsp; ');
+ main.innerHTML=head('Civil Code · Articles 286–289','How much can one debtor owe?','Change the example to see how much one debtor can be asked to pay and what happens if a co-debtor falls short.')+
+ '<div class="line caseForm">'+amount('D','Original principal (₸)',300000)+amount('N','Debtors, including the payer',3)+'</div>'+
+ '<h2>What can the creditor claim?</h2><div class="line caseForm">'+field('dbBasis','Applicable rule',choices,'enterprise')+field('dbScope','Rule and exceptions checked?',yesNo,'yes')+
+ amount('P','Amount already credited (₸)',80000)+field('dbUnmet','Demand on primary debtor unmet?',yesNo,'no')+'</div>'+
+ '<p class="callout" id="dbOut" role="status"></p><p class="note" id="dbNote"></p>'+
+ '<h2>What if one debtor paid it all?</h2><p>This separate example starts again with the full original principal. Assume joint liability and equal internal shares. One other debtor contributes only the amount below.</p>'+
+ '<div class="line caseForm">'+field('dbFull','One debtor paid all principal?',yesNo,'yes')+field('dbEqual','Joint debt and equal shares checked?',yesNo,'yes')+amount('Q','Co-debtor reimbursed (₸)',40000)+'</div>'+
+ '<p class="callout" id="dbBack" role="status"></p><p>When a share is unpaid, the original payer takes part in the redistribution. The creditor has already received the whole principal.</p>'+
+ '<p class="note">Example facts are preselected. Only divisible principal in a single currency is considered. Enter whole tenge. Fractions are exact. Interest, enforcement, rounding, set-off and other exceptions are outside the example.</p><p>'+sources+'</p><p>'+local('obligations','Browse liability and cost provisions')+'</p>';
+ const input=k=>$('#db'+k).value;
+ const value=k=>/^\d{1,18}$/.test(input(k))?BigInt(input(k)):null;
+ const fmt=(x,y=1n)=>{
+   let a=x,b=y;
+   while(b){[a,b]=[b,a%b]}
+   return '₸'+(x/a).toLocaleString('en-US')+(y===a?'':'/'+(y/a).toLocaleString('en-US'));
+ };
+ function solve(){
+   const d=value('D'),n=value('N'),p=value('P'),q=value('Q'),basis=input('Basis'),eq=basis==='ordinary',sub=basis==='agreedSecondary';
+   const out=$('#dbOut'),back=$('#dbBack');
+   $('#dbUnmet').disabled=!sub;
+   $('#dbNote').textContent=eq?'Credit only payments against this debtor’s own share.':'Credit all payments against this one principal, regardless of payer.';
+   if(d===null||n===null||d===0n||n<2n){out.textContent=back.textContent='Enter a positive principal and at least two debtors.';return}
+   if(input('Scope')!=='yes'||basis==='openIssue')out.textContent='Withheld. Establish the applicable rule and exceptions first.';
+   else if(p===null||p*(eq?n:1n)>d)out.textContent='Invalid credit. Check the amount against the applicable balance.';
+   else if(sub&&(p===d||input('Unmet')!=='yes'))out.textContent=p===d?'No remaining principal.':'Withheld. Establish an unmet demand on the primary debtor.';
+   else out.textContent='Up to '+(eq?fmt(d-p*n,n):fmt(d-p))+(eq?' from this debtor.':sub?' from the secondary debtor.':' from any one joint debtor. The balance is shared.');
+   if(input('Full')!=='yes'||input('Equal')!=='yes')back.textContent='Withheld. This example requires a sole full payer and confirmed equal shares.';
+   else if(q===null||q*n>d)back.textContent='Enter a contribution from zero through one share of '+fmt(d,n)+'.';
+   else back.textContent='Original share '+fmt(d,n)+'. After the contribution of '+fmt(q)+', each of the remaining '+(n-1n).toLocaleString('en-US')+' bears '+fmt(d-q,n-1n)+', including the original payer.';
+ }
+ main.oninput=solve;solve();
+}
 function render(){
  main.oninput=null;
  const [k,a,b,c]=(location.hash.slice(1)||'home').split('/');
- const route={home,microfinance,consent,triggers,triggerCase,citationGroups,citationGroup,trainees,verbLimits,procedures,procedureCase,recount,ballotCheck,carveouts,exceptionCase,signedVAT,rotation,mutual,modalities,modalCase,numbering,changes,edit,cargo,insurance,conjunction,paired,pairTest,sharedText,starts,start:startCase,petition,editions,parents:parentList,bound,reporting,indices,plates,mci,mcis:mciIndex,zones,spending,transfers,identity,filings,filing,priority,bank,housing,revision,ages,age,scientist,pensions,duplicates,duplicate,affiliates,vat,scopes:scopeIndex,scope,care,restrictions,restriction,percent,percentage,percentages,ombudsman,ends,openings,amnesty,tax,excise,oil,profit,votes,ballot,commission,deal,company,coverage,act,refs,ref:reference,calendar,labour,lab,budgets,budget,years:()=>fiscal('years'),sums:()=>fiscal('sums'),skips:()=>fiscal('skips'),publications,pub:imprint,browse,entry,catalogue,source,method,land,debt,teachers};
- const current=({microfinance:'home',consent:'home',triggers:'browse',triggerCase:'browse',citationGroups:'browse',citationGroup:'browse',trainees:'home',verbLimits:'home',procedures:'browse',procedureCase:'browse',recount:'home',ballotCheck:'home',carveouts:'browse',exceptionCase:'browse',signedVAT:'tax',rotation:'home',mutual:'home',modalities:'browse',modalCase:'browse',numbering:'home',changes:'home',edit:'home',cargo:'home',insurance:'home',conjunction:'home',paired:'browse',pairTest:'browse',sharedText:'home',starts:'publications',start:'publications',petition:'publications',editions:'home',reporting:'home',parents:'browse',bound:'browse',indices:'budgets',plates:'tax',mci:'coverage',mcis:'coverage',zones:'home',spending:'budgets',transfers:'budgets',identity:'home',filing:'browse',filings:'browse',priority:'home',bank:'coverage',housing:'refs',revision:'refs',ages:'coverage',age:'coverage',scientist:'home',pensions:'home',affiliates:'home',duplicates:'refs',duplicate:'refs',vat:'tax',scope:'browse',scopes:'browse',care:'home',restrictions:'browse',restriction:'browse',percent:'home',percentage:'coverage',percentages:'coverage',ombudsman:'home',ends:'coverage',openings:'coverage',amnesty:'coverage',excise:'tax',oil:'tax',profit:'tax',commission:'votes',company:'votes',deal:'votes',ballot:'votes',act:'coverage',ref:'refs',lab:'labour',budget:'budgets',years:'budgets',sums:'budgets',skips:'budgets',pub:'publications',entry:'browse',source:'catalogue',land:'home',debt:'home',teachers:'home'})[k]||k;
+ const route={home,jointDebt,obligations,obligation,microfinance,consent,triggers,triggerCase,citationGroups,citationGroup,trainees,verbLimits,procedures,procedureCase,recount,ballotCheck,carveouts,exceptionCase,signedVAT,rotation,mutual,modalities,modalCase,numbering,changes,edit,cargo,insurance,conjunction,paired,pairTest,sharedText,starts,start:startCase,petition,editions,parents:parentList,bound,reporting,indices,plates,mci,mcis:mciIndex,zones,spending,transfers,identity,filings,filing,priority,bank,housing,revision,ages,age,scientist,pensions,duplicates,duplicate,affiliates,vat,scopes:scopeIndex,scope,care,restrictions,restriction,percent,percentage,percentages,ombudsman,ends,openings,amnesty,tax,excise,oil,profit,votes,ballot,commission,deal,company,coverage,act,refs,ref:reference,calendar,labour,lab,budgets,budget,years:()=>fiscal('years'),sums:()=>fiscal('sums'),skips:()=>fiscal('skips'),publications,pub:imprint,browse,entry,catalogue,source,method,land,debt,teachers};
+ const current=({jointDebt:'home',obligations:'browse',obligation:'browse',microfinance:'home',consent:'home',triggers:'browse',triggerCase:'browse',citationGroups:'browse',citationGroup:'browse',trainees:'home',verbLimits:'home',procedures:'browse',procedureCase:'browse',recount:'home',ballotCheck:'home',carveouts:'browse',exceptionCase:'browse',signedVAT:'tax',rotation:'home',mutual:'home',modalities:'browse',modalCase:'browse',numbering:'home',changes:'home',edit:'home',cargo:'home',insurance:'home',conjunction:'home',paired:'browse',pairTest:'browse',sharedText:'home',starts:'publications',start:'publications',petition:'publications',editions:'home',reporting:'home',parents:'browse',bound:'browse',indices:'budgets',plates:'tax',mci:'coverage',mcis:'coverage',zones:'home',spending:'budgets',transfers:'budgets',identity:'home',filing:'browse',filings:'browse',priority:'home',bank:'coverage',housing:'refs',revision:'refs',ages:'coverage',age:'coverage',scientist:'home',pensions:'home',affiliates:'home',duplicates:'refs',duplicate:'refs',vat:'tax',scope:'browse',scopes:'browse',care:'home',restrictions:'browse',restriction:'browse',percent:'home',percentage:'coverage',percentages:'coverage',ombudsman:'home',ends:'coverage',openings:'coverage',amnesty:'coverage',excise:'tax',oil:'tax',profit:'tax',commission:'votes',company:'votes',deal:'votes',ballot:'votes',act:'coverage',ref:'refs',lab:'labour',budget:'budgets',years:'budgets',sums:'budgets',skips:'budgets',pub:'publications',entry:'browse',source:'catalogue',land:'home',debt:'home',teachers:'home'})[k]||k;
  $('nav').innerHTML=Object.entries(nav).map(([id,text])=>`<a href="#${id}" ${current===id?'aria-current="page"':''}>${text}</a>`).join('');
  (has(route,k)?route[k]:home)(a,b,c);
  window.scrollTo(0,0);$('nav [aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest'});
